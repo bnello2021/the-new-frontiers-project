@@ -1,0 +1,5217 @@
+{
+ "source": "https://github.com/Jammy2211/COWLS_COSMOS_Web_Lens_Survey/blob/main/catalogue.csv",
+ "gitBlob": "9adb3d9b19944312610538036d0e17f6bcfe170b",
+ "sha256": "bede855693aeac7a6b4ef4cec23240f78f96d2d2055b57a4533aa92e9cb928d3",
+ "n": 440,
+ "section": "C3",
+ "bounds": {
+  "x": [
+   0,
+   4999
+  ],
+  "y": [
+   0,
+   2096
+  ]
+ },
+ "pixelArcsec": 0.05499999999999999,
+ "pool": 120,
+ "records": [
+  {
+   "code": "COSJ100133+022036",
+   "grade": "S09",
+   "ra": 150.39149675775258,
+   "dec": 2.34352915039716,
+   "einsteinArcsec": 0.4106500789459106,
+   "origin": [
+    2141,
+    1879
+   ],
+   "center": [
+    63.47577418311266,
+    63.41120285024954
+   ],
+   "features": [
+    5.48708,
+    0.4794
+   ],
+   "centers": [
+    [
+     65.035,
+     64.047
+    ],
+    [
+     64.776,
+     62.898
+    ]
+   ],
+   "raw": {
+    "points": [
+     {
+      "x": 92,
+      "y": 31,
+      "arcsec": 2.374649,
+      "angle": -48.64986,
+      "inAnnulus": false
+     },
+     {
+      "x": 24,
+      "y": 15,
+      "arcsec": 3.435621,
+      "angle": -129.19471,
+      "inAnnulus": false
+     }
+    ],
+    "one": false,
+    "two": false
+   },
+   "median": {
+    "points": [
+     {
+      "x": 92,
+      "y": 31,
+      "arcsec": 2.374649,
+      "angle": -48.64986,
+      "inAnnulus": false
+     },
+     {
+      "x": 24,
+      "y": 15,
+      "arcsec": 3.435621,
+      "angle": -129.19471,
+      "inAnnulus": false
+     }
+    ],
+    "one": false,
+    "two": false
+   },
+   "all": {
+    "points": [
+     {
+      "x": 92,
+      "y": 30,
+      "arcsec": 2.416209,
+      "angle": -49.51154,
+      "inAnnulus": false
+     },
+     {
+      "x": 24,
+      "y": 15,
+      "arcsec": 3.435621,
+      "angle": -129.19471,
+      "inAnnulus": false
+     }
+    ],
+    "one": false,
+    "two": false
+   },
+   "guard": {
+    "points": [
+     {
+      "x": 92,
+      "y": 30,
+      "arcsec": 2.416209,
+      "angle": -49.51154,
+      "inAnnulus": false
+     },
+     {
+      "x": 24,
+      "y": 15,
+      "arcsec": 3.435621,
+      "angle": -129.19471,
+      "inAnnulus": false
+     }
+    ],
+    "one": false,
+    "two": false
+   },
+   "controls": [
+    {
+     "x": 1785,
+     "y": 1048,
+     "features": [
+      5.02516,
+      0.45346
+     ],
+     "centers": [
+      [
+       62.661,
+       62.793
+      ],
+      [
+       63.651,
+       63.599
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 63,
+        "y": 63,
+        "arcsec": 0.0,
+        "angle": 0.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 908,
+     "y": 830,
+     "features": [
+      5.08519,
+      0.5135
+     ],
+     "centers": [
+      [
+       64.157,
+       62.974
+      ],
+      [
+       64.038,
+       62.135
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 66,
+        "y": 62,
+        "arcsec": 0.122984,
+        "angle": -26.56505,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 1080,
+     "y": 211,
+     "features": [
+      4.80848,
+      0.50087
+     ],
+     "centers": [
+      [
+       64.03,
+       61.39
+      ],
+      [
+       63.979,
+       62.688
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 65,
+        "y": 62,
+        "arcsec": 0.122984,
+        "angle": -63.43495,
+        "inAnnulus": false
+       },
+       {
+        "x": 108,
+        "y": 82,
+        "arcsec": 2.61467,
+        "angle": 22.24902,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 108,
+        "y": 82,
+        "arcsec": 2.61467,
+        "angle": 22.24902,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 108,
+        "y": 82,
+        "arcsec": 2.61467,
+        "angle": 22.24902,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 108,
+        "y": 82,
+        "arcsec": 2.61467,
+        "angle": 22.24902,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 900,
+     "y": 1095,
+     "features": [
+      4.76329,
+      0.45207
+     ],
+     "centers": [
+      null,
+      [
+       63.052,
+       64.082
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 66,
+        "y": 64,
+        "arcsec": 0.11,
+        "angle": 0.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 66,
+        "y": 63,
+        "arcsec": 0.122984,
+        "angle": -26.56505,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 2194,
+     "y": 1415,
+     "features": [
+      6.52762,
+      0.46217
+     ],
+     "centers": [
+      [
+       63.017,
+       63.727
+      ],
+      [
+       64.157,
+       63.995
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 61,
+        "y": 64,
+        "arcsec": 0.165,
+        "angle": 180.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 3998,
+     "y": 1460,
+     "features": [
+      5.65202,
+      0.52554
+     ],
+     "centers": [
+      [
+       64.09,
+       63.005
+      ],
+      [
+       65.809,
+       62.025
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 65,
+        "y": 62,
+        "arcsec": 0.077782,
+        "angle": -45.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 59,
+        "y": 68,
+        "arcsec": 0.388909,
+        "angle": 135.0,
+        "inAnnulus": true
+       }
+      ],
+      "one": true,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 4254,
+     "y": 535,
+     "features": [
+      4.52828,
+      0.49643
+     ],
+     "centers": [
+      null,
+      [
+       63.972,
+       63.895
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 64,
+        "y": 63,
+        "arcsec": 0.055,
+        "angle": -90.0,
+        "inAnnulus": false
+       },
+       {
+        "x": 12,
+        "y": 97,
+        "arcsec": 3.387303,
+        "angle": 147.60016,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 63,
+        "y": 66,
+        "arcsec": 0.122984,
+        "angle": 116.56505,
+        "inAnnulus": false
+       },
+       {
+        "x": 12,
+        "y": 97,
+        "arcsec": 3.387303,
+        "angle": 147.60016,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 12,
+        "y": 97,
+        "arcsec": 3.387303,
+        "angle": 147.60016,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 12,
+        "y": 97,
+        "arcsec": 3.387303,
+        "angle": 147.60016,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 425,
+     "y": 194,
+     "features": [
+      6.79409,
+      0.48589
+     ],
+     "centers": [
+      [
+       62.631,
+       63.168
+      ],
+      [
+       63.021,
+       62.992
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 49,
+        "y": 108,
+        "arcsec": 2.592012,
+        "angle": 107.2815,
+        "inAnnulus": false
+       },
+       {
+        "x": 62,
+        "y": 63,
+        "arcsec": 0.055,
+        "angle": 180.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 49,
+        "y": 108,
+        "arcsec": 2.592012,
+        "angle": 107.2815,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 49,
+        "y": 108,
+        "arcsec": 2.592012,
+        "angle": 107.2815,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 49,
+        "y": 108,
+        "arcsec": 2.592012,
+        "angle": 107.2815,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     }
+    }
+   ],
+   "file": {
+    "bytes": 131200,
+    "sha256": "fa85235df3c24fc97f482a2ecc4af8da3724227157788ef192e7312e936f98b9"
+   }
+  },
+  {
+   "code": "COSJ100134+022037",
+   "grade": "S07",
+   "ra": 150.3930823619946,
+   "dec": 2.343642792859891,
+   "einsteinArcsec": 0.4429563523853462,
+   "origin": [
+    2037,
+    1887
+   ],
+   "center": [
+    63.70695293303288,
+    63.85477429194725
+   ],
+   "features": [
+    13.34723,
+    0.44587
+   ],
+   "centers": [
+    [
+     64.459,
+     63.841
+    ],
+    [
+     64.57,
+     63.811
+    ]
+   ],
+   "raw": {
+    "points": [
+     {
+      "x": 104,
+      "y": 64,
+      "arcsec": 2.216132,
+      "angle": 0.20651,
+      "inAnnulus": false
+     },
+     {
+      "x": 115,
+      "y": 112,
+      "arcsec": 3.869178,
+      "angle": 43.18685,
+      "inAnnulus": false
+     }
+    ],
+    "one": false,
+    "two": false
+   },
+   "median": {
+    "points": [
+     {
+      "x": 104,
+      "y": 64,
+      "arcsec": 2.216132,
+      "angle": 0.20651,
+      "inAnnulus": false
+     },
+     {
+      "x": 115,
+      "y": 112,
+      "arcsec": 3.869178,
+      "angle": 43.18685,
+      "inAnnulus": false
+     }
+    ],
+    "one": false,
+    "two": false
+   },
+   "all": {
+    "points": [
+     {
+      "x": 104,
+      "y": 64,
+      "arcsec": 2.216132,
+      "angle": 0.20651,
+      "inAnnulus": false
+     },
+     {
+      "x": 115,
+      "y": 112,
+      "arcsec": 3.869178,
+      "angle": 43.18685,
+      "inAnnulus": false
+     }
+    ],
+    "one": false,
+    "two": false
+   },
+   "guard": {
+    "points": [
+     {
+      "x": 92,
+      "y": 89,
+      "arcsec": 2.081864,
+      "angle": 41.62884,
+      "inAnnulus": false
+     },
+     {
+      "x": 107,
+      "y": 65,
+      "arcsec": 2.381951,
+      "angle": 1.51528,
+      "inAnnulus": false
+     }
+    ],
+    "one": false,
+    "two": false
+   },
+   "controls": [
+    {
+     "x": 3865,
+     "y": 1460,
+     "features": [
+      12.18566,
+      0.44208
+     ],
+     "centers": [
+      [
+       62.95,
+       62.977
+      ],
+      [
+       62.663,
+       63.169
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 63,
+        "y": 63,
+        "arcsec": 0.0,
+        "angle": 0.0,
+        "inAnnulus": false
+       },
+       {
+        "x": 38,
+        "y": 14,
+        "arcsec": 3.0255,
+        "angle": -117.03086,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 65,
+        "y": 64,
+        "arcsec": 0.122984,
+        "angle": 26.56505,
+        "inAnnulus": false
+       },
+       {
+        "x": 38,
+        "y": 14,
+        "arcsec": 3.0255,
+        "angle": -117.03086,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 38,
+        "y": 14,
+        "arcsec": 3.0255,
+        "angle": -117.03086,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 38,
+        "y": 14,
+        "arcsec": 3.0255,
+        "angle": -117.03086,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 1872,
+     "y": 1155,
+     "features": [
+      10.89781,
+      0.45384
+     ],
+     "centers": [
+      [
+       63.891,
+       63.71
+      ],
+      [
+       63.703,
+       63.537
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 64,
+        "y": 64,
+        "arcsec": 0.0,
+        "angle": 0.0,
+        "inAnnulus": false
+       },
+       {
+        "x": 85,
+        "y": 37,
+        "arcsec": 1.881289,
+        "angle": -52.12502,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 66,
+        "y": 64,
+        "arcsec": 0.11,
+        "angle": 0.0,
+        "inAnnulus": false
+       },
+       {
+        "x": 85,
+        "y": 37,
+        "arcsec": 1.881289,
+        "angle": -52.12502,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 85,
+        "y": 37,
+        "arcsec": 1.881289,
+        "angle": -52.12502,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 85,
+        "y": 37,
+        "arcsec": 1.881289,
+        "angle": -52.12502,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 153,
+     "y": 1315,
+     "features": [
+      12.47197,
+      0.49885
+     ],
+     "centers": [
+      [
+       63.268,
+       64.022
+      ],
+      [
+       63.477,
+       63.752
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 63,
+        "y": 64,
+        "arcsec": 0.0,
+        "angle": 0.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 1559,
+     "y": 1835,
+     "features": [
+      14.51489,
+      0.39141
+     ],
+     "centers": [
+      [
+       63.357,
+       63.548
+      ],
+      [
+       63.509,
+       63.505
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 63,
+        "y": 64,
+        "arcsec": 0.0,
+        "angle": 0.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 61,
+        "y": 64,
+        "arcsec": 0.11,
+        "angle": 180.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 2553,
+     "y": 637,
+     "features": [
+      16.90545,
+      0.42953
+     ],
+     "centers": [
+      [
+       62.901,
+       63.737
+      ],
+      [
+       63.004,
+       64.162
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 62,
+        "y": 65,
+        "arcsec": 0.077782,
+        "angle": 135.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 61,
+        "y": 66,
+        "arcsec": 0.155563,
+        "angle": 135.0,
+        "inAnnulus": false
+       },
+       {
+        "x": 58,
+        "y": 42,
+        "arcsec": 1.240857,
+        "angle": -102.80427,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 68,
+        "y": 57,
+        "arcsec": 0.473128,
+        "angle": -54.46232,
+        "inAnnulus": true
+       },
+       {
+        "x": 58,
+        "y": 71,
+        "arcsec": 0.473128,
+        "angle": 125.53768,
+        "inAnnulus": true
+       }
+      ],
+      "one": true,
+      "two": true
+     }
+    },
+    {
+     "x": 3956,
+     "y": 1696,
+     "features": [
+      11.00621,
+      0.49597
+     ],
+     "centers": [
+      [
+       57.605,
+       63.543
+      ],
+      [
+       58.091,
+       63.7
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 58,
+        "y": 63,
+        "arcsec": 0.33,
+        "angle": 180.0,
+        "inAnnulus": true
+       }
+      ],
+      "one": true,
+      "two": false
+     },
+     "median": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 1652,
+     "y": 1989,
+     "features": [
+      10.92623,
+      0.3938
+     ],
+     "centers": [
+      [
+       60.649,
+       64.336
+      ],
+      [
+       60.412,
+       64.363
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 66,
+        "y": 63,
+        "arcsec": 0.122984,
+        "angle": -26.56505,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 4179,
+     "y": 589,
+     "features": [
+      11.36197,
+      0.38037
+     ],
+     "centers": [
+      [
+       64.09,
+       64.002
+      ],
+      [
+       64.239,
+       64.033
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 65,
+        "y": 64,
+        "arcsec": 0.11,
+        "angle": 0.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    }
+   ],
+   "file": {
+    "bytes": 131200,
+    "sha256": "9d3ff5183b15373798b89617e997a11c2a9b9a16283fceaf4b5e38bb477deafc"
+   }
+  },
+  {
+   "code": "COSJ100130+021921",
+   "grade": "S06",
+   "ra": 150.376429424958,
+   "dec": 2.3227435505987444,
+   "einsteinArcsec": 0.3070333988896713,
+   "origin": [
+    3125,
+    517
+   ],
+   "center": [
+    63.77290593870566,
+    63.64128047905251
+   ],
+   "features": [
+    17.05846,
+    0.56493
+   ],
+   "centers": [
+    [
+     66.016,
+     65.452
+    ],
+    [
+     66.49,
+     65.809
+    ]
+   ],
+   "raw": {
+    "points": [
+     {
+      "x": 66,
+      "y": 65,
+      "arcsec": 0.143486,
+      "angle": 31.38679,
+      "inAnnulus": false
+     }
+    ],
+    "one": false,
+    "two": false
+   },
+   "median": {
+    "points": [
+     {
+      "x": 55,
+      "y": 62,
+      "arcsec": 0.490881,
+      "angle": -169.40331,
+      "inAnnulus": false
+     },
+     {
+      "x": 55,
+      "y": 81,
+      "arcsec": 1.069731,
+      "angle": 116.81153,
+      "inAnnulus": false
+     }
+    ],
+    "one": false,
+    "two": false
+   },
+   "all": {
+    "points": [
+     {
+      "x": 54,
+      "y": 62,
+      "arcsec": 0.545037,
+      "angle": -170.4666,
+      "inAnnulus": false
+     }
+    ],
+    "one": false,
+    "two": false
+   },
+   "guard": {
+    "points": [],
+    "one": false,
+    "two": false
+   },
+   "controls": [
+    {
+     "x": 395,
+     "y": 1491,
+     "features": [
+      15.78425,
+      0.56577
+     ],
+     "centers": [
+      [
+       63.731,
+       62.096
+      ],
+      [
+       64.072,
+       62.01
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 65,
+        "y": 62,
+        "arcsec": 0.155563,
+        "angle": -45.0,
+        "inAnnulus": true
+       }
+      ],
+      "one": true,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 74,
+        "y": 64,
+        "arcsec": 0.605,
+        "angle": 0.0,
+        "inAnnulus": false
+       },
+       {
+        "x": 79,
+        "y": 74,
+        "arcsec": 1.037738,
+        "angle": 32.00538,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 80,
+        "y": 74,
+        "arcsec": 1.08477,
+        "angle": 30.46554,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 1326,
+     "y": 628,
+     "features": [
+      16.04456,
+      0.59189
+     ],
+     "centers": [
+      [
+       62.713,
+       66.73
+      ],
+      [
+       62.992,
+       66.955
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 64,
+        "y": 66,
+        "arcsec": 0.165,
+        "angle": 90.0,
+        "inAnnulus": true
+       }
+      ],
+      "one": true,
+      "two": false
+     },
+     "median": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 2590,
+     "y": 467,
+     "features": [
+      14.87899,
+      0.58997
+     ],
+     "centers": [
+      [
+       66.281,
+       53.355
+      ],
+      [
+       66.172,
+       53.54
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 55,
+        "y": 103,
+        "arcsec": 2.201375,
+        "angle": 102.99462,
+        "inAnnulus": false
+       },
+       {
+        "x": 68,
+        "y": 102,
+        "arcsec": 2.101547,
+        "angle": 83.99099,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 55,
+        "y": 103,
+        "arcsec": 2.201375,
+        "angle": 102.99462,
+        "inAnnulus": false
+       },
+       {
+        "x": 68,
+        "y": 102,
+        "arcsec": 2.101547,
+        "angle": 83.99099,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 55,
+        "y": 103,
+        "arcsec": 2.201375,
+        "angle": 102.99462,
+        "inAnnulus": false
+       },
+       {
+        "x": 68,
+        "y": 102,
+        "arcsec": 2.101547,
+        "angle": 83.99099,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 55,
+        "y": 103,
+        "arcsec": 2.201375,
+        "angle": 102.99462,
+        "inAnnulus": false
+       },
+       {
+        "x": 68,
+        "y": 102,
+        "arcsec": 2.101547,
+        "angle": 83.99099,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 4480,
+     "y": 566,
+     "features": [
+      14.05678,
+      0.57483
+     ],
+     "centers": [
+      [
+       63.699,
+       63.187
+      ],
+      [
+       63.911,
+       63.413
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 45,
+        "y": 58,
+        "arcsec": 1.080579,
+        "angle": -165.25644,
+        "inAnnulus": false
+       },
+       {
+        "x": 64,
+        "y": 63,
+        "arcsec": 0.0,
+        "angle": 0.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 66,
+        "y": 64,
+        "arcsec": 0.122984,
+        "angle": 26.56505,
+        "inAnnulus": false
+       },
+       {
+        "x": 45,
+        "y": 58,
+        "arcsec": 1.080579,
+        "angle": -165.25644,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 45,
+        "y": 58,
+        "arcsec": 1.080579,
+        "angle": -165.25644,
+        "inAnnulus": false
+       },
+       {
+        "x": 82,
+        "y": 69,
+        "arcsec": 1.043552,
+        "angle": 18.43495,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 46,
+        "y": 58,
+        "arcsec": 1.027485,
+        "angle": -164.47589,
+        "inAnnulus": false
+       },
+       {
+        "x": 79,
+        "y": 68,
+        "arcsec": 0.869626,
+        "angle": 18.43495,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 1140,
+     "y": 1203,
+     "features": [
+      18.56339,
+      0.62372
+     ],
+     "centers": [
+      [
+       60.101,
+       66.465
+      ],
+      [
+       60.053,
+       66.432
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 60,
+        "y": 67,
+        "arcsec": 0.275,
+        "angle": 143.1301,
+        "inAnnulus": true
+       },
+       {
+        "x": 35,
+        "y": 20,
+        "arcsec": 2.898349,
+        "angle": -123.38851,
+        "inAnnulus": false
+       }
+      ],
+      "one": true,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 60,
+        "y": 69,
+        "arcsec": 0.352172,
+        "angle": 128.65981,
+        "inAnnulus": true
+       },
+       {
+        "x": 35,
+        "y": 20,
+        "arcsec": 2.898349,
+        "angle": -123.38851,
+        "inAnnulus": false
+       }
+      ],
+      "one": true,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 35,
+        "y": 20,
+        "arcsec": 2.898349,
+        "angle": -123.38851,
+        "inAnnulus": false
+       },
+       {
+        "x": 55,
+        "y": 81,
+        "arcsec": 1.057946,
+        "angle": 117.89727,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 35,
+        "y": 20,
+        "arcsec": 2.898349,
+        "angle": -123.38851,
+        "inAnnulus": false
+       },
+       {
+        "x": 56,
+        "y": 80,
+        "arcsec": 0.98387,
+        "angle": 116.56505,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 1617,
+     "y": 1354,
+     "features": [
+      15.88535,
+      0.63468
+     ],
+     "centers": [
+      [
+       62.806,
+       62.896
+      ],
+      [
+       63.075,
+       63.066
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 64,
+        "y": 63,
+        "arcsec": 0.055,
+        "angle": 0.0,
+        "inAnnulus": false
+       },
+       {
+        "x": 54,
+        "y": 46,
+        "arcsec": 1.057946,
+        "angle": -117.89727,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 71,
+        "y": 62,
+        "arcsec": 0.443424,
+        "angle": -7.12502,
+        "inAnnulus": true
+       },
+       {
+        "x": 16,
+        "y": 100,
+        "arcsec": 3.289901,
+        "angle": 141.78897,
+        "inAnnulus": false
+       }
+      ],
+      "one": true,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 71,
+        "y": 62,
+        "arcsec": 0.443424,
+        "angle": -7.12502,
+        "inAnnulus": true
+       },
+       {
+        "x": 55,
+        "y": 46,
+        "arcsec": 1.033356,
+        "angle": -115.20112,
+        "inAnnulus": false
+       }
+      ],
+      "one": true,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 71,
+        "y": 62,
+        "arcsec": 0.443424,
+        "angle": -7.12502,
+        "inAnnulus": true
+       },
+       {
+        "x": 54,
+        "y": 45,
+        "arcsec": 1.106854,
+        "angle": -116.56505,
+        "inAnnulus": false
+       }
+      ],
+      "one": true,
+      "two": false
+     }
+    },
+    {
+     "x": 3795,
+     "y": 1714,
+     "features": [
+      11.94194,
+      0.59533
+     ],
+     "centers": [
+      [
+       66.588,
+       63.37
+      ],
+      [
+       66.354,
+       63.637
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 84,
+        "y": 52,
+        "arcsec": 1.30386,
+        "angle": -27.64598,
+        "inAnnulus": false
+       },
+       {
+        "x": 106,
+        "y": 39,
+        "arcsec": 2.708436,
+        "angle": -29.16761,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 73,
+        "y": 57,
+        "arcsec": 0.641405,
+        "angle": -30.96376,
+        "inAnnulus": false
+       },
+       {
+        "x": 106,
+        "y": 39,
+        "arcsec": 2.708436,
+        "angle": -29.16761,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 73,
+        "y": 56,
+        "arcsec": 0.671361,
+        "angle": -34.99202,
+        "inAnnulus": false
+       },
+       {
+        "x": 114,
+        "y": 53,
+        "arcsec": 2.858413,
+        "angle": -11.09372,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 73,
+        "y": 56,
+        "arcsec": 0.671361,
+        "angle": -34.99202,
+        "inAnnulus": false
+       },
+       {
+        "x": 114,
+        "y": 53,
+        "arcsec": 2.858413,
+        "angle": -11.09372,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 153,
+     "y": 1315,
+     "features": [
+      12.47197,
+      0.49885
+     ],
+     "centers": [
+      [
+       63.268,
+       64.022
+      ],
+      [
+       63.477,
+       63.752
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 63,
+        "y": 64,
+        "arcsec": 0.0,
+        "angle": 0.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    }
+   ],
+   "file": {
+    "bytes": 131200,
+    "sha256": "79967ea95bf7dedb08d3e8ae0f41423b9e5cdb89e31dd430ee4c977688b496c6"
+   }
+  },
+  {
+   "code": "COSJ100124+022027",
+   "grade": "S04",
+   "ra": 150.35151604429095,
+   "dec": 2.341058217752977,
+   "einsteinArcsec": 0.6155843257203328,
+   "origin": [
+    4757,
+    1714
+   ],
+   "center": [
+    63.978312076593284,
+    63.06658142118977
+   ],
+   "features": [
+    3.74013,
+    0.48347
+   ],
+   "centers": [
+    null,
+    [
+     65.377,
+     62.967
+    ]
+   ],
+   "raw": {
+    "points": [
+     {
+      "x": 64,
+      "y": 63,
+      "arcsec": 0.003851,
+      "angle": -71.95774,
+      "inAnnulus": false
+     }
+    ],
+    "one": false,
+    "two": false
+   },
+   "median": {
+    "points": [],
+    "one": false,
+    "two": false
+   },
+   "all": {
+    "points": [],
+    "one": false,
+    "two": false
+   },
+   "guard": {
+    "points": [],
+    "one": false,
+    "two": false
+   },
+   "controls": [
+    {
+     "x": 3783,
+     "y": 708,
+     "features": [
+      4.33483,
+      0.49271
+     ],
+     "centers": [
+      null,
+      [
+       63.289,
+       63.031
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 64,
+        "y": 63,
+        "arcsec": 0.055,
+        "angle": 0.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 1288,
+     "y": 1826,
+     "features": [
+      4.01842,
+      0.51765
+     ],
+     "centers": [
+      null,
+      [
+       64.139,
+       62.928
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 64,
+        "y": 60,
+        "arcsec": 0.165,
+        "angle": -90.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 1989,
+     "y": 382,
+     "features": [
+      4.3941,
+      0.47658
+     ],
+     "centers": [
+      [
+       62.418,
+       63.138
+      ],
+      null
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 63,
+        "y": 63,
+        "arcsec": 0.0,
+        "angle": 0.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 4254,
+     "y": 535,
+     "features": [
+      4.52828,
+      0.49643
+     ],
+     "centers": [
+      null,
+      [
+       63.972,
+       63.895
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 64,
+        "y": 63,
+        "arcsec": 0.055,
+        "angle": -90.0,
+        "inAnnulus": false
+       },
+       {
+        "x": 12,
+        "y": 97,
+        "arcsec": 3.387303,
+        "angle": 147.60016,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 63,
+        "y": 66,
+        "arcsec": 0.122984,
+        "angle": 116.56505,
+        "inAnnulus": false
+       },
+       {
+        "x": 12,
+        "y": 97,
+        "arcsec": 3.387303,
+        "angle": 147.60016,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 12,
+        "y": 97,
+        "arcsec": 3.387303,
+        "angle": 147.60016,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 12,
+        "y": 97,
+        "arcsec": 3.387303,
+        "angle": 147.60016,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 4397,
+     "y": 1345,
+     "features": [
+      4.43641,
+      0.43978
+     ],
+     "centers": [
+      [
+       62.159,
+       64.191
+      ],
+      [
+       63.522,
+       64.731
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 61,
+        "y": 64,
+        "arcsec": 0.11,
+        "angle": 180.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 1080,
+     "y": 211,
+     "features": [
+      4.80848,
+      0.50087
+     ],
+     "centers": [
+      [
+       64.03,
+       61.39
+      ],
+      [
+       63.979,
+       62.688
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 65,
+        "y": 62,
+        "arcsec": 0.122984,
+        "angle": -63.43495,
+        "inAnnulus": false
+       },
+       {
+        "x": 108,
+        "y": 82,
+        "arcsec": 2.61467,
+        "angle": 22.24902,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 108,
+        "y": 82,
+        "arcsec": 2.61467,
+        "angle": 22.24902,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 108,
+        "y": 82,
+        "arcsec": 2.61467,
+        "angle": 22.24902,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 108,
+        "y": 82,
+        "arcsec": 2.61467,
+        "angle": 22.24902,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 900,
+     "y": 1095,
+     "features": [
+      4.76329,
+      0.45207
+     ],
+     "centers": [
+      null,
+      [
+       63.052,
+       64.082
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 66,
+        "y": 64,
+        "arcsec": 0.11,
+        "angle": 0.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 66,
+        "y": 63,
+        "arcsec": 0.122984,
+        "angle": -26.56505,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 2858,
+     "y": 1434,
+     "features": [
+      4.68939,
+      0.53002
+     ],
+     "centers": [
+      [
+       63.915,
+       62.959
+      ],
+      [
+       63.451,
+       62.575
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 74,
+        "y": 68,
+        "arcsec": 0.614919,
+        "angle": 26.56505,
+        "inAnnulus": true
+       },
+       {
+        "x": 63,
+        "y": 64,
+        "arcsec": 0.077782,
+        "angle": 135.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": true,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 74,
+        "y": 68,
+        "arcsec": 0.614919,
+        "angle": 26.56505,
+        "inAnnulus": true
+       }
+      ],
+      "one": true,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 79,
+        "y": 71,
+        "arcsec": 0.935,
+        "angle": 28.07249,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 79,
+        "y": 71,
+        "arcsec": 0.935,
+        "angle": 28.07249,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     }
+    }
+   ],
+   "file": {
+    "bytes": 131200,
+    "sha256": "03eee95c4de40cfcf05b255ff45260724ff3346dce101f95609f716662b9281f"
+   }
+  },
+  {
+   "code": "COSJ100128+021853",
+   "grade": "S04",
+   "ra": 150.3702716026729,
+   "dec": 2.314919804395792,
+   "einsteinArcsec": 0.4824672884069008,
+   "origin": [
+    3528,
+    4
+   ],
+   "center": [
+    63.108854520192835,
+    63.41700284300168
+   ],
+   "features": [
+    8.0287,
+    0.46558
+   ],
+   "centers": [
+    [
+     62.612,
+     62.669
+    ],
+    [
+     62.952,
+     63.646
+    ]
+   ],
+   "raw": {
+    "points": [
+     {
+      "x": 63,
+      "y": 63,
+      "arcsec": 0.023704,
+      "angle": -104.63003,
+      "inAnnulus": false
+     }
+    ],
+    "one": false,
+    "two": false
+   },
+   "median": {
+    "points": [],
+    "one": false,
+    "two": false
+   },
+   "all": {
+    "points": [],
+    "one": false,
+    "two": false
+   },
+   "guard": {
+    "points": [],
+    "one": false,
+    "two": false
+   },
+   "controls": [
+    {
+     "x": 593,
+     "y": 1874,
+     "features": [
+      8.02499,
+      0.47428
+     ],
+     "centers": [
+      [
+       75.5,
+       61.894
+      ],
+      [
+       75.5,
+       62.103
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 76,
+        "y": 62,
+        "arcsec": 0.717112,
+        "angle": -4.39871,
+        "inAnnulus": true
+       }
+      ],
+      "one": true,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 62,
+        "y": 62,
+        "arcsec": 0.077782,
+        "angle": -135.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 62,
+        "y": 62,
+        "arcsec": 0.077782,
+        "angle": -135.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 62,
+        "y": 62,
+        "arcsec": 0.077782,
+        "angle": -135.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 2042,
+     "y": 249,
+     "features": [
+      7.90517,
+      0.48062
+     ],
+     "centers": [
+      [
+       64.441,
+       63.657
+      ],
+      [
+       64.555,
+       63.709
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 64,
+        "y": 63,
+        "arcsec": 0.055,
+        "angle": -90.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 3129,
+     "y": 1830,
+     "features": [
+      7.34613,
+      0.46891
+     ],
+     "centers": [
+      [
+       62.652,
+       62.612
+      ],
+      [
+       62.708,
+       63.126
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 63,
+        "y": 63,
+        "arcsec": 0.0,
+        "angle": 0.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 18,
+        "y": 54,
+        "arcsec": 2.524015,
+        "angle": -168.69007,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 2337,
+     "y": 1605,
+     "features": [
+      8.63979,
+      0.49989
+     ],
+     "centers": [
+      [
+       63.099,
+       64.517
+      ],
+      [
+       63.319,
+       64.485
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 62,
+        "y": 63,
+        "arcsec": 0.077782,
+        "angle": -135.0,
+        "inAnnulus": false
+       },
+       {
+        "x": 19,
+        "y": 23,
+        "arcsec": 3.307782,
+        "angle": -137.02136,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 19,
+        "y": 23,
+        "arcsec": 3.307782,
+        "angle": -137.02136,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 19,
+        "y": 23,
+        "arcsec": 3.307782,
+        "angle": -137.02136,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 19,
+        "y": 23,
+        "arcsec": 3.307782,
+        "angle": -137.02136,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 4498,
+     "y": 1313,
+     "features": [
+      6.95136,
+      0.48066
+     ],
+     "centers": [
+      [
+       63.449,
+       64.404
+      ],
+      [
+       63.576,
+       64.314
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 35,
+        "y": 40,
+        "arcsec": 2.070368,
+        "angle": -140.38931,
+        "inAnnulus": false
+       },
+       {
+        "x": 64,
+        "y": 65,
+        "arcsec": 0.055,
+        "angle": 90.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 61,
+        "y": 64,
+        "arcsec": 0.165,
+        "angle": 180.0,
+        "inAnnulus": false
+       },
+       {
+        "x": 35,
+        "y": 40,
+        "arcsec": 2.070368,
+        "angle": -140.38931,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 35,
+        "y": 40,
+        "arcsec": 2.070368,
+        "angle": -140.38931,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 35,
+        "y": 40,
+        "arcsec": 2.070368,
+        "angle": -140.38931,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 3608,
+     "y": 1406,
+     "features": [
+      7.11331,
+      0.44078
+     ],
+     "centers": [
+      [
+       64.68,
+       63.494
+      ],
+      [
+       64.343,
+       63.072
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 64,
+        "y": 63,
+        "arcsec": 0.0,
+        "angle": 0.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 425,
+     "y": 194,
+     "features": [
+      6.79409,
+      0.48589
+     ],
+     "centers": [
+      [
+       62.631,
+       63.168
+      ],
+      [
+       63.021,
+       62.992
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 49,
+        "y": 108,
+        "arcsec": 2.592012,
+        "angle": 107.2815,
+        "inAnnulus": false
+       },
+       {
+        "x": 62,
+        "y": 63,
+        "arcsec": 0.055,
+        "angle": 180.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 49,
+        "y": 108,
+        "arcsec": 2.592012,
+        "angle": 107.2815,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 49,
+        "y": 108,
+        "arcsec": 2.592012,
+        "angle": 107.2815,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 49,
+        "y": 108,
+        "arcsec": 2.592012,
+        "angle": 107.2815,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 2604,
+     "y": 1997,
+     "features": [
+      6.68798,
+      0.44181
+     ],
+     "centers": [
+      [
+       63.873,
+       64.363
+      ],
+      [
+       63.595,
+       64.15
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 63,
+        "y": 65,
+        "arcsec": 0.077782,
+        "angle": 135.0,
+        "inAnnulus": false
+       },
+       {
+        "x": 38,
+        "y": 14,
+        "arcsec": 3.099581,
+        "angle": -117.47443,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 38,
+        "y": 14,
+        "arcsec": 3.099581,
+        "angle": -117.47443,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 38,
+        "y": 14,
+        "arcsec": 3.099581,
+        "angle": -117.47443,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 38,
+        "y": 14,
+        "arcsec": 3.099581,
+        "angle": -117.47443,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     }
+    }
+   ],
+   "file": {
+    "bytes": 131200,
+    "sha256": "a8510a4282aed7dfefa1b7308254d32594370bcf1ae7ba832a3a81c6dad5d7a2"
+   }
+  },
+  {
+   "code": "COSJ100130+021936",
+   "grade": "S03",
+   "ra": 150.37863263854553,
+   "dec": 2.326751459366802,
+   "einsteinArcsec": 0.6416830226049041,
+   "origin": [
+    2981,
+    779
+   ],
+   "center": [
+    63.93011347479478,
+    63.02554821944068
+   ],
+   "features": [
+    108.49849,
+    0.44118
+   ],
+   "centers": [
+    [
+     64.052,
+     63.545
+    ],
+    [
+     64.041,
+     63.572
+    ]
+   ],
+   "raw": {
+    "points": [
+     {
+      "x": 33,
+      "y": 14,
+      "arcsec": 3.188187,
+      "angle": -122.24774,
+      "inAnnulus": false
+     },
+     {
+      "x": 62,
+      "y": 60,
+      "arcsec": 0.197382,
+      "angle": -122.53537,
+      "inAnnulus": false
+     }
+    ],
+    "one": false,
+    "two": false
+   },
+   "median": {
+    "points": [
+     {
+      "x": 62,
+      "y": 62,
+      "arcsec": 0.120211,
+      "angle": -152.01646,
+      "inAnnulus": false
+     },
+     {
+      "x": 33,
+      "y": 14,
+      "arcsec": 3.188187,
+      "angle": -122.24774,
+      "inAnnulus": false
+     }
+    ],
+    "one": false,
+    "two": false
+   },
+   "all": {
+    "points": [
+     {
+      "x": 33,
+      "y": 14,
+      "arcsec": 3.188187,
+      "angle": -122.24774,
+      "inAnnulus": false
+     },
+     {
+      "x": 60,
+      "y": 60,
+      "arcsec": 0.27279,
+      "angle": -142.40958,
+      "inAnnulus": false
+     }
+    ],
+    "one": false,
+    "two": false
+   },
+   "guard": {
+    "points": [
+     {
+      "x": 33,
+      "y": 14,
+      "arcsec": 3.188187,
+      "angle": -122.24774,
+      "inAnnulus": false
+     },
+     {
+      "x": 60,
+      "y": 60,
+      "arcsec": 0.27279,
+      "angle": -142.40958,
+      "inAnnulus": false
+     }
+    ],
+    "one": false,
+    "two": false
+   },
+   "controls": [
+    {
+     "x": 2643,
+     "y": 966,
+     "features": [
+      95.47489,
+      0.424
+     ],
+     "centers": [
+      [
+       72.001,
+       63.352
+      ],
+      [
+       71.997,
+       63.398
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 71,
+        "y": 62,
+        "arcsec": 0.443424,
+        "angle": -7.12502,
+        "inAnnulus": true
+       }
+      ],
+      "one": true,
+      "two": false
+     },
+     "median": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 2190,
+     "y": 175,
+     "features": [
+      118.63799,
+      0.48134
+     ],
+     "centers": [
+      [
+       64.499,
+       64.27
+      ],
+      [
+       64.49,
+       64.295
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 78,
+        "y": 104,
+        "arcsec": 2.330858,
+        "angle": 70.70995,
+        "inAnnulus": false
+       },
+       {
+        "x": 49,
+        "y": 24,
+        "arcsec": 2.349601,
+        "angle": -110.55605,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 65,
+        "y": 66,
+        "arcsec": 0.122984,
+        "angle": 63.43495,
+        "inAnnulus": false
+       },
+       {
+        "x": 53,
+        "y": 31,
+        "arcsec": 1.913178,
+        "angle": -108.43495,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 66,
+        "y": 71,
+        "arcsec": 0.400406,
+        "angle": 74.0546,
+        "inAnnulus": true
+       },
+       {
+        "x": 60,
+        "y": 52,
+        "arcsec": 0.695701,
+        "angle": -108.43495,
+        "inAnnulus": true
+       }
+      ],
+      "one": true,
+      "two": true
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 61,
+        "y": 54,
+        "arcsec": 0.574217,
+        "angle": -106.69924,
+        "inAnnulus": true
+       },
+       {
+        "x": 55,
+        "y": 67,
+        "arcsec": 0.521776,
+        "angle": 161.56505,
+        "inAnnulus": true
+       }
+      ],
+      "one": true,
+      "two": false
+     }
+    },
+    {
+     "x": 4691,
+     "y": 703,
+     "features": [
+      81.58424,
+      0.43039
+     ],
+     "centers": [
+      [
+       62.862,
+       64.087
+      ],
+      [
+       62.824,
+       64.148
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 63,
+        "y": 65,
+        "arcsec": 0.055,
+        "angle": 90.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 60,
+        "y": 63,
+        "arcsec": 0.173925,
+        "angle": -161.56505,
+        "inAnnulus": false
+       },
+       {
+        "x": 77,
+        "y": 64,
+        "arcsec": 0.77,
+        "angle": 0.0,
+        "inAnnulus": true
+       }
+      ],
+      "one": true,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 61,
+        "y": 60,
+        "arcsec": 0.245967,
+        "angle": -116.56505,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 51,
+        "y": 60,
+        "arcsec": 0.695701,
+        "angle": -161.56505,
+        "inAnnulus": true
+       },
+       {
+        "x": 67,
+        "y": 54,
+        "arcsec": 0.592368,
+        "angle": -68.19859,
+        "inAnnulus": true
+       }
+      ],
+      "one": true,
+      "two": false
+     }
+    },
+    {
+     "x": 2807,
+     "y": 794,
+     "features": [
+      66.30335,
+      0.41233
+     ],
+     "centers": [
+      [
+       62.987,
+       62.74
+      ],
+      [
+       63.034,
+       62.696
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 62,
+        "y": 62,
+        "arcsec": 0.077782,
+        "angle": -135.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 61,
+        "y": 62,
+        "arcsec": 0.122984,
+        "angle": -153.43495,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 58,
+        "y": 59,
+        "arcsec": 0.352172,
+        "angle": -141.34019,
+        "inAnnulus": true
+       }
+      ],
+      "one": true,
+      "two": false
+     }
+    },
+    {
+     "x": 148,
+     "y": 836,
+     "features": [
+      62.99526,
+      0.44702
+     ],
+     "centers": [
+      [
+       63.685,
+       62.786
+      ],
+      [
+       63.707,
+       62.731
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 64,
+        "y": 62,
+        "arcsec": 0.055,
+        "angle": -90.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 67,
+        "y": 62,
+        "arcsec": 0.173925,
+        "angle": -18.43495,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 1589,
+     "y": 1747,
+     "features": [
+      67.75773,
+      0.53003
+     ],
+     "centers": [
+      [
+       63.179,
+       62.303
+      ],
+      [
+       63.251,
+       62.269
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 51,
+        "y": 72,
+        "arcsec": 0.793221,
+        "angle": 146.30993,
+        "inAnnulus": true
+       },
+       {
+        "x": 74,
+        "y": 58,
+        "arcsec": 0.689148,
+        "angle": -28.61046,
+        "inAnnulus": true
+       }
+      ],
+      "one": true,
+      "two": true
+     },
+     "median": {
+      "points": [
+       {
+        "x": 55,
+        "y": 72,
+        "arcsec": 0.622254,
+        "angle": 135.0,
+        "inAnnulus": true
+       },
+       {
+        "x": 75,
+        "y": 56,
+        "arcsec": 0.793221,
+        "angle": -33.69007,
+        "inAnnulus": true
+       }
+      ],
+      "one": true,
+      "two": true
+     },
+     "all": {
+      "points": [
+       {
+        "x": 52,
+        "y": 73,
+        "arcsec": 0.781697,
+        "angle": 140.71059,
+        "inAnnulus": true
+       },
+       {
+        "x": 81,
+        "y": 57,
+        "arcsec": 1.062226,
+        "angle": -21.25051,
+        "inAnnulus": false
+       }
+      ],
+      "one": true,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 53,
+        "y": 72,
+        "arcsec": 0.704344,
+        "angle": 141.34019,
+        "inAnnulus": true
+       },
+       {
+        "x": 55,
+        "y": 51,
+        "arcsec": 0.839539,
+        "angle": -121.6075,
+        "inAnnulus": true
+       }
+      ],
+      "one": true,
+      "two": false
+     }
+    },
+    {
+     "x": 268,
+     "y": 1977,
+     "features": [
+      59.43278,
+      0.48312
+     ],
+     "centers": [
+      [
+       63.886,
+       63.618
+      ],
+      [
+       63.862,
+       63.619
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 63,
+        "y": 117,
+        "arcsec": 2.915519,
+        "angle": 91.08092,
+        "inAnnulus": false
+       },
+       {
+        "x": 61,
+        "y": 70,
+        "arcsec": 0.368951,
+        "angle": 116.56505,
+        "inAnnulus": true
+       }
+      ],
+      "one": true,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 63,
+        "y": 117,
+        "arcsec": 2.915519,
+        "angle": 91.08092,
+        "inAnnulus": false
+       },
+       {
+        "x": 64,
+        "y": 53,
+        "arcsec": 0.605,
+        "angle": -90.0,
+        "inAnnulus": true
+       }
+      ],
+      "one": true,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 63,
+        "y": 117,
+        "arcsec": 2.915519,
+        "angle": 91.08092,
+        "inAnnulus": false
+       },
+       {
+        "x": 57,
+        "y": 63,
+        "arcsec": 0.388909,
+        "angle": -171.8699,
+        "inAnnulus": true
+       }
+      ],
+      "one": true,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 56,
+        "y": 61,
+        "arcsec": 0.46992,
+        "angle": -159.44395,
+        "inAnnulus": true
+       },
+       {
+        "x": 67,
+        "y": 56,
+        "arcsec": 0.46992,
+        "angle": -69.44395,
+        "inAnnulus": true
+       }
+      ],
+      "one": true,
+      "two": false
+     }
+    },
+    {
+     "x": 2452,
+     "y": 500,
+     "features": [
+      62.31573,
+      0.34826
+     ],
+     "centers": [
+      [
+       65.002,
+       70.926
+      ],
+      [
+       64.989,
+       71.014
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 70,
+        "y": 43,
+        "arcsec": 1.148434,
+        "angle": -73.30076,
+        "inAnnulus": false
+       },
+       {
+        "x": 65,
+        "y": 71,
+        "arcsec": 0.443424,
+        "angle": 82.87498,
+        "inAnnulus": true
+       }
+      ],
+      "one": true,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 61,
+        "y": 67,
+        "arcsec": 0.275,
+        "angle": 126.8699,
+        "inAnnulus": false
+       },
+       {
+        "x": 70,
+        "y": 43,
+        "arcsec": 1.148434,
+        "angle": -73.30076,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 70,
+        "y": 43,
+        "arcsec": 1.148434,
+        "angle": -73.30076,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 69,
+        "y": 43,
+        "arcsec": 1.133854,
+        "angle": -75.96376,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     }
+    }
+   ],
+   "file": {
+    "bytes": 131200,
+    "sha256": "c3a3f637e95e9f4c167dee64b77228a8e79ec185952242f0a419d6edef10b4b2"
+   }
+  },
+  {
+   "code": "COSJ100128+021951",
+   "grade": "S03",
+   "ra": 150.367951376455,
+   "dec": 2.3311008967274365,
+   "einsteinArcsec": 0.3439633546577025,
+   "origin": [
+    3681,
+    1064
+   ],
+   "center": [
+    63.413839603730594,
+    63.95916589589615
+   ],
+   "features": [
+    42.08871,
+    0.38111
+   ],
+   "centers": [
+    [
+     63.181,
+     63.36
+    ],
+    [
+     63.13,
+     63.439
+    ]
+   ],
+   "raw": {
+    "points": [
+     {
+      "x": 91,
+      "y": 18,
+      "arcsec": 2.948144,
+      "angle": -59.02647,
+      "inAnnulus": false
+     },
+     {
+      "x": 63,
+      "y": 63,
+      "arcsec": 0.057455,
+      "angle": -113.33816,
+      "inAnnulus": false
+     }
+    ],
+    "one": false,
+    "two": false
+   },
+   "median": {
+    "points": [
+     {
+      "x": 64,
+      "y": 64,
+      "arcsec": 0.032317,
+      "angle": 3.985,
+      "inAnnulus": false
+     },
+     {
+      "x": 91,
+      "y": 18,
+      "arcsec": 2.948144,
+      "angle": -59.02647,
+      "inAnnulus": false
+     }
+    ],
+    "one": false,
+    "two": false
+   },
+   "all": {
+    "points": [
+     {
+      "x": 91,
+      "y": 18,
+      "arcsec": 2.948144,
+      "angle": -59.02647,
+      "inAnnulus": false
+     }
+    ],
+    "one": false,
+    "two": false
+   },
+   "guard": {
+    "points": [
+     {
+      "x": 91,
+      "y": 18,
+      "arcsec": 2.948144,
+      "angle": -59.02647,
+      "inAnnulus": false
+     }
+    ],
+    "one": false,
+    "two": false
+   },
+   "controls": [
+    {
+     "x": 3084,
+     "y": 284,
+     "features": [
+      35.97365,
+      0.36797
+     ],
+     "centers": [
+      [
+       63.696,
+       62.575
+      ],
+      [
+       63.894,
+       62.496
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 50,
+        "y": 87,
+        "arcsec": 1.528169,
+        "angle": 120.25644,
+        "inAnnulus": false
+       },
+       {
+        "x": 64,
+        "y": 62,
+        "arcsec": 0.055,
+        "angle": -90.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 62,
+        "y": 64,
+        "arcsec": 0.122984,
+        "angle": 153.43495,
+        "inAnnulus": false
+       },
+       {
+        "x": 50,
+        "y": 88,
+        "arcsec": 1.57592,
+        "angle": 119.24883,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 53,
+        "y": 87,
+        "arcsec": 1.452042,
+        "angle": 114.62356,
+        "inAnnulus": false
+       },
+       {
+        "x": 112,
+        "y": 112,
+        "arcsec": 3.772615,
+        "angle": 45.59066,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 50,
+        "y": 88,
+        "arcsec": 1.57592,
+        "angle": 119.24883,
+        "inAnnulus": false
+       },
+       {
+        "x": 112,
+        "y": 112,
+        "arcsec": 3.772615,
+        "angle": 45.59066,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 1987,
+     "y": 916,
+     "features": [
+      33.76935,
+      0.41403
+     ],
+     "centers": [
+      [
+       62.985,
+       63.17
+      ],
+      [
+       62.999,
+       63.143
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 63,
+        "y": 63,
+        "arcsec": 0.0,
+        "angle": 0.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 2941,
+     "y": 460,
+     "features": [
+      29.57392,
+      0.3348
+     ],
+     "centers": [
+      [
+       62.565,
+       62.66
+      ],
+      [
+       62.639,
+       62.601
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 32,
+        "y": 114,
+        "arcsec": 3.282537,
+        "angle": 121.29304,
+        "inAnnulus": false
+       },
+       {
+        "x": 15,
+        "y": 42,
+        "arcsec": 2.881601,
+        "angle": -156.37062,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 32,
+        "y": 114,
+        "arcsec": 3.282537,
+        "angle": 121.29304,
+        "inAnnulus": false
+       },
+       {
+        "x": 15,
+        "y": 42,
+        "arcsec": 2.881601,
+        "angle": -156.37062,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 32,
+        "y": 114,
+        "arcsec": 3.282537,
+        "angle": 121.29304,
+        "inAnnulus": false
+       },
+       {
+        "x": 15,
+        "y": 42,
+        "arcsec": 2.881601,
+        "angle": -156.37062,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 32,
+        "y": 114,
+        "arcsec": 3.282537,
+        "angle": 121.29304,
+        "inAnnulus": false
+       },
+       {
+        "x": 15,
+        "y": 42,
+        "arcsec": 2.881601,
+        "angle": -156.37062,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 2452,
+     "y": 500,
+     "features": [
+      62.31573,
+      0.34826
+     ],
+     "centers": [
+      [
+       65.002,
+       70.926
+      ],
+      [
+       64.989,
+       71.014
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 70,
+        "y": 43,
+        "arcsec": 1.148434,
+        "angle": -73.30076,
+        "inAnnulus": false
+       },
+       {
+        "x": 65,
+        "y": 71,
+        "arcsec": 0.443424,
+        "angle": 82.87498,
+        "inAnnulus": true
+       }
+      ],
+      "one": true,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 61,
+        "y": 67,
+        "arcsec": 0.275,
+        "angle": 126.8699,
+        "inAnnulus": true
+       },
+       {
+        "x": 70,
+        "y": 43,
+        "arcsec": 1.148434,
+        "angle": -73.30076,
+        "inAnnulus": false
+       }
+      ],
+      "one": true,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 70,
+        "y": 43,
+        "arcsec": 1.148434,
+        "angle": -73.30076,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 69,
+        "y": 43,
+        "arcsec": 1.133854,
+        "angle": -75.96376,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 3970,
+     "y": 1219,
+     "features": [
+      29.07588,
+      0.31366
+     ],
+     "centers": [
+      [
+       63.812,
+       63.956
+      ],
+      [
+       63.772,
+       63.978
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 63,
+        "y": 63,
+        "arcsec": 0.077782,
+        "angle": -135.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 2807,
+     "y": 794,
+     "features": [
+      66.30335,
+      0.41233
+     ],
+     "centers": [
+      [
+       62.987,
+       62.74
+      ],
+      [
+       63.034,
+       62.696
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 62,
+        "y": 62,
+        "arcsec": 0.077782,
+        "angle": -135.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 61,
+        "y": 62,
+        "arcsec": 0.122984,
+        "angle": -153.43495,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 58,
+        "y": 59,
+        "arcsec": 0.352172,
+        "angle": -141.34019,
+        "inAnnulus": true
+       }
+      ],
+      "one": true,
+      "two": false
+     }
+    },
+    {
+     "x": 2832,
+     "y": 1296,
+     "features": [
+      49.14304,
+      0.49432
+     ],
+     "centers": [
+      [
+       64.399,
+       62.826
+      ],
+      [
+       64.373,
+       62.872
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 60,
+        "y": 40,
+        "arcsec": 1.283988,
+        "angle": -99.86581,
+        "inAnnulus": false
+       },
+       {
+        "x": 64,
+        "y": 62,
+        "arcsec": 0.055,
+        "angle": -90.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 64,
+        "y": 62,
+        "arcsec": 0.055,
+        "angle": -90.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 148,
+     "y": 836,
+     "features": [
+      62.99526,
+      0.44702
+     ],
+     "centers": [
+      [
+       63.685,
+       62.786
+      ],
+      [
+       63.707,
+       62.731
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 64,
+        "y": 62,
+        "arcsec": 0.055,
+        "angle": -90.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 67,
+        "y": 62,
+        "arcsec": 0.173925,
+        "angle": -18.43495,
+        "inAnnulus": true
+       }
+      ],
+      "one": true,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    }
+   ],
+   "file": {
+    "bytes": 131200,
+    "sha256": "a593df4087b28f8c6d8fa604b6ea2e5b73e526225679db02190dcee49199fb17"
+   }
+  },
+  {
+   "code": "COSJ100134+022028",
+   "grade": "S02",
+   "ra": 150.39392423867957,
+   "dec": 2.34130148510112,
+   "einsteinArcsec": 1.6544162271697336,
+   "origin": [
+    1982,
+    1733
+   ],
+   "center": [
+    63.3929098174558,
+    63.11550829868065
+   ],
+   "features": [
+    22.26143,
+    0.51696
+   ],
+   "centers": [
+    [
+     63.348,
+     62.94
+    ],
+    [
+     63.257,
+     62.868
+    ]
+   ],
+   "raw": {
+    "points": [
+     {
+      "x": 104,
+      "y": 33,
+      "arcsec": 2.780564,
+      "angle": -36.56181,
+      "inAnnulus": false
+     },
+     {
+      "x": 101,
+      "y": 44,
+      "arcsec": 2.320254,
+      "angle": -26.94402,
+      "inAnnulus": true
+     }
+    ],
+    "one": true,
+    "two": false
+   },
+   "median": {
+    "points": [
+     {
+      "x": 65,
+      "y": 62,
+      "arcsec": 0.107596,
+      "angle": -34.76516,
+      "inAnnulus": false
+     },
+     {
+      "x": 104,
+      "y": 33,
+      "arcsec": 2.780564,
+      "angle": -36.56181,
+      "inAnnulus": false
+     }
+    ],
+    "one": false,
+    "two": false
+   },
+   "all": {
+    "points": [
+     {
+      "x": 104,
+      "y": 33,
+      "arcsec": 2.780564,
+      "angle": -36.56181,
+      "inAnnulus": false
+     },
+     {
+      "x": 101,
+      "y": 44,
+      "arcsec": 2.320254,
+      "angle": -26.94402,
+      "inAnnulus": true
+     }
+    ],
+    "one": true,
+    "two": false
+   },
+   "guard": {
+    "points": [
+     {
+      "x": 104,
+      "y": 33,
+      "arcsec": 2.780564,
+      "angle": -36.56181,
+      "inAnnulus": false
+     },
+     {
+      "x": 101,
+      "y": 44,
+      "arcsec": 2.320254,
+      "angle": -26.94402,
+      "inAnnulus": true
+     }
+    ],
+    "one": true,
+    "two": false
+   },
+   "controls": [
+    {
+     "x": 2596,
+     "y": 796,
+     "features": [
+      25.85296,
+      0.48001
+     ],
+     "centers": [
+      [
+       64.049,
+       63.222
+      ],
+      [
+       64.079,
+       63.26
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 64,
+        "y": 63,
+        "arcsec": 0.0,
+        "angle": 0.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 1730,
+     "y": 339,
+     "features": [
+      30.32681,
+      0.49978
+     ],
+     "centers": [
+      [
+       61.484,
+       53.279
+      ],
+      [
+       61.699,
+       53.36
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 61,
+        "y": 52,
+        "arcsec": 0.680312,
+        "angle": -104.03624,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 57,
+        "y": 46,
+        "arcsec": 1.062226,
+        "angle": -111.25051,
+        "inAnnulus": true
+       }
+      ],
+      "one": true,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 57,
+        "y": 46,
+        "arcsec": 1.062226,
+        "angle": -111.25051,
+        "inAnnulus": true
+       }
+      ],
+      "one": true,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 57,
+        "y": 45,
+        "arcsec": 1.113665,
+        "angle": -110.22486,
+        "inAnnulus": true
+       }
+      ],
+      "one": true,
+      "two": false
+     }
+    },
+    {
+     "x": 413,
+     "y": 1341,
+     "features": [
+      19.26426,
+      0.44118
+     ],
+     "centers": [
+      [
+       63.173,
+       63.52
+      ],
+      [
+       63.066,
+       63.569
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 64,
+        "y": 63,
+        "arcsec": 0.077782,
+        "angle": -45.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 69,
+        "y": 60,
+        "arcsec": 0.396611,
+        "angle": -33.69007,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 70,
+        "y": 60,
+        "arcsec": 0.443424,
+        "angle": -29.74488,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 55,
+        "y": 68,
+        "arcsec": 0.491935,
+        "angle": 153.43495,
+        "inAnnulus": false
+       },
+       {
+        "x": 71,
+        "y": 59,
+        "arcsec": 0.518869,
+        "angle": -32.00538,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 954,
+     "y": 2003,
+     "features": [
+      22.44665,
+      0.43208
+     ],
+     "centers": [
+      [
+       63.328,
+       61.546
+      ],
+      [
+       63.637,
+       61.778
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 63,
+        "y": 62,
+        "arcsec": 0.122984,
+        "angle": -116.56505,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 149,
+     "y": 1818,
+     "features": [
+      30.69725,
+      0.48314
+     ],
+     "centers": [
+      [
+       62.979,
+       62.671
+      ],
+      [
+       63.101,
+       62.573
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 62,
+        "y": 63,
+        "arcsec": 0.055,
+        "angle": 180.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 61,
+        "y": 64,
+        "arcsec": 0.122984,
+        "angle": 153.43495,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 54,
+        "y": 66,
+        "arcsec": 0.521776,
+        "angle": 161.56505,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 55,
+        "y": 66,
+        "arcsec": 0.46992,
+        "angle": 159.44395,
+        "inAnnulus": false
+       },
+       {
+        "x": 70,
+        "y": 59,
+        "arcsec": 0.443424,
+        "angle": -29.74488,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 2771,
+     "y": 1933,
+     "features": [
+      19.46169,
+      0.43209
+     ],
+     "centers": [
+      [
+       70.874,
+       66.635
+      ],
+      [
+       70.836,
+       66.572
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 70,
+        "y": 66,
+        "arcsec": 0.400406,
+        "angle": 15.9454,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 69,
+        "y": 65,
+        "arcsec": 0.334552,
+        "angle": 9.46232,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [],
+      "one": false,
+      "two": false
+     }
+    },
+    {
+     "x": 1474,
+     "y": 285,
+     "features": [
+      27.55354,
+      0.59504
+     ],
+     "centers": [
+      [
+       63.622,
+       64.387
+      ],
+      [
+       63.709,
+       63.962
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 93,
+        "y": 26,
+        "arcsec": 2.629092,
+        "angle": -52.65065,
+        "inAnnulus": false
+       },
+       {
+        "x": 64,
+        "y": 64,
+        "arcsec": 0.0,
+        "angle": 0.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 69,
+        "y": 71,
+        "arcsec": 0.473128,
+        "angle": 54.46232,
+        "inAnnulus": false
+       },
+       {
+        "x": 52,
+        "y": 66,
+        "arcsec": 0.669104,
+        "angle": 170.53768,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [
+       {
+        "x": 76,
+        "y": 49,
+        "arcsec": 1.056515,
+        "angle": -51.34019,
+        "inAnnulus": true
+       },
+       {
+        "x": 93,
+        "y": 26,
+        "arcsec": 2.629092,
+        "angle": -52.65065,
+        "inAnnulus": false
+       }
+      ],
+      "one": true,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 76,
+        "y": 50,
+        "arcsec": 1.01415,
+        "angle": -49.39871,
+        "inAnnulus": true
+       },
+       {
+        "x": 93,
+        "y": 26,
+        "arcsec": 2.629092,
+        "angle": -52.65065,
+        "inAnnulus": false
+       }
+      ],
+      "one": true,
+      "two": false
+     }
+    },
+    {
+     "x": 400,
+     "y": 467,
+     "features": [
+      32.25315,
+      0.49447
+     ],
+     "centers": [
+      [
+       63.534,
+       62.195
+      ],
+      [
+       63.654,
+       62.116
+      ]
+     ],
+     "raw": {
+      "points": [
+       {
+        "x": 63,
+        "y": 62,
+        "arcsec": 0.122984,
+        "angle": -116.56505,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "median": {
+      "points": [
+       {
+        "x": 61,
+        "y": 61,
+        "arcsec": 0.233345,
+        "angle": -135.0,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     },
+     "all": {
+      "points": [],
+      "one": false,
+      "two": false
+     },
+     "guard": {
+      "points": [
+       {
+        "x": 72,
+        "y": 68,
+        "arcsec": 0.491935,
+        "angle": 26.56505,
+        "inAnnulus": false
+       }
+      ],
+      "one": false,
+      "two": false
+     }
+    }
+   ],
+   "file": {
+    "bytes": 131200,
+    "sha256": "1c708ac03546b414de283b2786e76128cb2ff60bdeca05f56e6d64fedcc6af90"
+   }
+  },
+  {
+   "code": "COSJ100134+022039",
+   "grade": "S01",
+   "ra": 150.39210367858124,
+   "dec": 2.344240127664909,
+   "einsteinArcsec": null,
+   "origin": [
+    2101,
+    1926
+   ],
+   "center": [
+    63.816753357838024,
+    63.80878728451353
+   ],
+   "features": [
+    8.89454,
+    0.41538
+   ],
+   "centers": [
+    [
+     64.595,
+     61.954
+    ],
+    [
+     64.743,
+     62.019
+    ]
+   ],
+   "raw": {
+    "points": [
+     {
+      "x": 40,
+      "y": 103,
+      "arcsec": 2.52233,
+      "angle": 121.28732,
+      "inAnnulus": null
+     },
+     {
+      "x": 10,
+      "y": 101,
+      "arcsec": 3.597954,
+      "angle": 145.35276,
+      "inAnnulus": null
+     }
+    ],
+    "one": null,
+    "two": null
+   },
+   "median": {
+    "points": [
+     {
+      "x": 40,
+      "y": 103,
+      "arcsec": 2.52233,
+      "angle": 121.28732,
+      "inAnnulus": null
+     },
+     {
+      "x": 10,
+      "y": 101,
+      "arcsec": 3.597954,
+      "angle": 145.35276,
+      "inAnnulus": null
+     }
+    ],
+    "one": null,
+    "two": null
+   },
+   "all": {
+    "points": [
+     {
+      "x": 40,
+      "y": 103,
+      "arcsec": 2.52233,
+      "angle": 121.28732,
+      "inAnnulus": null
+     },
+     {
+      "x": 10,
+      "y": 101,
+      "arcsec": 3.597954,
+      "angle": 145.35276,
+      "inAnnulus": null
+     }
+    ],
+    "one": null,
+    "two": null
+   },
+   "guard": {
+    "points": [
+     {
+      "x": 40,
+      "y": 103,
+      "arcsec": 2.52233,
+      "angle": 121.28732,
+      "inAnnulus": null
+     },
+     {
+      "x": 10,
+      "y": 101,
+      "arcsec": 3.597954,
+      "angle": 145.35276,
+      "inAnnulus": null
+     }
+    ],
+    "one": null,
+    "two": null
+   },
+   "controls": [],
+   "file": {
+    "bytes": 131200,
+    "sha256": "3be39c68779667ddce53408afa9c2d6acc95440d14172afe1f10bf5a8fe48519"
+   }
+  }
+ ],
+ "excluded": [
+  {
+   "code": "COSJ100135+022033",
+   "reason": "edge or incomplete coverage"
+  }
+ ]
+}
