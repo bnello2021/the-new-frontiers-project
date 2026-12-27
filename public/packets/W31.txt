@@ -1,6 +1,6 @@
 Roman Fieldnotes · W31 · Do skipped fits make the result look better?
 
-Release 2026-12-27 · v1.5.0 · https://roman-fieldnotes.vercel.app/packets/W31.json
+Release 2026-12-27 · v1.5.1 · https://roman-fieldnotes.vercel.app/packets/W31.json
 
 If a galaxy center is too faint to fit, the code leaves the image unchanged. How much does that affect the apparent preservation of a shape?
 

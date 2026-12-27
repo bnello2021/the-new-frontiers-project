@@ -1,6 +1,6 @@
 Roman Fieldnotes · W03 · Reproduce the shared-miss audit
 
-Release 2026-12-27 · v1.5.0 · https://roman-fieldnotes.vercel.app/packets/W03.json
+Release 2026-12-27 · v1.5.1 · https://roman-fieldnotes.vercel.app/packets/W03.json
 
 Independent replication. A worked answer is available at https://roman-fieldnotes.vercel.app/examples/W03/result.json. Check it only after recording your own result.
 

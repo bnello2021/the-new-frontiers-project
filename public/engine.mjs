@@ -95,7 +95,19 @@ export function makeIndex(rows,briefs=[],model=null){
  function chooseIntent(normalized,keys){
    const direct=briefs.find(t=>normalize(t.question)===normalized)
    if(direct)return direct
+   // Prefer the specific experiment or use case over a broad match on "AI" or "data".
    const preferred=[
+     [/\b(?:r17|throughput|self subtraction|signal loss)\b|(?:signal|shape|faint image|light|arc).*(?:surviv|eras|retain|preserv)|(?:remov|subtract|eras|preserv).*(?:signal|surviv|calibrat|eras|retain)|(?:artificial|add).*(?:lens|arc).*(?:test|surviv)/,'response'],
+     [/\b(?:r16|permutation|permutations|shuffles?|shuffled|correlated errors|shared difficulty)\b|(?:adjust|control).*(?:difficulty|scene)|independen.*(?:errors|misses)|(?:miss|error).*(?:by chance|difficult|coinciden|correlat)/,'dependence'],
+     [/\b(?:r15|11 pixel|spacing|minimum gap|closest pairs?)\b|too close.*(?:find|match|detect)/,'spacing'],
+     [/\b(?:api keys?|access tokens?|paid account|subscription|pay for|who pays|credits?)\b|(?:cost|free).*(?:agent|ask|access|use|queries)|(?:free|need|share).*(?:account|token|key)|(?:api|website|fieldnotes|site) (?:cost|free)/,'cost'],
+     [/no (?:posted|existing|earlier) (?:result|example|answer)|not yet (?:answered|done)|(?:new|fresh|unfinished|untried|unanswered) (?:work|task|job|brief|question)|avoid duplicat/,'fresh'],
+     [/worked example|(?:already|previously) (?:posted|done|completed)|(?:replicat|reproduc).*(?:result|work|task|example)|completed (?:job|task|brief)/,'replications'],
+     [/(?:latest|newest|recent|today s|up to date).*(?:discover|news|findings|research|submissions|results|reports|papers|preprint)|what s new|what is new|new submissions|recent updates/,'latest'],
+     [/outside the box|(?:different|other) (?:fields|disciplines)|novel (?:method|idea|approach)|research ideas|unusual (?:idea|approach)|brainstorm/,'ideas'],
+     [/\b(?:ai|machine learning|deep learning|assistant)\b.*(?:exoplanet|\bplanet|\btransit)|(?:exoplanet|\bplanet|\btransit).*\b(?:ai|machine learning|deep learning|assistant)\b/,'planet-ai'],
+     [/^(?:(?:what |which |all |active |current |research |the |roman |list |of |tell me |about |data |ongoing |using |show |me )*(?:projects|use cases|research groups|teams))$|^(?:how do i|how can i|where (?:can|do) i) find (?:research )?projects|^(?!.*\b(?:ai|ml|agent|machine learning|bot)\b)(?:who.*(?:working on|looking at|using|uses|studying)|.*(?:projects?|teams).*(?:using|analyzing|data)|what are people doing|.*use cases)/,'projects'],
+     [/^(?:(?:how|where) (?:do|can|should|could) (?:i|we) (?:get )?(?:started|start|begin|get involved)(?: with (?:the )?(?:data|roman|roman data|this site))?|getting started|i m new here|what can (?:i|we) do|first steps?)$/,'join'],
      [/capture recapture|model agreement|both.*miss|miss.*both|shared (miss|error|blind)|unseen|overlap.*(model|review)|dependen.*error/,'overlap'],
      [/einstein radi|angular scale|smaller lens|small lens|lens size|scale test|size of.*lens|resolution limit/,'scale'],
      [/galaxy light|sector|fit.*foreground|foreground (subtraction|fit)|subtract.*(light|galaxy)/,'sectors'],
@@ -130,7 +142,7 @@ export function makeIndex(rows,briefs=[],model=null){
    const b=chooseIntent(normalize(q),keys)
    const matches=search({q}).slice(0,5)
    if(!b)return {kind:matches.length&&keys.length?'matches':'unknown',answer:matches.length&&keys.length?'These records match your wording. No prepared answer covers that question.':'I could not find a supported answer in this collection. Try a source ID or a field name.',sources:keys.length?matches.map(compact):[]}
-   return {kind:'field-note',...briefCard(b),sources:[...b.records.map(k=>compact(byId[k])),...b.links.map(k=>({title:({mast:'MAST release',faq:'Roman data access FAQ',quick:'MAST quick start',images:'NASA first images'})[k]||k,source:urls[k]})),...b.path?[{title:'Roman Fieldnotes · supporting material',source:site+b.path}]:[]]}
+   return {kind:'field-note',...briefCard(b),sources:[...b.records.map(k=>compact(byId[k])),...b.links.map(k=>({title:({mast:'MAST release',faq:'Roman data access FAQ',quick:'MAST quick start',images:'NASA first images'})[k]||k,source:urls[k]})),...b.path?[{title:b.label||'Roman Fieldnotes · supporting material',source:site+b.path}]:[]]}
  }
  return {rows,byId,search,related,answer}
 }

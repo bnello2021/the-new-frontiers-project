@@ -140,5 +140,18 @@
     "summary": "Inject the same shape in opposite directions and compare the response across eight catalog positions and 64 comparison placements. Inspect a single example with its numbers through the API or MCP.",
     "path": "/experiments#response",
     "inventory": "https://roman-fieldnotes.vercel.app/data/manifest.json"
+  },
+  {
+    "release": "2026-12-27",
+    "version": "1.5.1",
+    "published": "2026-12-27T22:22:00Z",
+    "action": "extend",
+    "records": 891,
+    "runs": [],
+    "tasks": [],
+    "title": "Clearer answers for first-time visitors",
+    "summary": "Find the project directory, recent submissions, a first task, replication examples, AI help for planet investigations and the signal calibration by asking a question.",
+    "path": "/library",
+    "inventory": "https://roman-fieldnotes.vercel.app/data/manifest.json"
   }
 ]

@@ -1,6 +1,6 @@
 Roman Fieldnotes · W28 · Which search adds the most to a team?
 
-Release 2026-12-27 · v1.5.0 · https://roman-fieldnotes.vercel.app/packets/W28.json
+Release 2026-12-27 · v1.5.1 · https://roman-fieldnotes.vercel.app/packets/W28.json
 
 How does each search contribute when another reviewer may already have found the same targets?
 

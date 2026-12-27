@@ -66,6 +66,12 @@ await check('Search and record headers',async()=>{
  const a=await json('/api/ask?q=Who+uses+AI%3F')
  assert.equal(a.id,'ai');assert(a.sources.length>=2)
 })
+await check('Getting started, research projects and answers with sources',async()=>{
+ for(const [q,id]of [['How do I get started?','join'],['Which projects use the data?','projects'],['How can AI help with exoplanets?','planet-ai'],['How much of a faint image survives?','response']]){
+   const a=await json('/api/ask?q='+encodeURIComponent(q))
+   assert.equal(a.id,id);assert(a.sources.length>0)
+ }
+})
 await check('Validation and read-only behavior',async()=>{
  await json('/api/search?limit=26',400)
  await json('/api/record?id=RF9999',404)
