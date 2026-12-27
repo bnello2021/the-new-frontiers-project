@@ -1,0 +1,11 @@
+# Does the test even cover the right angular scale?
+
+27 December 2026. Follow-up to R12. All eight available C3 catalog radii fall outside R11's 14 to 26 pixel range. Seven are smaller and one larger. Those observations motivated this comparison. They do not constitute a random population. We have not scored any simulations on the remaining 99 C3 grid squares. The square selection and the matching pool in R12 have already examined native pixel quality and brightness in this area.
+
+## R13 · Change one scale at a time
+
+Use the 99 remaining R11-eligible squares in their established order. Use seed 27122026 + 7901 + zero-based index, alternating first-date lines. Freeze the original two-slot R08 ranker. Compare it without foreground correction to the robust all-directions fit from R11. We selected that treatment after seeing R11, so this is a follow-up and cannot validate the earlier choice independently.
+
+For each background, generate the R10 reference and eight more simulations, replacing the Einstein radius with each available C3 catalog value divided by the pixel scale. Draw and discard the original radius in the replacements. Keep the source offset as a fraction of the Einstein radius. Keep everything else, including foreground light, source brightness and size, line placement, image blurring and the sky, fixed within the block. Include all five conditions. This isolates a change of scale. It is not a physical reconstruction of these galaxies.
+
+Primary measure is the fraction of scenes with both centers recovered at four pixels after all-direction subtraction. Eight pixels can exceed the radius itself. Report each radius separately, the unchanged ranker and eight-pixel counts. Compare the mean over the seven smaller radii with the reference rate on those same backgrounds. Report matched gains and losses and a paired 95% bootstrap interval for the rate difference using 10,000 resamples of the **99 backgrounds** with seed 27122026 + 7999. Also report the three negative conditions and recovery with no foreground. Do not count repeated backgrounds as independent sky positions. Do not tune spacing, thresholds, background fit or model. A lower recovery on the smaller radii would motivate a study of resolution and the detector's 11-pixel spacing. It cannot establish whether the catalog objects are lenses.

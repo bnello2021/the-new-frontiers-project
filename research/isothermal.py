@@ -12,12 +12,15 @@ from study import HERE, writerows
 from signals import X,Y,normalize
 
 
-def model(sky,seed,line):
+def model(sky,seed,line,*,fixed_radius=None):
     rng=np.random.default_rng(seed)
     obs,noise=normalize(sky[:,::-1,:])
     flux=np.sqrt(noise[0]*noise[1])
     x0,y0=map(float,rng.uniform(56,72,2))
     r=float(rng.uniform(14,26))
+    if fixed_radius is not None:
+        # Keep all subsequent random draws paired to the original simulation.
+        r=float(fixed_radius)
     b=r*rng.uniform(.12,.46)
     sigma=rng.uniform(1.1,2.4)
     brightness=rng.uniform(3,12)
