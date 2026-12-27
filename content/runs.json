@@ -140,5 +140,44 @@
       "W20",
       "W22"
     ]
+  },
+  {
+    "id": "R11",
+    "title": "Protect both directions of a possible lens",
+    "status": "missed control criterion",
+    "summary": "On 400 new COSMOS backgrounds, the ranker recovered both simulated images in 81 cases without a foreground fit. Fitting all directions recovered 178 and withholding opposite sectors recovered 182. Misleading pair matches in the three negative controls were 1, 0 and 3 respectively.",
+    "limits": "The proposed exclusion failed the no-increase requirement. A circular median recovered 185 but had six negative matches. Fitting when there was no added foreground also erased recoveries. The apparent benefit of the all-angle method is exploratory.",
+    "link": "/experiments#sectors",
+    "data": "/data/sector-test.csv",
+    "next": [
+      "W23",
+      "W26"
+    ]
+  },
+  {
+    "id": "R12",
+    "title": "Recenter on published JWST candidates",
+    "status": "no paired match",
+    "summary": "Ten catalog centers fall in the new footprint. Nine have two usable Roman views, eight also have a reported Einstein radius. No method found two appropriately separated proposals in the annulus at any of the eight targets. One of 64 comparison placements passed with each method.",
+    "limits": "These positions were selected from COWLS in advance. The 64 placements reuse 56 distinct peaks and are not known negatives. None of the eight radii was in the simulator’s original range. This check cannot reject any catalog candidate.",
+    "link": "/experiments#catalog-test",
+    "data": "/data/sector-catalog.json",
+    "next": [
+      "W24",
+      "W25"
+    ]
+  },
+  {
+    "id": "R13",
+    "title": "Replay the same source at eight measured scales",
+    "status": "poor transfer to smaller scales",
+    "summary": "At four pixels the all-angle method recovered both planted centers in 40 of 99 reference trials. With seven smaller catalog radii it recovered 45 of 693 matched trials on the same 99 backgrounds. That is a 33.9 percentage point drop. At the four smallest radii it recovered zero.",
+    "limits": "Radii alone came from the catalog. These are simple simulated lenses, not reconstructions. Repeated versions share backgrounds, foregrounds and source parameters. The paired bootstrap describes these 99 blocks only.",
+    "link": "/experiments#scale",
+    "data": "/data/scale-test.csv",
+    "next": [
+      "W25",
+      "W26"
+    ]
   }
 ]

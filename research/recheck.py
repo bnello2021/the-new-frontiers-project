@@ -64,7 +64,9 @@ def recheck(archive,workspace,cowls,sectors=False):
             if cowls:
                 run('external',archive,cowls,output,'--results',output,'--example-dir',site/'examples')
                 if sectors:
+                    run('check_sector_fit')
                     run('sectors',archive,cowls,output,'--results',output,'--example-dir',site/'examples')
+                    run('scale',archive,cowls,output,'--results',output,'--example-dir',site/'examples')
             run('export',archive,site,'--results',output)
             for sub in ('data','examples','cutouts'):
                 directory(site/sub,public/sub)
@@ -79,6 +81,6 @@ if __name__=='__main__':
     parser.add_argument('--archive',type=Path,help='Directory containing verified .strip files')
     parser.add_argument('--workspace',type=Path,help='Existing parent directory for temporary output')
     parser.add_argument('--cowls',type=Path,help='Optional pinned COWLS catalog to also repeat the external check')
-    parser.add_argument('--sectors',action='store_true',help='Also verify R11 and R12 with the separate C3 strips')
+    parser.add_argument('--sectors',action='store_true',help='Also verify R11 to R13 with the separate C3 strips')
     opts=parser.parse_args()
     recheck(opts.archive,opts.workspace,opts.cowls,opts.sectors)

@@ -1,0 +1,593 @@
+{
+ "levels": {
+  "reference": {
+   "radius": null,
+   "both": {
+    "raw": {
+     "strict": 11,
+     "pair": 18,
+     "n": 196
+    },
+    "all": {
+     "strict": 40,
+     "pair": 44,
+     "n": 173
+    }
+   },
+   "first": {
+    "raw": {
+     "strict": 0,
+     "pair": 0,
+     "n": 160
+    },
+    "all": {
+     "strict": 0,
+     "pair": 0,
+     "n": 99
+    }
+   },
+   "second": {
+    "raw": {
+     "strict": 1,
+     "pair": 1,
+     "n": 162
+    },
+    "all": {
+     "strict": 0,
+     "pair": 0,
+     "n": 103
+    }
+   },
+   "neither": {
+    "raw": {
+     "strict": 0,
+     "pair": 0,
+     "n": 159
+    },
+    "all": {
+     "strict": 0,
+     "pair": 0,
+     "n": 99
+    }
+   },
+   "no_light": {
+    "raw": {
+     "strict": 51,
+     "pair": 61,
+     "n": 191
+    },
+    "all": {
+     "strict": 29,
+     "pair": 36,
+     "n": 182
+    }
+   }
+  },
+  "COSJ100130+021921": {
+   "radius": 5.582425434357661,
+   "both": {
+    "raw": {
+     "strict": 0,
+     "pair": 1,
+     "n": 159
+    },
+    "all": {
+     "strict": 0,
+     "pair": 0,
+     "n": 132
+    }
+   },
+   "first": {
+    "raw": {
+     "strict": 0,
+     "pair": 1,
+     "n": 161
+    },
+    "all": {
+     "strict": 0,
+     "pair": 0,
+     "n": 99
+    }
+   },
+   "second": {
+    "raw": {
+     "strict": 0,
+     "pair": 0,
+     "n": 159
+    },
+    "all": {
+     "strict": 0,
+     "pair": 0,
+     "n": 100
+    }
+   },
+   "neither": {
+    "raw": {
+     "strict": 0,
+     "pair": 0,
+     "n": 159
+    },
+    "all": {
+     "strict": 0,
+     "pair": 0,
+     "n": 99
+    }
+   },
+   "no_light": {
+    "raw": {
+     "strict": 1,
+     "pair": 1,
+     "n": 151
+    },
+    "all": {
+     "strict": 0,
+     "pair": 0,
+     "n": 126
+    }
+   }
+  },
+  "COSJ100128+021951": {
+   "radius": 6.253879175594592,
+   "both": {
+    "raw": {
+     "strict": 0,
+     "pair": 0,
+     "n": 159
+    },
+    "all": {
+     "strict": 0,
+     "pair": 0,
+     "n": 135
+    }
+   },
+   "first": {
+    "raw": {
+     "strict": 0,
+     "pair": 1,
+     "n": 159
+    },
+    "all": {
+     "strict": 0,
+     "pair": 0,
+     "n": 99
+    }
+   },
+   "second": {
+    "raw": {
+     "strict": 0,
+     "pair": 1,
+     "n": 159
+    },
+    "all": {
+     "strict": 0,
+     "pair": 0,
+     "n": 102
+    }
+   },
+   "neither": {
+    "raw": {
+     "strict": 0,
+     "pair": 1,
+     "n": 159
+    },
+    "all": {
+     "strict": 0,
+     "pair": 0,
+     "n": 99
+    }
+   },
+   "no_light": {
+    "raw": {
+     "strict": 8,
+     "pair": 8,
+     "n": 156
+    },
+    "all": {
+     "strict": 2,
+     "pair": 2,
+     "n": 133
+    }
+   }
+  },
+  "COSJ100133+022036": {
+   "radius": 7.46636507174383,
+   "both": {
+    "raw": {
+     "strict": 0,
+     "pair": 0,
+     "n": 159
+    },
+    "all": {
+     "strict": 0,
+     "pair": 0,
+     "n": 139
+    }
+   },
+   "first": {
+    "raw": {
+     "strict": 0,
+     "pair": 1,
+     "n": 159
+    },
+    "all": {
+     "strict": 0,
+     "pair": 0,
+     "n": 99
+    }
+   },
+   "second": {
+    "raw": {
+     "strict": 0,
+     "pair": 1,
+     "n": 159
+    },
+    "all": {
+     "strict": 0,
+     "pair": 0,
+     "n": 101
+    }
+   },
+   "neither": {
+    "raw": {
+     "strict": 0,
+     "pair": 1,
+     "n": 159
+    },
+    "all": {
+     "strict": 0,
+     "pair": 0,
+     "n": 99
+    }
+   },
+   "no_light": {
+    "raw": {
+     "strict": 56,
+     "pair": 72,
+     "n": 192
+    },
+    "all": {
+     "strict": 13,
+     "pair": 18,
+     "n": 168
+    }
+   }
+  },
+  "COSJ100134+022037": {
+   "radius": 8.05375186155175,
+   "both": {
+    "raw": {
+     "strict": 0,
+     "pair": 1,
+     "n": 159
+    },
+    "all": {
+     "strict": 0,
+     "pair": 0,
+     "n": 139
+    }
+   },
+   "first": {
+    "raw": {
+     "strict": 0,
+     "pair": 2,
+     "n": 159
+    },
+    "all": {
+     "strict": 0,
+     "pair": 0,
+     "n": 99
+    }
+   },
+   "second": {
+    "raw": {
+     "strict": 0,
+     "pair": 2,
+     "n": 159
+    },
+    "all": {
+     "strict": 0,
+     "pair": 0,
+     "n": 101
+    }
+   },
+   "neither": {
+    "raw": {
+     "strict": 0,
+     "pair": 1,
+     "n": 159
+    },
+    "all": {
+     "strict": 0,
+     "pair": 0,
+     "n": 99
+    }
+   },
+   "no_light": {
+    "raw": {
+     "strict": 58,
+     "pair": 76,
+     "n": 192
+    },
+    "all": {
+     "strict": 11,
+     "pair": 16,
+     "n": 169
+    }
+   }
+  },
+  "COSJ100128+021853": {
+   "radius": 8.772132516489107,
+   "both": {
+    "raw": {
+     "strict": 1,
+     "pair": 4,
+     "n": 160
+    },
+    "all": {
+     "strict": 1,
+     "pair": 2,
+     "n": 142
+    }
+   },
+   "first": {
+    "raw": {
+     "strict": 0,
+     "pair": 1,
+     "n": 159
+    },
+    "all": {
+     "strict": 0,
+     "pair": 1,
+     "n": 99
+    }
+   },
+   "second": {
+    "raw": {
+     "strict": 0,
+     "pair": 2,
+     "n": 159
+    },
+    "all": {
+     "strict": 0,
+     "pair": 1,
+     "n": 101
+    }
+   },
+   "neither": {
+    "raw": {
+     "strict": 0,
+     "pair": 1,
+     "n": 159
+    },
+    "all": {
+     "strict": 0,
+     "pair": 1,
+     "n": 99
+    }
+   },
+   "no_light": {
+    "raw": {
+     "strict": 48,
+     "pair": 67,
+     "n": 190
+    },
+    "all": {
+     "strict": 10,
+     "pair": 16,
+     "n": 173
+    }
+   }
+  },
+  "COSJ100124+022027": {
+   "radius": 11.192442285824235,
+   "both": {
+    "raw": {
+     "strict": 1,
+     "pair": 20,
+     "n": 172
+    },
+    "all": {
+     "strict": 19,
+     "pair": 25,
+     "n": 152
+    }
+   },
+   "first": {
+    "raw": {
+     "strict": 0,
+     "pair": 1,
+     "n": 159
+    },
+    "all": {
+     "strict": 0,
+     "pair": 1,
+     "n": 100
+    }
+   },
+   "second": {
+    "raw": {
+     "strict": 0,
+     "pair": 1,
+     "n": 159
+    },
+    "all": {
+     "strict": 0,
+     "pair": 1,
+     "n": 102
+    }
+   },
+   "neither": {
+    "raw": {
+     "strict": 0,
+     "pair": 0,
+     "n": 159
+    },
+    "all": {
+     "strict": 0,
+     "pair": 1,
+     "n": 99
+    }
+   },
+   "no_light": {
+    "raw": {
+     "strict": 46,
+     "pair": 55,
+     "n": 191
+    },
+    "all": {
+     "strict": 8,
+     "pair": 13,
+     "n": 175
+    }
+   }
+  },
+  "COSJ100130+021936": {
+   "radius": 11.666964047361894,
+   "both": {
+    "raw": {
+     "strict": 1,
+     "pair": 20,
+     "n": 174
+    },
+    "all": {
+     "strict": 25,
+     "pair": 30,
+     "n": 160
+    }
+   },
+   "first": {
+    "raw": {
+     "strict": 0,
+     "pair": 0,
+     "n": 159
+    },
+    "all": {
+     "strict": 0,
+     "pair": 1,
+     "n": 100
+    }
+   },
+   "second": {
+    "raw": {
+     "strict": 0,
+     "pair": 1,
+     "n": 159
+    },
+    "all": {
+     "strict": 0,
+     "pair": 1,
+     "n": 102
+    }
+   },
+   "neither": {
+    "raw": {
+     "strict": 0,
+     "pair": 0,
+     "n": 159
+    },
+    "all": {
+     "strict": 0,
+     "pair": 1,
+     "n": 99
+    }
+   },
+   "no_light": {
+    "raw": {
+     "strict": 47,
+     "pair": 57,
+     "n": 189
+    },
+    "all": {
+     "strict": 11,
+     "pair": 17,
+     "n": 178
+    }
+   }
+  },
+  "COSJ100134+022028": {
+   "radius": 30.080295039449705,
+   "both": {
+    "raw": {
+     "strict": 40,
+     "pair": 51,
+     "n": 197
+    },
+    "all": {
+     "strict": 41,
+     "pair": 47,
+     "n": 178
+    }
+   },
+   "first": {
+    "raw": {
+     "strict": 0,
+     "pair": 0,
+     "n": 161
+    },
+    "all": {
+     "strict": 0,
+     "pair": 0,
+     "n": 101
+    }
+   },
+   "second": {
+    "raw": {
+     "strict": 0,
+     "pair": 0,
+     "n": 167
+    },
+    "all": {
+     "strict": 0,
+     "pair": 0,
+     "n": 103
+    }
+   },
+   "neither": {
+    "raw": {
+     "strict": 0,
+     "pair": 0,
+     "n": 159
+    },
+    "all": {
+     "strict": 0,
+     "pair": 0,
+     "n": 99
+    }
+   },
+   "no_light": {
+    "raw": {
+     "strict": 57,
+     "pair": 65,
+     "n": 190
+    },
+    "all": {
+     "strict": 50,
+     "pair": 55,
+     "n": 185
+    }
+   }
+  }
+ },
+ "paired": {
+  "blocks": 99,
+  "smaller": [
+   "COSJ100133+022036",
+   "COSJ100134+022037",
+   "COSJ100130+021921",
+   "COSJ100124+022027",
+   "COSJ100128+021853",
+   "COSJ100130+021936",
+   "COSJ100128+021951"
+  ],
+  "reference": 40,
+  "smallHits": 45,
+  "comparisons": 693,
+  "delta": -0.339105,
+  "gain": 6,
+  "loss": 241,
+  "interval": [
+   -0.427128,
+   -0.255411
+  ]
+ }
+}

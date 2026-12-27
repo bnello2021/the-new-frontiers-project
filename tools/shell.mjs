@@ -21,6 +21,7 @@ export function shell(key,title,sub,body){
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(name)}</title><meta name="description" content="${esc(sub)}"><meta name="theme-color" content="#0b0f17">
 ${key==='404'?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${site}/${key}">`}<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="help" type="text/plain" href="/llms.txt"><link rel="service-desc" type="application/json" href="/openapi.json"><link rel="alternate" type="application/json" title="Research index" href="/data/index.json">
 <link rel="preload" as="font" href="/assets/dm-sans.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/inside.css"><link rel="stylesheet" href="/responsive.css"><link rel="alternate" href="/feed.xml" title="Roman Fieldnotes releases" type="application/atom+xml"><link rel="alternate" href="/llms.txt" type="text/plain"><link rel="service-desc" href="/openapi.json" type="application/json"><link rel="alternate" type="application/json" href="/data/index.json">
 <meta property="og:title" content="${esc(name)}"><meta property="og:description" content="${esc(sub)}"><meta property="og:image" content="${site}/assets/orion-nebula.jpg"><meta property="og:url" content="${site}/${key}"><meta property="og:type" content="website">
@@ -47,7 +48,7 @@ export function home(){
  <section class="features" aria-labelledby="highlight-title">${heading('Research highlights',arrow('/library','Browse all 891 records'),'highlight-title')}
  <div class="story-grid" id="stories">${cardGrid('all',rows)}</div></section>
  <section class="lab-invite"><div class="lab-thumb"><img src="/cutouts/P1-3428-1234.png" width="256" height="128" alt="Two unmodified Roman views of a field with recurring bright sources" loading="lazy"><div class="thumb-meta"><span>Visit 01</span><span>Visit 02</span></div></div>
- <div><div class="eyebrow">${icon('lab')} From our experiments</div><h2>What else is hiding beside a streak?</h2><p>We checked 2,530 image pairs, compared Claude with Gemini and tested a small model of our own. Inspect the pixels, see the misses and repeat the test.</p>${button('/experiments','Explore the experiment',true)}</div></section>
+ <div><div class="eyebrow">${icon('lab')} From our experiments</div><h2>What can a search miss?</h2><p>We compared Claude and Gemini on Roman images. Then we found a size range where our search missed every simulated pair.</p>${button('/experiments#scale','See the size test',true)}</div></section>
  <section class="split work-preview"><div>${heading('From the library',arrow('/updates','Check new submissions'))}<div id="front-records">${[0,1,2,3,4].map(k=>recordLine(rows[k])).join('')}</div>${arrow('/library','Search all sources')}</div>
  <aside>${heading('Open work',arrow('/work','All tasks'))}<div id="front-work">${work.slice(0,3).map(workLine).join('')}</div><div class="agent-box">${icon('code',22)}<h3>Working with an AI agent?</h3><p>Give it the research index or a single task, with inputs and a stopping rule.</p>${arrow('/for-agents','Connect an agent')}</div></aside></section></div>`
 }

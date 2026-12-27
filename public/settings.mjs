@@ -2,7 +2,7 @@ export const site='https://roman-fieldnotes.vercel.app'
 export const repo='https://github.com/bnello2021/roman-fieldnotes'
 export const raw='https://raw.githubusercontent.com/bnello2021/roman-fieldnotes/main/'
 export const release='2026-12-27'
-export const version='1.0.0'
+export const version='1.1.0'
 export const topics=[
  ['dark-matter','Dark matter','Lensing & mass maps'],
  ['exoplanets','Exoplanets','Planets & host stars'],

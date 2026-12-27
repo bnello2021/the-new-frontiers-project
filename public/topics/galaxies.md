@@ -16,10 +16,16 @@ Roman’s wide images and spectra let groups connect compact objects to their la
 
 - [RF0049 · RomanXYZ · Map the northern Euclid field in three dimensions](https://github.com/romanxyz-astro/RomanXYZ)
 
+## Previous experiments
+
+- [R12 · Recenter on published JWST candidates (no paired match)](https://roman-fieldnotes.vercel.app/experiments#catalog-test)
+
 ## Open work
 
 - [W10 · Separate a color break from an image defect](https://roman-fieldnotes.vercel.app/packets/W10.json) · 20 min · 3 MB
 
 - [W15 · Check new records for duplicates](https://roman-fieldnotes.vercel.app/packets/W15.json) · 10 min · 0.8 MB
+
+- [W24 · Check the comparison galaxies](https://roman-fieldnotes.vercel.app/packets/W24.json) · 20 min · 0.12 MB
 
 [Full subset](https://roman-fieldnotes.vercel.app/topics/galaxies.ndjson) · [Brief JSON](https://roman-fieldnotes.vercel.app/topics/galaxies.json) · [Library](https://roman-fieldnotes.vercel.app/library?topic=galaxies)

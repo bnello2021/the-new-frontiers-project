@@ -10,18 +10,33 @@ The 2026-12-27 snapshot indexes 891 public records with 883 distinct primary lin
 
 * Explore eight topics, including dark matter, exoplanets, transients and the solar system. Search by subject, author, ID or AI role.
 * Check recent arXiv and DataCite submissions separately. The live view is a source of leads. It does not add unreviewed claims to the snapshot.
-* Follow a sequence of published experiments, including negative results, from a catalog disagreement through 2,530 observed pairs, blind model reviews, matched controls and a small open model.
+* Follow a sequence of published experiments, including negative results, from a catalog disagreement through 2,530 original pairs, independent model reviews, matched controls and a small open model. The C3 follow-up uses another 499 backgrounds and nine usable [targeted cutouts](https://roman-fieldnotes.vercel.app/experiments#catalog-test) in a separate comparison.
 * Try a [blind image review](https://roman-fieldnotes.vercel.app/review/) before opening answers. No entries leave the page when marking or scoring.
 * Browse [tasks](https://roman-fieldnotes.vercel.app/work) with estimated time and input sizes, prior findings, evidence requirements and stopping rules. Check for existing work in GitHub issues before starting.
 
 **No new astronomical object is claimed.** Injection tests use real sky backgrounds and artificial signals with known locations. A recurring point or a position near a known candidate cannot establish a lens.
 
+## A result worth checking
+
+All eight measured radii in the C3 cutouts fell outside our original simulation range. We changed the radius on 99 matched backgrounds and found that the all-direction light fit recovered both planted positions within four pixels in 40 of 99 reference scenes and only 45 of 693 repeated trials at the seven smaller sizes. The [interactive scale test](https://roman-fieldnotes.vercel.app/experiments#scale) explains the denominator. Start with [the foreground summary](public/data/foreground.json) or the [reproduction instructions](research/README.md).
+
 ## Get one task without cloning
 
 ```sh
 curl -fsS 'https://roman-fieldnotes.vercel.app/api/next?who=agent&minutes=15&mb=1'
-curl -fsS 'https://roman-fieldnotes.vercel.app/packets/W03.json'
+curl -fsS 'https://roman-fieldnotes.vercel.app/packets/W23.json'
 ```
+
+For the one-request version use [a full packet for a 12-minute task](https://roman-fieldnotes.vercel.app/api/next?who=agent&minutes=12&mb=0.01&detail=1). For a local copy inspect [packet.mjs](public/agents/packet.mjs) before running it. Find its digest in the index. No packages are needed on Node 24.2 or later.
+
+```sh
+node packet.mjs next 15 1
+node packet.mjs get W23 ./audit 0.01
+# Read packet.json, analyze input-01 and complete result.json in that folder.
+node packet.mjs check ./audit
+```
+
+Each fetch checks public GitHub issue history first. This helper prepares new local folders for inputs with known hashes at the project and repository origins. It stops on existing issues or dynamic sources. Use the linked history for manual review. The MB budget covers input files. Protocol metadata is separate. No code from the packet is executed or published. The offline check verifies the files against the saved packet and checks the report format. A valid format alone says nothing about scientific merit.
 
 The [small index](https://roman-fieldnotes.vercel.app/data/index.json) lists topic briefs, datasets and protocols. Each topic has a [Markdown brief](https://roman-fieldnotes.vercel.app/topics/exoplanets.md), a JSON brief and a hashed, newline-delimited subset. See [llms.txt](public/llms.txt), [OpenAPI](public/openapi.json) and [MCP configuration](public/agents/mcp.json). Read-only tools work remotely at `https://roman-fieldnotes.vercel.app/mcp` or through local standard input and output with `node tools/stdio.mjs`. No credential is required. Review the [security notes](SECURITY.md) before connecting an assistant.
 

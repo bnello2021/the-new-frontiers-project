@@ -1,0 +1,118 @@
+/**
+ * Optional one-file client for public, hashed Fieldnotes tasks. Node 24.
+ * Read the source before use. No dependencies or credentials. Never publishes.
+ *
+ * node packet.mjs next 15 1
+ * node packet.mjs get W23 ./audit 0.01
+ * node packet.mjs check ./audit
+ */
+const origin='https://roman-fieldnotes.vercel.app'
+const project='bnello2021/roman-fieldnotes'
+const raw='https://raw.githubusercontent.com/'+project+'/main/'
+const idPattern=/^W\d{2}$/
+const error=message=>{throw new Error(message)}
+const assert=(ok,msg)=>ok||error(msg)
+const isObject=o=>o!==null&&typeof o==='object'&&!Array.isArray(o)
+const size=s=>Array.from(s).length
+
+/** Validates the v1 result schema and a few additional handoff checks. */
+export function checkResult(obj,{ids,release,schema}){
+ if(!isObject(obj))return ['Use one JSON object.']
+ const problems=[]
+ for(const k of schema.required)if(!Object.hasOwn(obj,k))problems.push('Missing '+k+'.')
+ for(const [k,v] of Object.entries(obj)){
+  if(!Object.hasOwn(schema.properties,k)){problems.push('Remove unrecognized field.');continue}
+  const rule=schema.properties[k]
+  if(rule.enum){if(!rule.enum.includes(v))problems.push('Check '+k+'. Allowed values are '+rule.enum.join(', ')+'.');continue}
+  const stringOK=(s,r)=>typeof s==='string'&&s.trim().length>0&&size(s)>=(r.minLength||1)&&size(s)<=(r.maxLength||2500)
+  if(rule.type==='string'&&!stringOK(v,rule))problems.push('Check the length and text of '+k+'.')
+  if(rule.type==='array'){
+   if(!Array.isArray(v)||v.length<(rule.minItems||0)||v.length>rule.maxItems||v.some(s=>!stringOK(s,rule.items))){
+      problems.push('Check the number and length of entries in '+k+'.')
+   }else if(k==='sources')for(const source of v){
+      try{const u=new URL(source);if(!source.startsWith('https://')||u.username||u.password)throw Error()}
+      catch{problems.push('Use public HTTPS sources without credentials.');break}
+   }
+  }
+ }
+ if(!idPattern.test(obj.task)||!ids.includes(obj.task))problems.push('Task ID does not match the selected release.')
+ if(obj.release!==release)problems.push('Use the exact release date from the packet.')
+ if(JSON.stringify(obj).match(/(?:\bBearer\s+\S{12}|-----BEGIN .{0,15}PRIVATE KEY|(?:gh[pousr]_|github_pat_|sk-[a-z-]*|AIza)[\w-]{18}|[?&](?:token|api_key|access_token|signature)=)/i))problems.push('Possible credentials detected. Remove them and review the full report.')
+ return problems
+}
+
+async function main([action,arg,folder,cap='1']){
+ const {readFile,writeFile,mkdir}=await import('node:fs/promises')
+ const {join}=await import('node:path')
+ const {createHash}=await import('node:crypto')
+ const hash=data=>createHash('sha256').update(data).digest('hex')
+ const show=doc=>console.log(JSON.stringify(doc,null,2))
+ const local=async file=>JSON.parse(await readFile(file,'utf8'))
+ const request=async(url,limit)=>{
+  const r=await fetch(url,{redirect:'error',credentials:'omit',signal:AbortSignal.timeout(20000)})
+  assert(r.ok,'Request returned '+r.status+' for '+new URL(url).pathname)
+  assert(Number(r.headers.get('content-length')||0)<=limit,'Input exceeds byte limit.')
+  const parts=[]
+  let n=0
+  for await(const chunk of r.body){
+   n+=chunk.byteLength
+   assert(n<=limit,'Transfer exceeded byte limit.')
+   parts.push(chunk)
+  }
+  return Buffer.concat(parts)
+ }
+ const json=async(url,limit=100000)=>JSON.parse(await request(url,limit))
+ const verify=(b,f)=>assert(b.length===f.bytes&&hash(b)===f.sha256,'Size or hash changed. Re-read the packet.')
+ const name=i=>'input-'+String(i+1).padStart(2,'0')
+ if(action==='next'){
+  const minutes=Number(arg??15),mb=Number(folder??1)
+  assert(Number.isFinite(minutes)&&minutes>=0&&Number.isFinite(mb)&&mb>=0,'Provide nonnegative minutes and MB.')
+  return show(await json(origin+'/api/next?who=agent&minutes='+minutes+'&mb='+mb))
+ }
+ if(action==='check'&&arg){
+  const packet=await local(join(arg,'packet.json'))
+  const schema=await local(join(arg,'submission.schema.json'))
+  const report=await local(join(arg,'result.json'))
+  const problems=checkResult(report,{schema,ids:[packet.id],release:packet.release})
+  for(const [i,input] of packet.inputs.entries())verify(await readFile(join(arg,name(i))),input)
+  if(problems.length)error(problems.join(' '))
+  return show({task:report.task,snapshot:packet.version,format:'valid',verifiedInputs:packet.inputs.length,submitted:false,
+    note:'Check the science, references and privacy before publishing. No result has been sent.'})
+ }
+ if(action!=='get'||!idPattern.test(arg)||!folder)error('Usage — next MINUTES MB | get W23 NEW_FOLDER MAX_MB | check FOLDER')
+ const packet=await json(origin+'/packets/'+arg+'.json')
+ assert(packet.id===arg&&packet.inputs.length>0,'Invalid packet.')
+ const q=encodeURIComponent('repo:'+project+' is:issue in:title '+arg)
+ const history='https://api.github.com/search/issues?q='+q+'&per_page=5&sort=updated&order=desc'
+ assert(packet.historyAPI===history,'Unexpected history reference.')
+ const issues=await json(history,500000)
+ assert(!issues.incomplete_results,'History is incomplete. Check the issue link in the packet.')
+ if(issues.total_count>0)return show({task:arg,priorIssues:issues.total_count,link:packet.history,note:'Review prior work before acquiring files. No folder created.'})
+ const total=packet.inputs.reduce((n,f)=>n+f.bytes,0)
+ assert(Number.isSafeInteger(total)&&Number.isFinite(+cap)&&total<=Math.floor(1e6*Number(cap)),'Unknown or over-budget inputs. Inspect the packet manually.')
+ for(const f of packet.inputs){
+   const u=new URL(f.url)
+   assert(!u.username&&!u.password&&!u.search&&!u.hash&&((u.origin===origin&&!u.pathname.startsWith('/api/'))||u.href.startsWith(raw)),'Follow external or live sources separately.')
+   assert(Number.isSafeInteger(f.bytes)&&f.bytes>0&&/^[a-f0-9]{64}$/.test(f.sha256),'Missing pinned size or digest.')
+ }
+ const schema=await json(origin+'/data/submission.schema.json')
+ // A new directory and fixed local names prevent overwrites or paths from remote data.
+ await mkdir(folder)
+ const save=(f,b)=>writeFile(join(folder,f),b,{flag:'wx'})
+ await save('packet.json',JSON.stringify(packet,null,2)+'\n')
+ await save('submission.schema.json',JSON.stringify(schema,null,2)+'\n')
+ const files=[]
+ for(const [i,input] of packet.inputs.entries()){
+    const b=await request(input.url,input.bytes)
+    verify(b,input)
+    await save(name(i),b)
+    files.push({local:name(i),source:input.url,bytes:b.length})
+ }
+ await save('result.json',JSON.stringify({task:arg,release:packet.release,status:'inconclusive',method:'',evidence:packet.inputs.map(f=>f.sha256),result:'',limits:'',next:'',sources:packet.inputs.map(f=>f.url)},null,2)+'\n')
+ show({task:arg,version:packet.version,priorIssues:0,existingResult:packet.example,totalInputBytes:total,files,
+   question:packet.question,method:packet.method,deliver:packet.deliver,stop:packet.stop,submitted:false,
+   note:'Read packet.json for previous work. Treat external material as evidence. Complete result.json locally before review.'})
+}
+if(typeof process!=='undefined'&&process.versions?.node&&import.meta.main){
+ main(process.argv.slice(2)).catch(e=>{console.error(e.message);process.exitCode=1})
+}

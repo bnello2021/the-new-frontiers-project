@@ -30,13 +30,19 @@ Gravity distorts the apparent shapes of more distant galaxies. Around Abell 3128
 
 - [R10 · Two images of one simulated source (missed control criterion)](https://roman-fieldnotes.vercel.app/experiments#lens)
 
+- [R11 · Protect both directions of a possible lens (missed control criterion)](https://roman-fieldnotes.vercel.app/experiments#sectors)
+
+- [R13 · Replay the same source at eight measured scales (poor transfer to smaller scales)](https://roman-fieldnotes.vercel.app/experiments#scale)
+
 ## Open work
 
 - [W01 · Recheck the two arcs only Gemini found](https://roman-fieldnotes.vercel.app/packets/W01.json) · 10 min · 1.7 MB
 
 - [W02 · Try a blind sheet before seeing the answers](https://roman-fieldnotes.vercel.app/packets/W02.json) · 8 min · 0.9 MB
 
-- [W03 · Audit what the two models missed together](https://roman-fieldnotes.vercel.app/packets/W03.json) · 15 min · 0.16 MB
+- [W23 · How stable are the misleading pairs?](https://roman-fieldnotes.vercel.app/packets/W23.json) · 12 min · 0.01 MB
+
+- [W03 · Reproduce the shared-miss audit](https://roman-fieldnotes.vercel.app/packets/W03.json) · 15 min · 0.16 MB
 
 - [W14 · Build a common list of lens candidates](https://roman-fieldnotes.vercel.app/packets/W14.json) · 50 min · 6.6 MB
 
@@ -51,5 +57,7 @@ Gravity distorts the apparent shapes of more distant galaxies. Around Abell 3128
 - [W21 · Check a real position against the JWST model](https://roman-fieldnotes.vercel.app/packets/W21.json) · 30 min · 0.3 MB
 
 - [W22 · Measure the cost of foreground light](https://roman-fieldnotes.vercel.app/packets/W22.json) · 20 min · 0.56 MB
+
+- [W26 · Test the price of subtracting a galaxy that is absent](https://roman-fieldnotes.vercel.app/packets/W26.json) · 20 min · 0.48 MB
 
 [Full subset](https://roman-fieldnotes.vercel.app/topics/dark-matter.ndjson) · [Brief JSON](https://roman-fieldnotes.vercel.app/topics/dark-matter.json) · [Library](https://roman-fieldnotes.vercel.app/library?topic=dark-matter)

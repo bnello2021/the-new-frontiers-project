@@ -14,7 +14,7 @@ test('modern discovery, list and bounded tool call',async()=>{
  assert.equal(list.tools.length,9)
  assert(list.tools.every(t=>t.annotations.readOnlyHint&&!t.annotations.destructiveHint))
  const next=(await modern('tools/call',{name:'next_task',arguments:{minutes:15,mb:1,who:'agent'}})).body.result
- assert.equal(next.structuredContent.items[0].id,'W03')
+ assert.equal(next.structuredContent.items[0].id,'W23')
  assert.deepEqual(next.structuredContent,JSON.parse(next.content[0].text))
  const bad=await rpc(req('tools/list',{_meta:meta}),{})
  assert.equal(bad.status,400)

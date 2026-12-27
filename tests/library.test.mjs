@@ -47,10 +47,10 @@ test('cited notes and unsupported questions',()=>{
 })
 test('budget, stop rule, exclusions, history and attachments',()=>{
  const filter={minutes:15,mb:1,who:'agent'}
- assert.equal(lookup('next',filter).items[0].id,'W03')
- assert.equal(lookup('next',{...filter,exclude:'W03,W15'}).items[0].id,'W17')
+ assert.equal(lookup('next',filter).items[0].id,'W23')
+ assert.equal(lookup('next',{...filter,exclude:'W03,W15,W23'}).items[0].id,'W17')
  assert.equal(lookup('next',{minutes:0,mb:0}).items.length,0)
- assert.equal(lookup('next',{...filter,detail:true}).items[0].stop,lookup('task',{id:'W03'}).stop)
+ assert.equal(lookup('next',{...filter,detail:true}).items[0].stop,lookup('task',{id:'W23'}).stop)
  const blind=lookup('task',{id:'W02'})
  assert.equal(blind.previous.length,0)
  assert(!blind.inputs.some(f=>/key\.json|reviews\.json/.test(f.url)))

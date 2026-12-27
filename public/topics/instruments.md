@@ -28,6 +28,10 @@ Some commissioning exposures were taken before final focus or without guiding. A
 
 - [R08 · Can a learned ranking recover the missing second arc? (exploratory model)](https://roman-fieldnotes.vercel.app/experiments#ranking)
 
+- [R12 · Recenter on published JWST candidates (no paired match)](https://roman-fieldnotes.vercel.app/experiments#catalog-test)
+
+- [R13 · Replay the same source at eight measured scales (poor transfer to smaller scales)](https://roman-fieldnotes.vercel.app/experiments#scale)
+
 ## Open work
 
 - [W05 · Check the cost of deleting a line](https://roman-fieldnotes.vercel.app/packets/W05.json) · 25 min · 0.28 MB
@@ -37,5 +41,7 @@ Some commissioning exposures were taken before final focus or without guiding. A
 - [W07 · Test a different sky region before adjusting the method](https://roman-fieldnotes.vercel.app/packets/W07.json) · 180 min · 460 MB
 
 - [W18 · Audit the extra one-date matches](https://roman-fieldnotes.vercel.app/packets/W18.json) · 20 min · 0.36 MB
+
+- [W25 · Separate image spacing from lost light](https://roman-fieldnotes.vercel.app/packets/W25.json) · 35 min · 0.73 MB
 
 [Full subset](https://roman-fieldnotes.vercel.app/topics/instruments.ndjson) · [Brief JSON](https://roman-fieldnotes.vercel.app/topics/instruments.json) · [Library](https://roman-fieldnotes.vercel.app/library?topic=instruments)

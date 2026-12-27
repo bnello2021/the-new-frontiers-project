@@ -96,6 +96,8 @@ export function makeIndex(rows,briefs=[],model=null){
    const direct=briefs.find(t=>normalize(t.question)===normalized)
    if(direct)return direct
    const preferred=[
+     [/einstein radi|angular scale|smaller lens|small lens|lens size|scale test|size of.*lens|resolution limit/,'scale'],
+     [/galaxy light|sector|fit.*foreground|foreground (subtraction|fit)|subtract.*(light|galaxy)/,'sectors'],
      [/cosj100155|cowls|jwst (position|catalog)|known lens position/,'external'],
      [/ray trac|foreground light|isothermal|lens simulat|simulated (gravitational )?lens/,'lens'],
      [/\b(ranker|ranked|ranking|logistic|new classifier|trained model|uneven arc|model train)/,'ranking'],

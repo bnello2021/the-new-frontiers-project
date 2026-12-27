@@ -246,5 +246,23 @@
     "records": [],
     "links": [],
     "path": "/experiments#lens"
+  },
+  {
+    "id": "sectors",
+    "question": "Can we remove galaxy light without losing the faint image?",
+    "answer": "For simulated lenses on 400 observed backgrounds, fitting light in all directions increased two-image recoveries from 81 to 178. Protecting two opposite sectors raised that to 182, but produced three misleading matches in the controls. When the simulated galaxy was absent, subtraction could erase useful evidence.",
+    "terms": "foreground subtraction sectors guard galaxy light bright elliptical median correction hiding counterimage masking opposite",
+    "records": [],
+    "links": [],
+    "path": "/experiments#sectors"
+  },
+  {
+    "id": "scale",
+    "question": "Why did the search miss small gravitational lenses?",
+    "answer": "Our original simulated lens radii missed the size range of all eight measured targets in the new strip. Repeating the test on 99 backgrounds reduced two-center recovery from 40.4% on the reference sizes to 6.5% across the seven smaller ones. We still need to separate image spacing, blur and subtraction. This test cannot rule out real lenses.",
+    "terms": "angular size small scale counterimage resolution gap separation Einstein radius COWLS simulation failure JWST smaller lens miss",
+    "records": [],
+    "links": [],
+    "path": "/experiments#scale"
   }
 ]

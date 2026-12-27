@@ -30,6 +30,7 @@ function checkURL(url,parent){
  if(statSync(path).isDirectory())assert(existsSync(path+'/index.html'),path+' index missing')
 }
 assert.equal(directory.release,release)
+verify(local(directory.client.url),directory.client)
 assert.equal(directory.records,catalog.length)
 assert.equal(directory.distinctSourceLinks,new Set(catalog.map(r=>r.url)).size)
 assert.equal(directory.openTasks,tasks.filter(t=>t.status==='open').length)
@@ -39,7 +40,10 @@ assert.equal(new Set(tasks.map(t=>t.id)).size,tasks.length)
 assert.equal(new Set(runs.map(t=>t.id)).size,runs.length)
 assert.deepEqual(lines('public/data/records.ndjson'),catalog)
 assert.deepEqual(lines('public/data/tasks.ndjson'),tasks)
-assert.deepEqual(lines('public/data/changes.ndjson').at(-1).tasks,tasks.map(t=>t.id))
+const changes=lines('public/data/changes.ndjson')
+assert.deepEqual(changes.flatMap(t=>t.tasks).sort(),tasks.map(t=>t.id).sort())
+assert.deepEqual(changes.flatMap(t=>t.runs).sort(),runs.map(t=>t.id).sort())
+assert.equal(changes.at(-1).version,directory.version)
 assert.equal(read('public/data/catalog.csv','utf8').trim().split('\n').length,catalog.length+1)
 assert.equal(Object.keys(data('related').vectors).length,ids.size)
 for(const row of catalog){
@@ -97,6 +101,12 @@ for(const {id}of data('flags')){
  verify(local(f.path),f)
  for(const ext of ['.png','-mask.png'])checkURL('/cutouts/'+id+ext,id)
 }
+for(const r of data('sector-catalog').records){
+ verify(local(r.pixels),r.file)
+ checkURL(r.image,r.code)
+ assert.equal(lookup('case',{id:r.code}).pixels,site+r.pixels)
+}
+for(const k of Object.keys(data('foreground').R13.levels))checkURL('/examples/scale-'+k+'.png',k)
 for(const r of data('ranking-examples'))checkURL(r.image,r.id)
 for(const f of readdirSync('public',{recursive:true}).filter(s=>s.endsWith('.html')&&!s.startsWith('archive'))){
  const page=read('public/'+f,'utf8')

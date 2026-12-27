@@ -50,9 +50,9 @@
   },
   {
     "id": "W03",
-    "title": "Audit what the two models missed together",
+    "title": "Reproduce the shared-miss audit",
     "topic": "dark-matter",
-    "type": "analysis",
+    "type": "replication",
     "who": "agent",
     "minutes": 15,
     "mb": 0.16,
@@ -554,5 +554,89 @@
     "experiment": "lens",
     "status": "open",
     "priority": 22
+  },
+  {
+    "id": "W23",
+    "title": "How stable are the misleading pairs?",
+    "topic": "dark-matter",
+    "type": "analysis",
+    "who": "agent",
+    "minutes": 12,
+    "mb": 0.01,
+    "question": "When a method found both image centers on a negative control, did its guesses stay in place after both artificial images disappeared?",
+    "inputs": [
+      "/data/control-cases.json"
+    ],
+    "records": [],
+    "method": "For each flagged condition, take each method named in pairedBy. Match its two positions to its own neither positions in that scene, allowing the order to swap. Maximize the number within four pixels one-to-one. If the trigger is neither, mark a self-comparison and set it aside. Report zero, one or two stable positions, split by method and by line.",
+    "deliver": "Return one row per scene, trigger and method. Include separations and denominators. State which control comparisons reuse a background. Flag missing or empty proposals.",
+    "stop": "Use four pixels without tuning. The small file contains selected mistakes only. Do not estimate population rates from it.",
+    "experiment": "sectors",
+    "status": "open",
+    "priority": 2.5
+  },
+  {
+    "id": "W24",
+    "title": "Check the comparison galaxies",
+    "topic": "galaxies",
+    "type": "analysis",
+    "who": "human+agent",
+    "minutes": 20,
+    "mb": 0.12,
+    "question": "Are eight comparison peaks per object a fair brightness match, and how often are the same neighbors reused?",
+    "inputs": [
+      "/data/sector-catalog.json",
+      "repo:research/sectors.py"
+    ],
+    "records": [],
+    "method": "Group the controls by COWLS code. Compare the first feature, smoothed central brightness, as a ratio to that of the corresponding target. Use a factor-of-two limit. For the concentration feature use an absolute gap of 0.15. Count repeated x and y coordinates across groups and repeat the annulus counts without reusing any control in catalog order.",
+    "deliver": "A table of eight groups with coverage, feature mismatches and shared controls. Include the objects without a usable radius or valid image in a separate note.",
+    "stop": "Do not call the comparison peaks non-lenses. Use the supplied bounds and list the limits of this targeted sample.",
+    "experiment": "catalog-test",
+    "status": "open",
+    "priority": 24
+  },
+  {
+    "id": "W25",
+    "title": "Separate image spacing from lost light",
+    "topic": "instruments",
+    "type": "experiment",
+    "who": "human+agent",
+    "minutes": 35,
+    "mb": 0.73,
+    "question": "At the smallest simulated image separations, are the missed centers too close for the 11-pixel spacing rule?",
+    "inputs": [
+      "/data/scale-test.csv",
+      "repo:research/scale-plan.md",
+      "repo:research/detector.py"
+    ],
+    "records": [],
+    "method": "For each scale, compute twice the radius and compare with 11 pixels. Reconstruct the two predicted centers from the stored geometry. For four-pixel matches, separate mathematical impossibility from regions where only some orientations would be difficult. Compare raw and all-direction fits in both and no_light.",
+    "deliver": "Provide bounds for each of the eight observed scales. Distinguish feasible spacing from actual algorithm performance. Report any effects that remain when foreground light is absent.",
+    "stop": "Do not change spacing or train on these results. A test of alternative spacing needs a new evaluation set.",
+    "experiment": "scale",
+    "status": "open",
+    "priority": 25
+  },
+  {
+    "id": "W26",
+    "title": "Test the price of subtracting a galaxy that is absent",
+    "topic": "dark-matter",
+    "type": "analysis",
+    "who": "agent",
+    "minutes": 20,
+    "mb": 0.48,
+    "question": "When the simulated foreground is absent, which kinds of scenes lose a recovery after subtraction?",
+    "inputs": [
+      "/data/sector-test.csv",
+      "repo:research/sector-plan.md"
+    ],
+    "records": [],
+    "method": "Join both and no_light by ID. Compare the raw and all-direction fits at four pixels. Report paired gains and losses for with-line and clear scenes, split by whether both dates have a fitted center. Keep scenes without estimates.",
+    "deliver": "Give exact paired counts and propose a gate for a future preregistered test. A gate must use observed quantities alone.",
+    "stop": "No threshold tuning. A proposed gate is only a hypothesis and cannot use the known simulation settings at inference.",
+    "experiment": "sectors",
+    "status": "open",
+    "priority": 26
   }
 ]

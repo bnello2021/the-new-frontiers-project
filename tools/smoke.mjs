@@ -44,7 +44,7 @@ for(const path of ['/site.mjs','/compare.mjs','/review/panel.mjs','/assist.mjs',
 await check('Discovery',async()=>{
  const index=await json('/api/index')
  assert.equal(index.records,891)
- assert.equal(index.researchRuns,11)
+ assert.equal(index.researchRuns,14)
  const protocol=await json('/openapi.json')
  assert.equal(Object.keys(protocol.paths).length,10)
  const t=await json('/api/topic?topic=exoplanets')
@@ -77,15 +77,22 @@ await check('Validation and read-only behavior',async()=>{
 })
 await check('Work packets',async()=>{
  const q=await json('/api/next?who=agent&minutes=15&mb=1')
- assert.equal(q.items[0].id,'W03')
+ assert.equal(q.items[0].id,'W23')
  const p=await json('/api/task?id=W03')
  assert.deepEqual(p,await json('/packets/W03.json'))
  const t=await get('/packets/W03.md')
  assert((await t.text()).includes('W03'))
+ const low=await json('/api/next?who=agent&minutes=15&mb=0.01&detail=1')
+ assert.equal(low.items[0].id,'W23')
+ assert(low.items[0].inputs[0].bytes<10000)
+ assert.equal((await json('/api/runs?id=R13&detail=1')).counts.paired.smallHits,45)
  const r=await json('/api/runs?id=R08&detail=1')
  assert.equal(r.counts.primary.full.hits,234)
 })
 await check('Pixels and both review sets',async()=>{
+ const ref=await json('/api/case?id=COSJ100133%2B022036')
+ const original=await get(new URL(ref.pixels).pathname)
+ assert.equal(hash(Buffer.from(await original.arrayBuffer())),ref.file.sha256)
  const pair=await json('/api/case?id=P1-3428-1234')
  const f=await get(pair.pixels.path)
  assert.equal(f.headers.get('access-control-allow-origin'),'*')
@@ -105,7 +112,7 @@ await check('MCP negotiation and calls',async()=>{
  const init=await get('/mcp',{method:'POST',headers:{'content-type':'application/json',accept:'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',method:'notifications/initialized'})})
  assert.equal(init.status,202)
  const call=await post(req('tools/call',{name:'next_task',arguments:{who:'agent',minutes:15,mb:1}}))
- assert.equal(call.result.structuredContent.items[0].id,'W03')
+ assert.equal(call.result.structuredContent.items[0].id,'W23')
  const version='2026-07-28',key='io.modelcontextprotocol/'
  const _meta={[key+'protocolVersion']:version,[key+'clientInfo']:{name:'test',version:'1'},[key+'clientCapabilities']:{}}
  const hdr={'mcp-protocol-version':version,'mcp-method':'server/discover'}

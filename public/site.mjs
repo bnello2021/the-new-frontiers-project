@@ -232,12 +232,13 @@ async function showTask(id){
  modal(w.id+'   /   '+labels[w.topic],`<div class="meta">${badge(w.type)} <span>${w.minutes} min · ${w.mb} MB · ${who(w.who)}</span></div>
  <h2 id="dialog-title">${esc(w.title)}</h2><p>${esc(w.question)}</p>${intro}
  <div class="buttons">${review?linkBtn('/review/?sheet=1','Review sheet',true):''}${copyBtn('Copy agent brief',brief)}${linkBtn('/packets/'+id+'.json','JSON')}${linkBtn('/packets/'+id+'.md','Markdown')}</div>
+ ${w.example?`<p class="evidence">This is an independent replication. <a href="${esc(w.example)}">View the completed example</a> after your own check.</p>`:''}
  <h3>Method</h3><p>${esc(w.method)}</p><h3>What to return</h3><p>${esc(w.deliver)}</p>
  <p class="evidence"><strong>When to stop</strong><br>${esc(w.stop)}</p>
  <h3>Inputs</h3>${archive}${w.records.map(r=>`<a class="citation" href="${esc(r.source)}" rel="noreferrer" target="_blank">${r.id} · ${esc(r.title)} ${icon('diagonal',14)}</a>`).join('')}
  ${w.previous.length?`<details><summary>Prior results${review?' · contains answers':''}</summary>${w.previous.map(r=>`<p>${esc(r.summary)}</p><p class="small">${esc(r.limits)}</p>${arrow(r.link.replace(site,''),'See '+r.id)}`).join('')}</details>`:''}
  <h3>Coordinate on GitHub</h3><p class="small">Check for an open claim first. The issue form opens a public draft. Review your evidence and remove personal details before submitting.</p>
- <div class="buttons">${linkBtn(w.history,'Prior work',false,true)}${linkBtn(w.submit,'Draft a contribution',true,true)}${copyBtn('Copy link',site+'/work?task='+id)}</div>${arrow('/data/submission.schema.json','Submission format')}`)
+ <div class="buttons">${linkBtn(w.history,'Prior work',false,true)}${linkBtn(w.submit,'Draft a contribution',true,true)}${copyBtn('Copy link',site+'/work?task='+id)}</div><div class="underlinks">${arrow('/data/submission.schema.json','Submission format')}${arrow('/for-agents#check','Check a result')}</div>`)
 }
 async function updateBoard(){
  const work=await json('tasks')
@@ -311,6 +312,7 @@ function start(){
  if(page==='library')setupLibrary()
  if(page==='work')for(const sel of $$('.filter-row select'))sel.onchange=()=>{change({[sel.id]:sel.value});updateBoard().catch(failure)}
  if(page==='experiments')import('./inspector.mjs').then(m=>m.setup()).catch(failure)
+ if(page==='for-agents')import('./validate.mjs').then(m=>m.validation(get)).catch(failure)
  if(page==='updates')updateLeads()
  loadPage().catch(failure)
  window.addEventListener('popstate',()=>loadPage().catch(failure))

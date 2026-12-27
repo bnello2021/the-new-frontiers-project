@@ -6,15 +6,17 @@ The measured data are public F158 science arrays from Roman Wide Field Instrumen
 
 | Scope | Input | What it supports |
 | --- | --- | --- |
-| Check an aggregate | [Results JSON](../public/data/results.json) | All comparisons and denominators |
+| Check an aggregate | [Original counts](../public/data/results.json) and [foreground tests](../public/data/foreground.json) | Comparisons and denominators |
 | One observed pair | [Metadata and NPY](https://roman-fieldnotes.vercel.app/api/case?id=P1-3428-1234) | Pixel values, visits and screen positions |
 | One region | One `samples/*.npy` and its JSON, about 15.7 MB | 120 observations in pairs and controlled recovery |
 | Five regions | Five arrays, about 78.6 MB | Main study, panel construction, paired scenes, training and primary test |
-| Full replay | 454,764,240 bytes of verified Roman ranges plus a 131,462-byte external table | All rows, one-date controls, native flags, external comparison and lens test |
+| R00–R10 | 454,764,240 bytes of verified Roman ranges plus a 131,462-byte external table | All rows, one-date controls, native flags, external comparison and lens test |
+| R11–R13 | Another 84,215,600 bytes and the same COWLS table | Four foreground fits including unchanged images, nine observed positions and 99 matched scale blocks |
+| Combined replay | 538,979,840 bytes of archive ranges plus one catalog file | Use the same cache for every step |
 
 The [manifest](../public/data/sections.json) gives the size and SHA-256 for each section and the input filenames. The 95 flagged windows also have [individual arrays](../public/data/pixels.json). Use `np.load(path, allow_pickle=False)`. Single pairs have shape `(2,128,128)`. Section arrays have shape `(120,2,128,128)`. The first axis after the sample index is the visit. Array coordinates start at the lowest coadd row. For a display flip the row axis, as in `pair[:, ::-1, :]`. Each section’s JSON gives zero-based coadd origins, center positions and injection seeds. The NPY files are native values before any additions. PNGs are illustrative noise-normalized displays.
 
-The adjacent P and C labels identify five sections within two sky fields, not five independent surveys. P1 through P3 are from program 1084, C1 and C2 from program 1049. Several sections share the same visit. Source UTC times, archive offsets, scale and tangent points are in [sources.json](sources.json). The sky coordinates use the unrotated reference TAN transform. Use the complete archive WCS, exposure context, weights and calibration metadata for precision work. The narrow data slices omit those extra arrays.
+The initial P and C labels identify five sections within two sky fields. The later C3 observations come from the same two visits as C1 and C2. The six sections are not independent surveys. P1 through P3 are from program 1084, C1 and C2 from program 1049. Several sections share the same visit. Source UTC times, archive offsets, scale and tangent points are in [sources.json](sources.json). The sky coordinates use the unrotated reference TAN transform. Use the complete archive WCS, exposure context, weights and calibration metadata for precision work. The narrow data slices omit those extra arrays.
 
 ## Reproduction commands
 
@@ -40,11 +42,24 @@ For the additional R09 cross-check, obtain [catalogue.csv](https://github.com/Ja
 python research/recheck.py --archive .cache/roman --cowls .cache/catalogue.csv
 ```
 
+The new C3 strip has its own [two source records](sector-sources.json). For C3 alone, download the pinned COWLS table above and run the next two commands. They read the frozen ranker and do not require any older strips.
+
+```sh
+python research/sectors.py .cache/roman .cache/catalogue.csv .cache/c3 --download --example-dir .cache/figures
+python research/scale.py .cache/roman .cache/catalogue.csv .cache/c3 --example-dir .cache/figures
+```
+
+For a complete verification with the original ten strips and both C3 strips already cached, use the following command. The released run matched 421 outputs including images, machine-readable tables and control conditions. The comparison ignores platform-specific text line endings.
+
+```sh
+python research/recheck.py --archive .cache/roman --cowls .cache/catalogue.csv --sectors
+```
+
 Avoid repeating the large download. A completed range cache can be reused for as many replays as needed. Every measurement stage reads local inputs. The only network path in the research code is the explicit archive download.
 
 ## Matching and interpretation
 
-All proposal positions are zero-based x right, y down in the displayed 128 × 128 window. Grid cells A–J and 0–9 use centers at `(index + 0.5) × 12.8 − 0.5`. The controlled match radius is eight native pixels and each planted target can earn at most one match. Observational recurrence in R01 uses three pixels. The R09 distance band has a separate definition. A mark not assigned to an injection may correspond to a genuine sky source.
+All proposal positions are zero-based x right, y down in the displayed 128 × 128 window. Grid cells A–J and 0–9 use centers at `(index + 0.5) × 12.8 − 0.5`. R13 uses four native pixels as its primary tolerance. The earlier controlled match radius is eight native pixels and each planted target can earn at most one match. Observational recurrence in R01 uses three pixels. The R09 distance band has a separate definition. A mark not assigned to an injection may correspond to a genuine sky source.
 
 | Run | What to inspect |
 | --- | --- |
@@ -58,6 +73,9 @@ All proposal positions are zero-based x right, y down in the displayed 128 × 12
 | R08 | [Ranker plan](rank-plan.md), `rank.py`, `transfer.py` and [frozen weights](results/rank-model.json). Both methods reuse the original candidate list. R08 training excludes all COSMOS windows. |
 | R09 | [External check](external-plan.md), `external.py` and [one observed position](results/external.json). The image center is selected with the catalog, so this is a targeted demonstration. |
 | R10 | [Lens plan](external-plan.md), `isothermal.py` and the [five-variant output](results/isothermal.csv). Pair means both expected centers matched. Only the two-date signal rows count toward recovery. |
+| R11 | [Two-sector plan](sector-plan.md), `sector_fit.py`, `sectors.py` and [the 2,000 rows](results/sector-test.csv). The sector idea failed its negative control. The all-angle alternative was selected after this comparison. |
+| R12 | The [targeted table](results/sector-catalog.json) includes nine usable centers, eight with measured radii. A center was excluded due to edge or coverage. The comparison set reuses some positions. A band match cannot establish a lens. |
+| R13 | [Matched scale plan](scale-plan.md), `scale.py`, [4,455 rows](results/scale-test.csv) and [paired statistics](results/scale.json). Use the 99 backgrounds as the units for resampling. |
 
 A fit uses the 360 selected P windows. Run `python research/rank.py fit recheck`, then `python research/rank.py test recheck`. The script publishes plain logistic weights. Record the input, software versions, original thresholds, expected download and controls if applying them elsewhere. The output logit is a proposal ranking score, with no calibration as a probability of lensing.
 

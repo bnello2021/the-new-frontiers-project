@@ -3,6 +3,7 @@ import {readFileSync as read,writeFileSync as write,copyFileSync,existsSync} fro
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {external} from './external.mjs'
+import {foreground} from './sector-results.mjs'
 import {ranking} from './rank.mjs'
 import {companion} from './paired.mjs'
 import {parse,locationOf,assess} from '../public/review/score.mjs'
@@ -132,6 +133,7 @@ groups.companion=companion({csv,save,key:json(here+'paired-key.json'),cases})
 groups.ranking=ranking({csv,test,save})
 Object.assign(groups,external({csv,test,save,json}))
 save('results',groups)
+foreground({csv,json,save})
 console.log(JSON.stringify(groups.ranking.primary))
 console.log(JSON.stringify(groups.companion))
 console.log(JSON.stringify(groups.models))

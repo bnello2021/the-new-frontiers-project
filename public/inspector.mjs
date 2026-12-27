@@ -2,6 +2,7 @@ import {$,$$,json,query,toast,failure,copy} from './site.mjs'
 import {esc,icon,arrow,date} from './ui.mjs'
 import {locationOf,matches} from './review/score.mjs'
 import {compare} from './compare.mjs'
+import {foreground} from './foreground.mjs'
 const image=async path=>{const im=new Image();im.src=path;await im.decode();return im}
 const urlFor=(key,value,anchor)=>{
  const u=new URL(location.href);u.searchParams.set(key,value);u.hash=anchor;return u
@@ -160,11 +161,12 @@ export async function setup(){
  }
  highlight();window.addEventListener('scroll',highlight,{passive:true})
  $('#show-case').onclick=()=>answerViewer().catch(failure)
- await compare({image,frame,json,failure})
+ await Promise.all([compare({image,frame,json,failure}),foreground(json)])
  if(query().get('case'))await answerViewer()
  if(location.hash==='#models'&&query().has('case'))$('#answers').scrollIntoView({block:'start'})
  else if(location.hash==='#sky'&&query().has('sky'))$('#sky-inspector').scrollIntoView({block:'start'})
  else if(location.hash==='#companion'&&query().has('pair'))$('#paired-inspector').scrollIntoView({block:'start'})
  else if(location.hash==='#ranking'&&query().has('ranking'))$('#rank-inspector').scrollIntoView({block:'start'})
+ else if(location.hash==='#catalog-test'&&query().has('target'))$('#target-check').scrollIntoView({block:'start'})
  else if(nav.some(a=>a.hash===location.hash))$(location.hash).scrollIntoView({block:'start'})
 }

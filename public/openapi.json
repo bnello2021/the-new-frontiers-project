@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Roman Fieldnotes",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Public research catalog. Read-only, no API keys. No submissions via API."
   },
   "servers": [
@@ -518,10 +518,10 @@
             "name": "id",
             "in": "query",
             "required": false,
-            "description": "Optional run ID R00 through R10",
+            "description": "Optional run ID R00 through R13",
             "schema": {
               "type": "string",
-              "description": "Optional run ID R00 through R10",
+              "description": "Optional run ID R00 through R13",
               "maxLength": 24,
               "minLength": 2
             }
@@ -570,10 +570,10 @@
             "name": "id",
             "in": "query",
             "required": true,
-            "description": "Unmodified image ID such as P1-3428-1234, review 019, matched pair 201, or ranking example C1-1508-0420",
+            "description": "Unmodified image ID such as P1-3428-1234, review 019, matched pair 201, ranking example C1-1508-0420, or catalog ID COSJ100133+022036",
             "schema": {
               "type": "string",
-              "description": "Unmodified image ID such as P1-3428-1234, review 019, matched pair 201, or ranking example C1-1508-0420",
+              "description": "Unmodified image ID such as P1-3428-1234, review 019, matched pair 201, ranking example C1-1508-0420, or catalog ID COSJ100133+022036",
               "maxLength": 24,
               "minLength": 2
             }
