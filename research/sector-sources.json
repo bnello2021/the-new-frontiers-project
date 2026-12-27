@@ -1,0 +1,42 @@
+{
+  "C30": {
+    "name": "r01049_p_v01001001002001_149p03x29y42_f158_coadd.asdf",
+    "size": 503201693,
+    "block": 237767,
+    "time": "2026-10-24T10:56:43.838",
+    "start": 0,
+    "chunks": 10,
+    "wcs": {
+      "ra_ref": 148.84615384615384,
+      "dec_ref": 2.93953448643434,
+      "x_ref": 103299.5,
+      "y_ref": 40899.5,
+      "pixel_scale_ref": 1.5277777777777777e-05,
+      "orientation": 0.07901243805503859
+    },
+    "skip": 0,
+    "position": 237821,
+    "bytesRequested": 42107800,
+    "sha256": "8a29241d3b2e25918e16eb87d8cf8a392643cf385be4c7f433ce3327d2bba781"
+  },
+  "C31": {
+    "name": "r01049_p_v02002001002001_149p03x29y42_f158_coadd.asdf",
+    "size": 503207896,
+    "block": 239084,
+    "time": "2026-11-12T01:16:35.447",
+    "start": 0,
+    "chunks": 10,
+    "wcs": {
+      "ra_ref": 148.84615384615384,
+      "dec_ref": 2.93953448643434,
+      "x_ref": 103299.5,
+      "y_ref": 40899.5,
+      "pixel_scale_ref": 1.5277777777777777e-05,
+      "orientation": 0.07901243805503859
+    },
+    "skip": 0,
+    "position": 239138,
+    "bytesRequested": 42107800,
+    "sha256": "0bf7baacfc59f351682d6da3426cae9ca34ed07648cc6cd97ff0dedf44a58cbe"
+  }
+}
