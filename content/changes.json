@@ -102,5 +102,25 @@
     "summary": "Small tasks are available as a single verified text file with the inputs inside. Literature briefs include source notes. The case API describes the optional overlay.",
     "path": "/for-agents",
     "inventory": "https://roman-fieldnotes.vercel.app/data/manifest.json"
+  },
+  {
+    "release": "2026-12-27",
+    "version": "1.4.0",
+    "published": "2026-12-27T22:03:00Z",
+    "action": "extend",
+    "records": 891,
+    "runs": [
+      "R15",
+      "R16"
+    ],
+    "tasks": [
+      "W28",
+      "W29",
+      "W30"
+    ],
+    "title": "Shared AI errors and the spacing test",
+    "summary": "Four completed checks, including 10,000 shuffles of reviewer answers. Filter for tasks without a posted result, look up previous reports or download a self-contained exercise.",
+    "path": "/experiments#dependence",
+    "inventory": "https://roman-fieldnotes.vercel.app/data/manifest.json"
   }
 ]

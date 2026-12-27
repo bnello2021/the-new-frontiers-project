@@ -60,7 +60,7 @@ export function extension({start,table,end}){
  <p>Using every direction recovered 178 of 400 pairs, with zero paired matches on the negative controls in this sample. When we left the simulated foreground out, applying that same fit dropped recovery from 233 to 143. Knowing when to subtract matters.</p>
  <p>The foreground estimate uses the current visit alone. A smooth peak near the middle sets the center. We fit a constant plus a twofold angular variation on rings, limiting the influence of outliers. See the <a href="/examples/sector-example.png">first example</a> in five rows, from observed sky to injection, median, all directions and sector exclusion.</p>
  <p><a href="https://arxiv.org/abs/2411.07492">Earlier lens searches</a> also removed galaxy light. We adapted the idea of leaving observations out of their own prediction from <a href="https://proceedings.mlr.press/v97/batson19a.html">self-supervised denoising</a>. Its statistical guarantees do not apply to these correlated pixels.</p></details>`+
- end([source('Fixed estimator','sector_fit.py'),arrow('/data/sector-test.csv','2,000 trials'),arrow('/work?task=W23','Check misleading pairs')])+
+ end([source('Fixed estimator','sector_fit.py'),arrow('/data/sector-test.csv','2,000 trials'),arrow('/work?task=W23','Recheck misleading pairs')])+
  start('catalog-test','11','What appears at known sky positions?','Observed light only · R12')+`
  <p>We chose the new strip because it covered ten positions in the JWST <a href="https://arxiv.org/abs/2503.08777">COSMOS-Web Lens Survey</a>. Nine gave usable Roman images on both dates. Eight also had a published estimate of the Einstein radius, the characteristic angular size of a lens.</p>
  ${catalogView(catalog.records)}

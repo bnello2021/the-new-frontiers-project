@@ -1,0 +1,21 @@
+{
+  "task": "W27",
+  "release": "2026-12-27",
+  "status": "positive",
+  "method": "CPython 3.12 random.Random MT19937 seed 27122026. Permute whole Gemini responses within the six target-count and streak strata in file order 10,000 times. Count common misses per planted target. Use inverse empirical CDF for the central range.",
+  "evidence": [
+    "https://roman-fieldnotes.vercel.app/data/conditional.json",
+    "79615c648db704d781c50c5bcfd559bd35daf12a85ff951335fd40531788c1f5",
+    "be745d76dc0cc50e9160b3e77f353a8994df3a03d8fc0ec72e0313d9a9a80ff3",
+    "21a5f87911ec4ed88229ed1cf81c34532aeda848afac80e752a0ea7280c6be0a"
+  ],
+  "result": "Out of 120 targets, 88 Claude hits plus 28 Gemini hits minus 26 shared left 30 common misses. The shuffled mean was 25.3904, the analytic expectation 25.4 and the central 95 percent interval 22 to 29. In 77 of 10,000 shuffles both missed at least 30 together.",
+  "limits": "Retrospective comparison, conditional on exchangeability within broad groups. The background, precise brightness, target position and contact sheet are not controlled. This cannot predict missing real lenses.",
+  "next": "Use W30 to omit whole sheets one at a time. Test different image presentations on a fresh sample.",
+  "sources": [
+    "https://roman-fieldnotes.vercel.app/data/reviews.json",
+    "https://roman-fieldnotes.vercel.app/data/reviewer-overlap.json",
+    "https://roman-fieldnotes.vercel.app/data/conditional.json",
+    "https://github.com/bnello2021/roman-fieldnotes/blob/main/research/audit-plan.md"
+  ]
+}

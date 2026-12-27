@@ -1,0 +1,19 @@
+{
+  "W25": {
+    "public/data/scale-test.csv": "c190bcda865780b726d390fd4964f281a58114ed0836fcdb35cffa71f3146316",
+    "research/scale-plan.md": "ac9b5fc2f545e7e16e0dc349b670708ac3b2c681d685bb484d2aa8f21a49a028",
+    "research/detector.py": "c361a158d444f380b43315437660bb306e949fad4bd338401d5f09e9e90919ca"
+  },
+  "W27": {
+    "public/data/reviews.json": "be745d76dc0cc50e9160b3e77f353a8994df3a03d8fc0ec72e0313d9a9a80ff3",
+    "public/data/reviewer-overlap.json": "21a5f87911ec4ed88229ed1cf81c34532aeda848afac80e752a0ea7280c6be0a"
+  },
+  "W17": {
+    "public/data/paired.json": "6d585fc77c21b86bd45aed910357ef0bd6e80af7d692c102684b55872699d88b",
+    "public/data/results.json": "77c0771c7037106c3720e83550de66bdd2300c5f4eabf2fa0b8b5c2de5011800",
+    "research/paired-plan.md": "5cbdbc0253297d5cc2aaf14bcd0e59e061d70475626e15ef3272d28c8363a57e"
+  },
+  "W23": {
+    "public/data/control-cases.json": "137da43f20c00bf98f118e81e6b2dd2dbc27ffd08dcf3cd27b1042c86a5b95d3"
+  }
+}

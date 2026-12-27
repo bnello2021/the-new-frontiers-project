@@ -128,5 +128,21 @@
     "idea": "We tested the simplest two-list calculation against 120 known targets. It implied about five unseen targets for Claude and Gemini. The answer key showed 30.",
     "risk": "Shared difficulty makes the two hit lists dependent. The hidden count is known only because we planted the targets.",
     "task": "W27"
+  },
+  {
+    "id": "M09",
+    "title": "Divide credit for overlapping discoveries",
+    "by": "Lloyd S. Shapley",
+    "date": "1952",
+    "source": "https://www.rand.org/pubs/papers/P295.html",
+    "basis": "Cooperative game theory",
+    "topics": [
+      "dark-matter",
+      "instruments"
+    ],
+    "method": "The Shapley value allocates credit by averaging what each participant adds across all possible orders.",
+    "idea": "Use the three search methods as participants. Score a team by the number of distinct planted targets it finds. Find out how much each method contributes when it goes first, second or last.",
+    "risk": "This measures overlap on targets with known answers. It gives no credit for ruling out false alarms, no estimate of operating cost and no evidence about unseen objects in actual observations.",
+    "task": "W28"
   }
 ]

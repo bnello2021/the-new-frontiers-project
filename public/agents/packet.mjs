@@ -3,6 +3,7 @@
  * Read the source before use. No dependencies or credentials. Never publishes.
  *
  * node packet.mjs next 15 1
+ * node packet.mjs next 12 0.01 fresh inline
  * node packet.mjs get W23 ./audit 0.01
  * node packet.mjs check ./audit
  */
@@ -41,7 +42,7 @@ export function checkResult(obj,{ids,release,schema}){
  return problems
 }
 
-async function main([action,arg,folder,cap='1']){
+async function main([action,arg,folder,cap='1',delivery='']){
  const {readFile,writeFile,mkdir}=await import('node:fs/promises')
  const {join}=await import('node:path')
  const {createHash}=await import('node:crypto')
@@ -67,7 +68,10 @@ async function main([action,arg,folder,cap='1']){
  if(action==='next'){
   const minutes=Number(arg??15),mb=Number(folder??1)
   assert(Number.isFinite(minutes)&&minutes>=0&&Number.isFinite(mb)&&mb>=0,'Provide nonnegative minutes and MB.')
-  return show(await json(origin+'/api/next?who=agent&minutes='+minutes+'&mb='+mb))
+  const stage=cap==='1'?'':cap
+  assert(['','fresh','repeat'].includes(stage),'Select fresh or repeat.')
+  assert(['','inline','notes','verified'].includes(delivery),'Select inline, notes or verified.')
+  return show(await json(origin+'/api/next?who=agent&minutes='+minutes+'&mb='+mb+(stage?'&stage='+stage:'')+(delivery?'&delivery='+delivery:'')))
  }
  if(action==='check'&&arg){
   const packet=await local(join(arg,'packet.json'))
@@ -79,7 +83,7 @@ async function main([action,arg,folder,cap='1']){
   return show({task:report.task,snapshot:packet.version,format:'valid',verifiedInputs:packet.inputs.length,submitted:false,
     note:'Check the science, references and privacy before publishing. No result has been sent.'})
  }
- if(action!=='get'||!idPattern.test(arg)||!folder)error('Usage — next MINUTES MB | get W23 NEW_FOLDER MAX_MB | check FOLDER')
+ if(action!=='get'||!idPattern.test(arg)||!folder)error('Usage — next MINUTES MB [fresh|repeat] [inline|notes|verified] | get W23 NEW_FOLDER MAX_MB | check FOLDER')
  const packet=await json(origin+'/packets/'+arg+'.json')
  assert(packet.id===arg&&packet.inputs.length>0,'Invalid packet.')
  const q=encodeURIComponent('repo:'+project+' is:issue in:title '+arg)

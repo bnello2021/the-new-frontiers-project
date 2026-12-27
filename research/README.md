@@ -2,6 +2,12 @@
 
 The measured data are public F158 science arrays from Roman Wide Field Instrument Level 3 products. The added features are simple diagnostic shapes or idealized models. A successful match is a localization in a controlled test. We have no ground truth for unknown objects on the native sky.
 
+## Four checks with no new downloads
+
+Use `python research/audits.py` (Python 3.12 standard library) to recompute [W25](../public/data/spacing.json), [W27](../public/data/conditional.json), [W17](../public/data/repeats.json) and [W23](../public/data/stability.json). The script verifies the [original input hashes](audit-inputs.json), then compares every output byte to the published result. Use `--write` only to regenerate outputs. See the [plan](audit-plan.md). Each of the four packets remains open for replication with an example linked separately.
+
+For R16 use `node tools/exact.mjs` (Node 24.2+) to check the published [exact distribution](../public/data/conditional-exact.json). We added this numerical check after seeing the 10,000 shuffles. It counts schedules within the original six strata. Each step assigns a whole remaining Gemini response to the next fixed Claude response. Responses with identical miss patterns share a state. An assignment receives the multiplicity of the still available responses of that type. Convolution combines strata. Every stratum sums to 20 factorial, including those with zero targets. No random draws enter this calculation. The same response table and conditional assumptions apply to both calculations.
+
 ## Choose a scale
 
 | Scope | Input | What it supports |

@@ -10,7 +10,7 @@ export function byTopic(catalog,tasks,runs){
    const b=briefs.find(q=>q.id===id)
    const counts=Object.fromEntries(Object.entries(groups).map(([source])=>[source,rows.filter(r=>r.source===source).length]))
    const source=b.records.map(key=>catalog.find(r=>r.id===key)).map(({id,title,url,source})=>({id,title,url,type:groups[source][0]}))
-   const queue=tasks.filter(t=>t.topic===id).map(({id,title,packet,minutes,mb,who})=>({id,title,packet,minutes,mb,who}))
+   const queue=tasks.filter(t=>t.topic===id).map(({id,title,packet,minutes,mb,who,stage,example,portable})=>({id,title,packet,minutes,mb,who,stage,example,portable}))
    const prior=runs.filter(r=>queue.some(t=>r.next.includes(t.id))).map(({id,title,status,link})=>({id,title,status,link}))
    const base=site+'/topics/'+id
    const raw=rows.map(r=>JSON.stringify(r)).join('\n')+'\n'
@@ -22,7 +22,7 @@ export function byTopic(catalog,tasks,runs){
    const lines=['# '+name+' · Roman Fieldnotes',release+' · '+rows.length+' records',brief.scope,'## '+b.question,b.answer,
      ...source.map(s=>'- ['+s.id+' · '+s.title+']('+s.url+')'),...(prior.length?['## Previous experiments',...prior.map(t=>'- ['+t.id+' · '+t.title+' ('+t.status+')]('+t.link+')')]:[]),
      ...(ideas.length?['## Related methods outside the catalog',...ideas.map(t=>'- ['+t.title+']('+t.view+') · '+t.basis+' · [source]('+t.source+')')]:[]),
-     '## Open work',...queue.map(t=>'- ['+t.id+' · '+t.title+']('+t.packet+') · '+t.minutes+' min · '+t.mb+' MB'),
+     '## Open work',...queue.map(t=>'- ['+t.id+' · '+t.title+']('+t.packet+') · '+t.minutes+' min · '+t.mb+' MB'+(t.example?' · [prior result]('+t.example+')':'')),
      '[Full subset]('+file.url+') · [Brief JSON]('+base+'.json) · [Library]('+brief.article+')']
    writeFileSync('public/topics/'+id+'.json',JSON.stringify(brief)+'\n')
    writeFileSync('public/topics/'+id+'.md',lines.join('\n\n')+'\n')

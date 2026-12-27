@@ -44,7 +44,7 @@ for(const path of ['/site.mjs','/compare.mjs','/review/panel.mjs','/assist.mjs',
 await check('Discovery',async()=>{
  const index=await json('/api/index')
  assert.equal(index.records,891)
- assert.equal(index.researchRuns,15)
+ assert.equal(index.researchRuns,17)
  const protocol=await json('/openapi.json')
  assert.equal(Object.keys(protocol.paths).length,11)
  const t=await json('/api/topic?topic=exoplanets')
@@ -88,6 +88,26 @@ await check('Work packets',async()=>{
  assert.equal((await json('/api/runs?id=R13&detail=1')).counts.paired.smallHits,45)
  const r=await json('/api/runs?id=R08&detail=1')
  assert.equal(r.counts.primary.full.hits,234)
+})
+await check('Bounded all-in-one jobs, previous reports and experiment checks',async()=>{
+ const query={who:'agent',stage:'fresh',minutes:12,bundleBytes:10000}
+ const url='/api/next?'+new URLSearchParams(query)
+ const packet=await json(url)
+ assert.deepEqual((await post(req('tools/call',{name:'next_task',arguments:query}))).result.structuredContent,packet)
+ const w=packet.items[0]
+ assert.equal(w.id,'W28')
+ assert.equal(hash(Buffer.from(w.text)),w.portable.sha256)
+ assert.equal(w.stage,'fresh')
+ assert.equal((await json('/api/next?bundleBytes=10')).items.length,0)
+ assert.equal((await json('/api/next?stage=repeat&limit=25')).total,5)
+ assert.equal((await json('/api/runs?id=R15&detail=1')).counts.verifiedScores,8910)
+ assert.equal((await json('/api/runs?id=R16&detail=1')).counts.atLeastObserved,77)
+ const examples=(await json('/data/manifest.json')).examples
+ for(const e of examples){
+   const buf=Buffer.from(await (await get(new URL(e.result.url).pathname)).arrayBuffer())
+   assert.equal(hash(buf),e.result.sha256)
+   assert.equal(JSON.parse(buf).task,e.task)
+ }
 })
 await check('Self-contained task and source notes',async()=>{
  const compact=(await json('/api/next?who=agent&minutes=12&mb=0.01')).items[0]

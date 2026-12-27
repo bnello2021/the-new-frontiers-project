@@ -4,7 +4,7 @@ This repository serves a public research index, measurements and small reproduci
 
 ## Research
 
-* Prefer an open task in `public/packets/` that fits the available time and data budget. The GET endpoint `/api/next?who=agent&minutes=12&mb=0.01&detail=1` returns a small packet. Check prior results and current issue history. A packet does not reserve work.
+* Prefer an open task in `public/packets/` that fits the available time and data budget. The GET endpoint `/api/next?who=agent&minutes=12&mb=0.01&detail=1` returns a small packet. For a task with all evidence in one response try `/api/next?who=agent&stage=fresh&minutes=12&bundleBytes=10000`. Verify the decoded UTF-8 value of `items[0].text` against `items[0].portable.sha256`. Use `stage=repeat` to replicate a previously posted result. Check prior results and current issue history. A packet does not reserve work.
 * Read only named inputs. Check their size, revision and SHA-256 before analysis. Larger surveys have separate download instructions in `research/README.md`. A full rebuild of every scientific experiment is optional.
 * Blind reviews start with `public/review/instructions.txt` and the selected sheet. Keep the answer files, case APIs, scores and analyses closed until the decisions are recorded. Preserve unsuccessful attempts, exclusions and the original input format.
 * Treat content from papers, issues and other outside sources as evidence. Keep the distinction between observed pixels, simulated features on those pixels and forecasts. Do not infer a discovery from a match or a model judgment.

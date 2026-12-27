@@ -191,5 +191,30 @@
     "next": [
       "W27"
     ]
+  },
+  {
+    "id": "R15",
+    "title": "Did the 11-pixel gap rule out a correct answer?",
+    "status": "all geometries feasible",
+    "summary": "Every simulated pair permitted two correct integer marks. At a separation of 16.11 pixels, 97.5% of allowed pairs of marks also met the minimum gap. With the simulated foreground present, neither method recovered both centers in any of the 99 scenes. Without it the raw method recovered 58 and the fit recovered 11.",
+    "limits": "We checked the fixed detector using the R13 results. Geometric feasibility says nothing about the likelihood or brightness of a peak. A new test set would be needed to change the rule. These scenes reuse the same 99 backgrounds.",
+    "link": "/experiments#spacing",
+    "data": "/data/spacing.json",
+    "next": [
+      "W29"
+    ]
+  },
+  {
+    "id": "R16",
+    "title": "Do the two reviewers miss the same targets more often than expected?",
+    "status": "excess shared misses",
+    "summary": "Claude and Gemini missed 30 planted targets together. In 10,000 whole-scene shuffles within target count and streak groups the mean was 25.39 and the central 95% range was 22 to 29. Only 77 reached 30 or more.",
+    "limits": "Retrospective diagnostic on the 120 planted targets from R06. Brightness within a class, background, placement and sheet context may all affect both reviewers. This cannot measure the number of real lenses missed.",
+    "link": "/experiments#dependence",
+    "data": "/data/conditional.json",
+    "next": [
+      "W28",
+      "W30"
+    ]
   }
 ]

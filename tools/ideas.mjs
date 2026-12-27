@@ -4,7 +4,7 @@ import {labels} from '../public/settings.mjs'
 
 export function ideas(){
  const notes=readJson('related-methods')
- const order=['M08','M06','M04','M07','M01','M02','M03','M05']
+ const order=['M08','M09','M06','M04','M07','M01','M02','M03','M05']
  const evidence={M04:'sectors',M05:'lens',M08:'overlap'}
  return head('Research ideas','Methods worth borrowing','An outside idea, a way to test it on Roman data and a reason it might fail. The source papers are separate from the commissioning index.',button('/data/related-methods.json','Ideas as JSON',true,'code')+button('/work','All open tasks'))+
  `<div class="wrap section-body split docs"><div class="ideas-index">${order.map(k=>{

@@ -32,6 +32,8 @@ Some commissioning exposures were taken before final focus or without guiding. A
 
 - [R13 · Replay the same source at eight measured scales (poor transfer to smaller scales)](https://roman-fieldnotes.vercel.app/experiments#scale)
 
+- [R15 · Did the 11-pixel gap rule out a correct answer? (all geometries feasible)](https://roman-fieldnotes.vercel.app/experiments#spacing)
+
 ## Related methods outside the catalog
 
 - [Generate a harder test sky](https://roman-fieldnotes.vercel.app/ideas#M01) · Simulated galaxies · [source](https://arxiv.org/abs/2612.35838)
@@ -41,6 +43,8 @@ Some commissioning exposures were taken before final focus or without guiding. A
 - [Predict a hidden region from the rest](https://roman-fieldnotes.vercel.app/ideas#M04) · Self-supervised denoising · [source](https://proceedings.mlr.press/v97/batson19a.html)
 
 - [Check how many objects both reviewers miss](https://roman-fieldnotes.vercel.app/ideas#M08) · Capture–recapture surveys · [source](https://pubmed.ncbi.nlm.nih.gov/37975066/)
+
+- [Divide credit for overlapping discoveries](https://roman-fieldnotes.vercel.app/ideas#M09) · Cooperative game theory · [source](https://www.rand.org/pubs/papers/P295.html)
 
 ## Open work
 
@@ -52,6 +56,8 @@ Some commissioning exposures were taken before final focus or without guiding. A
 
 - [W18 · Audit the extra one-date matches](https://roman-fieldnotes.vercel.app/packets/W18.json) · 20 min · 0.36 MB
 
-- [W25 · Separate image spacing from lost light](https://roman-fieldnotes.vercel.app/packets/W25.json) · 35 min · 0.73 MB
+- [W25 · Separate image spacing from lost light](https://roman-fieldnotes.vercel.app/packets/W25.json) · 35 min · 0.73 MB · [prior result](https://roman-fieldnotes.vercel.app/examples/W25/result.json)
+
+- [W29 · Would choosing when to subtract be enough?](https://roman-fieldnotes.vercel.app/packets/W29.json) · 25 min · 0.7 MB
 
 [Full subset](https://roman-fieldnotes.vercel.app/topics/instruments.ndjson) · [Brief JSON](https://roman-fieldnotes.vercel.app/topics/instruments.json) · [Library](https://roman-fieldnotes.vercel.app/library?topic=instruments)

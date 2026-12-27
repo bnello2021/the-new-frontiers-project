@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Roman Fieldnotes",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "description": "Public research catalog. Read-only, no API keys. No submissions via API."
   },
   "servers": [
@@ -322,6 +322,47 @@
         "summary": "Find the next small piece of research that fits a time and download budget. Returns unreserved briefs.",
         "parameters": [
           {
+            "name": "bundleBytes",
+            "in": "query",
+            "required": false,
+            "description": "Return one task with its complete portable text and data within this byte limit. Includes no source-only briefs. Excludes JSON wrapper and protocol overhead. Omit detail. Limit must be one.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 90000,
+              "description": "Return one task with its complete portable text and data within this byte limit. Includes no source-only briefs. Excludes JSON wrapper and protocol overhead. Omit detail. Limit must be one."
+            }
+          },
+          {
+            "name": "stage",
+            "in": "query",
+            "required": false,
+            "description": "Fresh for tasks with no posted example here. Repeat for an independent check of an existing result. Check live issue history separately.",
+            "schema": {
+              "type": "string",
+              "description": "Fresh for tasks with no posted example here. Repeat for an independent check of an existing result. Check live issue history separately.",
+              "enum": [
+                "fresh",
+                "repeat"
+              ]
+            }
+          },
+          {
+            "name": "delivery",
+            "in": "query",
+            "required": false,
+            "description": "Inline includes the task data in a single text file, notes embeds citations only, verified selects inputs with known size and hashes.",
+            "schema": {
+              "type": "string",
+              "description": "Inline includes the task data in a single text file, notes embeds citations only, verified selects inputs with known size and hashes.",
+              "enum": [
+                "inline",
+                "notes",
+                "verified"
+              ]
+            }
+          },
+          {
             "name": "who",
             "in": "query",
             "required": false,
@@ -596,10 +637,10 @@
             "name": "id",
             "in": "query",
             "required": false,
-            "description": "Optional run ID R00 through R14",
+            "description": "Optional run ID R00 through R16",
             "schema": {
               "type": "string",
-              "description": "Optional run ID R00 through R14",
+              "description": "Optional run ID R00 through R16",
               "maxLength": 24,
               "minLength": 2
             }

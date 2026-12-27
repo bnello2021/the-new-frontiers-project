@@ -116,6 +116,17 @@ for(const f of readdirSync('public',{recursive:true}).filter(s=>s.endsWith('.htm
  assert.equal(new Set(keys).size,keys.length,f+' duplicate id')
  assert(!/href="undefined|src="undefined|\[object Object\]/.test(page),f)
 }
+const checked=data('manifest').examples
+assert.equal(checked.length,tasks.filter(w=>w.example).length)
+for(const ex of checked){
+ const work=lookup('task',{id:ex.task})
+ assert.equal(work.stage,'repeat')
+ assert.equal(work.example,ex.result.url)
+ for(const f of [ex.result,...ex.evidence])verify(local(f.url),f)
+ const body=json(local(ex.result.url))
+ assert.equal(body.task,ex.task)
+ for(const input of work.inputs)assert(body.evidence.includes(input.sha256))
+}
 const sample=json('public/examples/W03/result.json')
 for(const k of data('submission.schema').required)assert(Object.hasOwn(sample,k))
 assert(sample.evidence.includes(digest(read('public/data/reviews.json'))))

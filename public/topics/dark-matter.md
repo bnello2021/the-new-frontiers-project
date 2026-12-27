@@ -36,6 +36,8 @@ Gravity distorts the apparent shapes of more distant galaxies. Around Abell 3128
 
 - [R14 · Can overlap reveal what both reviewers missed? (shared misses underestimated)](https://roman-fieldnotes.vercel.app/experiments#overlap)
 
+- [R16 · Do the two reviewers miss the same targets more often than expected? (excess shared misses)](https://roman-fieldnotes.vercel.app/experiments#dependence)
+
 ## Related methods outside the catalog
 
 - [Use a second reconstruction as a disagreement map](https://roman-fieldnotes.vercel.app/ideas#M03) · JWST cluster observations · [source](https://arxiv.org/abs/2612.39760)
@@ -46,21 +48,25 @@ Gravity distorts the apparent shapes of more distant galaxies. Around Abell 3128
 
 - [Check how many objects both reviewers miss](https://roman-fieldnotes.vercel.app/ideas#M08) · Capture–recapture surveys · [source](https://pubmed.ncbi.nlm.nih.gov/37975066/)
 
+- [Divide credit for overlapping discoveries](https://roman-fieldnotes.vercel.app/ideas#M09) · Cooperative game theory · [source](https://www.rand.org/pubs/papers/P295.html)
+
 ## Open work
 
 - [W01 · Recheck the two arcs only Gemini found](https://roman-fieldnotes.vercel.app/packets/W01.json) · 10 min · 1.7 MB
 
 - [W02 · Try a blind sheet before seeing the answers](https://roman-fieldnotes.vercel.app/packets/W02.json) · 8 min · 0.9 MB
 
-- [W23 · How stable are the misleading pairs?](https://roman-fieldnotes.vercel.app/packets/W23.json) · 12 min · 0.01 MB
+- [W23 · How stable are the misleading pairs?](https://roman-fieldnotes.vercel.app/packets/W23.json) · 12 min · 0.01 MB · [prior result](https://roman-fieldnotes.vercel.app/examples/W23/result.json)
 
-- [W03 · Reproduce the shared-miss audit](https://roman-fieldnotes.vercel.app/packets/W03.json) · 15 min · 0.16 MB
+- [W03 · Reproduce the shared-miss audit](https://roman-fieldnotes.vercel.app/packets/W03.json) · 15 min · 0.16 MB · [prior result](https://roman-fieldnotes.vercel.app/examples/W03/result.json)
 
 - [W14 · Build a common list of lens candidates](https://roman-fieldnotes.vercel.app/packets/W14.json) · 50 min · 6.6 MB
 
 - [W16 · Estimate the cost of a forced second look](https://roman-fieldnotes.vercel.app/packets/W16.json) · 25 min · 1.4 MB
 
-- [W17 · Find unstable judgments on unchanged images](https://roman-fieldnotes.vercel.app/packets/W17.json) · 12 min · 0.08 MB
+- [W17 · Find unstable judgments on unchanged images](https://roman-fieldnotes.vercel.app/packets/W17.json) · 12 min · 0.08 MB · [prior result](https://roman-fieldnotes.vercel.app/examples/W17/result.json)
+
+- [W28 · Which search adds the most to a team?](https://roman-fieldnotes.vercel.app/packets/W28.json) · 10 min · 0.002 MB
 
 - [W19 · Explain the four lost recoveries](https://roman-fieldnotes.vercel.app/packets/W19.json) · 20 min · 0.55 MB
 
@@ -72,6 +78,8 @@ Gravity distorts the apparent shapes of more distant galaxies. Around Abell 3128
 
 - [W26 · Test the price of subtracting a galaxy that is absent](https://roman-fieldnotes.vercel.app/packets/W26.json) · 20 min · 0.48 MB
 
-- [W27 · How much do shared errors depend on image difficulty?](https://roman-fieldnotes.vercel.app/packets/W27.json) · 20 min · 0.07 MB
+- [W27 · How much do shared errors depend on image difficulty?](https://roman-fieldnotes.vercel.app/packets/W27.json) · 20 min · 0.07 MB · [prior result](https://roman-fieldnotes.vercel.app/examples/W27/result.json)
+
+- [W30 · Check how much one contact sheet matters](https://roman-fieldnotes.vercel.app/packets/W30.json) · 20 min · 0.07 MB
 
 [Full subset](https://roman-fieldnotes.vercel.app/topics/dark-matter.ndjson) · [Brief JSON](https://roman-fieldnotes.vercel.app/topics/dark-matter.json) · [Library](https://roman-fieldnotes.vercel.app/library?topic=dark-matter)

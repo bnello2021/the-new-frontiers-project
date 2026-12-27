@@ -659,5 +659,67 @@
     "experiment": "overlap",
     "status": "open",
     "priority": 27
+  },
+  {
+    "id": "W28",
+    "title": "Which search adds the most to a team?",
+    "topic": "dark-matter",
+    "type": "analysis",
+    "who": "human+agent",
+    "minutes": 10,
+    "mb": 0.002,
+    "question": "How does each search contribute when another reviewer may already have found the same targets?",
+    "inputs": [
+      "/data/reviewer-overlap.json"
+    ],
+    "records": [],
+    "method": "Use the three pairwise summaries in all. We planted 120 targets. Across all three methods 106 were found and 14 went unseen. Enumerate all six orders of Claude, Gemini and the detector. For each order, count how many new targets each method adds to those already found. Average each method’s marginal gain across the six orders, as in the Shapley value. Derive the three-way intersection by inclusion and exclusion. Use the original match rule.",
+    "deliver": "Return a six-row table, the three mean contributions, the intersection and two consistency checks. Explain why finding few new targets when last can coexist with a substantial average contribution.",
+    "stop": "Stop at the planted targets. No new searches, assumptions about costs, claims about future performance or extrapolation to the real sky.",
+    "experiment": "dependence",
+    "status": "open",
+    "priority": 17.5
+  },
+  {
+    "id": "W29",
+    "title": "Would choosing when to subtract be enough?",
+    "topic": "instruments",
+    "type": "analysis",
+    "who": "human+agent",
+    "minutes": 25,
+    "mb": 0.7,
+    "question": "How many misses could a perfect choice between the two existing foreground treatments possibly rescue?",
+    "inputs": [
+      "/data/scale-test.csv",
+      "/data/spacing.json"
+    ],
+    "records": [],
+    "method": "For both and no_light separately at each radius, count four mutually exclusive outcomes for a strict hit on both centers. Count successes for both methods, raw only, all-direction only, and neither. Use raw_strict and all_strict in the same row. Bound the best possible choice by the union. Compare it with the better single method per condition and radius.",
+    "deliver": "Give one row for each radius and condition including the reference, with 99 matched backgrounds per row and a count of extra possible successes. Explain where both methods still fail.",
+    "stop": "An oracle sees the answer key. The upper bound cannot be used to select a method on new data. Do not tune or propose a threshold from these results.",
+    "experiment": "spacing",
+    "status": "open",
+    "priority": 29
+  },
+  {
+    "id": "W30",
+    "title": "Check how much one contact sheet matters",
+    "topic": "dark-matter",
+    "type": "analysis",
+    "who": "human+agent",
+    "minutes": 20,
+    "mb": 0.07,
+    "question": "Could one sheet of images account for the excess of shared misses?",
+    "inputs": [
+      "/data/reviews.json",
+      "/data/conditional.json"
+    ],
+    "records": [],
+    "method": "Keep the benchmark only. Hold out each whole JPEG sheet in turn. Count shared misses among remaining planted targets. For each target label, target count and line status, multiply the two remaining miss totals and divide by the number of remaining scenes in that group. Add across groups for the conditional expected count. Report observed minus expected. A zero-target group contributes zero.",
+    "deliver": "Give all 15 omissions with remaining target counts, observed and expected counts, and the range and sign of the differences. Check the complete sample against the analytic mean in the supplied reference.",
+    "stop": "Leave out one sheet at a time. Do not discard difficult fields or select a new subgroup. The omissions overlap and are not independent replications.",
+    "experiment": "dependence",
+    "status": "open",
+    "priority": 30
   }
 ]

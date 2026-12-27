@@ -74,9 +74,11 @@ export function board(){
  ${select('topic','Subject',topics,'All topics')}
  ${select('minutes','Time available',[[10,'10 minutes'],[15,'15 minutes'],[30,'30 minutes'],[60,'1 hour'],[180,'3 hours']],'Any time')}
  ${select('mb','Input budget',[[.25,'250 KB'],[1,'1 MB'],[5,'5 MB'],[25,'25 MB'],[500,'500 MB']],'Any size')}
- <a class="reset" href="/work">Reset</a></div>
- <button class="button primary" id="take-next">Next task ${icon('arrow',16)}</button></div>
- <p class="hint">Estimates exclude external sites, software and inference. Check GitHub for existing claims before beginning.</p>
+ ${select('stage','Prior result',[['fresh','No posted result'],['repeat','Check a result']],'Either')}
+ ${select('delivery','Evidence',[['inline','One text file'],['notes','Source notes'],['verified','Hashed inputs']],'All formats')}
+ </div>
+ <div class="filter-actions"><button class="button primary" id="take-next">Next task ${icon('arrow',16)}</button><a class="reset" href="/work">Reset</a></div></div>
+ <p class="hint">Prior results refer to this site only. Check GitHub before beginning. Estimates exclude external sites, software and model use.</p>
  <div class="resultshead"><h2 id="total" role="status">${work.length} open tasks</h2>${arrow('/data/tasks.ndjson','All tasks as NDJSON')}</div>
  <div id="board" class="board">${work.map(workLine).join('')}</div>
  <section class="past-work">${heading('What we’ve tried',arrow('/data/runs.json','Results as JSON'))}

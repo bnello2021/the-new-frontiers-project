@@ -220,7 +220,7 @@ const who=s=>s==='human+agent'?'Human or agent':s==='agent'?'Agent':'Human'
 function workCard(w){
  return `<article class="taskcard"><div class="meta"><span class="tone">${icon(w.topic,17)} ${labels[w.topic]}</span><span class="mono">${w.id}</span></div>
  <h3><a href="/work?task=${w.id}" data-task="${w.id}">${esc(w.title)}</a></h3>
- <p>${esc(w.question)}</p><span class="role">${who(w.who)} · ${w.type}</span><div class="time"><span>${icon('clock',15)} ${w.minutes} min</span><span>${icon('save',15)} ${w.mb} MB</span>${icon('arrow',17)}</div></article>`
+ <p>${esc(w.question)}</p><span class="role">${who(w.who)} · ${w.example?'check a result':w.type}${w.portable?' · '+(w.portable.kind==='source notes'?'notes':'one file'):''}</span><div class="time"><span>${icon('clock',15)} ${w.minutes} min</span><span>${icon('save',15)} ${w.mb} MB</span>${icon('arrow',17)}</div></article>`
 }
 async function copyPacket(w,node){
  const note=$('#portable-status')
@@ -254,7 +254,7 @@ async function showTask(id){
  <h2 id="dialog-title">${esc(w.title)}</h2><p>${esc(w.question)}</p>${intro}
  <div class="buttons">${review?linkBtn('/review/?sheet=1','Review sheet',true):''}${copyBtn('Copy agent brief',brief)}${linkBtn('/packets/'+id+'.json','JSON')}${linkBtn('/packets/'+id+'.md','Markdown')}</div>
  ${w.portable?`<div class="portable"><div class="buttons"><button type="button" id="packet-copy" class="button primary">${icon('copy',16)}${w.portable.kind==='source notes'?'Copy source notes':'Copy with data'}</button>${linkBtn('/packets/'+id+'.txt','Text · '+(w.portable.bytes/1000).toFixed(1)+' KB')}</div><p class="small" role="status" id="portable-status">For chats that cannot open links. ${w.portable.kind==='source notes'?'Includes reference summaries. Checking the observations requires the original sources.':'Contains the task and its text inputs. Check your assistant’s context limit.'}</p></div>`:''}
- ${w.example?`<p class="evidence">This is an independent replication. <a href="${esc(w.example)}">View the completed example</a> after your own check.</p>`:''}
+ ${w.example?`<p class="evidence">This task is open for replication. <a href="${esc(w.example)}">View the completed example</a> after your own check.</p>`:''}
  <h3>Method</h3><p>${esc(w.method)}</p><h3>What to return</h3><p>${esc(w.deliver)}</p>
  <p class="evidence"><strong>When to stop</strong><br>${esc(w.stop)}</p>
  <h3>Inputs</h3>${archive}${w.records.map(r=>`<a class="citation" href="${esc(r.source)}" rel="noreferrer" target="_blank">${r.id} · ${esc(r.title)} ${icon('diagonal',14)}</a>`).join('')}
@@ -333,6 +333,13 @@ async function loadPage(){
 function start(){
  syncSaves();showTabs()
  if(page==='home')gallery()
+ for(const bin of $$('.shuffle-bin')){
+   const select=()=>{
+      for(const el of $$('.shuffle-bin'))el.classList.toggle('chosen',el===bin)
+      $('#shuffle-read').textContent=bin.dataset.n+' shared misses · '+bin.dataset.frequency+' shuffles'
+   }
+   bin.onclick=bin.onfocus=bin.onpointerenter=select
+ }
  if(page==='library')setupLibrary()
  if(page==='work')for(const sel of $$('.filter-row select'))sel.onchange=()=>{change({[sel.id]:sel.value});updateBoard().catch(failure)}
  if(page==='experiments')import('./inspector.mjs').then(m=>m.setup()).catch(failure)

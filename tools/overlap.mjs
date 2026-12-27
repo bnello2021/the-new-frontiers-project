@@ -30,5 +30,5 @@ export function audit({start,table,end,readJson}){
  ${table(['Two searches','Shared','Distinct','Implied unseen','Actually missed'],c.all.map(r=>[labels[r.first]+' + '+labels[r.second],r.shared,r.seen,r.impliedUnseen.toFixed(1),r.actualUnseen]),0)}
  <p>All three rows use the same 120 targets. The two models together missed three of the 40 brighter targets and 27 of the 80 fainter ones. A separate image detector recovered 16 of those 30, leaving 14 missed by all three.</p>
  <p class="small">This is a retrospective check with the correct matches already identified. Separate sessions do not ensure independent errors or equal visibility. <a href="https://pubmed.ncbi.nlm.nih.gov/37975066/">Dependence between samples</a> can distort estimates. Do not extrapolate these numbers to the Roman sky.</p>`+
- end([arrow('#models','Reviewers and images'),arrow('/data/reviewer-overlap.json','Calculation and groups'),arrow('/work?task=W27','Check for shared errors')])
+ end([arrow('#models','Reviewers and images'),arrow('/data/reviewer-overlap.json','Calculation and groups'),arrow('#dependence','Test for shared errors')])
 }

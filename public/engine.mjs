@@ -134,6 +134,8 @@ export function makeIndex(rows,briefs=[],model=null){
  }
  return {rows,byId,search,related,answer}
 }
-export function nextJobs(work,{minutes=Infinity,mb=Infinity,topic='',who='',type='',exclude=[]}={}){
- return work.filter(w=>w.status==='open'&&!exclude.includes(w.id)&&w.minutes<=minutes&&w.mb<=mb&&(!topic||topic===w.topic)&&(!type||type===w.type)&&(!who||w.who.includes(who))).sort((a,b)=>a.priority-b.priority)
+export function nextJobs(work,{minutes=Infinity,mb=Infinity,topic='',who='',type='',stage='',delivery='',exclude=[]}={}){
+ return work.filter(w=>w.status==='open'&&!exclude.includes(w.id)&&w.minutes<=minutes&&w.mb<=mb&&(!topic||topic===w.topic)&&(!type||type===w.type)&&(!stage||stage===w.stage)
+   &&(!delivery||(delivery==='verified'?Number.isSafeInteger(w.inputsBytes):delivery==='inline'?w.portable?.kind==='task data':w.portable?.kind==='source notes'))
+   &&(!who||w.who.includes(who))).sort((a,b)=>a.priority-b.priority)
 }

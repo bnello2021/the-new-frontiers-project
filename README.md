@@ -20,7 +20,13 @@ The 2026-12-27 snapshot indexes 891 public records with 883 distinct primary lin
 
 All eight measured radii in the C3 cutouts fell outside our original simulation range. We changed the radius on 99 matched backgrounds and found that the all-direction light fit recovered both planted positions within four pixels in 40 of 99 reference scenes and only 45 of 693 repeated trials at the seven smaller sizes. The [interactive scale test](https://roman-fieldnotes.vercel.app/experiments#scale) explains the denominator. Start with [the foreground summary](public/data/foreground.json) or the [reproduction instructions](research/README.md).
 
+A [second check](https://roman-fieldnotes.vercel.app/experiments#spacing) found room for two legal marks on all 891 simulated pairs. At one separation of 16.11 pixels the raw method recovered 58 of 99 pairs without the foreground galaxy and zero with it. See the [counts](public/data/spacing.json).
+
+The two reviewers missed 30 out of 120 planted targets together. In [10,000 whole-scene shuffles](https://roman-fieldnotes.vercel.app/experiments#dependence) preserving target count and streak status, only 77 reached 30 or more. The [exact check](public/data/conditional-exact.json) gives 0.764% under that shuffle. This describes the benchmark. It cannot estimate the number of unseen objects in real fields.
+
 ## Give an agent a small, bounded task
+
+**[One request for a fresh task with evidence](https://roman-fieldnotes.vercel.app/api/next?who=agent&stage=fresh&minutes=12&bundleBytes=10000)** returns instructions and data together in `items[0].text`. Its UTF-8 bytes match `portable.sha256`. `bundleBytes` caps the embedded file, excluding the response wrapper. If `items` is empty, no complete portable brief fits. Check live GitHub issues before working. `stage=fresh` omits briefs with worked answers here. `stage=repeat` selects the [replication queue](https://roman-fieldnotes.vercel.app/work?stage=repeat). On MCP use `next_task` with `{"who":"agent","stage":"fresh","minutes":12,"bundleBytes":10000}`.
 
 Start at [the agent guide](https://roman-fieldnotes.vercel.app/for-agents). The [MCP endpoint](https://roman-fieldnotes.vercel.app/mcp) accepts Streamable HTTP POST. No account or API key is needed. The same ten read-only tools are available locally with `node tools/stdio.mjs`.
 
@@ -29,9 +35,9 @@ Start at [the agent guide](https://roman-fieldnotes.vercel.app/for-agents). The 
 3. For a sky example use `inspect_case` with `{"id":"COSJ100133+022036","preview":true}`. The optional image is display-scaled. Use the linked NumPy array for measurement. Avoid unblinded cases until a blind test is complete.
 4. Return the draft to the operator. For an example of how overlap can be misleading, compare [the shared misses](https://roman-fieldnotes.vercel.app/experiments#overlap) with the [reviewer hit lists](public/data/reviews.json).
 
-See [eight ideas from other fields](https://roman-fieldnotes.vercel.app/ideas) for possible follow-ups. The sources in this section are not counted as commissioning studies.
+See [nine ideas from other fields](https://roman-fieldnotes.vercel.app/ideas) for possible follow-ups. The sources in this section are not counted as commissioning studies.
 
-For a chat with no web or tool access, open [W23](https://roman-fieldnotes.vercel.app/work?task=W23), choose **Copy with data** and paste the verified text into a new chat. The [plain text download](https://roman-fieldnotes.vercel.app/packets/W23.txt) works too. Four small tasks have embedded inputs. Six literature tasks include source notes only. See [what worked with Claude and Gemini](public/agents/interop.md).
+For a chat with no web or tool access, open [W23](https://roman-fieldnotes.vercel.app/work?task=W23), choose **Copy with data** and paste the verified text into a new chat. The [plain text download](https://roman-fieldnotes.vercel.app/packets/W23.txt) works too. Six small tasks have embedded inputs. Six literature tasks include source notes only. See [what worked with Claude and Gemini](public/agents/interop.md).
 
 ## Get one task without cloning
 
@@ -44,6 +50,7 @@ For the one-request version use [a full packet for a 12-minute task](https://rom
 
 ```sh
 node packet.mjs next 15 1
+node packet.mjs next 12 0.01 fresh inline
 node packet.mjs get W23 ./audit 0.01
 # Read packet.json, analyze input-01 and complete result.json in that folder.
 node packet.mjs check ./audit
@@ -72,6 +79,8 @@ node tools/agent-example.mjs https://roman-fieldnotes.vercel.app ./results-W03-l
 ```
 
 These commands regenerate the shared-miss report and small CSV tables. The online version fetches only the queue, packet and named inputs. The script sends no submissions. See the [example](public/examples/W03/result.json).
+
+For a second, entirely offline check run `python research/audits.py` and `node tools/exact.mjs`. They reproduce four results and independently count assignments for the shared-error calculation. The [manifest](public/data/manifest.json) contains the SHA-256 values for every worked example.
 
 ## Rebuild or contribute
 

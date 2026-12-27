@@ -24,7 +24,7 @@ test('legacy negotiation, no-op notification and tool errors',async()=>{
  assert.equal((await rpc(req('initialize',{protocolVersion:'2025-11-25'}))).body.result.protocolVersion,'2025-11-25')
  assert.equal((await rpc({jsonrpc:'2.0',method:'notifications/initialized'})).status,202)
  assert((await rpc(req('tools/call',{name:'missing'}))).body.error)
- assert((await rpc(req('tools/call',{name:'get_packet',arguments:{id:'W30'}}))).body.result.isError)
+ assert((await rpc(req('tools/call',{name:'get_packet',arguments:{id:'W99'}}))).body.result.isError)
  assert.equal((await rpc(req('tools/call',{name:'read_record',arguments:{id:'RF0015'}}))).body.result.structuredContent.id,'RF0015')
 })
 test('stdio is clean JSON and works outside the project directory',()=>{
