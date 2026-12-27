@@ -1,0 +1,27 @@
+# Stars · Roman Fieldnotes
+
+2026-12-27 · 408 records
+
+Entries overlap. Separate plans and reports from measured results. Follow primary sources for updates.
+
+## How is Roman being used to study stars?
+
+A study of Orion combined Roman images with Gaia motions and colors to model 811 sources. Other teams are measuring stars in crowded fields and looking at disks around young stars. A useful check is to repeat a count in bins of local crowding and see where the faintest objects disappear.
+
+- [RF0005 · Orion’s smallest stars and brown dwarfs](https://arxiv.org/abs/2612.37584)
+
+- [RF0011 · Disks and outflows in stellar nurseries](https://arxiv.org/abs/2612.34154)
+
+- [RF0025 · Galactic bulge reference catalog](https://arxiv.org/abs/2612.19240)
+
+- [RF0224 · Study the Orion Nebula in multiple filters](https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets/image-mosaics-datasets#ImageMosaicsDatasets-DatasetC%E2%80%93OrionNebulaandTrapeziumDataC)
+
+## Previous experiments
+
+- [R01 · What survives a streak flag? (observations)](https://roman-fieldnotes.vercel.app/experiments#sky)
+
+## Open work
+
+- [W04 · Check whether repeated points belong to one star](https://roman-fieldnotes.vercel.app/packets/W04.json) · 20 min · 0.6 MB
+
+[Full subset](https://roman-fieldnotes.vercel.app/topics/stars.ndjson) · [Brief JSON](https://roman-fieldnotes.vercel.app/topics/stars.json) · [Library](https://roman-fieldnotes.vercel.app/library?topic=stars)

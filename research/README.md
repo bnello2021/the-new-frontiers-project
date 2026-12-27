@@ -1,0 +1,64 @@
+# Reproduce the experiments
+
+The measured data are public F158 science arrays from Roman Wide Field Instrument Level 3 products. The added features are simple diagnostic shapes or idealized models. A successful match is a localization in a controlled test. We have no ground truth for unknown objects on the native sky.
+
+## Choose a scale
+
+| Scope | Input | What it supports |
+| --- | --- | --- |
+| Check an aggregate | [Results JSON](../public/data/results.json) | All comparisons and denominators |
+| One observed pair | [Metadata and NPY](https://roman-fieldnotes.vercel.app/api/case?id=P1-3428-1234) | Pixel values, visits and screen positions |
+| One region | One `samples/*.npy` and its JSON, about 15.7 MB | 120 observations in pairs and controlled recovery |
+| Five regions | Five arrays, about 78.6 MB | Main study, panel construction, paired scenes, training and primary test |
+| Full replay | 454,764,240 bytes of verified Roman ranges plus a 131,462-byte external table | All rows, one-date controls, native flags, external comparison and lens test |
+
+The [manifest](../public/data/sections.json) gives the size and SHA-256 for each section and the input filenames. The 95 flagged windows also have [individual arrays](../public/data/pixels.json). Use `np.load(path, allow_pickle=False)`. Single pairs have shape `(2,128,128)`. Section arrays have shape `(120,2,128,128)`. The first axis after the sample index is the visit. Array coordinates start at the lowest coadd row. For a display flip the row axis, as in `pair[:, ::-1, :]`. Each section’s JSON gives zero-based coadd origins, center positions and injection seeds. The NPY files are native values before any additions. PNGs are illustrative noise-normalized displays.
+
+The adjacent P and C labels identify five sections within two sky fields, not five independent surveys. P1 through P3 are from program 1084, C1 and C2 from program 1049. Several sections share the same visit. Source UTC times, archive offsets, scale and tangent points are in [sources.json](sources.json). The sky coordinates use the unrotated reference TAN transform. Use the complete archive WCS, exposure context, weights and calibration metadata for precision work. The narrow data slices omit those extra arrays.
+
+## Reproduction commands
+
+Use Python 3.12. The recorded environment uses the pinned NumPy, OpenCV, LZ4 and Pillow in [requirements.txt](requirements.txt). Run from the repository root. Keep virtual environments outside the repo or in an ignored folder.
+
+```sh
+python -m pip install -r research/requirements.txt
+python research/recheck.py
+```
+
+The default run works offline. It rebuilds the primary measurements, blind and matched sheets and the R08 fit and evaluation, then compares against the release. It uses a temporary folder. Floating-point arithmetic, JPEG rendering and Hough candidate ordering can differ between platforms. If hashes differ, compare counts and positions before interpreting the difference.
+
+To rebuild one section beside the released files, run `python research/study.py --tiles C1 --out recheck`. For the full replay use a scratch directory with room for the cutouts. The downloader is off by default. This explicit command fetches missing ranges only. It refuses a whole-file response or a mismatched version.
+
+```sh
+python research/archive.py .cache/roman --download
+python research/recheck.py --archive .cache/roman
+```
+
+For the additional R09 cross-check, obtain [catalogue.csv](https://github.com/Jammy2211/COWLS_COSMOS_Web_Lens_Survey/blob/main/catalogue.csv). The release blob is `9adb3d9b19944312610538036d0e17f6bcfe170b`. If the branch has moved, [GitHub’s blob endpoint](https://api.github.com/repos/Jammy2211/COWLS_COSMOS_Web_Lens_Survey/git/blobs/9adb3d9b19944312610538036d0e17f6bcfe170b) serves the pinned version. Use the raw media type. SHA-256 must equal `bede855693aeac7a6b4ef4cec23240f78f96d2d2055b57a4533aa92e9cb928d3`.
+
+```sh
+python research/recheck.py --archive .cache/roman --cowls .cache/catalogue.csv
+```
+
+Avoid repeating the large download. A completed range cache can be reused for as many replays as needed. Every measurement stage reads local inputs. The only network path in the research code is the explicit archive download.
+
+## Matching and interpretation
+
+All proposal positions are zero-based x right, y down in the displayed 128 × 128 window. Grid cells A–J and 0–9 use centers at `(index + 0.5) × 12.8 − 0.5`. The controlled match radius is eight native pixels and each planted target can earn at most one match. Observational recurrence in R01 uses three pixels. The R09 distance band has a separate definition. A mark not assigned to an injection may correspond to a genuine sky source.
+
+| Run | What to inspect |
+| --- | --- |
+| R00 | The [initial kit](../public/archive/Roman-research-kit.zip) includes its own README, comparisons and credits. |
+| R01–R02 | [Study plan](plan.md), [deviations](deviations.md), `scenes.py`, `detector.py`, `signals.py` and `study.py`. The five native CSVs include the displaced controls. |
+| R03 | [Stress plan](followup-plan.md) and `stress.py`. One target location has four variants. Treat the rows as paired measurements. |
+| R04 | [Profile plan](profile-plan.md) and `profile_test.py`. Each of 730 remaining backgrounds receives both near and far placements. |
+| R05 | [Observed-line plan](natural-plan.md) and `natural.py`. Reuses 95 original flags. Three masks do not have an eligible interior placement. |
+| R06 | `panels.py`, the [review method](reviews/README.md) and [JS scorer](../public/review/score.mjs). The 60 untouched pairs supply no negative sky labels. |
+| R07 | [Matched design](paired-plan.md) and `paired.py`. Two new contexts for each of 40 reused backgrounds and eight unchanged controls. |
+| R08 | [Ranker plan](rank-plan.md), `rank.py`, `transfer.py` and [frozen weights](results/rank-model.json). Both methods reuse the original candidate list. R08 training excludes all COSMOS windows. |
+| R09 | [External check](external-plan.md), `external.py` and [one observed position](results/external.json). The image center is selected with the catalog, so this is a targeted demonstration. |
+| R10 | [Lens plan](external-plan.md), `isothermal.py` and the [five-variant output](results/isothermal.csv). Pair means both expected centers matched. Only the two-date signal rows count toward recovery. |
+
+A fit uses the 360 selected P windows. Run `python research/rank.py fit recheck`, then `python research/rank.py test recheck`. The script publishes plain logistic weights. Record the input, software versions, original thresholds, expected download and controls if applying them elsewhere. The output logit is a proposal ranking score, with no calibration as a probability of lensing.
+
+The chronological plan commits document internal choices. They are not an external preregistration. COSMOS baseline performance was known before the ranker study. Later studies reuse fields. Counts cannot be pooled as independent experiments or converted to actual sky discovery rates.

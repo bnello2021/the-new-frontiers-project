@@ -1,0 +1,190 @@
+{
+ "source": "https://github.com/Jammy2211/COWLS_COSMOS_Web_Lens_Survey/blob/main/catalogue.csv",
+ "gitBlob": "9adb3d9b19944312610538036d0e17f6bcfe170b",
+ "sha256": "bede855693aeac7a6b4ef4cec23240f78f96d2d2055b57a4533aa92e9cb928d3",
+ "n": 440,
+ "sections": [
+  {
+   "section": "C1",
+   "x": [
+    0,
+    4999
+   ],
+   "y": [
+    420,
+    2725
+   ],
+   "pixelArcsec": 0.05499999999999999
+  },
+  {
+   "section": "C2",
+   "x": [
+    0,
+    4999
+   ],
+   "y": [
+    0,
+    2305
+   ],
+   "pixelArcsec": 0.05499999999999999
+  }
+ ],
+ "records": [
+  {
+   "code": "COSJ100155+021506",
+   "section": "C2",
+   "ra": 150.48005101477645,
+   "dec": 2.2517514595494434,
+   "grade": "S05",
+   "votes": "ABBBUX",
+   "einsteinArcsec": 0.3846533590064119,
+   "origin": [
+    1136,
+    675
+   ],
+   "center": [
+    63.492073,
+    63.292051
+   ],
+   "base": [
+    {
+     "x": 64,
+     "y": 69,
+     "arcsec": 0.315178,
+     "inAnnulus": true
+    }
+   ],
+   "full": [
+    {
+     "x": 64,
+     "y": 69,
+     "arcsec": 0.315178,
+     "inAnnulus": true
+    }
+   ],
+   "controls": [
+    {
+     "dx": -160,
+     "dy": -160,
+     "base": [
+      {
+       "x": 117,
+       "y": 49,
+       "arcsec": 3.046107,
+       "inAnnulus": false
+      }
+     ],
+     "full": [
+      {
+       "x": 117,
+       "y": 49,
+       "arcsec": 3.046107,
+       "inAnnulus": false
+      }
+     ]
+    },
+    {
+     "dx": -160,
+     "dy": 0,
+     "base": [
+      {
+       "x": 109,
+       "y": 10,
+       "arcsec": 3.854325,
+       "inAnnulus": false
+      }
+     ],
+     "full": [
+      {
+       "x": 109,
+       "y": 10,
+       "arcsec": 3.854325,
+       "inAnnulus": false
+      }
+     ]
+    },
+    {
+     "dx": -160,
+     "dy": 160,
+     "base": [
+      {
+       "x": 104,
+       "y": 51,
+       "arcsec": 2.328253,
+       "inAnnulus": false
+      }
+     ],
+     "full": [
+      {
+       "x": 104,
+       "y": 51,
+       "arcsec": 2.328253,
+       "inAnnulus": false
+      }
+     ]
+    },
+    {
+     "dx": 0,
+     "dy": -160,
+     "base": [],
+     "full": []
+    },
+    {
+     "dx": 0,
+     "dy": 160,
+     "base": [],
+     "full": []
+    },
+    {
+     "dx": 160,
+     "dy": -160,
+     "base": [],
+     "full": []
+    },
+    {
+     "dx": 160,
+     "dy": 0,
+     "base": [
+      {
+       "x": 95,
+       "y": 33,
+       "arcsec": 2.40392,
+       "inAnnulus": false
+      },
+      {
+       "x": 69,
+       "y": 59,
+       "arcsec": 0.384052,
+       "inAnnulus": true
+      }
+     ],
+     "full": [
+      {
+       "x": 69,
+       "y": 59,
+       "arcsec": 0.384052,
+       "inAnnulus": true
+      },
+      {
+       "x": 95,
+       "y": 33,
+       "arcsec": 2.40392,
+       "inAnnulus": false
+      }
+     ]
+    },
+    {
+     "dx": 160,
+     "dy": 160,
+     "base": [],
+     "full": []
+    }
+   ],
+   "file": {
+    "bytes": 131200,
+    "sha256": "9413980a809114b5a8a38dae8942577f9b12b77235ae9c580944d891fdcc28fe"
+   }
+  }
+ ],
+ "excluded": []
+}

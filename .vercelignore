@@ -1,0 +1,11 @@
+research
+tests
+.github
+.git
+node_modules
+tools/research.mjs
+tools/train.py
+tools/catalog.mjs
+*.local.*
+.env*
+scratch

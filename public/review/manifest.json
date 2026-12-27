@@ -1,0 +1,77 @@
+[
+ {
+  "file": "field-01.jpg",
+  "size": 740147,
+  "sha256": "a39cc2d979193303696e9b4e238e9069d4d86f9f95487b399166c4d26458161c"
+ },
+ {
+  "file": "field-02.jpg",
+  "size": 776234,
+  "sha256": "0da4e6f440ddc6fb9eed25be338f9600cbf035dc70c7e66059ae7475c4eb6cd8"
+ },
+ {
+  "file": "field-03.jpg",
+  "size": 764916,
+  "sha256": "70b2ed222a0196d2d6383f58f5683f4ca4b16ae41df7643e326d827a8dc2aadd"
+ },
+ {
+  "file": "field-04.jpg",
+  "size": 786821,
+  "sha256": "d64518307d53cba61a3b16f0f878c88c858c60c5cdb93d27cb363755e698c956"
+ },
+ {
+  "file": "field-05.jpg",
+  "size": 747658,
+  "sha256": "60b48fa7f9b03f8c2622fa757235c507eb0720854142c64b94b14264a09bcc7f"
+ },
+ {
+  "file": "field-06.jpg",
+  "size": 781057,
+  "sha256": "b990fbc513df36085a87f4e61979c8a4df0842c7b393dd589fca4ed7ba11dcd4"
+ },
+ {
+  "file": "field-07.jpg",
+  "size": 780876,
+  "sha256": "378348c19264961109ddabc63c8b6e836bf70154f65b5dbc1ad4b376242f8027"
+ },
+ {
+  "file": "field-08.jpg",
+  "size": 774555,
+  "sha256": "d353db0b8962874413c44ec014cef3cb2ae835f7552043713bc300e216f05362"
+ },
+ {
+  "file": "field-09.jpg",
+  "size": 769464,
+  "sha256": "67890225508598fab4cd91907d2f331155586018c6f51050ddfaa5532873349d"
+ },
+ {
+  "file": "field-10.jpg",
+  "size": 771310,
+  "sha256": "79edba86e76c1d8bbaa1eefd0140995f64641ae84a1a6720a5ca0022fb01c3b7"
+ },
+ {
+  "file": "field-11.jpg",
+  "size": 757187,
+  "sha256": "11c787d267ea031b66214cd8d2259b5fd3714800a03c12ffe089d396576bbd81"
+ },
+ {
+  "file": "field-12.jpg",
+  "size": 772255,
+  "sha256": "434e4061228697a9d9d59a2db287b29a3015efc6473451241e077c21edd53fef"
+ },
+ {
+  "file": "field-13.jpg",
+  "size": 783737,
+  "sha256": "92ecc85d6b24b09f8a0f4ff75dedf200f99043df161bcc1cc60cc7cdc262bc3f"
+ },
+ {
+  "file": "field-14.jpg",
+  "size": 767666,
+  "sha256": "df872436abc2ed013741b4b938617fae38f30a0096e19f02e55930e425f98879"
+ },
+ {
+  "file": "field-15.jpg",
+  "size": 783627,
+  "sha256": "28ae72a2ac04f7c82c8b9051cfe42cbe320a60ec46a91964b3422cc3ddacb947"
+ }
+]

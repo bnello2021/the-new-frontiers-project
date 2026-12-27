@@ -1,0 +1,126 @@
+/** Exercise only anonymous reads against your local preview or deployed Fieldnotes site. */
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import {site} from '../public/settings.mjs'
+const base=process.argv[2]||'http://127.0.0.1:4173'
+const origin=new URL(base).origin
+const get=(path,opts={})=>fetch(origin+path,{signal:AbortSignal.timeout(22000),...opts})
+const checks=[]
+async function check(path,fn){
+ try{await fn();checks.push(path);console.log('OK',path)}
+ catch(err){process.exitCode=1;console.error('FAIL',path,String(err.message).slice(0,170))}
+}
+const json=async(path,status=200,opts={})=>{
+ const r=await get(path,opts)
+ assert.equal(new URL(r.url).origin,origin)
+ assert.equal(r.status,status)
+ assert.match(r.headers.get('content-type')||'',/application\/json/)
+ return r.json()
+}
+const hash=b=>createHash('sha256').update(b).digest('hex')
+const record='/api/record?id=RF0015'
+const req=(method,params={})=>({jsonrpc:'2.0',id:61,method,params})
+async function post(message,headers={}){
+ return json('/mcp',200,{method:'POST',body:JSON.stringify(message),headers:{accept:'application/json, text/event-stream','content-type':'application/json',...headers}})
+}
+const pages={'/':'Explore','/library':'Research library','/projects':'Projects in view','/experiments':'Look twice','/work':'Open work','/for-agents':'Start with one request','/review/':'Look for the same curve twice','/updates':'Recent submissions','/about':'What the index counts','/llms.txt':'/mcp','/robots.txt':'Allow: /','/feed.xml':'<feed','/sitemap.xml':'<urlset'}
+for(const [path,label]of Object.entries(pages)){
+ await check(path,async()=>{
+   const r=await get(path)
+   assert.equal(r.status,200)
+   assert.equal(new URL(r.url).origin,origin)
+   const t=await r.text()
+   assert(t.includes(label),'Unexpected response for '+path)
+ })
+}
+for(const path of ['/site.mjs','/compare.mjs','/review/panel.mjs','/assist.mjs','/inspector.mjs']){
+ await check(path,async()=>{
+   const r=await get(path)
+   assert.equal(r.status,200)
+   assert.match(r.headers.get('content-type')||'',/(java|ecma)script/)
+   await r.arrayBuffer()
+ })
+}
+await check('Discovery',async()=>{
+ const index=await json('/api/index')
+ assert.equal(index.records,891)
+ assert.equal(index.researchRuns,11)
+ const protocol=await json('/openapi.json')
+ assert.equal(Object.keys(protocol.paths).length,10)
+ const t=await json('/api/topic?topic=exoplanets')
+ assert.equal(t.records,60)
+ const subset=await get('/topics/exoplanets.ndjson')
+ assert.equal(subset.headers.get('access-control-allow-origin'),'*')
+ assert.equal(hash(Buffer.from(await subset.arrayBuffer())),t.download.sha256)
+})
+await check('Search and record headers',async()=>{
+ const list=await json('/api/search?source=Papers&ai=ml&limit=2')
+ assert.equal(list.total,2)
+ const r=await get(record)
+ assert.equal(r.headers.get('access-control-allow-origin'),'*')
+ const t=r.headers.get('etag')
+ assert(t)
+ assert.equal((await r.json()).id,'RF0015')
+ const fresh=await get(record,{headers:{'if-none-match':t}})
+ assert.equal(fresh.status,304)
+ const a=await json('/api/ask?q=Who+uses+AI%3F')
+ assert.equal(a.id,'ai');assert(a.sources.length>=2)
+})
+await check('Validation and read-only behavior',async()=>{
+ await json('/api/search?limit=26',400)
+ await json('/api/record?id=RF9999',404)
+ await json('/api/next?minutes=10&minutes=20',400)
+ await json('/api/next',405,{method:'POST'})
+ const r=await get('/api/search',{method:'OPTIONS',headers:{Origin:'https://example.org','access-control-request-method':'GET'}})
+ assert.equal(r.status,204)
+ assert.equal(r.headers.get('access-control-allow-origin'),'*')
+})
+await check('Work packets',async()=>{
+ const q=await json('/api/next?who=agent&minutes=15&mb=1')
+ assert.equal(q.items[0].id,'W03')
+ const p=await json('/api/task?id=W03')
+ assert.deepEqual(p,await json('/packets/W03.json'))
+ const t=await get('/packets/W03.md')
+ assert((await t.text()).includes('W03'))
+ const r=await json('/api/runs?id=R08&detail=1')
+ assert.equal(r.counts.primary.full.hits,234)
+})
+await check('Pixels and both review sets',async()=>{
+ const pair=await json('/api/case?id=P1-3428-1234')
+ const f=await get(pair.pixels.path)
+ assert.equal(f.headers.get('access-control-allow-origin'),'*')
+ const b=Buffer.from(await f.arrayBuffer())
+ assert.equal(b.length,pair.pixels.bytes)
+ assert.equal(hash(b),pair.pixels.sha256)
+ assert.equal((await json('/api/case?id=019')).case,'019')
+ assert.equal((await json('/api/case?id=201')).images.length,2)
+ const r=await json('/api/case?study=ranking&id=C1-1508-0420')
+ assert.equal(r.gain,-1)
+ const h=await get(new URL(r.image).pathname,{method:'HEAD'})
+ assert.equal(h.status,200)
+})
+await check('MCP negotiation and calls',async()=>{
+ const old=await post(req('initialize',{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'reader',version:'1'}}))
+ assert.equal(old.result.protocolVersion,'2025-11-25')
+ const init=await get('/mcp',{method:'POST',headers:{'content-type':'application/json',accept:'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',method:'notifications/initialized'})})
+ assert.equal(init.status,202)
+ const call=await post(req('tools/call',{name:'next_task',arguments:{who:'agent',minutes:15,mb:1}}))
+ assert.equal(call.result.structuredContent.items[0].id,'W03')
+ const version='2026-07-28',key='io.modelcontextprotocol/'
+ const _meta={[key+'protocolVersion']:version,[key+'clientInfo']:{name:'test',version:'1'},[key+'clientCapabilities']:{}}
+ const hdr={'mcp-protocol-version':version,'mcp-method':'server/discover'}
+ assert((await post(req('server/discover',{_meta}),hdr)).result.supportedVersions.includes(version))
+ const list=await post(req('tools/list',{_meta}),{...hdr,'mcp-method':'tools/list'})
+ assert.equal(list.result.tools.length,9)
+ const detail=await post(req('tools/call',{_meta,name:'get_packet',arguments:{id:'W03'}}),{...hdr,'mcp-method':'tools/call','mcp-name':'get_packet'})
+ assert.equal(detail.result.structuredContent.id,'W03')
+ const getOnly=await get('/mcp')
+ assert.equal(getOnly.status,405)
+})
+await check('Unreviewed metadata or labeled fallback',async()=>{
+ const feed=await json('/api/latest?limit=20')
+ assert(['live','partial','snapshot'].includes(feed.mode))
+ assert(feed.items.length)
+ console.log('Metadata',feed.mode,feed.unavailable,feed.items.filter(t=>t.relation==='version').length,'linked versions')
+})
+console.log(checks.length,'passed on',base===site?'production':origin)

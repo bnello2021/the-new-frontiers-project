@@ -1,0 +1,41 @@
+# Instruments · Roman Fieldnotes
+
+2026-12-27 · 176 records
+
+Entries overlap. Separate plans and reports from measured results. Follow primary sources for updates.
+
+## What can go wrong with an early image?
+
+Some commissioning exposures were taken before final focus or without guiding. A bright streak can be a detector effect, a moving object or light from a bright star. Inspect the exposure notes, compare dates and keep a mask separate from the measured pixels.
+
+- [RF0235 · Check how ice affects imaging and spectroscopy](https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets/deep-imaging-and-spectroscopy-datasets#DeepImagingandSpectroscopyDatasets-DatasetN%E2%80%93IceCharacterizationImagingandSpectroscopyDataN)
+
+- [RF0237 · Check calibration with standard stars](https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets/photometric-and-astrometric-performance-datasets#PhotometricandAstrometricPerformanceDatasets-DatasetP%E2%80%93StandardFieldsDataP)
+
+- [RF0239 · See how large focus errors affect images](https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets/first-on-sky-images#FirstOnSkyImages-DatasetR%E2%80%93WFIDefocusedImagingBeforeACMDeploymentDataR)
+
+- [RF0236 · Compare deep images and spectra in the focus field](https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets/deep-imaging-and-spectroscopy-datasets#DeepImagingandSpectroscopyDatasets-DatasetO%E2%80%93DeepImagingandSpectroscopyintheFocusandAlignmentFieldDataO)
+
+## Previous experiments
+
+- [R03 · Can a repair invent a repeat? (warning)](https://roman-fieldnotes.vercel.app/experiments#copy)
+
+- [R04 · Estimating a line from one visit (exploratory)](https://roman-fieldnotes.vercel.app/experiments#subtraction)
+
+- [R05 · Transferring to line shapes in real data (exploratory)](https://roman-fieldnotes.vercel.app/experiments#subtraction)
+
+- [R06 · Two models and a conventional detector (blind review)](https://roman-fieldnotes.vercel.app/experiments#models)
+
+- [R08 · Can a learned ranking recover the missing second arc? (exploratory model)](https://roman-fieldnotes.vercel.app/experiments#ranking)
+
+## Open work
+
+- [W05 · Check the cost of deleting a line](https://roman-fieldnotes.vercel.app/packets/W05.json) · 25 min · 0.28 MB
+
+- [W06 · Measure the effect of using a contact sheet](https://roman-fieldnotes.vercel.app/packets/W06.json) · 60 min · 4 MB
+
+- [W07 · Test a different sky region before adjusting the method](https://roman-fieldnotes.vercel.app/packets/W07.json) · 180 min · 460 MB
+
+- [W18 · Audit the extra one-date matches](https://roman-fieldnotes.vercel.app/packets/W18.json) · 20 min · 0.36 MB
+
+[Full subset](https://roman-fieldnotes.vercel.app/topics/instruments.ndjson) · [Brief JSON](https://roman-fieldnotes.vercel.app/topics/instruments.json) · [Library](https://roman-fieldnotes.vercel.app/library?topic=instruments)

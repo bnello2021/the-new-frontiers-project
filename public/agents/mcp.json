@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "roman-fieldnotes": {
+      "type": "http",
+      "url": "https://roman-fieldnotes.vercel.app/mcp"
+    }
+  }
+}

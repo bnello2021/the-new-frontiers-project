@@ -1,0 +1,22 @@
+{
+  "name": "roman-fieldnotes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A public Roman Space Telescope research library and reproducible workbench for people and agents.",
+  "license": "MIT",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node tools/start.mjs",
+    "build": "node tools/render.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "research": "node tools/research.mjs",
+    "catalog": "node tools/catalog.mjs",
+    "verify": "node tools/verify.mjs",
+    "smoke": "node tools/smoke.mjs",
+    "refresh": "node tools/catalog.mjs && node tools/research.mjs && node tools/packets.mjs && node tools/agent-example.mjs offline public/examples/W03 && node tools/render.mjs",
+    "mcp": "node tools/stdio.mjs"
+  }
+}

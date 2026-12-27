@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Review paired observations from the Roman Space Telescope. Score a blind experiment on your own machine.">
+<title>Blind review · Roman Fieldnotes</title>
+<link rel="stylesheet" href="/review/panel.css"><link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+</head><body>
+<header><div><a href="/" class="word"><img src="/assets/icon.svg" height="35" width="35" alt="">Roman Fieldnotes</a> <a href="/experiments">Experiments ↗</a></div></header>
+<main><div class="intro"><div><p class="label"><span id="series">Independent review &nbsp; / &nbsp; R06</span></p><h1>Look for the same curve twice.</h1></div><a class="pill" href="/review/manifest.json">Image manifest ↗</a></div>
+<p class="desc">Each pair shows one patch of sky on two dates. Some images contain test signals. Look for short arcs that repeat. Use the grid to mark their centers. The prior scores and target locations stay hidden until you finish.</p>
+<div class="bar">
+<div class="group"><button id="prev" aria-label="Previous sheet">←</button><label class="sr" for="which">Review sheet</label><select id="which"></select><button id="next" aria-label="Next sheet">→</button></div>
+<div class="group"><a id="save" class="pill" href="/review/field-01.jpg" download>Download JPG</a><a id="png" class="pill" download hidden>Save PNG</a><button id="copy">Copy review sheet</button><button id="prompt" class="active">Copy instructions</button></div>
+</div>
+<p id="message" role="status" aria-live="polite">Twelve pairs per sheet. Copy only the sheet and instructions to an independent reviewer.</p>
+<section id="marking"><div class="group pick-controls"><button id="before" aria-label="Previous pair">←</button><select id="which-pair" aria-label="Which pair"></select><button id="after" aria-label="Next pair">→</button><button id="toggle" aria-pressed="false">Show full sheet</button><span id="progress" class="label"></span></div>
+<div class="mark-grid"><div><canvas id="pick-image" width="1008" height="568" tabindex="0" role="img" aria-label="Two dates for one pair. Tap either view to mark up to two locations. Keyboard users can choose grid cells from the lists."></canvas>
+<p class="guide">Tap the center of a short curve seen on both dates. Tap again to remove it. You can leave both marks blank.</p></div>
+<div id="choice"><h2>Record your view</h2>
+<label for="line">Long streak only on the left?</label><select id="line"><option value="U">Unsure</option><option value="Y">Yes</option><option value="N">No</option></select>
+<div class="cells"><label>First mark<select id="mark1"></select></label><label>Second mark<select id="mark2"></select></label></div>
+<label for="alt">Could it be something else?</label><select id="alt"><option value="unclear">Unclear</option><option value="galaxy">Galaxy</option><option value="star">Star</option><option value="streak">Streak</option><option value="noise">Noise</option><option value="blend">Blend of sources</option></select>
+<button id="record" class="active">Record and continue →</button><p class="guide" id="mark-note" role="status">Your entries stay in this tab. Save a file before leaving.</p></div></div></section>
+<div id="view" hidden><img id="sheet" width="1512" height="1136" alt="Paired grayscale Roman observations, cases 001 through 012"></div>
+<details><summary>Read the instructions and scoring rule</summary><p id="guide"></p><p>For each case, record Y, N or U for a first-date streak, up to two letter-number locations and one ordinary explanation. Missing marks use a dash. A marked grid cell is scored at its center within eight native pixels of a planted midpoint. Each target earns credit once. A mark on a real source may have scientific interest even if it earns no points.</p></details>
+<section><p class="label">Local workspace</p><h2>Check a review</h2><p>Entries above appear here. You can also paste results from any sheets in this set. Enter one line per pair. The checker reports missing or duplicate cases before scoring. Keep separate files for each reviewer. Nothing you type is uploaded.</p>
+<label for="input">Review lines</label>
+<textarea spellcheck="false" id="input" rows="6" placeholder="000 N D2 G6 galaxy"></textarea>
+<div class="group"><button id="check" class="active">Check format</button><button id="export">Save review</button><button id="score">Reveal score</button></div>
+<div id="reply" role="status"></div></section>
+<footer>Independent study using NASA Roman WFI observations obtained from MAST at STScI. <a href="/experiments#second-look">Methods and limitations</a> · <a href="/for-agents">For agents</a></footer>
+</main><script type="module" src="/review/panel.mjs"></script></body></html>

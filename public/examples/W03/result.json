@@ -1,0 +1,19 @@
+{
+  "task": "W03",
+  "release": "2026-12-27",
+  "status": "inconclusive",
+  "method": "For each injected midpoint in benchmark cases only, test membership in all three hit lists at the original eight-pixel threshold. No retraining.",
+  "evidence": [
+    "missed-targets.csv",
+    "exposures.csv",
+    "be745d76dc0cc50e9160b3e77f353a8994df3a03d8fc0ec72e0313d9a9a80ff3",
+    "77c0771c7037106c3720e83550de66bdd2300c5f4eabf2fa0b8b5c2de5011800"
+  ],
+  "result": "14 of 120 missed by all three. B with A present 10/40. B alone 4/40. Added line 7/60. Clear 7/60.",
+  "limits": "Each section contributes just 24 targets. Targets in a single scene share a background. Companion and single-target groups use different draws. Counts cannot show causation.",
+  "next": "Use the matched R07 comparison to check the companion hypothesis within the same backgrounds.",
+  "sources": [
+    "https://roman-fieldnotes.vercel.app/data/reviews.json",
+    "https://roman-fieldnotes.vercel.app/data/results.json"
+  ]
+}

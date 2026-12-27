@@ -1,0 +1,42 @@
+[
+ {
+  "file": "pair-01.jpg",
+  "size": 771785,
+  "sha256": "f1184aa1b8782b99b4d8310e7c213d1378ca393334fcf34a6fc939b1b901ea5d"
+ },
+ {
+  "file": "pair-02.jpg",
+  "size": 782850,
+  "sha256": "b02acea2a3e4175190007b3065849d6b0f3285be1f891eabef01aaf43ed80866"
+ },
+ {
+  "file": "pair-03.jpg",
+  "size": 776090,
+  "sha256": "cf730d071905194ba5675737d3c0cc3273b012332fc26bf9226133f711484e42"
+ },
+ {
+  "file": "pair-04.jpg",
+  "size": 769811,
+  "sha256": "bfd9bd597d61f9e47d3a3912e27eaf9558ed5c2ef320c2f1f682c797e732f7b7"
+ },
+ {
+  "file": "pair-05.jpg",
+  "size": 771855,
+  "sha256": "d8212db8bdec9a92fa047b01aabfb01421dd7dcdc8c89a54ce3d74c6ef5a6534"
+ },
+ {
+  "file": "pair-06.jpg",
+  "size": 782763,
+  "sha256": "ef0bb982e8d6ec7b3c3c6b0f7bb547765e36c6dc7cbb928cacecfc76c0ebd3d6"
+ },
+ {
+  "file": "pair-07.jpg",
+  "size": 776201,
+  "sha256": "923804761d6d13733fdebf499abc85eaa50c3b8bebcb7ab8aaf0df7dd65d5d06"
+ },
+ {
+  "file": "pair-08.jpg",
+  "size": 769624,
+  "sha256": "1e424b69a6bdfe5c9a8c9e18bfd257e11a789032a494816b811bd8ecbd2bd2b2"
+ }
+]

@@ -1,0 +1,16 @@
+node_modules/
+.vercel/
+.env*
+*.log
+coverage/
+test-results/
+__pycache__/
+*.py[cod]
+*.pending
+*.strip
+recheck/
+.cache/
+.DS_Store
+Thumbs.db
+*.local.*
+scratch/

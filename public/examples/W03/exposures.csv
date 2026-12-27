@@ -1,0 +1,12 @@
+group,value,targets,missed
+section,C1,24,2
+section,C2,24,0
+section,P1,24,3
+section,P2,24,3
+section,P3,24,6
+label,A,40,0
+label,B,80,14
+line,0,60,7
+line,1,60,7
+targets,1,40,4
+targets,2,80,10

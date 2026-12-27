@@ -1,0 +1,55 @@
+# Dark matter · Roman Fieldnotes
+
+2026-12-27 · 98 records
+
+Entries overlap. Separate plans and reports from measured results. Follow primary sources for updates.
+
+## How does Roman map dark matter?
+
+Gravity distorts the apparent shapes of more distant galaxies. Around Abell 3128 one team measured subtle alignments across many galaxies. Another used multiple images of three background sources to reconstruct a more distant cluster along the same line of sight. These methods estimate total mass. Inferring dark matter requires accounting for ordinary matter too.
+
+- [RF0021 · A weak-lensing map around Abell 3128](https://arxiv.org/abs/2612.25358)
+
+- [RF0023 · Mapping a cluster hidden behind another](https://arxiv.org/abs/2612.25143)
+
+- [RF0015 · Euclid-trained models applied to Roman](https://arxiv.org/abs/2612.29317)
+
+## Previous experiments
+
+- [R00 · The disagreement that started this (case study)](https://roman-fieldnotes.vercel.app/archive/Roman-discovery-lab.html#streak)
+
+- [R02 · A mask and a wider second look (negative result)](https://roman-fieldnotes.vercel.app/experiments#second-look)
+
+- [R06 · Two models and a conventional detector (blind review)](https://roman-fieldnotes.vercel.app/experiments#models)
+
+- [R07 · Does a brighter neighbor hide a faint curve? (matched comparison)](https://roman-fieldnotes.vercel.app/experiments#companion)
+
+- [R08 · Can a learned ranking recover the missing second arc? (exploratory model)](https://roman-fieldnotes.vercel.app/experiments#ranking)
+
+- [R09 · Looking at a JWST catalog position in Roman (single sky case)](https://roman-fieldnotes.vercel.app/experiments#external)
+
+- [R10 · Two images of one simulated source (missed control criterion)](https://roman-fieldnotes.vercel.app/experiments#lens)
+
+## Open work
+
+- [W01 · Recheck the two arcs only Gemini found](https://roman-fieldnotes.vercel.app/packets/W01.json) · 10 min · 1.7 MB
+
+- [W02 · Try a blind sheet before seeing the answers](https://roman-fieldnotes.vercel.app/packets/W02.json) · 8 min · 0.9 MB
+
+- [W03 · Audit what the two models missed together](https://roman-fieldnotes.vercel.app/packets/W03.json) · 15 min · 0.16 MB
+
+- [W14 · Build a common list of lens candidates](https://roman-fieldnotes.vercel.app/packets/W14.json) · 50 min · 6.6 MB
+
+- [W16 · Estimate the cost of a forced second look](https://roman-fieldnotes.vercel.app/packets/W16.json) · 25 min · 1.4 MB
+
+- [W17 · Find unstable judgments on unchanged images](https://roman-fieldnotes.vercel.app/packets/W17.json) · 12 min · 0.08 MB
+
+- [W19 · Explain the four lost recoveries](https://roman-fieldnotes.vercel.app/packets/W19.json) · 20 min · 0.55 MB
+
+- [W20 · Design a physical lens challenge](https://roman-fieldnotes.vercel.app/packets/W20.json) · 60 min · 0.12 MB
+
+- [W21 · Check a real position against the JWST model](https://roman-fieldnotes.vercel.app/packets/W21.json) · 30 min · 0.3 MB
+
+- [W22 · Measure the cost of foreground light](https://roman-fieldnotes.vercel.app/packets/W22.json) · 20 min · 0.56 MB
+
+[Full subset](https://roman-fieldnotes.vercel.app/topics/dark-matter.ndjson) · [Brief JSON](https://roman-fieldnotes.vercel.app/topics/dark-matter.json) · [Library](https://roman-fieldnotes.vercel.app/library?topic=dark-matter)

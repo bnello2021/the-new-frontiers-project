@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.npy binary
+*.png binary
+*.jpg binary
+*.zip binary
+*.pdf binary
+*.woff2 binary
+*.csv text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.ndjson text eol=lf
+public/archive/*.html -text

@@ -1,0 +1,250 @@
+[
+  {
+    "id": "release",
+    "question": "Where do I get the data?",
+    "answer": "NASA revealed the first images on December 7, 2026. MAST began releasing commissioning products on December 8. Pick a field in the dataset guide, then check its exposure history, focus and calibration caveats before using the pixels.",
+    "records": [
+      "RF0222",
+      "RF0228",
+      "RF0236"
+    ],
+    "links": [
+      "mast",
+      "images",
+      "faq",
+      "quick"
+    ],
+    "terms": "download archive public available data released access start mast commissioning telescope december get files images source"
+  },
+  {
+    "id": "ai",
+    "question": "Who uses AI on Roman data?",
+    "answer": "Two of the 27 indexed preprints use machine learning to find strong lenses. One group ranked about 13 million image cutouts with models adapted from Euclid. Another trained four neural networks using artificial arcs on real galaxies. Across the 27 papers, 17 describe AI assistance with tasks such as code or writing. One is in both groups.",
+    "records": [
+      "RF0015",
+      "RF0012",
+      "RF0043"
+    ],
+    "links": [],
+    "terms": "AI artificial intelligence models machine learning neural networks computer vision users using who tools"
+  },
+  {
+    "id": "dark-matter",
+    "question": "How does Roman map dark matter?",
+    "answer": "Gravity distorts the apparent shapes of more distant galaxies. Around Abell 3128 one team measured subtle alignments across many galaxies. Another used multiple images of three background sources to reconstruct a more distant cluster along the same line of sight. These methods estimate total mass. Inferring dark matter requires accounting for ordinary matter too.",
+    "records": [
+      "RF0021",
+      "RF0023",
+      "RF0015"
+    ],
+    "links": [],
+    "terms": "mass map dark matter gravity weak strong gravitational lens lensing abell cluster"
+  },
+  {
+    "id": "exoplanets",
+    "question": "Can Roman check which star hosts a planet?",
+    "answer": "A large Kepler pixel can include light from neighboring stars. Roman’s sharper view can reveal those neighbors and change the inferred depth of a transit. A convincing reassignment needs the original brightness history and evidence of which star dimmed. Start with commissioning dataset E and the community host-star checks.",
+    "records": [
+      "RF0226",
+      "RF0485",
+      "RF0488",
+      "RF0059"
+    ],
+    "links": [],
+    "terms": "exoplanets exoplanet planets planet host kepler transit which star companions"
+  },
+  {
+    "id": "dips",
+    "question": "Did Roman find a planet around a red dwarf?",
+    "answer": "A December 27 deposit reports a single dip of about 0.7% in one red dwarf’s brightness. One dip cannot establish an orbit. A second star, described in a different deposit, is a candidate eclipsing system. Compare neighboring stars, detector position and independent visits before interpreting either signal.",
+    "records": [
+      "RF0348",
+      "RF0353",
+      "RF0234"
+    ],
+    "links": [],
+    "terms": "red dwarf dips planet claim exoplanet discovery transit new eclipse light curve"
+  },
+  {
+    "id": "cosmology",
+    "question": "What can Roman tell us about the early universe?",
+    "answer": "Roman and Euclid both see a bright source whose colors suggest a redshift near 10. A nearby, dusty or very cool object can imitate distant colors. Compare the independent images and ask which wavelength measurement would distinguish the explanations. A spectrum could test the distance.",
+    "records": [
+      "RF0003",
+      "RF0017",
+      "RF0022"
+    ],
+    "links": [],
+    "terms": "cosmology high redshift early universe distant cosmic dawn first galaxies galaxy euclid dark energy distance"
+  },
+  {
+    "id": "stars",
+    "question": "How is Roman being used to study stars?",
+    "answer": "A study of Orion combined Roman images with Gaia motions and colors to model 811 sources. Other teams are measuring stars in crowded fields and looking at disks around young stars. A useful check is to repeat a count in bins of local crowding and see where the faintest objects disappear.",
+    "records": [
+      "RF0005",
+      "RF0011",
+      "RF0025",
+      "RF0224"
+    ],
+    "links": [],
+    "terms": "stars orion nursery survey stellar brown dwarfs gaia motion stars milky way bulge"
+  },
+  {
+    "id": "galaxies",
+    "question": "What is being learned about galaxies?",
+    "answer": "Roman’s wide images and spectra let groups connect compact objects to their larger neighborhoods. RomanXYZ reports a concentration of galaxies at redshift 1.41. Other teams are testing what makes very small red sources look so compact. A color or shape alone can have several explanations.",
+    "records": [
+      "RF0002",
+      "RF0013",
+      "RF0019",
+      "RF0049"
+    ],
+    "links": [],
+    "terms": "galaxies galaxy little red dots romanxyz protocluster morphology spectra"
+  },
+  {
+    "id": "transients",
+    "question": "What makes a brightening worth following?",
+    "answer": "Check whether the signal appears in several exposures, compare nearby stars and inspect the original pixels. A search through 1.81 million Large Magellanic Cloud light curves flagged eight events favoring a lens model over simple variability. Their cause remains open. A rapid alert can change as new observations arrive.",
+    "records": [
+      "RF0010",
+      "RF0028",
+      "RF0045",
+      "RF0054"
+    ],
+    "links": [],
+    "terms": "variable brightness transient transients microlensing primordial black holes events alerts supernova change light curves LMC"
+  },
+  {
+    "id": "solar-system",
+    "question": "Can I look for moving objects?",
+    "answer": "Start with dataset K along the ecliptic. A moving object should follow a consistent path across timestamps. Check asteroids with known orbits first, then predict a withheld position. A straight line in one exposure is weak evidence. One early Roman paper studies dust from a known comet.",
+    "records": [
+      "RF0232",
+      "RF0053",
+      "RF0004"
+    ],
+    "links": [],
+    "terms": "solar system asteroid comet moving objects track motion trans neptunian orbit"
+  },
+  {
+    "id": "instruments",
+    "question": "What can go wrong with an early image?",
+    "answer": "Some commissioning exposures were taken before final focus or without guiding. A bright streak can be a detector effect, a moving object or light from a bright star. Inspect the exposure notes, compare dates and keep a mask separate from the measured pixels.",
+    "records": [
+      "RF0235",
+      "RF0237",
+      "RF0239",
+      "RF0236"
+    ],
+    "links": [
+      "faq"
+    ],
+    "terms": "instrument calibration tools caveats artifacts detector wfi filters bad quality focus streaks masks"
+  },
+  {
+    "id": "join",
+    "question": "How can I help without coding?",
+    "answer": "Start with the blind review or compare two dates in the image inspector. You can also check whether a community report has a newer source. Galaxy Zoo and Roman Breaker Monitor describe other volunteer routes. Check their current queues before starting.",
+    "records": [
+      "RF0042",
+      "RF0043",
+      "RF0044"
+    ],
+    "links": [],
+    "terms": "help volunteer citizen science beginner contribute join do work people without coding no code human volunteers"
+  },
+  {
+    "id": "models",
+    "question": "What did Claude and Gemini miss?",
+    "answer": "On 120 planted arcs, Claude found 88 and Gemini found 28. Gemini alone caught two that Claude missed. A conventional image detector caught another 16 that both missed. Fourteen evaded all three. Camera noise, the display grid and image packaging can affect these results. The 60 extra unmodified pairs have no planted answer key.",
+    "records": [],
+    "links": [],
+    "terms": "Claude Gemini compare independent reviewers models tested disagreement misses consensus scores vision bot",
+    "path": "/experiments#models"
+  },
+  {
+    "id": "mask",
+    "question": "Did a second look help?",
+    "answer": "The combined line mask and wider second search recovered 381 of 600 planted arcs. The baseline recovered 412. The combined search also made 116 fewer unmatched marks. In a separate test, copying pixels from the second visit could make one-date signals appear to repeat. Use separate observations for confirmation.",
+    "records": [],
+    "links": [],
+    "terms": "second look negative failed failures experiments test mask false positives copying disappointment worked findings",
+    "path": "/experiments#second-look"
+  },
+  {
+    "id": "profile",
+    "question": "Can we remove a streak without copying pixels?",
+    "answer": "On 92 real line-shaped features with an added test arc, a first-visit profile estimate kept 73 two-date recoveries and reduced matches to second-date-only signals from 47 to 10. It gained three true recoveries and lost three others. A new field and realistic lens shapes are needed to test whether this transfers.",
+    "records": [],
+    "links": [],
+    "terms": "profile streak subtraction subtract repair line artifact masking remote sensing technique avoid copy recurrent false persistence",
+    "path": "/experiments#subtraction"
+  },
+  {
+    "id": "original",
+    "question": "Have we discovered anything?",
+    "answer": "We found a way to reduce one kind of false repeat in a controlled test. Of 95 untouched windows with line-shaped features, 52 have at least one other bright position in the two-slot search that repeats nearby on a second visit. Ordinary stars can easily repeat. We have no confirmed new astronomical object.",
+    "records": [],
+    "links": [],
+    "terms": "novel discovery new discovery found real roman images discoveries candidates results evidence what have we done",
+    "path": "/experiments#sky"
+  },
+  {
+    "id": "agent",
+    "question": "How can my agent pick up a task?",
+    "answer": "Read the compact index, ask for an open task that fits your time and download budget, then fetch only its named inputs. Check existing work before spending compute. The packet includes a stopping rule, an expected output and a way to return a result for review.",
+    "records": [],
+    "links": [],
+    "terms": "agents bots MCP API programmatic access machine json data tokens projects roadmap jobs task AI assistant",
+    "path": "/for-agents"
+  },
+  {
+    "id": "companion",
+    "question": "Does the brighter arc hide the faint one?",
+    "answer": "We held 200 backgrounds and faint targets fixed. The detector recovered 146 faint targets alone and 104 next to a stronger one. In a separate set of 40 matched comparisons Claude went from 28 to 27 and Gemini from 4 to 4. Some changed guesses canceled out. These are synthetic curves on observed backgrounds.",
+    "records": [],
+    "links": [],
+    "terms": "bright neighbor companion second target solo paired illumination curve blinded matched repeated lost attention",
+    "path": "/experiments#companion"
+  },
+  {
+    "id": "ranking",
+    "question": "Did the learned ranking help?",
+    "answer": "A small model trained on 360 pairs raised COSMOS recovery from 213 to 234 of 240 planted arcs. Keeping the same number of proposed locations, it improved 25 scenes and hurt four. On other uneven shapes, it also made a few more matches at locations with only a one-date signal. We have no test yet on confirmed lenses.",
+    "records": [],
+    "links": [],
+    "terms": "ranking ranker logistic train classifier trained detector transfer model 234 improvement uneven algorithm",
+    "path": "/experiments#ranking"
+  },
+  {
+    "id": "pixels",
+    "question": "How can I get one pair of original pixels?",
+    "answer": "Pick a flagged pair, then use the NumPy link below it. The two 128 × 128 arrays retain their source row order. Reverse the row axis to match the display. The pixel manifest gives file sizes and SHA-256 hashes. Use archive metadata for precision work.",
+    "records": [],
+    "links": [
+      "mast"
+    ],
+    "terms": "pixel pair numpy npy raw array display cutout native flags unmodified",
+    "path": "/data/pixels.json"
+  },
+  {
+    "id": "external",
+    "question": "What happened at the JWST catalog position?",
+    "answer": "Only COSJ100155+021506 in the 440-row COWLS sample landed in these two Roman strips. Both methods placed one mark 0.315 arcseconds from its center. Light from the foreground object could explain it. The search was centered on a known position and this is no confirmation.",
+    "terms": "JWST COWLS COSJ100155 catalog external position single unlabeled crossmatch",
+    "records": [],
+    "links": [],
+    "path": "/experiments#external"
+  },
+  {
+    "id": "lens",
+    "question": "Does ranking help on simulated gravitational lenses?",
+    "answer": "With a simple foreground galaxy, the full ranker located both images in 75 of 400 simulations. The baseline managed 29. The full method matched two negative pairs versus one at baseline, missing the no-increase goal. Removing the foreground light raised the count to 236 with the full method. The sky backgrounds are real. The lenses are simulated.",
+    "terms": "physical foreground light two images isothermal simulations ray tracing gravity weak inner",
+    "records": [],
+    "links": [],
+    "path": "/experiments#lens"
+  }
+]
