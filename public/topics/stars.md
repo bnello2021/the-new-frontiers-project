@@ -1,4 +1,4 @@
-# Stars · Roman Fieldnotes
+# Stars · The New Frontiers Project
 
 2026-12-27 · 408 records
 
@@ -18,16 +18,18 @@ A study of Orion combined Roman images with Gaia motions and colors to model 811
 
 ## Previous experiments
 
-- [R01 · What survives a streak flag? (observations)](https://roman-fieldnotes.vercel.app/experiments#sky)
+- [R01 · What survives a streak flag? (observations)](https://the-new-frontiers-project.vercel.app/experiments#sky)
 
 ## Related methods outside the catalog
 
-- [Treat the sky background as a measured variable](https://roman-fieldnotes.vercel.app/ideas#M02) · SPHEREx observations · [source](https://arxiv.org/abs/2612.38508)
+- [Treat the sky background as a measured variable](https://the-new-frontiers-project.vercel.app/ideas#M02) · SPHEREx observations · [source](https://arxiv.org/abs/2612.38508)
 
-- [Look for a planet where there cannot be one](https://roman-fieldnotes.vercel.app/ideas#M06) · Negative controls in epidemiology · [source](https://pubmed.ncbi.nlm.nih.gov/20335814/)
+- [Look for a planet where there cannot be one](https://the-new-frontiers-project.vercel.app/ideas#M06) · Negative controls in epidemiology · [source](https://pubmed.ncbi.nlm.nih.gov/20335814/)
 
 ## Open work
 
-- [W04 · Check whether repeated points belong to one star](https://roman-fieldnotes.vercel.app/packets/W04.json) · 20 min · 0.6 MB
+- [W04 · Check whether repeated points belong to one star](https://the-new-frontiers-project.vercel.app/packets/W04.json) · 20 min · 0.6 MB
 
-[Full subset](https://roman-fieldnotes.vercel.app/topics/stars.ndjson) · [Brief JSON](https://roman-fieldnotes.vercel.app/topics/stars.json) · [Library](https://roman-fieldnotes.vercel.app/library?topic=stars)
+- [W34 · Could a change of filter mimic a brightening?](https://the-new-frontiers-project.vercel.app/packets/W34.json) · 25 min · 0.02 MB
+
+[Full subset](https://the-new-frontiers-project.vercel.app/topics/stars.ndjson) · [Brief JSON](https://the-new-frontiers-project.vercel.app/topics/stars.json) · [Library](https://the-new-frontiers-project.vercel.app/library?topic=stars)

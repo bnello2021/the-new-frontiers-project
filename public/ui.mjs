@@ -1,4 +1,5 @@
 import {labels,topics,repo,groups} from './settings.mjs'
+import {byObservatory} from './observatories.mjs'
 const lines={
  search:'<circle cx="10" cy="10" r="6.7"/><path d="m15 15 5.3 5.3"/>',
  arrow:'<path d="M4 12h16m-6-6 6 6-6 6"/>',diagonal:'<path d="M5 19 19 5M7 5h12v12"/>',
@@ -42,6 +43,6 @@ export function searchForm(value='',big=false){
  return `<form action="/library" class="searchbox${big?' hero-search':''}" role="search">${icon('search',23)}<input name="q" aria-label="Search research or ask a question" type="search" maxlength="260" value="${esc(value)}" placeholder="Search or ask a question…" autocomplete="off"><button aria-label="Search" type="submit">${big?'Search ':''}${icon('arrow',19)}</button></form>`
 }
 export function recordLine(r,saved=false){
- return `<article class="recordline"><div class="mainline"><div class="meta">${badge(groups[r.source][0])} <span>${esc(r.subject)}</span>${r.ai?`<span class="ai">${icon('spark',13)} ${esc(r.ai)}</span>`:''}</div><h3><a data-record="${r.id}" href="/library?record=${r.id}">${esc(r.title)}</a></h3><p>${esc(r.by)}${r.date?' <b>·</b> '+date(r.date):''}</p></div>${bookmark(r,saved)}</article>`
+ return `<article class="recordline"><div class="mainline"><div class="meta">${badge(groups[r.source][0])} <span>${esc(r.subject)}</span>${r.observatories?.length?`<span class="row-scopes">${r.observatories.map(k=>esc(byObservatory[k].label)).join(' + ')}</span>`:''}${r.ai?`<span class="ai">${icon('spark',13)} ${esc(r.ai)}</span>`:''}</div><h3><a data-record="${r.id}" href="/library?record=${r.id}">${esc(r.title)}</a></h3><p>${esc(r.by)}${r.date?' <b>·</b> '+date(r.date):''}</p></div>${bookmark(r,saved)}</article>`
 }
 export const tabRow=(active='all',home=false)=>`<nav class="topics" aria-label="Research topics">${[['all','All topics'],...topics].map(([key,title])=>`<a data-topic="${key}" href="${home?'':'/library'}?topic=${key}" ${active===key?'aria-current="page"':''}>${icon(key,17)}${title}</a>`).join('')}</nav>`

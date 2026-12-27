@@ -2,7 +2,7 @@
   {
     "id": "release",
     "question": "Where do I get the data?",
-    "answer": "NASA revealed the first images on December 7, 2026. MAST began releasing commissioning products on December 8. Pick a field in the dataset guide, then check its exposure history, focus and calibration caveats before using the pixels.",
+    "answer": "For Roman, NASA revealed the first images on December 7, 2026. MAST began releasing commissioning products on December 8. Pick a field in the dataset guide and check its exposure history, focus and calibration. For other telescopes, start in the observatory directory.",
     "records": [
       "RF0222",
       "RF0228",
@@ -14,7 +14,9 @@
       "faq",
       "quick"
     ],
-    "terms": "download archive public available data released access start mast commissioning telescope december get files images source"
+    "terms": "download archive public available data released access start mast commissioning telescope december get files images source",
+    "path": "/observatories",
+    "label": "Browse all archives"
   },
   {
     "id": "ai",
@@ -241,7 +243,11 @@
     "terms": "JWST COWLS COSJ100155 catalog external position single unlabeled crossmatch",
     "records": [],
     "links": [],
-    "path": "/experiments#catalog-test"
+    "path": "/experiments#catalog-test",
+    "observatories": [
+      "roman",
+      "jwst"
+    ]
   },
   {
     "id": "lens",
@@ -268,7 +274,11 @@
     "terms": "angular size small scale counterimage resolution gap separation Einstein radius COWLS simulation failure JWST smaller lens miss",
     "records": [],
     "links": [],
-    "path": "/experiments#scale"
+    "path": "/experiments#scale",
+    "observatories": [
+      "roman",
+      "jwst"
+    ]
   },
   {
     "id": "overlap",
@@ -297,7 +307,11 @@
     "records": [],
     "links": [],
     "path": "/experiments#spacing",
-    "label": "Check the spacing calculation"
+    "label": "Check the spacing calculation",
+    "observatories": [
+      "roman",
+      "jwst"
+    ]
   },
   {
     "id": "fresh",
@@ -317,7 +331,11 @@
     "records": [],
     "links": [],
     "path": "/experiments#response",
-    "label": "Inspect the added signal"
+    "label": "Inspect the added signal",
+    "observatories": [
+      "roman",
+      "jwst"
+    ]
   },
   {
     "id": "projects",
@@ -387,5 +405,19 @@
     "links": [],
     "path": "/work?stage=repeat",
     "label": "Browse replication tasks"
+  },
+  {
+    "id": "observatories",
+    "question": "Which observatories are covered?",
+    "answer": "Start with real Roman image pairs or explore how the COSMOS-Web catalog helps us compare known positions. The directory also links Hubble, Gaia, Euclid, Rubin, Kepler, Mayall, TESS and SPHEREx to studies and public archives. Each entry explains what we have collected.",
+    "records": [
+      "RF0011",
+      "RF0003",
+      "RF0257"
+    ],
+    "links": [],
+    "path": "/observatories",
+    "label": "Observatories and archives",
+    "terms": "which telescopes missions multiple observatories archive coverage compare across sky new frontiers project"
   }
 ]

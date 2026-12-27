@@ -1,5 +1,5 @@
 /**
- * Optional one-file client for public, hashed Fieldnotes tasks. Node 24.
+ * Optional one-file client for public, hashed research tasks. Node 24.
  * Read the source before use. No dependencies or credentials. Never publishes.
  *
  * node packet.mjs next 15 1
@@ -7,8 +7,8 @@
  * node packet.mjs get W23 ./audit 0.01
  * node packet.mjs check ./audit
  */
-const origin='https://roman-fieldnotes.vercel.app'
-const project='bnello2021/roman-fieldnotes'
+const origin='https://the-new-frontiers-project.vercel.app'
+const project='bnello2021/the-new-frontiers-project'
 const raw='https://raw.githubusercontent.com/'+project+'/main/'
 const idPattern=/^W\d{2}$/
 const error=message=>{throw new Error(message)}

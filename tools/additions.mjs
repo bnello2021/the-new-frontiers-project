@@ -1,8 +1,9 @@
 /** Merge editorial changes after indexing the frozen release. No network. */
 import assert from 'node:assert/strict'
+import {validObservatories} from '../public/observatories.mjs'
 import {groups,labels} from '../public/settings.mjs'
 
-const fields=['id','title','source','ref','subject','topics','by','url','date','ai','note']
+const fields=['id','title','source','ref','subject','topics','by','url','date','ai','note','observatories']
 function date(d){
  assert(/^\d{4}-\d\d-\d\d$/.test(d)&&new Date(d).toISOString().slice(0,10)===d,'Use an ISO publication date')
 }
@@ -21,6 +22,7 @@ export function extend(base,changes){
    assert.deepEqual(Object.keys(row).sort(),[...fields].sort(),'Use the same record fields as the initial release')
    assert.equal(row.id,'RF'+String(rows.length+1).padStart(4,'0'),'Append a new ID without reordering older records')
    assert(!urls.has(url(row.url)),'Duplicate primary source. Add a revision to its parent instead.')
+   assert(validObservatories(row.observatories),'Choose one or more distinct registered observatories')
    assert(Object.hasOwn(groups,row.source),'Choose a known source type')
    assert(Array.isArray(row.topics)&&row.topics.length&&row.topics.every(k=>Object.hasOwn(labels,k)),'Choose known topics')
    for(const k of ['title','by','ref','note','subject'])plain(row[k])

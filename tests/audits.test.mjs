@@ -44,7 +44,7 @@ test('only records with worked reports are marked repeat',()=>{
  for(const t of lookup('next',{delivery:'verified',limit:25}).items){
    assert(lookup('task',{id:t.id}).inputs.every(f=>f.bytes>0&&f.sha256))
  }
- assert.equal(lookup('next',{delivery:'notes'}).total,6)
+ assert.equal(lookup('next',{delivery:'notes'}).total,10)
  assert.equal(lookup('next',{delivery:'inline',stage:'fresh'}).total,3)
  assert.equal(lookup('next',{delivery:'notes',stage:'repeat'}).total,0)
 })

@@ -1,4 +1,4 @@
-# Instruments · Roman Fieldnotes
+# Instruments · The New Frontiers Project
 
 2026-12-27 · 176 records
 
@@ -18,52 +18,52 @@ Some commissioning exposures were taken before final focus or without guiding. A
 
 ## Previous experiments
 
-- [R03 · Can a repair invent a repeat? (warning)](https://roman-fieldnotes.vercel.app/experiments#copy)
+- [R03 · Can a repair invent a repeat? (warning)](https://the-new-frontiers-project.vercel.app/experiments#copy)
 
-- [R04 · Estimating a line from one visit (exploratory)](https://roman-fieldnotes.vercel.app/experiments#subtraction)
+- [R04 · Estimating a line from one visit (exploratory)](https://the-new-frontiers-project.vercel.app/experiments#subtraction)
 
-- [R05 · Transferring to line shapes in real data (exploratory)](https://roman-fieldnotes.vercel.app/experiments#subtraction)
+- [R05 · Transferring to line shapes in real data (exploratory)](https://the-new-frontiers-project.vercel.app/experiments#subtraction)
 
-- [R06 · Two models and a conventional detector (blind review)](https://roman-fieldnotes.vercel.app/experiments#models)
+- [R06 · Two models and a conventional detector (blind review)](https://the-new-frontiers-project.vercel.app/experiments#models)
 
-- [R08 · Can a learned ranking recover the missing second arc? (exploratory model)](https://roman-fieldnotes.vercel.app/experiments#ranking)
+- [R08 · Can a learned ranking recover the missing second arc? (exploratory model)](https://the-new-frontiers-project.vercel.app/experiments#ranking)
 
-- [R12 · Recenter on published JWST candidates (no paired match)](https://roman-fieldnotes.vercel.app/experiments#catalog-test)
+- [R12 · Recenter on published JWST candidates (no paired match)](https://the-new-frontiers-project.vercel.app/experiments#catalog-test)
 
-- [R13 · Replay the same source at eight measured scales (poor transfer to smaller scales)](https://roman-fieldnotes.vercel.app/experiments#scale)
+- [R13 · Replay the same source at eight measured scales (poor transfer to smaller scales)](https://the-new-frontiers-project.vercel.app/experiments#scale)
 
-- [R15 · Did the 11-pixel gap rule out a correct answer? (all geometries feasible)](https://roman-fieldnotes.vercel.app/experiments#spacing)
+- [R15 · Did the 11-pixel gap rule out a correct answer? (all geometries feasible)](https://the-new-frontiers-project.vercel.app/experiments#spacing)
 
-- [R17 · How much of a faint image survives subtraction? (shape partly preserved)](https://roman-fieldnotes.vercel.app/experiments#response)
+- [R17 · How much of a faint image survives subtraction? (shape partly preserved)](https://the-new-frontiers-project.vercel.app/experiments#response)
 
 ## Related methods outside the catalog
 
-- [Generate a harder test sky](https://roman-fieldnotes.vercel.app/ideas#M01) · Simulated galaxies · [source](https://arxiv.org/abs/2612.35838)
+- [Generate a harder test sky](https://the-new-frontiers-project.vercel.app/ideas#M01) · Simulated galaxies · [source](https://arxiv.org/abs/2612.35838)
 
-- [Treat the sky background as a measured variable](https://roman-fieldnotes.vercel.app/ideas#M02) · SPHEREx observations · [source](https://arxiv.org/abs/2612.38508)
+- [Treat the sky background as a measured variable](https://the-new-frontiers-project.vercel.app/ideas#M02) · SPHEREx observations · [source](https://arxiv.org/abs/2612.38508)
 
-- [Predict a hidden region from the rest](https://roman-fieldnotes.vercel.app/ideas#M04) · Self-supervised denoising · [source](https://proceedings.mlr.press/v97/batson19a.html)
+- [Predict a hidden region from the rest](https://the-new-frontiers-project.vercel.app/ideas#M04) · Self-supervised denoising · [source](https://proceedings.mlr.press/v97/batson19a.html)
 
-- [Check how many objects both reviewers miss](https://roman-fieldnotes.vercel.app/ideas#M08) · Capture–recapture surveys · [source](https://pubmed.ncbi.nlm.nih.gov/37975066/)
+- [Check how many objects both reviewers miss](https://the-new-frontiers-project.vercel.app/ideas#M08) · Capture–recapture surveys · [source](https://pubmed.ncbi.nlm.nih.gov/37975066/)
 
-- [Divide credit for overlapping discoveries](https://roman-fieldnotes.vercel.app/ideas#M09) · Cooperative game theory · [source](https://www.rand.org/pubs/papers/P295.html)
+- [Divide credit for overlapping discoveries](https://the-new-frontiers-project.vercel.app/ideas#M09) · Cooperative game theory · [source](https://www.rand.org/pubs/papers/P295.html)
 
-- [Calibrate what the subtraction erases](https://roman-fieldnotes.vercel.app/ideas#M10) · Direct exoplanet imaging · [source](https://arxiv.org/abs/1604.06097)
+- [Calibrate what the subtraction erases](https://the-new-frontiers-project.vercel.app/ideas#M10) · Direct exoplanet imaging · [source](https://arxiv.org/abs/1604.06097)
 
 ## Open work
 
-- [W05 · Check the cost of deleting a line](https://roman-fieldnotes.vercel.app/packets/W05.json) · 25 min · 0.28 MB
+- [W05 · Check the cost of deleting a line](https://the-new-frontiers-project.vercel.app/packets/W05.json) · 25 min · 0.28 MB
 
-- [W06 · Measure the effect of using a contact sheet](https://roman-fieldnotes.vercel.app/packets/W06.json) · 60 min · 4 MB
+- [W06 · Measure the effect of using a contact sheet](https://the-new-frontiers-project.vercel.app/packets/W06.json) · 60 min · 4 MB
 
-- [W07 · Test a different sky region before adjusting the method](https://roman-fieldnotes.vercel.app/packets/W07.json) · 180 min · 460 MB
+- [W07 · Test a different sky region before adjusting the method](https://the-new-frontiers-project.vercel.app/packets/W07.json) · 180 min · 460 MB
 
-- [W18 · Audit the extra one-date matches](https://roman-fieldnotes.vercel.app/packets/W18.json) · 20 min · 0.36 MB
+- [W18 · Audit the extra one-date matches](https://the-new-frontiers-project.vercel.app/packets/W18.json) · 20 min · 0.36 MB
 
-- [W25 · Separate image spacing from lost light](https://roman-fieldnotes.vercel.app/packets/W25.json) · 35 min · 0.73 MB · [prior result](https://roman-fieldnotes.vercel.app/examples/W25/result.json)
+- [W25 · Separate image spacing from lost light](https://the-new-frontiers-project.vercel.app/packets/W25.json) · 35 min · 0.73 MB · [prior result](https://the-new-frontiers-project.vercel.app/examples/W25/result.json)
 
-- [W29 · Would choosing when to subtract be enough?](https://roman-fieldnotes.vercel.app/packets/W29.json) · 25 min · 0.7 MB
+- [W29 · Would choosing when to subtract be enough?](https://the-new-frontiers-project.vercel.app/packets/W29.json) · 25 min · 0.7 MB
 
-- [W32 · Does moving the fitted center distort the signal?](https://roman-fieldnotes.vercel.app/packets/W32.json) · 25 min · 0.45 MB
+- [W32 · Does moving the fitted center distort the signal?](https://the-new-frontiers-project.vercel.app/packets/W32.json) · 25 min · 0.45 MB
 
-[Full subset](https://roman-fieldnotes.vercel.app/topics/instruments.ndjson) · [Brief JSON](https://roman-fieldnotes.vercel.app/topics/instruments.json) · [Library](https://roman-fieldnotes.vercel.app/library?topic=instruments)
+[Full subset](https://the-new-frontiers-project.vercel.app/topics/instruments.ndjson) · [Brief JSON](https://the-new-frontiers-project.vercel.app/topics/instruments.json) · [Library](https://the-new-frontiers-project.vercel.app/library?topic=instruments)

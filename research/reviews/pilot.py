@@ -23,8 +23,8 @@ def main():
     with path.open("xb") as output:
         canvas = Canvas(output, pagesize=(756, 568), invariant=1, lang="en-US")
         canvas.setTitle("Blind paired observations 1 through 60")
-        canvas.setAuthor("Roman Fieldnotes")
-        canvas.setCreator("Roman Fieldnotes")
+        canvas.setAuthor("The New Frontiers Project")
+        canvas.setCreator("The New Frontiers Project")
         for sheet in sheets:
             canvas.drawImage(str(sheet), 0, 0, width=756, height=568)
             canvas.showPage()

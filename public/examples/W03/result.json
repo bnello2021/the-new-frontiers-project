@@ -13,7 +13,7 @@
   "limits": "Each section contributes just 24 targets. Targets in a single scene share a background. Companion and single-target groups use different draws. Counts cannot show causation.",
   "next": "Use the matched R07 comparison to check the companion hypothesis within the same backgrounds.",
   "sources": [
-    "https://roman-fieldnotes.vercel.app/data/reviews.json",
-    "https://roman-fieldnotes.vercel.app/data/results.json"
+    "https://the-new-frontiers-project.vercel.app/data/reviews.json",
+    "https://the-new-frontiers-project.vercel.app/data/results.json"
   ]
 }

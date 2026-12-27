@@ -10,7 +10,7 @@ import {companion} from './paired.mjs'
 import {parse,locationOf,assess} from '../public/review/score.mjs'
 const here='research/results/', dir='public/data/', json=(p)=>JSON.parse(read(p,'utf8'))
 const sha=b=>createHash('sha256').update(b).digest('hex')
-const raw='https://raw.githubusercontent.com/bnello2021/roman-fieldnotes/main/'
+import {raw} from '../public/settings.mjs'
 function save(name,doc){write(dir+name+'.json',JSON.stringify(doc)+'\n')}
 function csv(name){
   // csv.writer outputs one record per line here. One column may contain commas.

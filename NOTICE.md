@@ -1,10 +1,10 @@
 # Data and attribution
 
-Roman Fieldnotes is independent of NASA, STScI, Caltech/IPAC, ESA, the referenced teams, the data providers and the model providers.
+The New Frontiers Project is independent of NASA, STScI, Caltech/IPAC, ESA, the referenced teams, the data providers and the model providers.
 
 ## Reuse
 
-* Original software is available under the [MIT license](LICENSE). Original editorial text and study descriptions are offered under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). Credit Roman Fieldnotes contributors, link to the relevant revision and identify your changes.
+* Original software is available under the [MIT license](LICENSE). Original editorial text and study descriptions are offered under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). Credit The New Frontiers Project contributors, link to the relevant revision and identify your changes.
 * Publication titles, bibliographic metadata, third-party observations, source tables, model outputs, images, linked repositories and fonts retain their respective rights and conditions. The project license does not relicense them. Follow primary links for the current terms. A public link is not a grant of permission to redistribute an entire work.
 * The library contains original short descriptions with links back to the sources. Record IDs track entries and do not establish ownership, priority, authorship, confirmation or peer review.
 

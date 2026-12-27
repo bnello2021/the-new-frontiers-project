@@ -4,7 +4,7 @@
   "status": "negative",
   "method": "Reconstruct centers from the stored symmetric lens geometry. Enumerate integer marks inside radius four of each center, clipped to 10 through 117. Compare the distance of each pair with 11. Reproduce both original strict scores for all 4,455 rows.",
   "evidence": [
-    "https://roman-fieldnotes.vercel.app/data/spacing.json",
+    "https://the-new-frontiers-project.vercel.app/data/spacing.json",
     "d9b723fa4d69180d8b3f74c3f4384fa9e579771a777ba34e28b97f7856df4739",
     "c190bcda865780b726d390fd4964f281a58114ed0836fcdb35cffa71f3146316",
     "ac9b5fc2f545e7e16e0dc349b670708ac3b2c681d685bb484d2aa8f21a49a028",
@@ -14,10 +14,10 @@
   "limits": "A feasible pixel can have no detectable peak. Repeated radii share the same 99 skies. Only scale came from the catalog. Missing light, image blur and actual rankings are still confounded.",
   "next": "Keep spacing fixed. Bound the gains available from choosing between the two observed treatments in W29 before testing a new estimator.",
   "sources": [
-    "https://roman-fieldnotes.vercel.app/data/scale-test.csv",
-    "https://raw.githubusercontent.com/bnello2021/roman-fieldnotes/main/research/scale-plan.md",
-    "https://raw.githubusercontent.com/bnello2021/roman-fieldnotes/main/research/detector.py",
-    "https://roman-fieldnotes.vercel.app/data/spacing.json",
-    "https://github.com/bnello2021/roman-fieldnotes/blob/main/research/audit-plan.md"
+    "https://the-new-frontiers-project.vercel.app/data/scale-test.csv",
+    "https://raw.githubusercontent.com/bnello2021/the-new-frontiers-project/main/research/scale-plan.md",
+    "https://raw.githubusercontent.com/bnello2021/the-new-frontiers-project/main/research/detector.py",
+    "https://the-new-frontiers-project.vercel.app/data/spacing.json",
+    "https://github.com/bnello2021/the-new-frontiers-project/blob/main/research/audit-plan.md"
   ]
 }

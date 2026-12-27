@@ -1,7 +1,7 @@
-/** Exercise only anonymous reads against your local preview or deployed Fieldnotes site. */
+/** Exercise only anonymous reads against your local preview or deployed project site. */
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
-import {site} from '../public/settings.mjs'
+import {site,projectName,version,previousSite} from '../public/settings.mjs'
 const base=process.argv[2]||'http://127.0.0.1:4173'
 const origin=new URL(base).origin
 const get=(path,opts={})=>fetch(origin+path,{signal:AbortSignal.timeout(22000),...opts})
@@ -23,7 +23,7 @@ const req=(method,params={})=>({jsonrpc:'2.0',id:61,method,params})
 async function post(message,headers={}){
  return json('/mcp',200,{method:'POST',body:JSON.stringify(message),headers:{accept:'application/json, text/event-stream','content-type':'application/json',...headers}})
 }
-const pages={'/':'Explore','/ideas':'Methods worth borrowing','/library':'Research library','/projects':'Projects in view','/experiments':'Look twice','/work':'Open work','/for-agents':'Start with one request','/review/':'Look for the same curve twice','/updates':'Recent submissions','/about':'What the index counts','/llms.txt':'/mcp','/robots.txt':'Allow: /','/feed.xml':'<feed','/sitemap.xml':'<urlset'}
+const pages={'/':'Explore','/observatories':'Research by telescope','/ideas':'Methods worth borrowing','/library':'Research library','/projects':'Projects in view','/experiments':'Look twice','/work':'Open work','/for-agents':'Start with one request','/review/':'Look for the same curve twice','/updates':'Recent submissions','/about':'What the index counts','/llms.txt':'/mcp','/robots.txt':'Allow: /','/feed.xml':'<feed','/sitemap.xml':'<urlset'}
 for(const [path,label]of Object.entries(pages)){
  await check(path,async()=>{
    const r=await get(path)
@@ -33,7 +33,7 @@ for(const [path,label]of Object.entries(pages)){
    assert(t.includes(label),'Unexpected response for '+path)
  })
 }
-for(const path of ['/site.mjs','/compare.mjs','/review/panel.mjs','/assist.mjs','/inspector.mjs','/probe.mjs']){
+for(const path of ['/site.mjs','/observatories.mjs','/compare.mjs','/review/panel.mjs','/assist.mjs','/inspector.mjs','/probe.mjs']){
  await check(path,async()=>{
    const r=await get(path)
    assert.equal(r.status,200)
@@ -44,6 +44,8 @@ for(const path of ['/site.mjs','/compare.mjs','/review/panel.mjs','/assist.mjs',
 await check('Discovery',async()=>{
  const index=await json('/api/index')
  assert.equal(index.records,891)
+ assert.equal(index.name,projectName)
+ assert.equal(index.version,version)
  assert.equal(index.researchRuns,18)
  const protocol=await json('/openapi.json')
  assert.equal(Object.keys(protocol.paths).length,11)
@@ -52,6 +54,21 @@ await check('Discovery',async()=>{
  const subset=await get('/topics/exoplanets.ndjson')
  assert.equal(subset.headers.get('access-control-allow-origin'),'*')
  assert.equal(hash(Buffer.from(await subset.arrayBuffer())),t.download.sha256)
+})
+await check('Observatory directory, multi-telescope research and one cross-archive assignment',async()=>{
+ const directory=await json('/data/observatories.json')
+ assert.equal(directory.observatories.length,10)
+ const p=await json('/api/index?observatory=jwst')
+ assert.equal(p.coverage,'catalog')
+ assert.equal(p.records,(await json('/api/search?observatory=jwst')).total)
+ assert.equal(directory.linkedRecords,(await json('/api/search?observatory=multiple')).total)
+ assert.equal((await json('/api/search?q=Hubble%20and%20Webb')).items[0].id,'RF0011')
+ const next=(await json('/api/next?observatory=hst&who=agent')).items[0]
+ assert.equal(next.id,'W34')
+ assert.equal(next.portable.kind,'source notes')
+ const result=await json('/api/runs?observatory=jwst')
+ assert.deepEqual(p.runs,result.items.map(r=>r.id))
+ await json('/api/search?observatory=invalid',400)
 })
 await check('Search and record headers',async()=>{
  const list=await json('/api/search?source=Papers&ai=ml&limit=2')
@@ -129,7 +146,7 @@ await check('Self-contained task and source notes',async()=>{
    const bytes=Buffer.from(await r.arrayBuffer())
    assert.equal(bytes.length,portable.bytes)
    assert.equal(hash(bytes),portable.sha256)
-   assert(bytes.toString().startsWith('Roman Fieldnotes · '+id))
+   assert(bytes.toString().startsWith('The New Frontiers Project · '+id))
    if(id==='W23')assert(bytes.includes('C3-1124-1380'))
    else assert(bytes.includes('curated record summaries'))
  }
@@ -164,11 +181,22 @@ await check('MCP negotiation and calls',async()=>{
  const hdr={'mcp-protocol-version':version,'mcp-method':'server/discover'}
  assert((await post(req('server/discover',{_meta}),hdr)).result.supportedVersions.includes(version))
  const list=await post(req('tools/list',{_meta}),{...hdr,'mcp-method':'tools/list'})
- assert.equal(list.result.tools.length,10)
+ assert.equal(list.result.tools.length,11)
  const detail=await post(req('tools/call',{_meta,name:'get_packet',arguments:{id:'W03'}}),{...hdr,'mcp-method':'tools/call','mcp-name':'get_packet'})
  assert.equal(detail.result.structuredContent.id,'W03')
  const getOnly=await get('/mcp')
  assert.equal(getOnly.status,405)
+})
+await check('MCP telescope profiles, legacy calls and both supported sites',async()=>{
+ const show=await post(req('tools/call',{name:'observatory_guide',arguments:{observatory:'jwst'}}),{origin:site})
+ assert.equal(show.result.structuredContent.id,'jwst')
+ const args={q:'Which telescopes?'}
+ const current=await post(req('tools/call',{name:'ask_research',arguments:args}),{origin:site})
+ const legacy=await post(req('tools/call',{name:'ask_fieldnotes',arguments:args}),{origin:previousSite})
+ assert.equal(current.result.structuredContent.id,'observatories')
+ assert.deepEqual(current.result.structuredContent,legacy.result.structuredContent)
+ const denied=await get('/mcp',{method:'OPTIONS',headers:{Origin:'https://example.invalid'}})
+ assert.equal(denied.status,403)
 })
 await check('Read evidence and one image through MCP',async()=>{
  const proof=await json('/api/input?id=W23&input=1')

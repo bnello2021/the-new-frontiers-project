@@ -1,9 +1,9 @@
 {
-  "name": "roman-fieldnotes",
-  "version": "1.5.1",
+  "name": "the-new-frontiers-project",
+  "version": "1.6.0",
   "private": true,
   "type": "module",
-  "description": "A public Roman Space Telescope research library and reproducible workbench for people and agents.",
+  "description": "Open astronomy across observatories, with reproducible experiments for people and AI agents.",
   "license": "MIT",
   "engines": {
     "node": "24.x"

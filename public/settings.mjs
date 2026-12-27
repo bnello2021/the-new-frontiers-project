@@ -1,8 +1,11 @@
-export const site='https://roman-fieldnotes.vercel.app'
-export const repo='https://github.com/bnello2021/roman-fieldnotes'
-export const raw='https://raw.githubusercontent.com/bnello2021/roman-fieldnotes/main/'
+export const projectName='The New Frontiers Project'
+export const slug='the-new-frontiers-project'
+export const previousSite='https://roman-fieldnotes.vercel.app'
+export const site='https://the-new-frontiers-project.vercel.app'
+export const repo='https://github.com/bnello2021/the-new-frontiers-project'
+export const raw='https://raw.githubusercontent.com/bnello2021/the-new-frontiers-project/main/'
 export const release='2026-12-27'
-export const version='1.5.1'
+export const version='1.6.0'
 export const topics=[
  ['dark-matter','Dark matter','Lensing & mass maps'],
  ['exoplanets','Exoplanets','Planets & host stars'],
@@ -19,7 +22,7 @@ export const groups={
  'Projects':['Project','A collaboration or activity. Follow the original project for its current status.'],
  'Cycle 1':['Cycle 1 plan','Selected future science. The award alone gives no evidence of analysis of this release.'],
  'NASA teams':['NASA team','A team and its stated remit. Data use needs a separate check.'],
- 'Data guide':['Data set','An official commissioning dataset guide. Check exposure notes before analysis.'],
+ 'Data guide':['Data set','An official dataset guide. Check exposure notes before analysis.'],
  'Deposits':['Deposit','The DOI identifies a release of data, software or text. Its claims need evaluation.'],
  'Code':['Repository','Public code. Review the license and source before running it.'],
  'Skydex':['Community','A public community report that needs independent evaluation.']

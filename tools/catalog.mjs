@@ -2,6 +2,7 @@ import {readFileSync as read,writeFileSync as write} from 'node:fs'
 import {groups,topics} from '../public/settings.mjs'
 import assert from 'node:assert/strict'
 import {extend} from './additions.mjs'
+import {byObservatory,validObservatories} from '../public/observatories.mjs'
 const page=read('public/archive/Roman-field-guide.html','utf8')
 const original=JSON.parse(page.match(/<script type="application\/json" id="[^"]+">([\s\S]*?)<\/script>/)[1])
 assert.equal(original.length,891)
@@ -42,11 +43,23 @@ const base=original.map(({g:source,k:ref,p:subject,t:title,a:by,u:url,d:date,ai,
  return data
 })
 assert.equal(new Set(base.map(r=>r.url)).size,883)
+// The original 891 entries are one frozen Roman collection. Never assume
+// that an appended record belongs to Roman or infer a tag from a field name.
+for(const row of base)row.observatories=['roman']
+const baseById=new Map(base.map(row=>[row.id,row]))
+for(const [key,ids] of Object.entries(JSON.parse(read('content/observatory-links.json','utf8')))){
+ assert(Object.hasOwn(byObservatory,key),'Register the observatory first')
+ for(const id of ids){
+  assert(baseById.has(id),'Unknown original record '+id)
+  baseById.get(id).observatories.push(key)
+ }
+}
+assert(base.every(row=>validObservatories(row.observatories)),'Check observatory links')
 const rows=extend(base,JSON.parse(read('content/additions.json','utf8')))
 const path='public/data/'
 write(path+'catalog.json',JSON.stringify(rows)+'\n')
 write(path+'records.ndjson',rows.map(r=>JSON.stringify(r)).join('\n')+'\n')
 const csv=value=>{let v=String(value??'');return '"'+(/^[=+@-]/.test(v)?"'":'')+v.replaceAll('"','""')+'"'}
-const fields=['id','title','source','ref','subject','topics','by','url','date','ai','note','revision']
-write(path+'catalog.csv',[fields.join(','),...rows.map(r=>fields.map(k=>csv(k==='revision'?r[k]?.url:k==='topics'?r[k].join('|'):r[k])).join(','))].join('\n')+'\n')
+const fields=['id','title','source','ref','subject','topics','by','url','date','ai','note','revision','observatories']
+write(path+'catalog.csv',[fields.join(','),...rows.map(r=>fields.map(k=>csv(k==='revision'?r[k]?.url:Array.isArray(r[k])?r[k].join('|'):r[k])).join(','))].join('\n')+'\n')
 console.log(topics.map(([k])=>k+' '+rows.filter(q=>q.topics.includes(k)).length).join(', '))

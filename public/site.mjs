@@ -1,4 +1,5 @@
 import {groups,site,repo,labels} from './settings.mjs'
+import {byObservatory,coverageLabels,matchesObservatory} from './observatories.mjs'
 import {icon,arrow,esc,bookmark,recordLine,workLine,date,badge} from './ui.mjs'
 import {contextFor,attach} from './assist.mjs'
 import {makeIndex,nextJobs} from './engine.mjs'
@@ -21,6 +22,7 @@ function change(changes,replace=false){
  const all={...Object.fromEntries(query()),...changes}
  history[replace?'replaceState':'pushState'](null,'',urlParams(all))
 }
+// Keep existing saved records accessible on the original domain.
 const saveKey='fieldnotes.saved.1'
 const saved=new Set()
 try{for(const k of JSON.parse(localStorage.getItem(saveKey)||'[]'))if(/^RF\d{4}$/.test(k))saved.add(k)}catch{}
@@ -100,7 +102,7 @@ async function showRecord(id){
  ${r.revision?`<h3>Later version · ${date(r.revision.date)}</h3><p>${esc(r.revision.summary)} ${arrow(r.revision.url,'Read the update',true)}</p>`:''}
  <p class="evidence">${esc(groups[r.source][1])}</p>
  <div class="buttons">${linkBtn(r.url,'Open source',true,true)}${bookmark(r,saved.has(id))}${copyBtn('Copy link',link)}${copyBtn('Agent prompt',prompt)}</div>
- <div class="mini-wrap">${r.topics.map(k=>`<a class="tag" href="/library?topic=${k}">${labels[k]}</a>`).join('')}${arrow('/api/record?id='+id,'JSON')}</div>
+ <div class="mini-wrap">${r.observatories.map(k=>`<a class="tag mission-tag" href="/library?observatory=${k}">${icon('instruments',14)} ${esc(byObservatory[k].label)}</a>`).join('')}${r.topics.map(k=>`<a class="tag" href="/library?topic=${k}">${labels[k]}</a>`).join('')}${arrow('/api/record?id='+id,'JSON')}</div>
  ${jobs.length?'<h3>Open work</h3>'+jobs.map(workLine).join(''):''}
  ${related.length?'<h3>Related records</h3>'+related.map(recordLink).join(''):''}`)
 }
@@ -178,7 +180,7 @@ async function updateLibrary(){
  const t=topic()
  activeTab(t)
  const selection={q,topic:t==='all'?'':t}
- for(const k of ['source','ai','sort']){
+ for(const k of ['observatory','source','ai','sort']){
   const sel=$('#'+k)
   sel.value=p.get(k)||''
   if(sel.selectedIndex<0)sel.selectedIndex=0
@@ -190,8 +192,13 @@ async function updateLibrary(){
  currentRows=rows
  const pages=Math.ceil(rows.length/12)||1
  const pageNo=Math.max(1,Math.min(pages,parseInt(p.get('page'),10)||1))
+ const o=byObservatory[selection.observatory]
+ const coverage=$('#coverage-note')
+ coverage.hidden=!selection.observatory
+ coverage.innerHTML=o?`<strong>${esc(o.name)}</strong> · ${esc(coverageLabels[o.coverage])} · ${arrow('/observatories#'+o.id,'About coverage')}${arrow('/work?observatory='+o.id,'Open work')}`:`Studies, tools and plans linked to more than one telescope. ${arrow('/observatories','About coverage')}${arrow('/work?observatory=multiple','Open work')}`
  const ans=q&&!onlySaved?db.answer(q):null
- $('#answer').innerHTML=ans&&(ans.kind==='field-note'||!rows.length||/[?]/.test(q))?fieldAnswer(ans):''
+ if(selection.observatory&&ans?.sources.some(s=>s.id&&!matchesObservatory(db.byId[s.id],selection.observatory)))ans.kind='outside-filter'
+ $('#answer').innerHTML=ans&&ans.kind!=='outside-filter'&&(ans.kind==='field-note'||!rows.length||/[?]/.test(q))?fieldAnswer(ans):''
  if(ans&&$('.answer-note'))attach($('.answer-note'),contextFor(q,ans,db.byId),copyBtn,esc).catch(failure)
  $('#total').textContent=rows.length+' record'+(rows.length===1?'':'s')
  const url=urlParams(selection,'/api/search')
@@ -207,11 +214,11 @@ function setupLibrary(){
  $('#export-table').onclick=e=>{
    e.preventDefault()
    if(!currentRows.length)return toast('No matching rows to export.')
-   const keys=['id','title','source','by','url','date','topics','ai','note','revision']
+   const keys=['id','title','source','by','url','date','topics','observatories','ai','note','revision']
    function safe(v){const x=String(v??'');return '"'+(/^[=+@-]/.test(x)?"'":'')+x.replaceAll('"','""')+'"'}
-   const s=[keys.join(','),...currentRows.map(r=>keys.map(k=>safe(k==='topics'?r[k].join('|'):k==='revision'?r.revision?.url:r[k])).join(','))].join('\r\n')
+   const s=[keys.join(','),...currentRows.map(r=>keys.map(k=>safe(Array.isArray(r[k])?r[k].join('|'):k==='revision'?r.revision?.url:r[k])).join(','))].join('\r\n')
    const blob=URL.createObjectURL(new Blob(['\uFEFF',s],{type:'text/csv;charset=utf-8'}))
-   const a=document.createElement('a');a.href=blob;a.download='roman-fieldnotes-'+currentRows.length+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(blob),3000)
+   const a=document.createElement('a');a.href=blob;a.download='the-new-frontiers-project-'+currentRows.length+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(blob),3000)
  }
 }
 export {get,json,change,query,toast,failure,modal,copy,linkBtn,copyBtn,recordLink,$,$$}
@@ -251,7 +258,8 @@ async function showTask(id){
   return `<a class="citation" href="${esc(item.url.replace(site,''))}">${esc(title)}${item.bytes?' · '+(item.bytes/1000).toFixed(1)+' KB':''} ${icon('diagonal',14)}</a>`
  }).join('')
  modal(w.id+'   /   '+labels[w.topic],`<div class="meta">${badge(w.type)} <span>${w.minutes} min · ${w.mb} MB · ${who(w.who)}</span></div>
- <h2 id="dialog-title">${esc(w.title)}</h2><p>${esc(w.question)}</p>${intro}
+ <h2 id="dialog-title">${esc(w.title)}</h2><p>${esc(w.question)}</p>
+ <div class="mini-wrap">${w.observatories.map(k=>`<a class="tag mission-tag" href="/observatories#${k}">${icon('instruments',14)} ${esc(byObservatory[k].label)}</a>`).join('')}</div>${intro}
  <div class="buttons">${review?linkBtn('/review/?sheet=1','Review sheet',true):''}${copyBtn('Copy agent brief',brief)}${linkBtn('/packets/'+id+'.json','JSON')}${linkBtn('/packets/'+id+'.md','Markdown')}</div>
  ${w.portable?`<div class="portable"><div class="buttons"><button type="button" id="packet-copy" class="button primary">${icon('copy',16)}${w.portable.kind==='source notes'?'Copy source notes':'Copy with data'}</button>${linkBtn('/packets/'+id+'.txt','Text · '+(w.portable.bytes/1000).toFixed(1)+' KB')}</div><p class="small" role="status" id="portable-status">For chats that cannot open links. ${w.portable.kind==='source notes'?'Includes reference summaries. Checking the observations requires the original sources.':'Contains the task and its text inputs. Check your assistant’s context limit.'}</p></div>`:''}
  ${w.example?`<p class="evidence">This task is open for replication. <a href="${esc(w.example)}">View the completed example</a> after your own check.</p>`:''}
@@ -273,6 +281,8 @@ async function updateBoard(){
   if(sel.value)filters[sel.id]=['mb','minutes'].includes(sel.id)?Number(sel.value):sel.value
  }
  const list=nextJobs(work,filters)
+ for (const item of $$('.past-work details[data-observatories]'))item.hidden=!!filters.observatory&&!matchesObservatory({observatories:item.dataset.observatories.split(' ')},filters.observatory)
+ $('.past-work').hidden=!$('.past-work details:not([hidden])')
  $('#board').innerHTML=list.length?list.map(workCard).join(''):`<div class="empty"><h3>No tasks fit these limits.</h3>${arrow('/work','Show all tasks')}</div>`
  $('#total').textContent=list.length+' open task'+(list.length===1?'':'s')
  $('#take-next').disabled=!list.length

@@ -9,17 +9,18 @@ export function byTopic(catalog,tasks,runs){
    const rows=catalog.filter(r=>r.topics.includes(id))
    const b=briefs.find(q=>q.id===id)
    const counts=Object.fromEntries(Object.entries(groups).map(([source])=>[source,rows.filter(r=>r.source===source).length]))
-   const source=b.records.map(key=>catalog.find(r=>r.id===key)).map(({id,title,url,source})=>({id,title,url,type:groups[source][0]}))
-   const queue=tasks.filter(t=>t.topic===id).map(({id,title,packet,minutes,mb,who,stage,example,portable})=>({id,title,packet,minutes,mb,who,stage,example,portable}))
-   const prior=runs.filter(r=>queue.some(t=>r.next.includes(t.id))).map(({id,title,status,link})=>({id,title,status,link}))
+   const source=b.records.map(key=>catalog.find(r=>r.id===key)).map(({id,title,url,source,observatories})=>({id,title,url,observatories,type:groups[source][0]}))
+   const queue=tasks.filter(t=>t.topic===id).map(({id,title,observatories,packet,minutes,mb,who,stage,example,portable})=>({id,title,observatories,packet,minutes,mb,who,stage,example,portable}))
+   const prior=runs.filter(r=>queue.some(t=>r.next.includes(t.id))).map(({id,title,status,link,observatories})=>({id,title,status,link,observatories}))
    const base=site+'/topics/'+id
    const raw=rows.map(r=>JSON.stringify(r)).join('\n')+'\n'
    const file={url:base+'.ndjson',bytes:Buffer.byteLength(raw),sha256:createHash('sha256').update(raw).digest('hex')}
    const ideas=adjacent.filter(q=>q.topics.includes(id)).map(q=>({...q,view:site+'/ideas#'+q.id}))
-   const brief={id,name,release,ideas,records:rows.length,counts,question:b.question,answer:b.answer,sources:source,work:queue,runs:prior,
+   const observatories=Object.fromEntries([...new Set(rows.flatMap(r=>r.observatories))].map(k=>[k,rows.filter(r=>r.observatories.includes(k)).length]))
+   const brief={id,name,release,ideas,observatories,records:rows.length,counts,question:b.question,answer:b.answer,sources:source,work:queue,runs:prior,
      scope:'Entries overlap. Separate plans and reports from measured results. Follow primary sources for updates.',
      list:site+'/api/search?topic='+id,article:site+'/library?topic='+id,download:file}
-   const lines=['# '+name+' · Roman Fieldnotes',release+' · '+rows.length+' records',brief.scope,'## '+b.question,b.answer,
+   const lines=['# '+name+' · The New Frontiers Project',release+' · '+rows.length+' records',brief.scope,'## '+b.question,b.answer,
      ...source.map(s=>'- ['+s.id+' · '+s.title+']('+s.url+')'),...(prior.length?['## Previous experiments',...prior.map(t=>'- ['+t.id+' · '+t.title+' ('+t.status+')]('+t.link+')')]:[]),
      ...(ideas.length?['## Related methods outside the catalog',...ideas.map(t=>'- ['+t.title+']('+t.view+') · '+t.basis+' · [source]('+t.source+')')]:[]),
      '## Open work',...queue.map(t=>'- ['+t.id+' · '+t.title+']('+t.packet+') · '+t.minutes+' min · '+t.mb+' MB'+(t.example?' · [prior result]('+t.example+')':'')),

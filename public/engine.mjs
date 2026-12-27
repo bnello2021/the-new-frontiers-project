@@ -1,7 +1,41 @@
 import {urls,groups,labels,site} from './settings.mjs'
+import {observatories,matchesObservatory} from './observatories.mjs'
 const omit=new Set('the a an for of to into with that does can how it from use uses is in on by at any been what which are has have on some project projects who get about there i me using these find show us could would do our this we yet please their new so as be will and or was were they did why where done work you want know my tell look looking telescope nancy space grace roman'.split(' '))
 export function normalize(x=''){
  return String(x).normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
+}
+// Only treat a name as a filter when the query consists of observatories.
+// In particular, 'Hubble constant' and field names are not instrument filters.
+const aliases=new Map(observatories.flatMap(o=>o.aliases.map(alias=>[normalize(alias),o])))
+function onlyNames(q){
+ const names=q.split(/\s+(?:and|with|vs|plus|x)\s+|\s*[+,/&]\s*/).map(name=>aliases.get(normalize(name)))
+ return names.every(Boolean)?names:[]
+}
+function archiveRequest(normalized){
+  const archiveQuery=normalized.match(/^(?:where (?:can|do) (?:i|we) (?:find|get|download|access) |how (?:can|do) (?:i|we) (?:get|download|access) |show me |tell me about |what can i (?:learn|find) (?:from|about) |what (?:do you have|data do you have) (?:for|from) |what is |)(?:the )?(.+?)(?: data| archive| images| observations| research)?$/)
+  return aliases.get(archiveQuery?.[1])
+}
+// Match explicit mission names when paired with a subject. Preserve text
+// searches for astronomical terms that are also names, e.g. Hubble constant.
+const missionTerms=[...aliases.entries()].filter(([k,v])=>v.id!=='roman').sort(([a],[b])=>b.length-a.length)
+function searchScope(q){
+ const exact=onlyNames(q.trim().toLowerCase())
+ if(exact.length)return {missions:exact,rest:''}
+ const name=archiveRequest(normalize(q))
+ if(name)return {missions:[name],rest:''}
+ const missions=[]
+ let rest=' '+normalize(q)+' '
+ if(!/\b(?:rf\d{4}|doi|arxiv)\b/.test(rest)){
+   for(const [term,mission] of missionTerms){
+     if(!rest.includes(' '+term+' '))continue
+     if(term==='hubble'&&/\bhubble (?:constant|tension|law|parameter|flow|diagram|time|sequence|radius|expansion)\b/.test(rest))continue
+     if(term==='kepler'&&/\bkepler (?:s )?(?:law|laws|equation|orbit)\b/.test(rest))continue
+     if(!missions.includes(mission))missions.push(mission)
+     rest=rest.replaceAll(' '+term+' ',' ')
+   }
+ }
+ if(missions.length)rest=rest.replace(/\b(?:data|images|research|studies|observations|archive|related|records|papers|vs|mission|telescopes)\b/g,' ')
+ return {missions,rest:rest.trim()}
 }
 const word=x=>Object.hasOwn(Object.prototype,x)?x:({lenses:'lens',lensed:'lens',lensing:'lens',cameras:'camera',galaxies:'galaxy',studies:'study',stars:'star',microlenses:'microlensing',agents:'agent',discovered:'discovery',discoveries:'discovery',planets:'planet',exoplanets:'exoplanet',tools:'tool',dips:'dip',streaks:'streak',models:'model',papers:'paper',transits:'transit',clusters:'cluster',masks:'mask',images:'image',asteroids:'asteroid',arcs:'arc',bots:'bot',reviews:'review',volunteers:'volunteer',spectroscopic:'spectra',comets:'comet',mapped:'map',mapping:'map',datasets:'dataset',failures:'failed',missed:'miss',misses:'miss',experiments:'experiment'})[x]||x
 const words=s=>normalize(s).split(' ').filter(t=>t.length>1&&!omit.has(t)).map(word)
@@ -21,7 +55,7 @@ function dictionary(text){
  return counts
 }
 export const aiGroup=r=>!r.ai?'unspecified':r.ai.includes('Planned')?'planned':r.ai.includes('ML')?'ml':r.ai==='AI assistance'?'assisted':'tool'
-export const compact=r=>({id:r.id,title:r.title,type:groups[r.source][0],date:r.date,source:r.url,...r.ai?{ai:r.ai}:{}})
+export const compact=r=>({id:r.id,title:r.title,observatories:r.observatories,type:groups[r.source][0],date:r.date,source:r.url,...r.ai?{ai:r.ai}:{}})
 const briefCard=b=>({id:b.id,question:b.question,answer:b.answer})
 export function makeIndex(rows,briefs=[],model=null){
  const byId=Object.fromEntries(rows.map(r=>[r.id,r]))
@@ -55,15 +89,17 @@ export function makeIndex(rows,briefs=[],model=null){
    return rows.filter(r=>r.id!==id&&r.url!==byId[id].url).map(r=>[r,similarity(base,r.id)])
     .sort((a,b)=>b[1]-a[1]).slice(0,limit).map(a=>a[0])
  }
- function search({q='',topic='',source='',ai='',sort='',ids=null,since='',until=''}={}){
+ function search({q='',topic='',observatory='',source='',ai='',sort='',ids=null,since='',until=''}={}){
    const norm=normalize(q)
-   const tokens=unique(words(q)).slice(0,28)
+   const {missions,rest}=searchScope(q)
+   const tokens=unique(words(rest)).slice(0,28)
    const expanded=unique(tokens.flatMap(x=>Object.hasOwn(synonym,x)?synonym[x]:[])).filter(k=>!tokens.includes(k))
    const v=vec(q),filtered=[]
    const high=chooseIntent(norm,tokens)
    const specific=/^(?:rf\d{4}|\d{4} \d{5}|10 [0-9])/.test(norm)
    const curated=specific?[]:high?.records||[]
    for(const {r,title,subject,f,length,full}of docs){
+     if(!matchesObservatory(r,observatory)||missions.some(o=>!matchesObservatory(r,o.id)))continue
      if(topic&&!r.topics.includes(topic)||source&&source!==r.source||ids&&!ids.has(r.id))continue
      if(since&&(!r.date||r.date<since)||until&&(!r.date||r.date>until))continue
      if(ai==='assisted'?!r.ai?.includes('assistance'):ai&&ai!==aiGroup(r))continue
@@ -97,10 +133,11 @@ export function makeIndex(rows,briefs=[],model=null){
    if(direct)return direct
    // Prefer the specific experiment or use case over a broad match on "AI" or "data".
    const preferred=[
+     [/\b(?:observatories|which telescopes|other telescopes|multiple telescopes|different telescopes|all telescopes|compare telescopes|new frontiers project)\b/,'observatories'],
      [/\b(?:r17|throughput|self subtraction|signal loss)\b|(?:signal|shape|faint image|light|arc).*(?:surviv|eras|retain|preserv)|(?:remov|subtract|eras|preserv).*(?:signal|surviv|calibrat|eras|retain)|(?:artificial|add).*(?:lens|arc).*(?:test|surviv)/,'response'],
      [/\b(?:r16|permutation|permutations|shuffles?|shuffled|correlated errors|shared difficulty)\b|(?:adjust|control).*(?:difficulty|scene)|independen.*(?:errors|misses)|(?:miss|error).*(?:by chance|difficult|coinciden|correlat)/,'dependence'],
      [/\b(?:r15|11 pixel|spacing|minimum gap|closest pairs?)\b|too close.*(?:find|match|detect)/,'spacing'],
-     [/\b(?:api keys?|access tokens?|paid account|subscription|pay for|who pays|credits?)\b|(?:cost|free).*(?:agent|ask|access|use|queries)|(?:free|need|share).*(?:account|token|key)|(?:api|website|fieldnotes|site) (?:cost|free)/,'cost'],
+     [/\b(?:api keys?|access tokens?|paid account|subscription|pay for|who pays|credits?)\b|(?:cost|free).*(?:agent|ask|access|use|queries)|(?:free|need|share).*(?:account|token|key)|(?:api|website|fieldnotes|new frontiers|site) (?:cost|free)/,'cost'],
      [/no (?:posted|existing|earlier) (?:result|example|answer)|not yet (?:answered|done)|(?:new|fresh|unfinished|untried|unanswered) (?:work|task|job|brief|question)|avoid duplicat/,'fresh'],
      [/worked example|(?:already|previously) (?:posted|done|completed)|(?:replicat|reproduc).*(?:result|work|task|example)|completed (?:job|task|brief)/,'replications'],
      [/(?:latest|newest|recent|today s|up to date).*(?:discover|news|findings|research|submissions|results|reports|papers|preprint)|what s new|what is new|new submissions|recent updates/,'latest'],
@@ -138,16 +175,28 @@ export function makeIndex(rows,briefs=[],model=null){
    return preferred?briefs.find(x=>x.id===preferred[1]):guess?.n>=Math.max(1,Math.ceil(keys.length*.48))?guess.b:null
  }
  function answer(q){
+   const normalized=normalize(q)
+   const match=archiveRequest(normalized)
+   if(match){
+    const example=byId[match.example]
+    return {id:'observatory-'+match.id,kind:'field-note',question:'What is available for '+match.label+'?',answer:match.note,
+      sources:[{title:match.provider+' archive',source:match.archive},{title:'Observatory guide',source:site+'/observatories#'+match.id},
+        {title:'Browse '+match.label,source:site+'/library?observatory='+match.id},...example?[compact(example)]:[]]}
+   }
    const keys=unique(words(q)).slice(0,24)
-   const b=chooseIntent(normalize(q),keys)
+   const intent=chooseIntent(normalized,keys)
+   const scoped=searchScope(q).missions
+   const supportsScope=scoped.every(o=>intent?.observatories?.includes(o.id)||
+     (intent?.records?.length&&intent.records.every(id=>matchesObservatory(byId[id],o.id))))
+   const b=supportsScope?intent:null
    const matches=search({q}).slice(0,5)
    if(!b)return {kind:matches.length&&keys.length?'matches':'unknown',answer:matches.length&&keys.length?'These records match your wording. No prepared answer covers that question.':'I could not find a supported answer in this collection. Try a source ID or a field name.',sources:keys.length?matches.map(compact):[]}
-   return {kind:'field-note',...briefCard(b),sources:[...b.records.map(k=>compact(byId[k])),...b.links.map(k=>({title:({mast:'MAST release',faq:'Roman data access FAQ',quick:'MAST quick start',images:'NASA first images'})[k]||k,source:urls[k]})),...b.path?[{title:b.label||'Roman Fieldnotes · supporting material',source:site+b.path}]:[]]}
+   return {kind:'field-note',...briefCard(b),sources:[...b.records.map(k=>compact(byId[k])),...b.links.map(k=>({title:({mast:'MAST release',faq:'Roman data access FAQ',quick:'MAST quick start',images:'NASA first images'})[k]||k,source:urls[k]})),...b.path?[{title:b.label||'The New Frontiers Project · supporting material',source:site+b.path}]:[]]}
  }
  return {rows,byId,search,related,answer}
 }
-export function nextJobs(work,{minutes=Infinity,mb=Infinity,topic='',who='',type='',stage='',delivery='',exclude=[]}={}){
- return work.filter(w=>w.status==='open'&&!exclude.includes(w.id)&&w.minutes<=minutes&&w.mb<=mb&&(!topic||topic===w.topic)&&(!type||type===w.type)&&(!stage||stage===w.stage)
+export function nextJobs(work,{observatory='',minutes=Infinity,mb=Infinity,topic='',who='',type='',stage='',delivery='',exclude=[]}={}){
+ return work.filter(w=>matchesObservatory(w,observatory)&&w.status==='open'&&!exclude.includes(w.id)&&w.minutes<=minutes&&w.mb<=mb&&(!topic||topic===w.topic)&&(!type||type===w.type)&&(!stage||stage===w.stage)
    &&(!delivery||(delivery==='verified'?Number.isSafeInteger(w.inputsBytes):delivery==='inline'?w.portable?.kind==='task data':w.portable?.kind==='source notes'))
    &&(!who||w.who.includes(who))).sort((a,b)=>a.priority-b.priority)
 }

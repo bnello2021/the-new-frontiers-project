@@ -26,7 +26,7 @@ def retrieve(meta, start, count):
     stop = start + count - 1
     req = Request(URL + urlencode({"product_name":meta["name"]}), headers={
         "Range": f"bytes={start}-{stop}", "Accept-Encoding": "identity",
-        "User-Agent":"RomanFieldnotes/1 (public research, reproducibility)"})
+        "User-Agent":"TheNewFrontiersProject/1 (public research, reproducibility)"})
     with urlopen(req, timeout=110) as response:
         expected = f"bytes {start}-{stop}/{meta['size']}"
         if response.status != 206 or response.headers.get("Content-Range") != expected:

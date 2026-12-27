@@ -1,4 +1,4 @@
-# Solar system · Roman Fieldnotes
+# Solar system · The New Frontiers Project
 
 2026-12-27 · 92 records
 
@@ -16,10 +16,10 @@ Start with dataset K along the ecliptic. A moving object should follow a consist
 
 ## Related methods outside the catalog
 
-- [Make a moving-object track predict a missing point](https://roman-fieldnotes.vercel.app/ideas#M07) · Robust model fitting in computer vision · [source](https://www.sri.com/wp-content/uploads/2021/12/ransac-publication.pdf)
+- [Make a moving-object track predict a missing point](https://the-new-frontiers-project.vercel.app/ideas#M07) · Robust model fitting in computer vision · [source](https://www.sri.com/wp-content/uploads/2021/12/ransac-publication.pdf)
 
 ## Open work
 
-- [W11 · Withhold one sighting of a moving object](https://roman-fieldnotes.vercel.app/packets/W11.json) · 45 min · 8 MB
+- [W11 · Withhold one sighting of a moving object](https://the-new-frontiers-project.vercel.app/packets/W11.json) · 45 min · 8 MB
 
-[Full subset](https://roman-fieldnotes.vercel.app/topics/solar-system.ndjson) · [Brief JSON](https://roman-fieldnotes.vercel.app/topics/solar-system.json) · [Library](https://roman-fieldnotes.vercel.app/library?topic=solar-system)
+[Full subset](https://the-new-frontiers-project.vercel.app/topics/solar-system.ndjson) · [Brief JSON](https://the-new-frontiers-project.vercel.app/topics/solar-system.json) · [Library](https://the-new-frontiers-project.vercel.app/library?topic=solar-system)

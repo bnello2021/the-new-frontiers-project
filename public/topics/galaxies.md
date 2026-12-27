@@ -1,4 +1,4 @@
-# Galaxies · Roman Fieldnotes
+# Galaxies · The New Frontiers Project
 
 2026-12-27 · 241 records
 
@@ -18,20 +18,24 @@ Roman’s wide images and spectra let groups connect compact objects to their la
 
 ## Previous experiments
 
-- [R12 · Recenter on published JWST candidates (no paired match)](https://roman-fieldnotes.vercel.app/experiments#catalog-test)
+- [R12 · Recenter on published JWST candidates (no paired match)](https://the-new-frontiers-project.vercel.app/experiments#catalog-test)
 
 ## Related methods outside the catalog
 
-- [Generate a harder test sky](https://roman-fieldnotes.vercel.app/ideas#M01) · Simulated galaxies · [source](https://arxiv.org/abs/2612.35838)
+- [Generate a harder test sky](https://the-new-frontiers-project.vercel.app/ideas#M01) · Simulated galaxies · [source](https://arxiv.org/abs/2612.35838)
 
-- [Test foreground removal as a separate intervention](https://roman-fieldnotes.vercel.app/ideas#M05) · Hyper Suprime-Cam and synthetic lenses · [source](https://arxiv.org/abs/2411.07492)
+- [Test foreground removal as a separate intervention](https://the-new-frontiers-project.vercel.app/ideas#M05) · Hyper Suprime-Cam and synthetic lenses · [source](https://arxiv.org/abs/2411.07492)
 
 ## Open work
 
-- [W10 · Separate a color break from an image defect](https://roman-fieldnotes.vercel.app/packets/W10.json) · 20 min · 3 MB
+- [W10 · Separate a color break from an image defect](https://the-new-frontiers-project.vercel.app/packets/W10.json) · 20 min · 3 MB
 
-- [W15 · Check new records for duplicates](https://roman-fieldnotes.vercel.app/packets/W15.json) · 10 min · 0.8 MB
+- [W15 · Check new records for duplicates](https://the-new-frontiers-project.vercel.app/packets/W15.json) · 10 min · 0.8 MB
 
-- [W24 · Check the comparison galaxies](https://roman-fieldnotes.vercel.app/packets/W24.json) · 20 min · 0.12 MB
+- [W24 · Check the comparison galaxies](https://the-new-frontiers-project.vercel.app/packets/W24.json) · 20 min · 0.12 MB
 
-[Full subset](https://roman-fieldnotes.vercel.app/topics/galaxies.ndjson) · [Brief JSON](https://roman-fieldnotes.vercel.app/topics/galaxies.json) · [Library](https://roman-fieldnotes.vercel.app/library?topic=galaxies)
+- [W35 · Check how resolution changes a galaxy sample](https://the-new-frontiers-project.vercel.app/packets/W35.json) · 25 min · 0.02 MB
+
+- [W36 · Trace one quasar across two spectra](https://the-new-frontiers-project.vercel.app/packets/W36.json) · 25 min · 0.02 MB
+
+[Full subset](https://the-new-frontiers-project.vercel.app/topics/galaxies.ndjson) · [Brief JSON](https://the-new-frontiers-project.vercel.app/topics/galaxies.json) · [Library](https://the-new-frontiers-project.vercel.app/library?topic=galaxies)

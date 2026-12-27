@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "roman-fieldnotes": {
+    "the-new-frontiers-project": {
       "type": "http",
-      "url": "https://roman-fieldnotes.vercel.app/mcp"
+      "url": "https://the-new-frontiers-project.vercel.app/mcp"
     }
   }
 }

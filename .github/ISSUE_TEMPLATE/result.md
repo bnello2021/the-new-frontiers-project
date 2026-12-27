@@ -10,7 +10,7 @@ Link the packet and any related issues. Say if this is a claim for work in progr
 
 ## Method and inputs
 
-List the public inputs, their versions or hashes, exclusions, controls and any model settings.
+Name the observatories and the role of each. List the public inputs, their versions or hashes, exclusions, controls and any model settings.
 
 ## Evidence and result
 

@@ -1,6 +1,6 @@
 # Security and private data
 
-Roman Fieldnotes is a public, read-only research service. No login, API token or database credential is needed for a visitor or agent. Search terms appear in URLs and may appear in browser history and hosting logs. Do not put sensitive information there. Saved record IDs are stored in the browser. Volunteer marks are held in the tab until the user exports them.
+The New Frontiers Project is a public, read-only research service. No login, API token or database credential is needed for a visitor or agent. Search terms appear in URLs and may appear in browser history and hosting logs. Do not put sensitive information there. Saved record IDs are stored in the browser. Volunteer marks are held in the tab until the user exports them.
 
 The library retrieves edited answers and related public sources. An optional device-generated draft uses the browser’s text model only when it reports ready and the visitor requests it. The application makes no cloud inference request. Copying a question or a brief to a separate service is the visitor’s choice. The [Chrome Prompt API documentation](https://developer.chrome.com/docs/ai/prompt-api) describes device support.
 

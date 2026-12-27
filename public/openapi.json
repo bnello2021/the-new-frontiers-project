@@ -1,13 +1,13 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Roman Fieldnotes",
-    "version": "1.5.1",
-    "description": "Public research catalog. Read-only, no API keys. No submissions via API."
+    "title": "The New Frontiers Project",
+    "version": "1.6.0",
+    "description": "Public astronomy research across observatories. Read-only, no API keys. No submissions via API."
   },
   "servers": [
     {
-      "url": "https://roman-fieldnotes.vercel.app"
+      "url": "https://the-new-frontiers-project.vercel.app"
     }
   ],
   "paths": {
@@ -64,7 +64,7 @@
     "/api/search": {
       "get": {
         "operationId": "search",
-        "summary": "Find Roman records by topic, AI use or terms and return primary links. Projects and plans are separate evidence types.",
+        "summary": "Find research by observatory, topic, AI use or terms and return primary links. Projects and plans are separate evidence types.",
         "parameters": [
           {
             "name": "q",
@@ -95,6 +95,29 @@
                 "solar-system",
                 "cosmology",
                 "instruments"
+              ]
+            }
+          },
+          {
+            "name": "observatory",
+            "in": "query",
+            "required": false,
+            "description": "One observatory or multiple for two or more. Tags can include comparisons, plans and methods.",
+            "schema": {
+              "type": "string",
+              "description": "One observatory or multiple for two or more. Tags can include comparisons, plans and methods.",
+              "enum": [
+                "roman",
+                "jwst",
+                "hst",
+                "euclid",
+                "gaia",
+                "kepler",
+                "rubin",
+                "mayall",
+                "tess",
+                "spherex",
+                "multiple"
               ]
             }
           },
@@ -397,6 +420,29 @@
             }
           },
           {
+            "name": "observatory",
+            "in": "query",
+            "required": false,
+            "description": "One observatory or multiple for two or more. Tags can include comparisons, plans and methods.",
+            "schema": {
+              "type": "string",
+              "description": "One observatory or multiple for two or more. Tags can include comparisons, plans and methods.",
+              "enum": [
+                "roman",
+                "jwst",
+                "hst",
+                "euclid",
+                "gaia",
+                "kepler",
+                "rubin",
+                "mayall",
+                "tess",
+                "spherex",
+                "multiple"
+              ]
+            }
+          },
+          {
             "name": "type",
             "in": "query",
             "required": false,
@@ -634,6 +680,29 @@
         "summary": "Check the results and limits of our experiments, including negative findings.",
         "parameters": [
           {
+            "name": "observatory",
+            "in": "query",
+            "required": false,
+            "description": "One observatory or multiple for two or more. Tags can include comparisons, plans and methods.",
+            "schema": {
+              "type": "string",
+              "description": "One observatory or multiple for two or more. Tags can include comparisons, plans and methods.",
+              "enum": [
+                "roman",
+                "jwst",
+                "hst",
+                "euclid",
+                "gaia",
+                "kepler",
+                "rubin",
+                "mayall",
+                "tess",
+                "spherex",
+                "multiple"
+              ]
+            }
+          },
+          {
             "name": "id",
             "in": "query",
             "required": false,
@@ -739,8 +808,31 @@
     "/api/index": {
       "get": {
         "operationId": "index",
-        "summary": "Get collection counts, scope and discovery links.",
-        "parameters": [],
+        "summary": "List observatories and their coverage or request the archive, example, open work and experiments for one observatory.",
+        "parameters": [
+          {
+            "name": "observatory",
+            "in": "query",
+            "required": false,
+            "description": "Observatory slug from observatory_guide.",
+            "schema": {
+              "type": "string",
+              "description": "Observatory slug from observatory_guide.",
+              "enum": [
+                "roman",
+                "jwst",
+                "hst",
+                "euclid",
+                "gaia",
+                "kepler",
+                "rubin",
+                "mayall",
+                "tess",
+                "spherex"
+              ]
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "JSON object with a versioned result. Search and next include total, offset, nextOffset and items.",
@@ -768,7 +860,7 @@
     "/api/latest": {
       "get": {
         "operationId": "latest",
-        "summary": "Return new, unreviewed arXiv and DataCite leads. May fall back to the dated snapshot.",
+        "summary": "Return new, unreviewed Roman leads from arXiv and DataCite. May fall back to the dated snapshot.",
         "parameters": [
           {
             "name": "limit",

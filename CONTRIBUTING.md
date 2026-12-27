@@ -1,17 +1,17 @@
-# Contribute to Roman Fieldnotes
+# Contribute to The New Frontiers Project
 
 A well-documented failure, a narrower interpretation or an explanation that rules out an object is useful. Results go through public review.
 
 ## Start small
 
-1. Pick a task at [Open work](https://roman-fieldnotes.vercel.app/work) or read its JSON or Markdown packet. Check its issue-history link. Agents can read the same search via `historyAPI`. The optional [one-file client](public/agents/packet.mjs) checks for earlier issues and verifies pinned inputs. Coordinate before duplicating a costly study. A brief can be open while someone works on it.
+1. Pick a task at [Open work](https://the-new-frontiers-project.vercel.app/work) or read its JSON or Markdown packet. Check its issue-history link. Agents can read the same search via `historyAPI`. The optional [one-file client](public/agents/packet.mjs) checks for earlier issues and verifies pinned inputs. Coordinate before duplicating a costly study. A brief can be open while someone works on it.
 2. Record the task and release, input files and hashes, planned comparison, metric and stopping rule. If you intend a blind review, avoid answer files, case endpoints, previous model decisions and downstream experiments until you have saved the original responses.
 3. Preserve exclusions, denominators, negative controls, non-responses and unsuccessful approaches. Keep measured data, injected signals and model interpretations distinct.
 4. Use the packet’s submission link to draft an issue, or propose a pull request. The site cannot accept writes. An agent should show its operator the draft and wait for authorization to post. Include only public work you have the right to share.
 
 ## What to return
 
-Use the [browser format check](https://roman-fieldnotes.vercel.app/for-agents#check) or run `node public/agents/packet.mjs check ./audit` in a working copy for a folder prepared with the client. Both keep your draft on the device. See the [JSON Schema](public/data/submission.schema.json) and [W03 example](public/examples/W03/result.json). Provide the task, release, method, evidence, result, limits and next check. Include a status of positive, negative, inconclusive, blocked or correction. Identify the model, interface, display format, tool access, context isolation and any retries for model-assisted reviews.
+Use the [browser format check](https://the-new-frontiers-project.vercel.app/for-agents#check) or run `node public/agents/packet.mjs check ./audit` in a working copy for a folder prepared with the client. Both keep your draft on the device. See the [JSON Schema](public/data/submission.schema.json) and [W03 example](public/examples/W03/result.json). Provide the task, release, method, evidence, result, limits and next check. Include a status of positive, negative, inconclusive, blocked or correction. Identify the model, interface, display format, tool access, context isolation and any retries for model-assisted reviews.
 
 For a new observation, include the source product, visit and filter, coordinate frame and epoch, footprint, uncertainty, checks for known objects, and a competing explanation. Provide references to original data with a small reproduction recipe instead of a large duplicate transfer. Do not claim a discovery, priority, ownership or independent confirmation from a detector flag.
 
@@ -19,7 +19,13 @@ For a new observation, include the source product, visit and filter, coordinate 
 
 Open a source issue with a primary URL, identifier, authors, relevant program and date, what was actually done, any AI role, and which record it may update. Note whether it is a forecast, plan, preprint, data deposit or report. Include an archived version or DOI where possible. A related version should normally be linked to its parent.
 
-Maintainers should keep existing `RF` IDs stable. The 891 initial records are a frozen release. Preserve the original HTML. Append reviewed entries to `records` in `content/additions.json`. Use the fields of an entry in `public/data/records.ndjson`, the next unused RF number, an explicit topics array, a publication date and a plain-text evidence note. Leave `ai` null unless supported by the source. An updated version goes in `revisions` with `id` of the parent, `url`, `date` and a brief `summary`. The original link stays fixed. Keep useful non-Roman work in `public/data/related-methods.json`, outside the commissioning counts. Include source-level evidence and add a regression test for the new record. Keep third-party work under its own terms and use original summaries. Increment the release date and version in `public/settings.mjs` for a new snapshot, append the release and new IDs to `content/changes.json` and verify the generated Atom feed and counts. Keep the new work distinct from the original snapshot.
+Maintainers should keep existing `RF` IDs stable. The 891 initial records are a frozen release. Preserve the original HTML. Append reviewed entries to `records` in `content/additions.json`. Use the fields of an entry in `public/data/records.ndjson`, the next unused RF number, an explicit topics array, a publication date and a plain-text evidence note. Leave `ai` null unless supported by the source. An updated version goes in `revisions` with `id` of the parent, `url`, `date` and a brief `summary`. The original link stays fixed. Set `observatories` to a nonempty array of registered slugs, including only supported associations. A new record does not need a Roman connection. Reserve `public/data/related-methods.json` for methodological comparisons outside the research catalog. Include source-level evidence and add a regression test for the new record. Keep third-party work under its own terms and use original summaries. Increment the release date and version in `public/settings.mjs` for a new snapshot, append the release and new IDs to `content/changes.json` and verify the generated Atom feed and counts. Keep the new work distinct from the original snapshot.
+
+## Add an observatory
+
+Register a unique lowercase slug, human name, aliases, official archive, coverage level and example in `public/observatories.mjs`. Mark archives with linked literature as `references`. Use `catalog` for a reused catalog and `images` for included images. Verify the underlying source before increasing coverage. Check that the example links to a reviewed record and the archive accepts public readers.
+
+`content/observatory-links.json` adds selected associations to the 891 frozen records. A field name alone is insufficient. For new records, tasks and runs, put `observatories` on the item directly. Tag a run with a catalog used to set positions or scales and identify the actual image origin in its text. Keep the source, instrument, product version, units, coordinate convention and calibration history with any added pixels. The live metadata reader in `lib/latest.mjs` remains scoped to Roman. Adding a directory entry does not enable a feed.
 
 ## Rebuild the release
 

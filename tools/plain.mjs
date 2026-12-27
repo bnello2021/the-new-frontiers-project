@@ -8,7 +8,7 @@ export function plain(p,catalog){
  const references=p.inputs.every(f=>recordsOnly(f.url))
  if(!references&&(!p.inputs.every(portable)||p.inputs.reduce((n,f)=>n+f.bytes,0)>81000))return null
  const rows=[
-   'Roman Fieldnotes · '+p.id+' · '+p.title,
+   'The New Frontiers Project · '+p.id+' · '+p.title,
    'Release '+p.release+' · v'+p.version+' · '+site+'/packets/'+p.id+'.json',
    ...(p.example?['Independent replication. A worked answer is available at '+p.example+'. Check it only after recording your own result.']:[]),
    p.question,'Method — '+p.method,'Return — '+p.deliver,'Stop — '+p.stop,

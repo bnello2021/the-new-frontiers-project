@@ -9,6 +9,9 @@
     "data": "/archive/Roman-research-kit.zip",
     "next": [
       "W14"
+    ],
+    "observatories": [
+      "roman"
     ]
   },
   {
@@ -21,6 +24,9 @@
     "data": "/data/flags.json",
     "next": [
       "W04"
+    ],
+    "observatories": [
+      "roman"
     ]
   },
   {
@@ -33,6 +39,9 @@
     "data": "/data/results.json",
     "next": [
       "W16"
+    ],
+    "observatories": [
+      "roman"
     ]
   },
   {
@@ -46,6 +55,9 @@
     "next": [
       "W05",
       "W07"
+    ],
+    "observatories": [
+      "roman"
     ]
   },
   {
@@ -59,6 +71,9 @@
     "next": [
       "W05",
       "W07"
+    ],
+    "observatories": [
+      "roman"
     ]
   },
   {
@@ -72,6 +87,9 @@
     "next": [
       "W05",
       "W07"
+    ],
+    "observatories": [
+      "roman"
     ]
   },
   {
@@ -87,6 +105,9 @@
       "W02",
       "W03",
       "W06"
+    ],
+    "observatories": [
+      "roman"
     ]
   },
   {
@@ -100,6 +121,9 @@
     "next": [
       "W03",
       "W17"
+    ],
+    "observatories": [
+      "roman"
     ]
   },
   {
@@ -114,6 +138,9 @@
       "W18",
       "W19",
       "W20"
+    ],
+    "observatories": [
+      "roman"
     ]
   },
   {
@@ -126,6 +153,10 @@
     "data": "/data/external.json",
     "next": [
       "W21"
+    ],
+    "observatories": [
+      "roman",
+      "jwst"
     ]
   },
   {
@@ -139,6 +170,9 @@
     "next": [
       "W20",
       "W22"
+    ],
+    "observatories": [
+      "roman"
     ]
   },
   {
@@ -152,6 +186,9 @@
     "next": [
       "W23",
       "W26"
+    ],
+    "observatories": [
+      "roman"
     ]
   },
   {
@@ -165,6 +202,10 @@
     "next": [
       "W24",
       "W25"
+    ],
+    "observatories": [
+      "roman",
+      "jwst"
     ]
   },
   {
@@ -178,6 +219,10 @@
     "next": [
       "W25",
       "W26"
+    ],
+    "observatories": [
+      "roman",
+      "jwst"
     ]
   },
   {
@@ -190,6 +235,9 @@
     "data": "/data/reviewer-overlap.json",
     "next": [
       "W27"
+    ],
+    "observatories": [
+      "roman"
     ]
   },
   {
@@ -202,6 +250,10 @@
     "data": "/data/spacing.json",
     "next": [
       "W29"
+    ],
+    "observatories": [
+      "roman",
+      "jwst"
     ]
   },
   {
@@ -215,6 +267,9 @@
     "next": [
       "W28",
       "W30"
+    ],
+    "observatories": [
+      "roman"
     ]
   },
   {
@@ -228,6 +283,10 @@
     "next": [
       "W31",
       "W32"
+    ],
+    "observatories": [
+      "roman",
+      "jwst"
     ]
   }
 ]

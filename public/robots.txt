@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://roman-fieldnotes.vercel.app/sitemap.xml
+Sitemap: https://the-new-frontiers-project.vercel.app/sitemap.xml

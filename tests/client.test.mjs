@@ -19,7 +19,7 @@ test('format checker accepts completed reports and rejects incomplete drafts, wr
  }
 })
 test('offline check validates named inputs and detects a changed file',()=>{
- const temp=mkdtempSync(join(tmpdir(),'fieldnotes-check-'))
+ const temp=mkdtempSync(join(tmpdir(),'frontiers-check-'))
  const inspect=()=>spawnSync(process.execPath,['public/agents/packet.mjs','check',temp],{encoding:'utf8'})
  try{
    for(const [from,to] of [['examples/W03/result.json','result.json'],['packets/W03.json','packet.json'],

@@ -61,5 +61,5 @@ export function cardGrid(key,rows,bookmarks=new Set()){
 }
 export function photoCredit(n){
  const [slug,caption]=photos[n]
- return `<a href="https://science.nasa.gov/asset/roman/${slug}/" class="photo-location" target="_blank" rel="noreferrer" aria-label="NASA image and credits for ${caption}">${icon('cross',18)} ${caption}</a><span class="photo-no">0${n+1} <span>/ 04</span></span>`
+ return `<a href="https://science.nasa.gov/asset/roman/${slug}/" class="photo-location" target="_blank" rel="noreferrer" aria-label="Roman image and NASA credits for ${caption}">${icon('cross',18)} Roman · ${caption}</a><span class="photo-no">0${n+1} <span>/ 04</span></span>`
 }

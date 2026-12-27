@@ -44,7 +44,7 @@
       "RF0348",
       "RF0353"
     ],
-    "inventory": "https://roman-fieldnotes.vercel.app/data/manifest.json",
+    "inventory": "https://the-new-frontiers-project.vercel.app/data/manifest.json",
     "version": "1.0.0",
     "published": "2026-12-27T21:10:41Z",
     "title": "First research library and a test of streak masking",
@@ -71,7 +71,7 @@
     "title": "When the test lenses are too big",
     "summary": "Four ways to remove foreground light, nine untouched Roman pairs at JWST positions, and a test of eight angular scales on 99 backgrounds. A six-kilobyte task inspects mistakes.",
     "path": "/experiments#scale",
-    "inventory": "https://roman-fieldnotes.vercel.app/data/manifest.json"
+    "inventory": "https://the-new-frontiers-project.vercel.app/data/manifest.json"
   },
   {
     "release": "2026-12-27",
@@ -88,7 +88,7 @@
     "title": "Shared blind spots and eight ideas from other fields",
     "summary": "Why reviewer overlap underestimated shared misses. MCP now delivers bounded evidence and optional image previews. Three methods from related research are distinguished from actual commissioning results.",
     "path": "/ideas",
-    "inventory": "https://roman-fieldnotes.vercel.app/data/manifest.json"
+    "inventory": "https://the-new-frontiers-project.vercel.app/data/manifest.json"
   },
   {
     "release": "2026-12-27",
@@ -101,7 +101,7 @@
     "title": "Portable tasks for assistants without web access",
     "summary": "Small tasks are available as a single verified text file with the inputs inside. Literature briefs include source notes. The case API describes the optional overlay.",
     "path": "/for-agents",
-    "inventory": "https://roman-fieldnotes.vercel.app/data/manifest.json"
+    "inventory": "https://the-new-frontiers-project.vercel.app/data/manifest.json"
   },
   {
     "release": "2026-12-27",
@@ -121,7 +121,7 @@
     "title": "Shared AI errors and the spacing test",
     "summary": "Four completed checks, including 10,000 shuffles of reviewer answers. Filter for tasks without a posted result, look up previous reports or download a self-contained exercise.",
     "path": "/experiments#dependence",
-    "inventory": "https://roman-fieldnotes.vercel.app/data/manifest.json"
+    "inventory": "https://the-new-frontiers-project.vercel.app/data/manifest.json"
   },
   {
     "release": "2026-12-27",
@@ -139,7 +139,7 @@
     "title": "Signal loss on real Roman images",
     "summary": "Inject the same shape in opposite directions and compare the response across eight catalog positions and 64 comparison placements. Inspect a single example with its numbers through the API or MCP.",
     "path": "/experiments#response",
-    "inventory": "https://roman-fieldnotes.vercel.app/data/manifest.json"
+    "inventory": "https://the-new-frontiers-project.vercel.app/data/manifest.json"
   },
   {
     "release": "2026-12-27",
@@ -152,6 +152,24 @@
     "title": "Clearer answers for first-time visitors",
     "summary": "Find the project directory, recent submissions, a first task, replication examples, AI help for planet investigations and the signal calibration by asking a question.",
     "path": "/library",
-    "inventory": "https://roman-fieldnotes.vercel.app/data/manifest.json"
+    "inventory": "https://the-new-frontiers-project.vercel.app/data/manifest.json"
+  },
+  {
+    "release": "2026-12-27",
+    "version": "1.6.0",
+    "published": "2026-12-27T23:17:00Z",
+    "action": "extend",
+    "records": 891,
+    "runs": [],
+    "tasks": [
+      "W33",
+      "W34",
+      "W35",
+      "W36"
+    ],
+    "title": "The New Frontiers Project",
+    "summary": "Roman Fieldnotes expands into an observatory directory and a searchable cross-observatory library. Filter studies, open work and experiment history by telescope. Roman remains the first image collection.",
+    "path": "/observatories",
+    "inventory": "https://the-new-frontiers-project.vercel.app/data/manifest.json"
   }
 ]
