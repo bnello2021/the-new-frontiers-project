@@ -76,6 +76,7 @@ All proposal positions are zero-based x right, y down in the displayed 128 × 12
 | R11 | [Two-sector plan](sector-plan.md), `sector_fit.py`, `sectors.py` and [the 2,000 rows](results/sector-test.csv). The sector idea failed its negative control. The all-angle alternative was selected after this comparison. |
 | R12 | The [targeted table](results/sector-catalog.json) includes nine usable centers, eight with measured radii. A center was excluded due to edge or coverage. The comparison set reuses some positions. A band match cannot establish a lens. |
 | R13 | [Matched scale plan](scale-plan.md), `scale.py`, [4,455 rows](results/scale-test.csv) and [paired statistics](results/scale.json). Use the 99 backgrounds as the units for resampling. |
+| R14 | [Shared misses](../tools/overlap.mjs) compares a simple two-list estimate with [known planted hits](../public/data/reviewer-overlap.json). Run `npm run research`. The authors did this after seeing R06. No additional image scoring. |
 
 A fit uses the 360 selected P windows. Run `python research/rank.py fit recheck`, then `python research/rank.py test recheck`. The script publishes plain logistic weights. Record the input, software versions, original thresholds, expected download and controls if applying them elsewhere. The output logit is a proposal ranking score, with no calibration as a probability of lensing.
 

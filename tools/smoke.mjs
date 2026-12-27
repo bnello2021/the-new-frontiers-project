@@ -23,7 +23,7 @@ const req=(method,params={})=>({jsonrpc:'2.0',id:61,method,params})
 async function post(message,headers={}){
  return json('/mcp',200,{method:'POST',body:JSON.stringify(message),headers:{accept:'application/json, text/event-stream','content-type':'application/json',...headers}})
 }
-const pages={'/':'Explore','/library':'Research library','/projects':'Projects in view','/experiments':'Look twice','/work':'Open work','/for-agents':'Start with one request','/review/':'Look for the same curve twice','/updates':'Recent submissions','/about':'What the index counts','/llms.txt':'/mcp','/robots.txt':'Allow: /','/feed.xml':'<feed','/sitemap.xml':'<urlset'}
+const pages={'/':'Explore','/ideas':'Methods worth borrowing','/library':'Research library','/projects':'Projects in view','/experiments':'Look twice','/work':'Open work','/for-agents':'Start with one request','/review/':'Look for the same curve twice','/updates':'Recent submissions','/about':'What the index counts','/llms.txt':'/mcp','/robots.txt':'Allow: /','/feed.xml':'<feed','/sitemap.xml':'<urlset'}
 for(const [path,label]of Object.entries(pages)){
  await check(path,async()=>{
    const r=await get(path)
@@ -44,9 +44,9 @@ for(const path of ['/site.mjs','/compare.mjs','/review/panel.mjs','/assist.mjs',
 await check('Discovery',async()=>{
  const index=await json('/api/index')
  assert.equal(index.records,891)
- assert.equal(index.researchRuns,14)
+ assert.equal(index.researchRuns,15)
  const protocol=await json('/openapi.json')
- assert.equal(Object.keys(protocol.paths).length,10)
+ assert.equal(Object.keys(protocol.paths).length,11)
  const t=await json('/api/topic?topic=exoplanets')
  assert.equal(t.records,60)
  const subset=await get('/topics/exoplanets.ndjson')
@@ -118,11 +118,26 @@ await check('MCP negotiation and calls',async()=>{
  const hdr={'mcp-protocol-version':version,'mcp-method':'server/discover'}
  assert((await post(req('server/discover',{_meta}),hdr)).result.supportedVersions.includes(version))
  const list=await post(req('tools/list',{_meta}),{...hdr,'mcp-method':'tools/list'})
- assert.equal(list.result.tools.length,9)
+ assert.equal(list.result.tools.length,10)
  const detail=await post(req('tools/call',{_meta,name:'get_packet',arguments:{id:'W03'}}),{...hdr,'mcp-method':'tools/call','mcp-name':'get_packet'})
  assert.equal(detail.result.structuredContent.id,'W03')
  const getOnly=await get('/mcp')
  assert.equal(getOnly.status,405)
+})
+await check('Read evidence and one image through MCP',async()=>{
+ const proof=await json('/api/input?id=W23&input=1')
+ assert.equal(proof.value.denominator,1200)
+ assert.equal(proof.sha256,proof.chunkSha256)
+ const item=await post(req('tools/call',{name:'read_input',arguments:{id:'W23',input:1}}))
+ assert.deepEqual(item.result.structuredContent,proof)
+ const photo=await post(req('tools/call',{name:'inspect_case',arguments:{id:'COSJ100133+022036',preview:true}}))
+ assert.equal(photo.result.content[1].mimeType,'image/png')
+ const raw=await get(new URL(photo.result.structuredContent.image).pathname)
+ assert.equal(hash(Buffer.from(photo.result.content[1].data,'base64')),hash(Buffer.from(await raw.arrayBuffer())))
+ const review=await json('/api/input?id=W02&input=3')
+ assert.equal(review.format,'utf8')
+ const item2=await json('/api/runs?id=R14&detail=true')
+ assert.equal(item2.counts.all[0].actualUnseen,30)
 })
 await check('Unreviewed metadata or labeled fallback',async()=>{
  const feed=await json('/api/latest?limit=20')

@@ -14,6 +14,10 @@ Start with dataset K along the ecliptic. A moving object should follow a consist
 
 - [RF0004 · Dust escaping from comet C/2024 R4](https://arxiv.org/abs/2612.37733)
 
+## Related methods outside the catalog
+
+- [Make a moving-object track predict a missing point](https://roman-fieldnotes.vercel.app/ideas#M07) · Robust model fitting in computer vision · [source](https://www.sri.com/wp-content/uploads/2021/12/ransac-publication.pdf)
+
 ## Open work
 
 - [W11 · Withhold one sighting of a moving object](https://roman-fieldnotes.vercel.app/packets/W11.json) · 45 min · 8 MB

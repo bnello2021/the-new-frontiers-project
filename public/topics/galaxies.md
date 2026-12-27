@@ -20,6 +20,12 @@ Roman’s wide images and spectra let groups connect compact objects to their la
 
 - [R12 · Recenter on published JWST candidates (no paired match)](https://roman-fieldnotes.vercel.app/experiments#catalog-test)
 
+## Related methods outside the catalog
+
+- [Generate a harder test sky](https://roman-fieldnotes.vercel.app/ideas#M01) · Simulated galaxies · [source](https://arxiv.org/abs/2612.35838)
+
+- [Test foreground removal as a separate intervention](https://roman-fieldnotes.vercel.app/ideas#M05) · Hyper Suprime-Cam and synthetic lenses · [source](https://arxiv.org/abs/2411.07492)
+
 ## Open work
 
 - [W10 · Separate a color break from an image defect](https://roman-fieldnotes.vercel.app/packets/W10.json) · 20 min · 3 MB

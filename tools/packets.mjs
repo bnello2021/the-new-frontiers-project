@@ -47,7 +47,7 @@ write('public/data/tasks.ndjson',tasks.map(t=>JSON.stringify(t)).join('\n')+'\n'
 const counts=Object.fromEntries(Object.keys(groups).map(k=>[k,catalog.filter(r=>r.source===k).length]))
 const helper=read('public/agents/packet.mjs')
 const client={url:site+'/agents/packet.mjs',sha256:sha(helper),bytes:helper.length,runtime:'Node 24.2 or later. Inspect before use. Never publishes.'}
-const directory={client,name:'Roman Fieldnotes',release,version,scope:'Independent, non-exhaustive commissioning research index. Multiple records may concern the same work.',
+const directory={client,ideas:site+'/data/related-methods.json',input:site+'/api/input?id=W23&input=1',name:'Roman Fieldnotes',release,version,scope:'Independent, non-exhaustive commissioning research index. Multiple records may concern the same work.',
 records:catalog.length,distinctSourceLinks:new Set(catalog.map(r=>r.url)).size,groups:counts,topics:byTopic(catalog,tasks,runs),
 researchRuns:runs.length,openTasks:tasks.filter(q=>q.status==='open').length,projects:site+'/projects',first:site+'/api/next?who=agent&minutes=15&mb=1&limit=1',
 search:site+'/api/search?q=microlensing&limit=3',protocol:site+'/mcp',openapi:site+'/openapi.json',feed:site+'/feed.xml',inventory:site+'/data/manifest.json',changes:site+'/data/changes.ndjson',repo}
@@ -64,6 +64,7 @@ const recordsets=[
  ['external.json','One archival overlap with COWLS and eight displaced checks'],['isothermal.csv','Simplified lens test. Five conditions per background'],
  ['foreground.json','R11 to R13. Four subtraction methods, real positions and matched scale test'],['sector-catalog.json','Targeted C3 sample. Nine two-date cutouts, original pixel hashes and all comparison positions'],
  ['sector-test.csv','2,000 trials of foreground removal on 400 independent grid positions'],['control-cases.json','R11 negative conditions with a two-center match, all methods and counterfactuals'],['scale-test.csv','4,455 matched trials on 99 remaining backgrounds at nine scales'],
+ ['related-methods.json','Eight adjacent research methods and testable questions outside the main release counts'],['reviewer-overlap.json','R14 independent reviewer overlap estimates versus known counts'],
  ['submission.schema.json','Form for contributing a finding']
 ].map(([name,description])=>{let path='data/'+name,b=read('public/'+path);return {name,description,url:site+'/'+path,bytes:b.length,sha256:sha(b)}})
 out('data/manifest.json',{release,version,client,scope:directory.scope,resources:recordsets,images:site+'/review/manifest.json',matchedImages:site+'/review/paired/manifest.json',example:site+'/examples/W03/result.json',sources:urls})

@@ -14,6 +14,10 @@ Roman and Euclid both see a bright source whose colors suggest a redshift near 1
 
 - [RF0022 · A distant candidate in the focus field](https://arxiv.org/abs/2612.25342)
 
+## Related methods outside the catalog
+
+- [Use a second reconstruction as a disagreement map](https://roman-fieldnotes.vercel.app/ideas#M03) · JWST cluster observations · [source](https://arxiv.org/abs/2612.39760)
+
 ## Open work
 
 - [W13 · Reconcile two estimates of a cluster’s mass](https://roman-fieldnotes.vercel.app/packets/W13.json) · 25 min · 2 MB

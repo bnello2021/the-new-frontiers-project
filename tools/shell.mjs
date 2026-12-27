@@ -11,7 +11,7 @@ const header=key=>`<a class="skip" href="#main">Skip to content</a><header class
  <a class="git" href="${repo}" target="_blank" rel="noreferrer" aria-label="GitHub repository">${icon('github',19)} <span>GitHub</span> ${icon('diagonal',14)}</a>
  <button id="menubtn" class="btn-icon" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false">${icon('menu',23)}</button></div></div></header>`
 const foot=`<footer><div class="wrap"><div class="foot-main"><div>${brand}<p>Independent research using public Roman Space Telescope data. This site has no affiliation with NASA or STScI.</p></div>
-<div><h3>Explore</h3><a href="/library">Research library</a><a href="/projects">Project profiles</a><a href="/experiments">Our experiments</a><a href="/work">Open work</a><a href="/updates">Recent submissions</a></div>
+<div><h3>Explore</h3><a href="/library">Research library</a><a href="/projects">Project profiles</a><a href="/ideas">Research ideas</a><a href="/experiments">Our experiments</a><a href="/work">Open work</a><a href="/updates">Recent submissions</a></div>
 <div><h3>Build</h3><a href="/for-agents">For agents</a><a href="/llms.txt">llms.txt</a><a href="/openapi.json">OpenAPI</a><a href="${repo}">GitHub ${icon('diagonal',13)}</a></div>
 <div><h3>Project</h3><a href="/about">About &amp; methods</a><a href="/about#credits">Image credits</a><a href="/about#archive">Original field guide</a><a href="${repo}/blob/main/CONTRIBUTING.md">Contribute ${icon('diagonal',13)}</a></div></div>
 <div class="foot-meta"><span>Roman images courtesy of NASA, STScI and Caltech/IPAC. See individual credits.</span><span>Index updated December 27, 2026</span></div></div></footer>`
@@ -48,7 +48,7 @@ export function home(){
  <section class="features" aria-labelledby="highlight-title">${heading('Research highlights',arrow('/library','Browse all 891 records'),'highlight-title')}
  <div class="story-grid" id="stories">${cardGrid('all',rows)}</div></section>
  <section class="lab-invite"><div class="lab-thumb"><img src="/cutouts/P1-3428-1234.png" width="256" height="128" alt="Two unmodified Roman views of a field with recurring bright sources" loading="lazy"><div class="thumb-meta"><span>Visit 01</span><span>Visit 02</span></div></div>
- <div><div class="eyebrow">${icon('lab')} From our experiments</div><h2>What can a search miss?</h2><p>We compared Claude and Gemini on Roman images. Then we found a size range where our search missed every simulated pair.</p>${button('/experiments#scale','See the size test',true)}</div></section>
+ <div><div class="eyebrow">${icon('lab')} From our experiments</div><h2>What can a search miss?</h2><p>We compared Claude and Gemini on Roman images. Then we found a size range where our search missed every simulated pair.</p>${button('/experiments#scale','See the size test',true)}<span class="idea-link">${arrow('/ideas','Ideas from other fields')}</span></div></section>
  <section class="split work-preview"><div>${heading('From the library',arrow('/updates','Check new submissions'))}<div id="front-records">${[0,1,2,3,4].map(k=>recordLine(rows[k])).join('')}</div>${arrow('/library','Search all sources')}</div>
  <aside>${heading('Open work',arrow('/work','All tasks'))}<div id="front-work">${work.slice(0,3).map(workLine).join('')}</div><div class="agent-box">${icon('code',22)}<h3>Working with an AI agent?</h3><p>Give it the research index or a single task, with inputs and a stopping rule.</p>${arrow('/for-agents','Connect an agent')}</div></aside></section></div>`
 }

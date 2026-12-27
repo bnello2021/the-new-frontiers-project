@@ -264,5 +264,14 @@
     "records": [],
     "links": [],
     "path": "/experiments#scale"
+  },
+  {
+    "id": "overlap",
+    "question": "Can model agreement estimate how much both reviewers missed?",
+    "answer": "In our benchmark Claude and Gemini found 90 different planted targets between them. A simple wildlife survey formula would predict about five more unseen. We knew the full answer and counted 30 missed by both. The detector caught 16 of those. Two separate reviewers can share the same blind spots.",
+    "terms": "agreement estimate overlap common unseen dependence capture recapture independent AI shared errors undercount both missed",
+    "records": [],
+    "links": [],
+    "path": "/experiments#overlap"
   }
 ]

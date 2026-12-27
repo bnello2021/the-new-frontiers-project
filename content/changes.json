@@ -72,5 +72,22 @@
     "summary": "Four ways to remove foreground light, nine untouched Roman pairs at JWST positions, and a test of eight angular scales on 99 backgrounds. A six-kilobyte task inspects mistakes.",
     "path": "/experiments#scale",
     "inventory": "https://roman-fieldnotes.vercel.app/data/manifest.json"
+  },
+  {
+    "release": "2026-12-27",
+    "version": "1.2.0",
+    "published": "2026-12-27T21:41:00Z",
+    "action": "extend",
+    "records": 891,
+    "runs": [
+      "R14"
+    ],
+    "tasks": [
+      "W27"
+    ],
+    "title": "Shared blind spots and eight ideas from other fields",
+    "summary": "Why reviewer overlap underestimated shared misses. MCP now delivers bounded evidence and optional image previews. Three methods from related research are distinguished from actual commissioning results.",
+    "path": "/ideas",
+    "inventory": "https://roman-fieldnotes.vercel.app/data/manifest.json"
   }
 ]

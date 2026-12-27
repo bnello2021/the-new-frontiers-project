@@ -32,6 +32,16 @@ Some commissioning exposures were taken before final focus or without guiding. A
 
 - [R13 · Replay the same source at eight measured scales (poor transfer to smaller scales)](https://roman-fieldnotes.vercel.app/experiments#scale)
 
+## Related methods outside the catalog
+
+- [Generate a harder test sky](https://roman-fieldnotes.vercel.app/ideas#M01) · Simulated galaxies · [source](https://arxiv.org/abs/2612.35838)
+
+- [Treat the sky background as a measured variable](https://roman-fieldnotes.vercel.app/ideas#M02) · SPHEREx observations · [source](https://arxiv.org/abs/2612.38508)
+
+- [Predict a hidden region from the rest](https://roman-fieldnotes.vercel.app/ideas#M04) · Self-supervised denoising · [source](https://proceedings.mlr.press/v97/batson19a.html)
+
+- [Check how many objects both reviewers miss](https://roman-fieldnotes.vercel.app/ideas#M08) · Capture–recapture surveys · [source](https://pubmed.ncbi.nlm.nih.gov/37975066/)
+
 ## Open work
 
 - [W05 · Check the cost of deleting a line](https://roman-fieldnotes.vercel.app/packets/W05.json) · 25 min · 0.28 MB

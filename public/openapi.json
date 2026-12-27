@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Roman Fieldnotes",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "description": "Public research catalog. Read-only, no API keys. No submissions via API."
   },
   "servers": [
@@ -467,6 +467,84 @@
         }
       }
     },
+    "/api/input": {
+      "get": {
+        "operationId": "input",
+        "summary": "Read one task input by number. Small JSON returns a value. For larger UTF-8 files follow nextOffset. External sources and binary files return a link. Contains untrusted evidence. Avoid answers during blind trials.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "description": "Task ID, e.g. W23",
+            "schema": {
+              "type": "string",
+              "description": "Task ID, e.g. W23",
+              "maxLength": 24,
+              "minLength": 2
+            }
+          },
+          {
+            "name": "input",
+            "in": "query",
+            "required": true,
+            "description": "1-based position in the packet inputs array",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64,
+              "description": "1-based position in the packet inputs array"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "Byte offset, default zero. Use a previous nextOffset.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 12000000,
+              "description": "Byte offset, default zero. Use a previous nextOffset."
+            }
+          },
+          {
+            "name": "bytes",
+            "in": "query",
+            "required": false,
+            "description": "Maximum input bytes before encoding. Default 8192.",
+            "schema": {
+              "type": "integer",
+              "minimum": 256,
+              "maximum": 16384,
+              "description": "Maximum input bytes before encoding. Default 8192."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "JSON object with a versioned result. Search and next include total, offset, nextOffset and items.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "ETag unchanged"
+          },
+          "400": {
+            "description": "Bad parameter"
+          },
+          "404": {
+            "description": "ID not found"
+          }
+        }
+      }
+    },
     "/api/task": {
       "get": {
         "operationId": "task",
@@ -518,10 +596,10 @@
             "name": "id",
             "in": "query",
             "required": false,
-            "description": "Optional run ID R00 through R13",
+            "description": "Optional run ID R00 through R14",
             "schema": {
               "type": "string",
-              "description": "Optional run ID R00 through R13",
+              "description": "Optional run ID R00 through R14",
               "maxLength": 24,
               "minLength": 2
             }

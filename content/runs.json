@@ -179,5 +179,17 @@
       "W25",
       "W26"
     ]
+  },
+  {
+    "id": "R14",
+    "title": "Can overlap reveal what both reviewers missed?",
+    "status": "shared misses underestimated",
+    "summary": "A simple capture–recapture estimate from 88 and 28 hits with 26 shared gives 94.77 total, or 4.77 unseen beyond the 90 observed. On the 120 planted targets the two reviewers actually missed 30 together. The detector recovered 16 of those.",
+    "limits": "Retrospective check on R06 with known truth. Correct matches were known in advance. Visibility varies, images share backgrounds, and the three searches can fail together. Do not use these estimates to infer a real sky population.",
+    "link": "/experiments#overlap",
+    "data": "/data/reviewer-overlap.json",
+    "next": [
+      "W27"
+    ]
   }
 ]

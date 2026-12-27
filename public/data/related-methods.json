@@ -1,0 +1,132 @@
+[
+  {
+    "id": "M01",
+    "title": "Generate a harder test sky",
+    "by": "Nagam et al.",
+    "date": "2026-12-21",
+    "source": "https://arxiv.org/abs/2612.35838",
+    "basis": "Simulated galaxies",
+    "topics": [
+      "galaxies",
+      "instruments"
+    ],
+    "method": "A generative model predicts galaxy line emission and continuum together from simulated examples.",
+    "idea": "Replace a smooth source with clumpy structures, hold total brightness fixed and check whether an apparent second image is just a star-forming knot.",
+    "risk": "A generated source can reproduce the blind spots of its simulation. Keep a separate group of real galaxies.",
+    "task": "W20"
+  },
+  {
+    "id": "M02",
+    "title": "Treat the sky background as a measured variable",
+    "by": "Lim, Kang and Kim",
+    "date": "2026-12-23",
+    "source": "https://arxiv.org/abs/2612.38508",
+    "basis": "SPHEREx observations",
+    "topics": [
+      "stars",
+      "instruments",
+      "transients"
+    ],
+    "method": "The authors map infrared backgrounds over the survey footprint using SPHEREx observations.",
+    "idea": "In the overlapping Galactic plane, group light-curve anomalies by diffuse background and compare synchronized dips among nearby stars of similar brightness.",
+    "risk": "A broad background map cannot measure a defect in an individual Roman pixel. Verify the footprint and passband first.",
+    "task": "W12"
+  },
+  {
+    "id": "M03",
+    "title": "Use a second reconstruction as a disagreement map",
+    "by": "Golubchik et al.",
+    "date": "2026-12-23",
+    "source": "https://arxiv.org/abs/2612.39760",
+    "basis": "JWST cluster observations",
+    "topics": [
+      "dark-matter",
+      "cosmology"
+    ],
+    "method": "JEWELS uses weak lensing distortions measured with JWST to reconstruct projected matter in galaxy clusters.",
+    "idea": "Compare two maps at matched resolution after withholding one set of source galaxies. Check whether the largest disagreements move with the image edges.",
+    "risk": "A method designed for weak lensing does not identify strong lenses. The example clusters need not overlap a Roman field.",
+    "task": "W13"
+  },
+  {
+    "id": "M04",
+    "title": "Predict a hidden region from the rest",
+    "by": "Batson and Royer",
+    "date": "2019",
+    "source": "https://proceedings.mlr.press/v97/batson19a.html",
+    "basis": "Self-supervised denoising",
+    "topics": [
+      "dark-matter",
+      "instruments"
+    ],
+    "method": "Noise2Self uses measurements outside a held-out region to predict it under particular noise assumptions.",
+    "idea": "Our R11 experiment hid opposite directions to stop a galaxy fit from absorbing two images of the same source.",
+    "risk": "The center estimate and correlated pixels can undermine the analogy. The test produced three misleading pairs.",
+    "task": "W23"
+  },
+  {
+    "id": "M05",
+    "title": "Test foreground removal as a separate intervention",
+    "by": "Ishida et al.",
+    "date": "2024",
+    "source": "https://arxiv.org/abs/2411.07492",
+    "basis": "Hyper Suprime-Cam and synthetic lenses",
+    "topics": [
+      "dark-matter",
+      "galaxies"
+    ],
+    "method": "The study combines central galaxy subtraction with neural-network lens searches.",
+    "idea": "Test the same detection algorithm with and without a foreground correction, then remove the added galaxy to measure how much signal the correction erases on its own.",
+    "risk": "A comparison on the training distribution need not survive a change in instrument or angular resolution.",
+    "task": "W26"
+  },
+  {
+    "id": "M06",
+    "title": "Look for a planet where there cannot be one",
+    "by": "Lipsitch, Tchetgen Tchetgen and Cohen",
+    "date": "2010",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/20335814/",
+    "basis": "Negative controls in epidemiology",
+    "topics": [
+      "exoplanets",
+      "stars",
+      "transients"
+    ],
+    "method": "A comparison measurement can reveal a source of bias if it shares the nuisance but cannot be caused by the proposed effect.",
+    "idea": "At a candidate transit time, make the same measurement on matched reference stars and on nearby empty apertures. A planet crossing the target star should not dim separate stars.",
+    "risk": "Blended light, common detectors and poorly matched noise can break the comparison. A clean control does not prove a planet.",
+    "task": "W09"
+  },
+  {
+    "id": "M07",
+    "title": "Make a moving-object track predict a missing point",
+    "by": "Fischler and Bolles",
+    "date": "1981",
+    "source": "https://www.sri.com/wp-content/uploads/2021/12/ransac-publication.pdf",
+    "basis": "Robust model fitting in computer vision",
+    "topics": [
+      "solar-system",
+      "transients"
+    ],
+    "method": "RANSAC proposes a model from a small sample and tests how many remaining measurements agree.",
+    "idea": "Fit a short motion track after hiding a visit. Score its predicted position against a bound fixed in advance and compare it with a time-shuffled track.",
+    "risk": "A short arc rarely determines a unique orbit. Cadence, parallax and the number of tracks tried affect false matches.",
+    "task": "W11"
+  },
+  {
+    "id": "M08",
+    "title": "Check how many objects both reviewers miss",
+    "by": "Sun et al.",
+    "date": "2023",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/37975066/",
+    "basis": "Capture–recapture surveys",
+    "topics": [
+      "dark-matter",
+      "instruments"
+    ],
+    "method": "Overlap between two samples is only informative about unseen objects under assumptions about how items are selected.",
+    "idea": "We tested the simplest two-list calculation against 120 known targets. It implied about five unseen targets for Claude and Gemini. The answer key showed 30.",
+    "risk": "Shared difficulty makes the two hit lists dependent. The hidden count is known only because we planted the targets.",
+    "task": "W27"
+  }
+]

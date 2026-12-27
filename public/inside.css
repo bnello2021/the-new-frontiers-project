@@ -232,3 +232,10 @@ textarea[readonly]{width:100%;border:1px solid var(--line);background:var(--bg);
 .report-check #note-state{color:#ffb48c;margin:14px 0 0}
 .report-check #note-state:empty{display:none}
 .report-check #note-state.pass{color:var(--aqua)}
+.ideas-index section{padding:35px 0 42px;border-top:1px solid var(--line)}
+.ideas-index section:first-child{border-top:0;padding-top:0}
+.ideas-index .eyebrow{margin-bottom:16px}
+.ideas-index .underlinks{margin-top:23px}
+.ideas-index strong{color:var(--ink)}
+.docs .ideas-index .small{font-size:15px}
+.idea-link{display:block;margin-top:13px;font-size:15px}

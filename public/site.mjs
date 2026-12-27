@@ -259,7 +259,7 @@ async function updateLeads(){
  try{
   const data=await get('/api/latest?limit=20')
   note.textContent=(data.mode==='live'?'Live metadata':data.mode==='partial'?'Partial response':'Dated fallback')+' · '+new Date(data.readAt).toLocaleString()+' · '+data.scope+(data.unavailable.length?' Unavailable feeds include '+data.unavailable.join(', ')+'.':'')
-  $('#feed-list').innerHTML=data.items.filter(r=>/^https:\/\/(arxiv\.org|doi\.org)\//.test(r.source)).map(r=>`<article class="recordline"><div class="mainline"><div class="meta">${badge(r.type)} ${date(r.date)} <span>${r.record||r.id?`<a href="/library?record=${esc(r.record||r.id)}">${r.relation==='version'?'Related version':'In library'} · ${esc(r.record||r.id)}</a>`:'Unreviewed lead'}</span></div><h3><a href="${esc(r.source)}" rel="noreferrer" target="_blank">${esc(r.title)} ${icon('diagonal',17)}</a></h3></div></article>`).join('')
+  $('#feed-list').innerHTML=data.items.filter(r=>/^https:\/\/(arxiv\.org|doi\.org)\//.test(r.source)).map(r=>`<article class="recordline"><div class="mainline"><div class="meta">${badge(r.type)} ${date(r.date)} <span>${r.record||r.id?`<a href="/library?record=${esc(r.record||r.id)}">${r.relation==='version'?'Related version':'In library'} · ${esc(r.record||r.id)}</a>`:r.context?`<a href="/ideas#${esc(r.context.id)}">Related method · ${esc(r.context.basis)}</a>`:'Unreviewed lead'}</span></div><h3><a href="${esc(r.source)}" rel="noreferrer" target="_blank">${esc(r.title)} ${icon('diagonal',17)}</a></h3></div></article>`).join('')
  }catch{note.textContent='Live metadata unavailable. Showing preprints from the December 27 snapshot.'}
 }
 document.addEventListener('click',async e=>{

@@ -5,7 +5,7 @@
   "outputDirectory": "public",
   "functions": {
     "api/*.js": {
-      "includeFiles": "public/{data,packets,topics}/**",
+      "includeFiles": "public/{data/**,packets/**,topics/**,examples/*.png,cutouts/*.png,review/*.txt,review/manifest.json,review/paired/manifest.json}",
       "maxDuration": 20
     }
   },

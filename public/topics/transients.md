@@ -16,6 +16,14 @@ Check whether the signal appears in several exposures, compare nearby stars and 
 
 - [RF0054 · Reassess claims of bulge microlensing](https://skydex.org/roman-bulge-microlensing-claims-recheck)
 
+## Related methods outside the catalog
+
+- [Treat the sky background as a measured variable](https://roman-fieldnotes.vercel.app/ideas#M02) · SPHEREx observations · [source](https://arxiv.org/abs/2612.38508)
+
+- [Look for a planet where there cannot be one](https://roman-fieldnotes.vercel.app/ideas#M06) · Negative controls in epidemiology · [source](https://pubmed.ncbi.nlm.nih.gov/20335814/)
+
+- [Make a moving-object track predict a missing point](https://roman-fieldnotes.vercel.app/ideas#M07) · Robust model fitting in computer vision · [source](https://www.sri.com/wp-content/uploads/2021/12/ransac-publication.pdf)
+
 ## Open work
 
 - [W12 · Look for synchrony in nearby light curves](https://roman-fieldnotes.vercel.app/packets/W12.json) · 45 min · 5 MB

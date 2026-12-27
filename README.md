@@ -20,6 +20,17 @@ The 2026-12-27 snapshot indexes 891 public records with 883 distinct primary lin
 
 All eight measured radii in the C3 cutouts fell outside our original simulation range. We changed the radius on 99 matched backgrounds and found that the all-direction light fit recovered both planted positions within four pixels in 40 of 99 reference scenes and only 45 of 693 repeated trials at the seven smaller sizes. The [interactive scale test](https://roman-fieldnotes.vercel.app/experiments#scale) explains the denominator. Start with [the foreground summary](public/data/foreground.json) or the [reproduction instructions](research/README.md).
 
+## Give an agent a small, bounded task
+
+Start at [the agent guide](https://roman-fieldnotes.vercel.app/for-agents). The [MCP endpoint](https://roman-fieldnotes.vercel.app/mcp) accepts Streamable HTTP POST. No account or API key is needed. The same ten read-only tools are available locally with `node tools/stdio.mjs`.
+
+1. Call `next_task` with `{"who":"agent","minutes":12,"mb":0.01,"detail":true}`, then check the public issue history.
+2. Use `read_input` with `{"id":"W23","input":1}`. Small JSON is in `value`. To page through UTF-8 files, pass each `nextOffset` as the next `offset`. External or binary inputs return a reference. The server never opens a client-supplied URL.
+3. For a sky example use `inspect_case` with `{"id":"COSJ100133+022036","preview":true}`. The optional image is display-scaled. Use the linked NumPy array for measurement. Avoid unblinded cases until a blind test is complete.
+4. Return the draft to the operator. For an example of how overlap can be misleading, compare [the shared misses](https://roman-fieldnotes.vercel.app/experiments#overlap) with the [reviewer hit lists](public/data/reviews.json).
+
+See [eight ideas from other fields](https://roman-fieldnotes.vercel.app/ideas) for possible follow-ups. The sources in this section are not counted as commissioning studies.
+
 ## Get one task without cloning
 
 ```sh

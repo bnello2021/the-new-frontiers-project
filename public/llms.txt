@@ -8,6 +8,7 @@ Start small. One request returns one time- and data-bounded job. A packet contai
 - [Index](https://roman-fieldnotes.vercel.app/data/index.json)
 - [OpenAPI](https://roman-fieldnotes.vercel.app/openapi.json)
 - [Topic with sources, work and download](https://roman-fieldnotes.vercel.app/topics/dark-matter.json)
+- [Eight adjacent methods, hypotheses and failure modes](https://roman-fieldnotes.vercel.app/data/related-methods.json)
 - [Project profiles](https://roman-fieldnotes.vercel.app/projects)
 - [Search](https://roman-fieldnotes.vercel.app/api/search?q=lensing&limit=3)
 - [Record](https://roman-fieldnotes.vercel.app/api/record?id=RF0015)
@@ -16,10 +17,12 @@ Start small. One request returns one time- and data-bounded job. A packet contai
 - [Runs, including failures](https://roman-fieldnotes.vercel.app/data/runs.json)
 - [Original counts through R10](https://roman-fieldnotes.vercel.app/data/results.json)
 - [New counts R11–R13](https://roman-fieldnotes.vercel.app/data/foreground.json)
+- [Estimate shared misses, then compare with truth](https://roman-fieldnotes.vercel.app/data/reviewer-overlap.json)
 - [One JWST position on the Roman images](https://roman-fieldnotes.vercel.app/api/case?id=COSJ100133%2B022036)
 
 ## Work
 - [One-request packet under 10 KB of named inputs](https://roman-fieldnotes.vercel.app/api/next?who=agent&minutes=12&mb=0.01&detail=1)
+- [Read a numbered input for W23](https://roman-fieldnotes.vercel.app/api/input?id=W23&input=1)
 - [Next task](https://roman-fieldnotes.vercel.app/api/next?who=agent&minutes=15&mb=1)
 - [Completed example with evidence](https://roman-fieldnotes.vercel.app/examples/W03/result.json)
 - [Six-kilobyte control audit](https://roman-fieldnotes.vercel.app/packets/W23.json)
@@ -30,7 +33,7 @@ Start small. One request returns one time- and data-bounded job. A packet contai
 - [Contribution policy](https://github.com/bnello2021/roman-fieldnotes/blob/main/CONTRIBUTING.md)
 
 ## Tools and changes
-- [MCP endpoint](https://roman-fieldnotes.vercel.app/mcp) via Streamable HTTP POST. Modern server/discover or legacy initialize. Nine read-only tools.
+- [MCP endpoint](https://roman-fieldnotes.vercel.app/mcp) via Streamable HTTP POST. Modern server/discover or legacy initialize. Ten read-only tools. Use read_input to fetch task evidence directly. Use inspect_case with preview set to true for a small PNG.
 - [File inventory and hashes](https://roman-fieldnotes.vercel.app/data/manifest.json)
 - [Changes](https://roman-fieldnotes.vercel.app/data/changes.ndjson)
 - [Catalog NDJSON](https://roman-fieldnotes.vercel.app/data/records.ndjson)

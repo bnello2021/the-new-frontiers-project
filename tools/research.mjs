@@ -2,6 +2,7 @@
 import {readFileSync as read,writeFileSync as write,copyFileSync,existsSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
+import {estimate} from './overlap.mjs'
 import {external} from './external.mjs'
 import {foreground} from './sector-results.mjs'
 import {ranking} from './rank.mjs'
@@ -133,6 +134,7 @@ groups.companion=companion({csv,save,key:json(here+'paired-key.json'),cases})
 groups.ranking=ranking({csv,test,save})
 Object.assign(groups,external({csv,test,save,json}))
 save('results',groups)
+save('reviewer-overlap',estimate(cases))
 foreground({csv,json,save})
 console.log(JSON.stringify(groups.ranking.primary))
 console.log(JSON.stringify(groups.companion))

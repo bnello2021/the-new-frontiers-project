@@ -20,6 +20,12 @@ A study of Orion combined Roman images with Gaia motions and colors to model 811
 
 - [R01 · What survives a streak flag? (observations)](https://roman-fieldnotes.vercel.app/experiments#sky)
 
+## Related methods outside the catalog
+
+- [Treat the sky background as a measured variable](https://roman-fieldnotes.vercel.app/ideas#M02) · SPHEREx observations · [source](https://arxiv.org/abs/2612.38508)
+
+- [Look for a planet where there cannot be one](https://roman-fieldnotes.vercel.app/ideas#M06) · Negative controls in epidemiology · [source](https://pubmed.ncbi.nlm.nih.gov/20335814/)
+
 ## Open work
 
 - [W04 · Check whether repeated points belong to one star](https://roman-fieldnotes.vercel.app/packets/W04.json) · 20 min · 0.6 MB

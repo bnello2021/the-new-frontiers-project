@@ -16,6 +16,10 @@ A large Kepler pixel can include light from neighboring stars. Roman’s sharper
 
 - [RF0059 · Revisit the Kepler planet search field with Roman](https://roman.ipac.caltech.edu/cycle1-approved-programs/2004)
 
+## Related methods outside the catalog
+
+- [Look for a planet where there cannot be one](https://roman-fieldnotes.vercel.app/ideas#M06) · Negative controls in epidemiology · [source](https://pubmed.ncbi.nlm.nih.gov/20335814/)
+
 ## Open work
 
 - [W08 · Which Kepler host stars need another look?](https://roman-fieldnotes.vercel.app/packets/W08.json) · 30 min · 2 MB
