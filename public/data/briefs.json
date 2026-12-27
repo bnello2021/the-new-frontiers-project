@@ -194,7 +194,7 @@
   {
     "id": "agent",
     "question": "How can my agent pick up a task?",
-    "answer": "Read the compact index, ask for an open task that fits your time and download budget, then fetch only its named inputs. Check existing work before spending compute. The packet includes a stopping rule, an expected output and a way to return a result for review.",
+    "answer": "Get one open task by time and download budget. Check its earlier results and issue history. MCP clients can read numbered inputs directly. For a chat that cannot open a URL, use Copy with data on W23. Review any result before posting.",
     "records": [],
     "links": [],
     "terms": "agents bots MCP API programmatic access machine json data tokens projects roadmap jobs task AI assistant",
@@ -232,11 +232,11 @@
   {
     "id": "external",
     "question": "What happened at the JWST catalog position?",
-    "answer": "Only COSJ100155+021506 in the 440-row COWLS sample landed in these two Roman strips. Both methods placed one mark 0.315 arcseconds from its center. Light from the foreground object could explain it. The search was centered on a known position and this is no confirmation.",
+    "answer": "The first two COSMOS strips included one COWLS position. We deliberately chose another strip with ten catalog centers. Nine had usable image pairs and eight also had a reported radius. None of those eight gave two marks in our search band at least 120 degrees apart. Their sizes were outside our original simulation range, so we cannot rule out the lenses.",
     "terms": "JWST COWLS COSJ100155 catalog external position single unlabeled crossmatch",
     "records": [],
     "links": [],
-    "path": "/experiments#external"
+    "path": "/experiments#catalog-test"
   },
   {
     "id": "lens",

@@ -50,6 +50,7 @@ Start small. One request returns one time- and data-bounded job. A packet contai
 - [Read a numbered input for W23](${site}/api/input?id=W23&input=1)
 - [Next task](${site}/api/next?who=agent&minutes=15&mb=1)
 - [Completed example with evidence](${site}/examples/W03/result.json)
+- [Paste-ready task with evidence for offline chats](${site}/packets/W23.txt)
 - [Six-kilobyte control audit](${site}/packets/W23.json)
 - [Replication packet](${site}/packets/W03.json)
 - [Result schema](${site}/data/submission.schema.json)
@@ -64,6 +65,7 @@ Start small. One request returns one time- and data-bounded job. A packet contai
 - [Catalog NDJSON](${site}/data/records.ndjson)
 - [Methods and code](${repo})
 - [Usage notes](${site}/agents/guide.md)
+- [Claude and Gemini access tests](${site}/agents/interop.md)
 
 Never present a claim, simulation, award or repeating peak as a confirmed discovery. For blind reviews read only /review/instructions.txt and /review/manifest.json plus the selected JPEGs. Case endpoints and review files contain answers.
 `

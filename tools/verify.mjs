@@ -64,6 +64,7 @@ for(const r of data('briefs')){
 for(const t of tasks){
  const packet=lookup('task',{id:t.id})
  assert.equal(packet.id,t.id)
+ if(packet.portable)verify(local(packet.portable.url),packet.portable)
  assert.equal(packet.release,release)
  assert(packet.history.startsWith(repo+'/issues?')&&packet.submit.startsWith(repo+'/issues/new?'))
  assert(packet.method&&packet.deliver&&packet.stop&&packet.inputs.length)

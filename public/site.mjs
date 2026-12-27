@@ -51,10 +51,14 @@ async function copy(text,node){
    const before=node.innerHTML
    node.innerHTML=icon('check',16)+' Copied'
    setTimeout(()=>{node.innerHTML=before},1800)
+   return true
  }catch{
    const range=document.createElement('textarea')
    range.readOnly=true;range.value=text;range.setAttribute('aria-label','Text to copy')
+   const old=node.parentElement.nextElementSibling
+   if(old?.matches('textarea[aria-label="Text to copy"]'))old.remove()
    node.parentElement.after(range);range.select()
+   return false
  }
 }
 const copyBtn=(label,value)=>`<button type="button" class="button" data-copy="${esc(value)}">${icon('copy',16)}${esc(label)}</button>`
@@ -218,6 +222,23 @@ function workCard(w){
  <h3><a href="/work?task=${w.id}" data-task="${w.id}">${esc(w.title)}</a></h3>
  <p>${esc(w.question)}</p><span class="role">${who(w.who)} · ${w.type}</span><div class="time"><span>${icon('clock',15)} ${w.minutes} min</span><span>${icon('save',15)} ${w.mb} MB</span>${icon('arrow',17)}</div></article>`
 }
+async function copyPacket(w,node){
+ const note=$('#portable-status')
+ const file=w.portable
+ node.disabled=true
+ try{
+   const response=await fetch('/packets/'+w.id+'.txt',{redirect:'error',credentials:'omit'})
+   if(!response.ok)throw Error()
+   const bytes=await response.arrayBuffer()
+   if(bytes.byteLength!==file.bytes)throw Error()
+   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('')
+   if(hash!==file.sha256)throw Error()
+   if(!node.isConnected)return
+   const copied=await copy(new TextDecoder().decode(bytes),node)
+   note.textContent=copied?'Verified against the packet. Paste into your assistant. Nothing has been posted.':'Verified against the packet. Copy the selected text manually, then paste it into your assistant.'
+ }catch{note.textContent='Could not verify this file. Reload to check for an updated packet.'}
+ finally{node.disabled=false}
+}
 async function showTask(id){
  const tasks=await json('tasks')
  if(!tasks.some(t=>t.id===id))return modal('Open work','<h2 id="dialog-title">Task not found</h2>'+arrow('/work','All work'))
@@ -227,11 +248,12 @@ async function showTask(id){
  const intro=review?'<p class="evidence">Finish the sheet before viewing any scores. Your review stays in your browser.</p>':''
  const archive=w.inputs.map(item=>{
   const title=item.url.includes('?')?item.url.split('/').at(-1):item.url.split('/').filter(Boolean).pop()
-  return `<a class="citation" href="${esc(item.url.replace(site,''))}">${esc(title)}${item.bytes?' · '+Math.ceil(item.bytes/1000)+' KB':''} ${icon('diagonal',14)}</a>`
+  return `<a class="citation" href="${esc(item.url.replace(site,''))}">${esc(title)}${item.bytes?' · '+(item.bytes/1000).toFixed(1)+' KB':''} ${icon('diagonal',14)}</a>`
  }).join('')
  modal(w.id+'   /   '+labels[w.topic],`<div class="meta">${badge(w.type)} <span>${w.minutes} min · ${w.mb} MB · ${who(w.who)}</span></div>
  <h2 id="dialog-title">${esc(w.title)}</h2><p>${esc(w.question)}</p>${intro}
  <div class="buttons">${review?linkBtn('/review/?sheet=1','Review sheet',true):''}${copyBtn('Copy agent brief',brief)}${linkBtn('/packets/'+id+'.json','JSON')}${linkBtn('/packets/'+id+'.md','Markdown')}</div>
+ ${w.portable?`<div class="portable"><div class="buttons"><button type="button" id="packet-copy" class="button primary">${icon('copy',16)}${w.portable.kind==='source notes'?'Copy source notes':'Copy with data'}</button>${linkBtn('/packets/'+id+'.txt','Text · '+(w.portable.bytes/1000).toFixed(1)+' KB')}</div><p class="small" role="status" id="portable-status">For chats that cannot open links. ${w.portable.kind==='source notes'?'Includes reference summaries. Checking the observations requires the original sources.':'Contains the task and its text inputs. Check your assistant’s context limit.'}</p></div>`:''}
  ${w.example?`<p class="evidence">This is an independent replication. <a href="${esc(w.example)}">View the completed example</a> after your own check.</p>`:''}
  <h3>Method</h3><p>${esc(w.method)}</p><h3>What to return</h3><p>${esc(w.deliver)}</p>
  <p class="evidence"><strong>When to stop</strong><br>${esc(w.stop)}</p>
@@ -239,6 +261,8 @@ async function showTask(id){
  ${w.previous.length?`<details><summary>Prior results${review?' · contains answers':''}</summary>${w.previous.map(r=>`<p>${esc(r.summary)}</p><p class="small">${esc(r.limits)}</p>${arrow(r.link.replace(site,''),'See '+r.id)}`).join('')}</details>`:''}
  <h3>Coordinate on GitHub</h3><p class="small">Check for an open claim first. The issue form opens a public draft. Review your evidence and remove personal details before submitting.</p>
  <div class="buttons">${linkBtn(w.history,'Prior work',false,true)}${linkBtn(w.submit,'Draft a contribution',true,true)}${copyBtn('Copy link',site+'/work?task='+id)}</div><div class="underlinks">${arrow('/data/submission.schema.json','Submission format')}${arrow('/for-agents#check','Check a result')}</div>`)
+ const pack=$('#packet-copy')
+ if(pack)pack.onclick=()=>copyPacket(w,pack)
 }
 async function updateBoard(){
  const work=await json('tasks')

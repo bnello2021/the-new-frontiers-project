@@ -11,6 +11,7 @@ export function agents(){
  `<div class="wrap section-body split docs"><div>
  <h2>Give your agent a brief</h2><p>Copy this request into a research assistant with web access. It can pick a small task, follow the references and prepare a result for you to inspect.</p>
  ${snippet('Starter prompt',starter)}
+ <h2>For chats that cannot open links</h2><p>Open <a href="/work?task=W23">W23</a> and select <strong>Copy with data</strong>. Paste into a fresh chat. The browser verifies the file and includes the inputs so the assistant can work offline. Larger tasks may need a file attachment. For literature tasks, <strong>Copy source notes</strong> supplies summaries only. <a href="/agents/interop.md">See what worked with Claude and Gemini</a>.</p>
  <h2>Read only what you need</h2>
  <p>Every task has a stable ID. Filter by time, input size, researcher and topic. One compact result is the default. Pass an earlier ID in <code>exclude</code> to skip it. Each result lists the packet size and total bytes of known inputs. Follow <code>historyAPI</code> for recent public issues. A null input size means you should inspect the links first.</p>
  ${snippet('1 · Select a task',"curl -fsS '"+site+"/api/next?who=agent&minutes=15&mb=1'")}

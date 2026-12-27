@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Roman Fieldnotes",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "description": "Public research catalog. Read-only, no API keys. No submissions via API."
   },
   "servers": [

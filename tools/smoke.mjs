@@ -89,6 +89,26 @@ await check('Work packets',async()=>{
  const r=await json('/api/runs?id=R08&detail=1')
  assert.equal(r.counts.primary.full.hits,234)
 })
+await check('Self-contained task and source notes',async()=>{
+ const compact=(await json('/api/next?who=agent&minutes=12&mb=0.01')).items[0]
+ assert.equal(compact.id,'W23')
+ for(const [id,kind] of [['W23','task data'],['W09','source notes']]){
+   const {portable}=await json('/packets/'+id+'.json')
+   if(id==='W23')assert.deepEqual(compact.portable,portable)
+   assert.equal(portable.kind,kind)
+   const r=await get(new URL(portable.url).pathname)
+   assert.equal(r.status,200)
+   assert.equal(r.headers.get('access-control-allow-origin'),'*')
+   assert.match(r.headers.get('content-type'),/text\/plain/)
+   const bytes=Buffer.from(await r.arrayBuffer())
+   assert.equal(bytes.length,portable.bytes)
+   assert.equal(hash(bytes),portable.sha256)
+   assert(bytes.toString().startsWith('Roman Fieldnotes · '+id))
+   if(id==='W23')assert(bytes.includes('C3-1124-1380'))
+   else assert(bytes.includes('curated record summaries'))
+ }
+ assert.equal((await get('/packets/W02.txt')).status,404)
+})
 await check('Pixels and both review sets',async()=>{
  const ref=await json('/api/case?id=COSJ100133%2B022036')
  const original=await get(new URL(ref.pixels).pathname)

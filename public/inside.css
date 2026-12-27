@@ -239,3 +239,7 @@ textarea[readonly]{width:100%;border:1px solid var(--line);background:var(--bg);
 .ideas-index strong{color:var(--ink)}
 .docs .ideas-index .small{font-size:15px}
 .idea-link{display:block;margin-top:13px;font-size:15px}
+.portable{border:1px solid #30465a;border-radius:10px;background:#121f2e;padding:14px 16px;margin:18px 0}
+.portable .buttons{margin:0}.portable p.small{font-size:14px;color:#bacadb;margin:12px 0 0}
+.portable textarea{margin-top:12px;height:9em}
+.portable button:disabled{opacity:.7}

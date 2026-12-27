@@ -31,6 +31,8 @@ Start at [the agent guide](https://roman-fieldnotes.vercel.app/for-agents). The 
 
 See [eight ideas from other fields](https://roman-fieldnotes.vercel.app/ideas) for possible follow-ups. The sources in this section are not counted as commissioning studies.
 
+For a chat with no web or tool access, open [W23](https://roman-fieldnotes.vercel.app/work?task=W23), choose **Copy with data** and paste the verified text into a new chat. The [plain text download](https://roman-fieldnotes.vercel.app/packets/W23.txt) works too. Four small tasks have embedded inputs. Six literature tasks include source notes only. See [what worked with Claude and Gemini](public/agents/interop.md).
+
 ## Get one task without cloning
 
 ```sh
