@@ -2,6 +2,7 @@ import {readJson,head,button,heading,select,runs} from './shell.mjs'
 import {site,repo,raw} from '../public/settings.mjs'
 import {icon,esc,arrow} from '../public/ui.mjs'
 import {audit} from './overlap.mjs'
+import {probe} from './response-view.mjs'
 import {moreChecks} from './audit-view.mjs'
 import {extension} from './foreground.mjs'
 import {physical} from './external.mjs'
@@ -12,7 +13,7 @@ const method=(name,href)=>arrow(repo+'/blob/main/research/'+href,name,true)
 const end=(list)=>`<div class="underlinks">${list.join('')}</div></section>`
 const table=(head,body,highlight=-1)=>`<div class="scrolltable"><table><thead><tr>${head.map(t=>`<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>${body.map((row,i)=>`<tr class="${i===highlight?'emphasis':''}">${row.map((c,k)=>k===0?`<th scope="row">${c}</th>`:`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
 const stat=(n,label)=>`<div><strong>${n}</strong><span>${label}</span></div>`
-const labNavigation=[['sky','The sky'],['second-look','Second look'],['copy','Copy test'],['subtraction','Line subtraction'],['models','AI reviewers'],['companion','Bright neighbor'],['ranking','Ranking model'],['external','JWST check'],['lens','Ray tracing'],['sectors','Galaxy light'],['catalog-test','Known positions'],['scale','Lens size'],['overlap','Shared misses'],['spacing','Spacing'],['dependence','AI errors'],['reproduce','Reproduce']]
+const labNavigation=[['sky','The sky'],['second-look','Second look'],['copy','Copy test'],['subtraction','Line subtraction'],['models','AI reviewers'],['companion','Bright neighbor'],['ranking','Ranking model'],['external','JWST check'],['lens','Ray tracing'],['sectors','Galaxy light'],['catalog-test','Known positions'],['scale','Lens size'],['overlap','Shared misses'],['spacing','Spacing'],['dependence','AI errors'],['response','Signal loss'],['reproduce','Reproduce']]
 function sky(){
  return start('sky','01','Look beyond a bright line','Unmodified Roman observations')+`
  <p>We screened 2,530 pairs of 128 × 128 pixel windows from two observing programs. A line finder flagged 95 first visits. If we ignored the entire window, what would we miss?</p>
@@ -66,13 +67,13 @@ function models(){
  <details><summary>What about the 60 unmodified pairs?</summary><p>Neither model marked a curve in 53. Claude marked one case and Gemini marked seven, with one case in common but no shared cell. They disagreed about streaks on six. There is no ground truth for these natural structures. A strong result here would need independent physical evidence.</p></details>`+end([arrow('/review/instructions.txt','The exact instructions'),arrow('/review/manifest.json','Image hashes'),method('Original decisions','reviews'),arrow('/work?task=W03','Audit the 14 misses')])
 }
 function reproduce(){
- return start('reproduce','16','Reproduce the work','Public methods and data')+`<p>Start with the result tables. For a small rerun, each NumPy array contains 120 two-date windows of unmodified science values, about 15.7 MB. The first ten products require 454.8 MB in partial requests. The separate C3 follow-up adds 84.2 MB from two further products, about 539 MB for both studies. Both recipes verify SHA-256 checksums. Check your connection and storage before running it.</p>
+ return start('reproduce','17','Reproduce the work','Public methods and data')+`<p>Start with the result tables. For a small rerun, each NumPy array contains 120 two-date windows of unmodified science values, about 15.7 MB. The first ten products require 454.8 MB in partial requests. The separate C3 follow-up adds 84.2 MB from two further products, about 539 MB for both studies. Both recipes verify SHA-256 checksums. Check your connection and storage before running it.</p>
  ${table(['Section','Dates in 2026','Pairs','Pixels','Index'],Object.entries(readJson('sections')).map(([k,v])=>[k,v.first.time.slice(5,10)+' / '+v.second.time.slice(5,10),results.raw.regions[k].all.n,arrow(v.array.url,'NPY',true),arrow(v.rows.url,'JSON',true)]))}
  <p class="small">P1–P3 are in program 1084. C1, C2 and the <a href="/data/foreground.json">C3 follow-up</a> are in program 1049. Coordinates are approximate. Use the full archive WCS for precise astrometry. All dates are UTC.</p>
  <div class="buttons">${button(repo+'/tree/main/research','Reproduction guide',true,'github')}${button('/data/sections.json','Data manifest',false,'code')}${button('/data/results.json','Result tables',false,'save')}</div>`+end([arrow('/archive/Roman-discovery-lab.html','Original pilot'),arrow('/for-agents','Agent interfaces')])
 }
 export function experiments(){
- return head('Our experiments','Look twice','Can a search find a faint curve next to a bright streak? We tested two ideas on real Roman pixels, measured their failures and asked independent models to look again.',button('#sky','Inspect the images',true,'eye')+button('/review/','Try a blind review')+button('#dependence','Shared AI errors'))+
+ return head('Our experiments','Look twice','Can a search find a faint curve next to a bright streak? We tested two ideas on real Roman pixels, measured their failures and asked independent models to look again.',button('#sky','Inspect the images',true,'eye')+button('/review/','Try a blind review')+button('#dependence','Shared AI errors')+button('#response','Signal loss'))+
  `<div class="labnav"><nav aria-label="Experiment chapters" class="wrap">${labNavigation.map(([id,n])=>`<a href="#${id}">${n}</a>`).join('')}</nav></div>
- <div class="reading">${sky()}${primary()}${copyTest()}${subtraction()}${models()}${companion({start,table,end,results})}${ranking({start,table,end,results})}${physical({start,table,end,results})}${extension({start,table,end})}${audit({start,table,end,readJson})}${moreChecks({start,table,end,readJson})}${reproduce()}</div>`
+ <div class="reading">${sky()}${primary()}${copyTest()}${subtraction()}${models()}${companion({start,table,end,results})}${ranking({start,table,end,results})}${physical({start,table,end,results})}${extension({start,table,end})}${audit({start,table,end,readJson})}${moreChecks({start,table,end,readJson})}${probe({start,table,end,readJson})}${reproduce()}</div>`
 }

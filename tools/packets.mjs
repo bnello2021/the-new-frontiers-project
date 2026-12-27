@@ -57,6 +57,19 @@ records:catalog.length,distinctSourceLinks:new Set(catalog.map(r=>r.url)).size,g
 replicationTasks:tasks.filter(t=>t.example).map(t=>t.id),fresh:site+'/api/next?who=agent&stage=fresh&delivery=inline&minutes=12&mb=0.01',researchRuns:runs.length,openTasks:tasks.filter(q=>q.status==='open').length,projects:site+'/projects',first:site+'/api/next?who=agent&minutes=15&mb=1&limit=1',
 search:site+'/api/search?q=microlensing&limit=3',protocol:site+'/mcp',openapi:site+'/openapi.json',feed:site+'/feed.xml',inventory:site+'/data/manifest.json',changes:site+'/data/changes.ndjson',repo}
 out('data/index.json',directory)
+const [header,...sample]=read('public/data/response.csv','utf8').trim().split('\n').map(s=>s.split(','))
+const measured=sample.map(row=>Object.fromEntries(header.map((k,i)=>[k,row[i]])))
+const images={}
+for(const t of get('public/data/response.json').records){
+ const b=read('public'+decodeURIComponent(t.image))
+ const at=measured.filter(v=>v.code===t.code&&v.angle==='0'&&+v.amplitude===3)
+ if(at.length!==2||at.map(v=>v.visit).join('')!=='12')throw Error('Need both dates at angle zero')
+ images[t.code]={path:t.image,bytes:b.length,sha256:sha(b),radiusPixels:t.radiusPixels,
+   pixels:get('public/data/sector-catalog.json').records.find(r=>r.code===t.code).pixels,
+   api:'/api/case?study=response&id='+encodeURIComponent(t.code),
+   visits:at.map(v=>({visit:+v.visit,all:+v.allPlus,guard:+v.guardPlus,median:+v.medianPlus,baseFit:v.baseFit==='1'}))}
+}
+out('data/response-images.json',images)
 const recordsets=[
  ['records.ndjson','One catalog record per line, release order'],['catalog.csv','Spreadsheet-safe bibliography'],['catalog.json','All records, JSON array'],['briefs.json','Short sourced answers and routing terms'],
  ['tasks.ndjson','Work summaries and packet links'],['tasks.json','Open work and stopping rules'],['runs.json','Results, limits and linked next steps'],['results.json','Original results through R10, control arms and denominators'],
@@ -69,9 +82,11 @@ const recordsets=[
  ['external.json','One archival overlap with COWLS and eight displaced checks'],['isothermal.csv','Simplified lens test. Five conditions per background'],
  ['foreground.json','R11 to R13. Four subtraction methods, real positions and matched scale test'],['sector-catalog.json','Targeted C3 sample. Nine two-date cutouts, original pixel hashes and all comparison positions'],
  ['sector-test.csv','2,000 trials of foreground removal on 400 independent grid positions'],['control-cases.json','R11 negative conditions with a two-center match, all methods and counterfactuals'],['scale-test.csv','4,455 matched trials on 99 remaining backgrounds at nine scales'],
- ['related-methods.json','Nine adjacent research methods and testable questions outside the main release counts'],['reviewer-overlap.json','R14 independent reviewer overlap estimates versus known counts'],
+ ['related-methods.json','Ten adjacent research methods and testable questions outside the main release counts'],['reviewer-overlap.json','R14 independent reviewer overlap estimates versus known counts'],
  ['conditional-exact.json','Independent calculation of the R16 permutation probabilities'],['spacing.json','R15 feasible placements and recoveries'],['conditional.json','R16 shared misses after matching on target count and streak'],
  ['repeats.json','W17 eight repeat controls per reviewer'],['stability.json','W23 trigger positions versus neither for each flagged method'],
+ ['response.json','R17 response per catalog position and direction'],['response.csv','R17 additions and subtractions on observed cutouts'],['response-images.json','R17 preview hashes and 0-degree values by visit'],
+ ['response-comparisons.json','R17 matched comparison averages'],['response-comparisons.csv','R17 paired comparison measurements'],
  ['submission.schema.json','Form for contributing a finding']
 ].map(([name,description])=>{let path='data/'+name,b=read('public/'+path);return {name,description,url:site+'/'+path,bytes:b.length,sha256:sha(b)}})
 out('data/manifest.json',{release,version,client,scope:directory.scope,resources:recordsets,images:site+'/review/manifest.json',matchedImages:site+'/review/paired/manifest.json',example:site+'/examples/W03/result.json',sources:urls})

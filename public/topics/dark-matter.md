@@ -38,6 +38,8 @@ Gravity distorts the apparent shapes of more distant galaxies. Around Abell 3128
 
 - [R16 · Do the two reviewers miss the same targets more often than expected? (excess shared misses)](https://roman-fieldnotes.vercel.app/experiments#dependence)
 
+- [R17 · How much of a faint image survives subtraction? (shape partly preserved)](https://roman-fieldnotes.vercel.app/experiments#response)
+
 ## Related methods outside the catalog
 
 - [Use a second reconstruction as a disagreement map](https://roman-fieldnotes.vercel.app/ideas#M03) · JWST cluster observations · [source](https://arxiv.org/abs/2612.39760)
@@ -49,6 +51,8 @@ Gravity distorts the apparent shapes of more distant galaxies. Around Abell 3128
 - [Check how many objects both reviewers miss](https://roman-fieldnotes.vercel.app/ideas#M08) · Capture–recapture surveys · [source](https://pubmed.ncbi.nlm.nih.gov/37975066/)
 
 - [Divide credit for overlapping discoveries](https://roman-fieldnotes.vercel.app/ideas#M09) · Cooperative game theory · [source](https://www.rand.org/pubs/papers/P295.html)
+
+- [Calibrate what the subtraction erases](https://roman-fieldnotes.vercel.app/ideas#M10) · Direct exoplanet imaging · [source](https://arxiv.org/abs/1604.06097)
 
 ## Open work
 
@@ -81,5 +85,7 @@ Gravity distorts the apparent shapes of more distant galaxies. Around Abell 3128
 - [W27 · How much do shared errors depend on image difficulty?](https://roman-fieldnotes.vercel.app/packets/W27.json) · 20 min · 0.07 MB · [prior result](https://roman-fieldnotes.vercel.app/examples/W27/result.json)
 
 - [W30 · Check how much one contact sheet matters](https://roman-fieldnotes.vercel.app/packets/W30.json) · 20 min · 0.07 MB
+
+- [W31 · Do skipped fits make the result look better?](https://roman-fieldnotes.vercel.app/packets/W31.json) · 15 min · 0.07 MB
 
 [Full subset](https://roman-fieldnotes.vercel.app/topics/dark-matter.ndjson) · [Brief JSON](https://roman-fieldnotes.vercel.app/topics/dark-matter.json) · [Library](https://roman-fieldnotes.vercel.app/library?topic=dark-matter)

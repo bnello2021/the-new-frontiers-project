@@ -20,6 +20,8 @@ A large Kepler pixel can include light from neighboring stars. Roman’s sharper
 
 - [Look for a planet where there cannot be one](https://roman-fieldnotes.vercel.app/ideas#M06) · Negative controls in epidemiology · [source](https://pubmed.ncbi.nlm.nih.gov/20335814/)
 
+- [Calibrate what the subtraction erases](https://roman-fieldnotes.vercel.app/ideas#M10) · Direct exoplanet imaging · [source](https://arxiv.org/abs/1604.06097)
+
 ## Open work
 
 - [W08 · Which Kepler host stars need another look?](https://roman-fieldnotes.vercel.app/packets/W08.json) · 30 min · 2 MB

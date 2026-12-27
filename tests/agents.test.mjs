@@ -58,7 +58,7 @@ test('adjacent research is accessible separately from the commissioning count',(
  assert.equal(q.context.basis,'Simulated galaxies')
  assert(!q.indexed)
  const ideas=JSON.parse(read('related-methods.json'))
- assert.equal(ideas.length,9)
+ assert.equal(ideas.length,10)
  assert.equal(ideas.find(t=>t.id==='M09').task,'W28')
  for(const t of ideas){
    assert(lookup('task',{id:t.task}))

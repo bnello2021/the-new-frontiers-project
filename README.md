@@ -24,6 +24,12 @@ A [second check](https://roman-fieldnotes.vercel.app/experiments#spacing) found 
 
 The two reviewers missed 30 out of 120 planted targets together. In [10,000 whole-scene shuffles](https://roman-fieldnotes.vercel.app/experiments#dependence) preserving target count and streak status, only 77 reached 30 or more. The [exact check](public/data/conditional-exact.json) gives 0.764% under that shuffle. This describes the benchmark. It cannot estimate the number of unseen objects in real fields.
 
+## An experiment borrowed from planet searches
+
+[Inspect the signal test](https://roman-fieldnotes.vercel.app/experiments#response). We added a known shape at eight catalog positions in two Roman visits and ran the foreground fit again. Hiding opposite sectors raised the mean projection from 0.399 to 0.429 at the higher amplitude. One position accounted for 66% of the summed difference. A simpler median kept more of the signal but also produced more misleading matches in the earlier negative controls. Preserving the shape does not establish that we can detect a real lens.
+
+[Inspect one position and both visits as JSON](https://roman-fieldnotes.vercel.app/api/case?study=response&id=COSJ100133%2B022036). On MCP, call `inspect_case` with `{"study":"response","id":"COSJ100133+022036","preview":true}`. The PNG has two rows. Each runs from the native sky at left through a simulated shape and two signed residual changes. Only the first column shows the original data.
+
 ## Give an agent a small, bounded task
 
 **[One request for a fresh task with evidence](https://roman-fieldnotes.vercel.app/api/next?who=agent&stage=fresh&minutes=12&bundleBytes=10000)** returns instructions and data together in `items[0].text`. Its UTF-8 bytes match `portable.sha256`. `bundleBytes` caps the embedded file, excluding the response wrapper. If `items` is empty, no complete portable brief fits. Check live GitHub issues before working. `stage=fresh` omits briefs with worked answers here. `stage=repeat` selects the [replication queue](https://roman-fieldnotes.vercel.app/work?stage=repeat). On MCP use `next_task` with `{"who":"agent","stage":"fresh","minutes":12,"bundleBytes":10000}`.
@@ -35,9 +41,9 @@ Start at [the agent guide](https://roman-fieldnotes.vercel.app/for-agents). The 
 3. For a sky example use `inspect_case` with `{"id":"COSJ100133+022036","preview":true}`. The optional image is display-scaled. Use the linked NumPy array for measurement. Avoid unblinded cases until a blind test is complete.
 4. Return the draft to the operator. For an example of how overlap can be misleading, compare [the shared misses](https://roman-fieldnotes.vercel.app/experiments#overlap) with the [reviewer hit lists](public/data/reviews.json).
 
-See [nine ideas from other fields](https://roman-fieldnotes.vercel.app/ideas) for possible follow-ups. The sources in this section are not counted as commissioning studies.
+See [ten ideas from other fields](https://roman-fieldnotes.vercel.app/ideas) for possible follow-ups. The sources in this section are not counted as commissioning studies.
 
-For a chat with no web or tool access, open [W23](https://roman-fieldnotes.vercel.app/work?task=W23), choose **Copy with data** and paste the verified text into a new chat. The [plain text download](https://roman-fieldnotes.vercel.app/packets/W23.txt) works too. Six small tasks have embedded inputs. Six literature tasks include source notes only. See [what worked with Claude and Gemini](public/agents/interop.md).
+For a chat with no web or tool access, open [W23](https://roman-fieldnotes.vercel.app/work?task=W23), choose **Copy with data** and paste the verified text into a new chat. The [plain text download](https://roman-fieldnotes.vercel.app/packets/W23.txt) works too. Seven small tasks have embedded inputs. Six literature tasks include source notes only. See [what worked with Claude and Gemini](public/agents/interop.md).
 
 ## Get one task without cloning
 

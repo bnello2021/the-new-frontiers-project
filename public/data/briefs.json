@@ -300,5 +300,14 @@
     "records": [],
     "links": [],
     "path": "/work?stage=fresh"
+  },
+  {
+    "id": "response",
+    "question": "Does removing galaxy light erase a faint signal?",
+    "answer": "It can. We added a known shape on the same eight Roman fields at two brightness levels. At the higher level the all-direction model retained a mean response of 0.399 and hiding opposite sectors gave 0.429. One large-radius example drove most of the improvement. This is a projection onto the added shape. A high value does not guarantee detection or establish a lens.",
+    "terms": "throughput response calibration self subtraction adding signal foreground galaxy light removal exoplanet method arc template erase residual projection loss",
+    "records": [],
+    "links": [],
+    "path": "/experiments#response"
   }
 ]

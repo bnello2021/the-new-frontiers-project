@@ -33,7 +33,7 @@ for(const [path,label]of Object.entries(pages)){
    assert(t.includes(label),'Unexpected response for '+path)
  })
 }
-for(const path of ['/site.mjs','/compare.mjs','/review/panel.mjs','/assist.mjs','/inspector.mjs']){
+for(const path of ['/site.mjs','/compare.mjs','/review/panel.mjs','/assist.mjs','/inspector.mjs','/probe.mjs']){
  await check(path,async()=>{
    const r=await get(path)
    assert.equal(r.status,200)
@@ -44,7 +44,7 @@ for(const path of ['/site.mjs','/compare.mjs','/review/panel.mjs','/assist.mjs',
 await check('Discovery',async()=>{
  const index=await json('/api/index')
  assert.equal(index.records,891)
- assert.equal(index.researchRuns,17)
+ assert.equal(index.researchRuns,18)
  const protocol=await json('/openapi.json')
  assert.equal(Object.keys(protocol.paths).length,11)
  const t=await json('/api/topic?topic=exoplanets')
@@ -178,6 +178,20 @@ await check('Read evidence and one image through MCP',async()=>{
  assert.equal(review.format,'utf8')
  const item2=await json('/api/runs?id=R14&detail=true')
  assert.equal(item2.counts.all[0].actualUnseen,30)
+})
+await check('Signed signal probe, two visits, 12 angles and a verified image',async()=>{
+ const v=await json('/api/case?study=response&id=COSJ100133%2B022036')
+ assert.equal(v.atZeroDegrees.length,2)
+ assert.equal(v.angles.length,12)
+ const r=await post(req('tools/call',{name:'inspect_case',arguments:{id:'COSJ100133+022036',study:'response',preview:true}}))
+ assert.deepEqual(r.result.structuredContent,v)
+ const png=Buffer.from(r.result.content[1].data,'base64')
+ assert.equal(hash(png),v.previewFile.sha256)
+ assert(png.equals(Buffer.from(await (await get(new URL(v.image).pathname)).arrayBuffer())))
+ const summary=(await json('/api/runs?id=R17&detail=true')).counts
+ assert.equal(summary.higher,7)
+ assert.equal(summary.primary.diff,.030134)
+ await json('/api/case?study=response&id=COSJ100134%2B022039',404)
 })
 await check('Unreviewed metadata or labeled fallback',async()=>{
  const feed=await json('/api/latest?limit=20')

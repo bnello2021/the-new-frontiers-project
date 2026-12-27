@@ -721,5 +721,47 @@
     "experiment": "dependence",
     "status": "open",
     "priority": 30
+  },
+  {
+    "id": "W31",
+    "title": "Do skipped fits make the result look better?",
+    "topic": "dark-matter",
+    "type": "analysis",
+    "who": "human+agent",
+    "minutes": 15,
+    "mb": 0.07,
+    "question": "If a galaxy center is too faint to fit, the code leaves the image unchanged. How much does that affect the apparent preservation of a shape?",
+    "inputs": [
+      "/data/response.csv",
+      "/data/response.json"
+    ],
+    "records": [],
+    "method": "Use only amplitude 3. Reproduce the positive all-direction and hidden-sector means from all 192 measurements. Then keep visits with baseFit equal to 1. Report both a visit-weighted mean and a mean that gives each catalog position equal weight. Count any changes in fit availability after adding or removing the template. Include the circular median as a check.",
+    "deliver": "Show all eight positions with their eligible visits, two aggregate comparisons and changes relative to the published result. Use the original set as the main result.",
+    "stop": "This sensitivity check changes the sample. Do not drop difficult galaxies from the published test or extrapolate from one missed fit.",
+    "experiment": "response",
+    "status": "open",
+    "priority": 31
+  },
+  {
+    "id": "W32",
+    "title": "Does moving the fitted center distort the signal?",
+    "topic": "instruments",
+    "type": "analysis",
+    "who": "human+agent",
+    "minutes": 25,
+    "mb": 0.45,
+    "question": "Where do positive and negative tests disagree most on comparison skies?",
+    "inputs": [
+      "/data/response-comparisons.csv",
+      "/data/response-comparisons.json"
+    ],
+    "records": [],
+    "method": "For each amplitude, separate rows with changed fit availability, all fits absent, and all fits present. In the last group split the larger of plusShift and minusShift at one pixel. Compare mean absolute differences between plus and minus for each method. Report counts by comparison placement and unique sky ID. Keep repeated angular settings together.",
+    "deliver": "Provide a table with counts, mean absolute differences and a short proposal for a future fixed-center test. Include the raw method as an identity check.",
+    "stop": "Use the one-pixel cutoff unchanged. Distinct positions can recur across comparison groups. A moving center can be a symptom of difficulty. Do not infer causation.",
+    "experiment": "response",
+    "status": "open",
+    "priority": 32
   }
 ]

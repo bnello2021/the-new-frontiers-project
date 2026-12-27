@@ -1,6 +1,6 @@
 Roman Fieldnotes · W09 · Check the red-dwarf dip against its observing window
 
-Release 2026-12-27 · v1.4.0 · https://roman-fieldnotes.vercel.app/packets/W09.json
+Release 2026-12-27 · v1.5.0 · https://roman-fieldnotes.vercel.app/packets/W09.json
 
 What periods could a single dimming event rule out given gaps between visits?
 

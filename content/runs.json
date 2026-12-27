@@ -216,5 +216,18 @@
       "W28",
       "W30"
     ]
+  },
+  {
+    "id": "R17",
+    "title": "How much of a faint image survives subtraction?",
+    "status": "shape partly preserved",
+    "summary": "We added and removed a known lens template on eight catalog positions in two Roman visits. At amplitude 3 the mean positive response rose from 0.399 with the all-direction fit to 0.429 with opposite sectors hidden. Seven of eight increased, but the widest position accounted for 66% of the summed gain. A circular median gave 0.503.",
+    "limits": "This projection measures an added shape, not a detection rate or a flux fraction. We reused the same eight skies, plus 64 comparison placements on 56 distinct peaks. One catalog visit had no fit. R11 found more misleading matches with the hidden-sector and median treatments.",
+    "link": "/experiments#response",
+    "data": "/data/response.json",
+    "next": [
+      "W31",
+      "W32"
+    ]
   }
 ]

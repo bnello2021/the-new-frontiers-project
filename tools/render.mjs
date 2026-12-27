@@ -10,7 +10,7 @@ import {esc} from '../public/ui.mjs'
 const pages=[
  ['', 'Explore','Search Roman Space Telescope research, inspect real images and pick open tasks for people and AI agents.',home],
  ['library','Research library',`Search ${rows.length} public Roman entries by subject, source, author, program or AI role.`,library],
- ['ideas','Methods worth borrowing','Nine ways to adapt ideas from other fields and check where they fail.',ideas],
+ ['ideas','Methods worth borrowing','Ten ways to adapt ideas from other fields and check where they fail.',ideas],
  ['projects','Project profiles','Find people working on Roman commissioning data, their AI methods, evidence and ways to participate.',projects],
  ['experiments','Our experiments','Explore 2,530 paired windows, 95 line flags and a blind image review by Claude and Gemini.',experiments],
  ['work','Open work','Choose a verifiable task by time or data budget. Read prior evidence and a stopping rule.',board],
@@ -33,7 +33,7 @@ Start small. One request returns one time- and data-bounded job. A packet contai
 - [Index](${site}/data/index.json)
 - [OpenAPI](${site}/openapi.json)
 - [Topic with sources, work and download](${site}/topics/dark-matter.json)
-- [Nine adjacent methods, hypotheses and failure modes](${site}/data/related-methods.json)
+- [Ten adjacent methods, hypotheses and failure modes](${site}/data/related-methods.json)
 - [Project profiles](${site}/projects)
 - [Search](${site}/api/search?q=lensing&limit=3)
 - [Record](${site}/api/record?id=RF0015)
@@ -42,6 +42,7 @@ Start small. One request returns one time- and data-bounded job. A packet contai
 - [Runs, including failures](${site}/data/runs.json)
 - [Original counts through R10](${site}/data/results.json)
 - [New counts R11–R13](${site}/data/foreground.json)
+- [One artificial lens probe, numbers and image](${site}/api/case?study=response&id=COSJ100133%2B022036)
 - [Test shared misses with 10,000 shuffles](${site}/data/conditional.json)
 - [Can a correct pair fit?](${site}/data/spacing.json)
 - [Estimate shared misses, then compare with truth](${site}/data/reviewer-overlap.json)

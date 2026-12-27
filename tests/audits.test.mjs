@@ -45,7 +45,7 @@ test('only records with worked reports are marked repeat',()=>{
    assert(lookup('task',{id:t.id}).inputs.every(f=>f.bytes>0&&f.sha256))
  }
  assert.equal(lookup('next',{delivery:'notes'}).total,6)
- assert.equal(lookup('next',{delivery:'inline',stage:'fresh'}).total,2)
+ assert.equal(lookup('next',{delivery:'inline',stage:'fresh'}).total,3)
  assert.equal(lookup('next',{delivery:'notes',stage:'repeat'}).total,0)
 })
 test('spacing audit checks 891 geometries and agrees with the original raw and fitted counts',()=>{

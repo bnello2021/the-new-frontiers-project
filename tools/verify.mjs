@@ -102,6 +102,7 @@ for(const {id}of data('flags')){
  verify(local(f.path),f)
  for(const ext of ['.png','-mask.png'])checkURL('/cutouts/'+id+ext,id)
 }
+for(const t of Object.values(data('response-images'))){verify(local(t.path),t)}
 for(const r of data('sector-catalog').records){
  verify(local(r.pixels),r.file)
  checkURL(r.image,r.code)

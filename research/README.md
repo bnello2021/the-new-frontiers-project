@@ -2,6 +2,14 @@
 
 The measured data are public F158 science arrays from Roman Wide Field Instrument Level 3 products. The added features are simple diagnostic shapes or idealized models. A successful match is a localization in a controlled test. We have no ground truth for unknown objects on the native sky.
 
+## Measure signal loss on eight paired cutouts
+
+The [R17 plan](throughput-plan.md) adapts a calibration idea from direct exoplanet imaging to the galaxy fits. To reproduce the eight positions and the diagnostic images after installing the pinned requirements, run `python research/throughput.py`. There is no network access. It verifies each saved cutout against the R12 manifest and compares the new results and diagnostic PNGs byte for byte with the published files. Only eight unmodified NumPy pairs, about 1.05 MB, are needed as pixel inputs for this part.
+
+If the verified C30 and C31 strip files are available, add `--archive YOUR_CACHE` to reproduce all 64 comparison placements. For output in a new location, add `--dest OUTPUT_FOLDER`. The [catalog rows](../public/data/response.csv) contain 384 visit, angle and amplitude combinations. The [other rows](../public/data/response-comparisons.csv) contain 3,072 combinations at 56 distinct peaks. Each row includes both signs. An empty movement measurement means a center was unavailable at one or both steps.
+
+The [interactive display](https://roman-fieldnotes.vercel.app/experiments#response) uses the amplitude 3 probe at 0 degrees, scaled identically across the three signed panels with asinh(value / 0.19) divided by asinh(3 / 0.19) and clipped to ±1. The sky panel has its own grayscale stretch. Cropping for display changes no scores. The largest radius supplied 66% of the summed gain in the original eight positions. We checked that sensitivity after viewing the results.
+
 ## Four checks with no new downloads
 
 Use `python research/audits.py` (Python 3.12 standard library) to recompute [W25](../public/data/spacing.json), [W27](../public/data/conditional.json), [W17](../public/data/repeats.json) and [W23](../public/data/stability.json). The script verifies the [original input hashes](audit-inputs.json), then compares every output byte to the published result. Use `--write` only to regenerate outputs. See the [plan](audit-plan.md). Each of the four packets remains open for replication with an example linked separately.

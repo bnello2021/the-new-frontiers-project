@@ -34,6 +34,8 @@ Some commissioning exposures were taken before final focus or without guiding. A
 
 - [R15 · Did the 11-pixel gap rule out a correct answer? (all geometries feasible)](https://roman-fieldnotes.vercel.app/experiments#spacing)
 
+- [R17 · How much of a faint image survives subtraction? (shape partly preserved)](https://roman-fieldnotes.vercel.app/experiments#response)
+
 ## Related methods outside the catalog
 
 - [Generate a harder test sky](https://roman-fieldnotes.vercel.app/ideas#M01) · Simulated galaxies · [source](https://arxiv.org/abs/2612.35838)
@@ -45,6 +47,8 @@ Some commissioning exposures were taken before final focus or without guiding. A
 - [Check how many objects both reviewers miss](https://roman-fieldnotes.vercel.app/ideas#M08) · Capture–recapture surveys · [source](https://pubmed.ncbi.nlm.nih.gov/37975066/)
 
 - [Divide credit for overlapping discoveries](https://roman-fieldnotes.vercel.app/ideas#M09) · Cooperative game theory · [source](https://www.rand.org/pubs/papers/P295.html)
+
+- [Calibrate what the subtraction erases](https://roman-fieldnotes.vercel.app/ideas#M10) · Direct exoplanet imaging · [source](https://arxiv.org/abs/1604.06097)
 
 ## Open work
 
@@ -59,5 +63,7 @@ Some commissioning exposures were taken before final focus or without guiding. A
 - [W25 · Separate image spacing from lost light](https://roman-fieldnotes.vercel.app/packets/W25.json) · 35 min · 0.73 MB · [prior result](https://roman-fieldnotes.vercel.app/examples/W25/result.json)
 
 - [W29 · Would choosing when to subtract be enough?](https://roman-fieldnotes.vercel.app/packets/W29.json) · 25 min · 0.7 MB
+
+- [W32 · Does moving the fitted center distort the signal?](https://roman-fieldnotes.vercel.app/packets/W32.json) · 25 min · 0.45 MB
 
 [Full subset](https://roman-fieldnotes.vercel.app/topics/instruments.ndjson) · [Brief JSON](https://roman-fieldnotes.vercel.app/topics/instruments.json) · [Library](https://roman-fieldnotes.vercel.app/library?topic=instruments)

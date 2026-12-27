@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Roman Fieldnotes",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "description": "Public research catalog. Read-only, no API keys. No submissions via API."
   },
   "servers": [
@@ -637,10 +637,10 @@
             "name": "id",
             "in": "query",
             "required": false,
-            "description": "Optional run ID R00 through R16",
+            "description": "Optional run ID R00 through R17",
             "schema": {
               "type": "string",
-              "description": "Optional run ID R00 through R16",
+              "description": "Optional run ID R00 through R17",
               "maxLength": 24,
               "minLength": 2
             }
@@ -701,12 +701,13 @@
             "name": "study",
             "in": "query",
             "required": false,
-            "description": "Optional if a ranking example and original flag share an ID",
+            "description": "Use ranking for shared ranking or flag IDs. Use response for an R17 injection diagnostic at a COWLS position.",
             "schema": {
               "type": "string",
-              "description": "Optional if a ranking example and original flag share an ID",
+              "description": "Use ranking for shared ranking or flag IDs. Use response for an R17 injection diagnostic at a COWLS position.",
               "enum": [
-                "ranking"
+                "ranking",
+                "response"
               ]
             }
           }
