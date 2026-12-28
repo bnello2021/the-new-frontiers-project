@@ -1128,5 +1128,38 @@
     "observatories": [
       "roman"
     ]
+  },
+  {
+    "id": "W42",
+    "title": "Can a later streak change an earlier measurement?",
+    "topic": "instruments",
+    "type": "experiment",
+    "who": "human+agent",
+    "minutes": 45,
+    "mb": 0.7,
+    "question": "If only November 6 is altered in a copy, can the other-date model change the reported light on untouched October visits?",
+    "inputs": [
+      "/data/transfer.json",
+      "/data/streak.json",
+      "/data/revisit.json",
+      "repo:research/streak.py",
+      "repo:research/transfer.py",
+      "/cutouts/P1-0484-1874.npy",
+      "/review/revisit/P1-0484-1874.npy",
+      "/cutouts/P1-4580-1874.npy",
+      "/review/revisit/P1-4580-1874.npy"
+    ],
+    "records": [
+      "RF0780"
+    ],
+    "method": "Run a paired control at R and C3. Keep the originals intact. In a copy of the November 6 window only, add a synthetic Gaussian stripe at 60 degrees, offset −4 pixels and width 3 pixels. Set its height to twice 1.4826 times the original outer training median absolute deviation. Use the W37 coordinates. Refit W37 on the altered November visit. Use the resulting outer-ring choice alongside the untouched October choices in W41. Recompute each October prediction and radius-three sum on its original pixels. Keep the original and altered selections, failures and numerical differences. Verify that W37 alone is unchanged on all three October dates and that W41 on November 6 keeps the same other-date geometry.",
+    "deliver": "Return six paired October differences and both November geometry checks, with frozen pixel hashes, the synthetic amplitude, line parameters and gate outcomes. Explain which earlier values depend on the later image. Report zero differences too.",
+    "stop": "One fixed injection per position, six October comparisons, no tuning. This measures dependence on a simulated change in a training image. It cannot establish variability or the real origin of a stripe.",
+    "experiment": "positions",
+    "status": "open",
+    "priority": 42,
+    "observatories": [
+      "roman"
+    ]
   }
 ]

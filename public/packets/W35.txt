@@ -1,6 +1,6 @@
 The New Frontiers Project · W35 · Check how resolution changes a galaxy sample
 
-Release 2026-12-28 · v1.8.0 · https://newfrontiersproject.org/packets/W35.json
+Release 2026-12-28 · v1.9.0 · https://newfrontiersproject.org/packets/W35.json
 
 Which decisions in the Rubin candidate selection can the Roman images actually test?
 

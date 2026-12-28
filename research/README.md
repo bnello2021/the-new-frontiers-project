@@ -16,7 +16,19 @@ The [W37 plan](streak-plan.md) and [first implementation](https://github.com/bne
 
 Run `python research/streak.py --synthetic-only` first. Then `python research/streak.py` verifies all 11 hashes in [the pinned list](audit-inputs.json), refits every window and compares with [the published numerical evidence](../public/data/streak.json). The replay requires NumPy, no network and no model subscription. Regenerate the JSON only with `--write`. The mask key and fitted geometry are stored per candidate. A failed fit leaves the central values untouched. The scatter of nearby windows can still change.
 
-Use [W41](../public/packets/W41.json) to test prediction on other dates. Eleven of 13 accepted stripes reached the maximum allowed width. A stable orientation or a better fit does not identify a detector artifact.
+Eleven of 13 accepted W37 stripes reached the maximum allowed width. A stable orientation or a better fit does not identify a detector artifact.
+
+## Predict a fourth date from three others
+
+The [W41 plan](transfer-plan.md) records the eight comparisons and the [evidence](../public/data/transfer.json) includes the rejected October 7 prediction at R. Both that date and its rejected fit count in the denominator. The selection is exploratory and the training visits overlap. Use the same NumPy environment as W37.
+
+```sh
+python research/transfer.py --synthetic-only
+python research/transfer.py
+node --test tests/transfer.test.mjs
+```
+
+The Python replay verifies the plan and twelve input hashes before recomputing the results. The JavaScript replay decodes the stored arrays independently and starts from W37’s outer-ring choices. Both compare on identical held-out validation pixels within each fold. After comparing the pixel losses, examine the central sums. [W42](../public/packets/W42.json) proposes a paired control on copies with a known synthetic change.
 
 ## Measure signal loss on eight paired cutouts
 

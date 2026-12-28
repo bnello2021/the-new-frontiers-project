@@ -1,6 +1,6 @@
 The New Frontiers Project · W28 · Which search adds the most to a team?
 
-Release 2026-12-28 · v1.8.0 · https://newfrontiersproject.org/packets/W28.json
+Release 2026-12-28 · v1.9.0 · https://newfrontiersproject.org/packets/W28.json
 
 How does each search contribute when another reviewer may already have found the same targets?
 

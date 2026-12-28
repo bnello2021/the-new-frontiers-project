@@ -25,7 +25,7 @@ test('all watches are addressable, paginated, and point to real studies or libra
  const b=describe(seed,{view:'watch',offset:a.nextOffset,limit:25})
  assert.deepEqual([...a.items,...b.items].map(t=>t.id),watches.map(w=>w.id))
  assert.equal(b.nextOffset,null)
- assert.equal(describe(seed,{watch:'R18'}).topWork[0].id,'W41')
+ assert.equal(describe(seed,{watch:'R18'}).topWork[0].id,'W42')
  assert(!describe(seed,{watch:'RF0242',view:'work'}).items.some(t=>t.id==='W39'))
  assert.equal(describe(seed,{view:'history'}).items[0].date,seed.edition)
 })

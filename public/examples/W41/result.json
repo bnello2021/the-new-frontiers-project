@@ -1,0 +1,42 @@
+{
+  "task": "W41",
+  "release": "2026-12-28",
+  "status": "inconclusive",
+  "method": "Hold out one visit at a time for R and C3. Pick an axial medoid angle and median aligned offset and width on the other three dates. Estimate the held-out background and height outside nine pixels. Test each model on the same two halves outside the hidden five-pixel center. Require lower median absolute error on both halves than a constant before adjusting the aperture.",
+  "evidence": [
+    "https://newfrontiersproject.org/data/transfer.json",
+    "e20a1bc7d9ccdbc9d6907c891b9edab21ce45034d24697840a31b617796c5238",
+    "5d73ad2ad8eb1e4f16202b0fdd3f3a0a3004968e0ddf0a0620950a38ff92f7a0",
+    "97e485b7a5fbf03b695abbbe9f0786f14a6bcda47dc4c512eb70284243b58023",
+    "b5893c9fbe14cd6bc4b3f049cdb097cac29d18f7c8b40193d736494d20da67fb",
+    "2735553f81ed08f448b0561da7419adb417d66a0af2c2261e3f06f2b87eac0e1",
+    "689506a5b5f3eaacf4aae8a55fed83e9aa0f7d3c14c2711fef25f8e5dbcfbe10",
+    "cad32fc17ad31d52f5c4bdfa05299bbb3454c52f808a6b86677d8af971c34649",
+    "a635becfcd813f6fd3d4d9a07e0e7806ca0969912332da1938e5b979984f899d",
+    "7c96f34f943e8c56a3dbc8ffde50ebd1659caa741d49f444a695c248f2b2aa97",
+    "4d95678e28bc0ddb7d3395354ffea0aac0ea10ecd762d0ba23b117ea65a0f1d4",
+    "c1b0e00ff0a381382f1ed5d77165cdf88cc1bf279a51f8a02b394717d2f6f734",
+    "88b0fbb52f987d91b64d3556f4af51904057f1f529ffc4e3e8a7d883ad3da2e5",
+    "a0720673cbe96004142b44ad298e305e195c42c18eba044f1f871b56e59d73e3"
+  ],
+  "result": "The transferred shape passed 3 of 4 R visits and 4 of 4 C3 visits. On October 7 at R one side had a negative height. The unchanged estimate was retained. R’s November 6 minus October 29 difference was 1.384743 originally, 0.498742 with separate same-date fits, and 1.362585 with the transferred shape. C3 gave 0.016384, 0.044756 and −0.078163 respectively. Transfer had smaller mean error than the same-date candidate on 0 of 3 comparable R visits and 2 of 4 C3 visits.",
+  "limits": "The largest allowed width was selected on all eight trials. Each transferred offset at R was at the grid limit. Folds reuse visits. A good prediction on both sides still permits different amounts of light inside. The result cannot establish variability, the cause of the line or the identity of the peak.",
+  "next": "W42 adds a simulated stripe only to copies of the November images and checks for changes in October estimates. Seek separate exposures at different detector orientations with masks, registration and a calibrated point spread function.",
+  "sources": [
+    "https://newfrontiersproject.org/data/streak.json",
+    "https://newfrontiersproject.org/data/revisit.json",
+    "https://newfrontiersproject.org/cutouts/P1-0228-1746.npy",
+    "https://newfrontiersproject.org/review/revisit/P1-0228-1746.npy",
+    "https://newfrontiersproject.org/cutouts/P1-0356-1746.npy",
+    "https://newfrontiersproject.org/review/revisit/P1-0356-1746.npy",
+    "https://newfrontiersproject.org/cutouts/P1-2020-1746.npy",
+    "https://newfrontiersproject.org/review/revisit/P1-2020-1746.npy",
+    "https://newfrontiersproject.org/cutouts/P1-0484-1874.npy",
+    "https://newfrontiersproject.org/review/revisit/P1-0484-1874.npy",
+    "https://newfrontiersproject.org/cutouts/P1-4580-1874.npy",
+    "https://newfrontiersproject.org/review/revisit/P1-4580-1874.npy",
+    "https://newfrontiersproject.org/data/transfer.json",
+    "https://github.com/bnello2021/the-new-frontiers-project/blob/b0b768726c9f15c4d1cc4ed7da0e0cee66259517/research/transfer-plan.md",
+    "https://github.com/bnello2021/the-new-frontiers-project/blob/main/research/transfer.py"
+  ]
+}

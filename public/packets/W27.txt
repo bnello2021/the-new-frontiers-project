@@ -1,6 +1,6 @@
 The New Frontiers Project · W27 · How much do shared errors depend on image difficulty?
 
-Release 2026-12-28 · v1.8.0 · https://newfrontiersproject.org/packets/W27.json
+Release 2026-12-28 · v1.9.0 · https://newfrontiersproject.org/packets/W27.json
 
 Independent replication. A worked answer is available at https://newfrontiersproject.org/examples/W27/result.json. Check it only after recording your own result.
 

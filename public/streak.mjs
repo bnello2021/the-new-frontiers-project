@@ -1,26 +1,13 @@
 import {readPatch,reconstruct,metrics,median} from './streak-math.mjs'
 import {pretty} from './brief-ui.mjs'
+import {pair} from './pairs.mjs'
 
 const panel=document.getElementById('streak')
 const byId=id=>document.getElementById('st-'+id)
 const data=JSON.parse(byId('index').textContent)
-const memo=new Map()
 const saved=document.getElementById('st-mask')
 const canvases=['before','model','after']
 let active=3,generation=0,loaded=false
-
-async function pair(input){
- if(memo.has(input.path))return memo.get(input.path)
- const res=await fetch(input.path)
- if(!res.ok)throw Error('Missing data')
- const body=await res.arrayBuffer()
- if(body.byteLength!==input.bytes)throw Error('Length mismatch')
- const bytes=await crypto.subtle.digest('SHA-256',body)
- const hash=Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('')
- if(hash!==input.sha256)throw Error('Digest mismatch')
- memo.set(input.path,body)
- return body
-}
 
 function plot(pixels,key,row){
  const canvas=byId(key),ctx=canvas.getContext('2d')

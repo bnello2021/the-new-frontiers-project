@@ -20,7 +20,7 @@ export function streak(visit){
  <p>Both reviewers suggested checking the diagonal band. We hid the center of each image, fitted a straight stripe farther out and asked whether it predicted the light on both sides of the gap. We only subtracted a stripe when the prediction improved on both sides.</p>
  <div class="st-insight">
  <div><span class="nf-label">Position R · Oct 29 to Nov 6</span><strong>64% smaller</strong>
- <p>The difference between visits fell from 1.385 to 0.499 in native image units. That tells us how much the estimate depends on the background model. The actual cause is still open.</p></div>
+ <p>The difference between visits fell from 1.385 to 0.499 in native image units. That tells us how much the estimate depends on the background model. A <a class="link" href="#transfer">second test</a> gave a different estimate.</p></div>
  <div class="st-chart">${chart.map(chartRow).join('')}</div></div>
  <p>The same test removed a feature at comparison position C3 on all four dates, at nearly the same angle. Real light from the sky can look like a streak. Eleven of the 13 accepted fits reached the largest width we allowed.</p>
  <div class="st-view">

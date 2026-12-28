@@ -15,7 +15,7 @@ for(const item of [...catalog,...queue,...runs]){
 }
 const sections=get('public/data/sections.json')
 const pieces=Object.values(sections).map(t=>t.test)
-const examples=['W03','W17','W23','W25','W27','W37']
+const examples=['W03','W17','W23','W25','W27','W37','W41']
 const tasks=queue.map(w=>{
  const repeat=examples.includes(w.id)
  const inputs=w.inputs.map(path=>{
@@ -91,7 +91,7 @@ out('data/continuity.json',{
  format:'newfrontiers.continuity/1',name:projectName,home:site+'/',release,version,tag,repository:repo,
  source:repo+'/tree/'+tag,citation:citationFile,inventory:site+'/data/manifest.json',
  taggedInventory:pinned+'public/data/manifest.json',taggedData:pinned+'public/data/',
- identifiers:{record:site+'/library?record={RFid}',experiment:site+'/api/runs?id={Rid}',task:site+'/packets/{Wid}.json'},
+ identifiers:{record:site+'/library?record={RFid}',experiment:site+'/api/runs?id={Rid}',task:site+'/packets/{Wid}.json',stripeComparison:site+'/positions?position={R-or-C3}&visit={YYYY-MM-DD}#compare'},
  history:site+'/api/today?view=history',edition:site+'/api/today?date={YYYY-MM-DD}',
  instructions:[
   'To reproduce a release, record its tag and commit, follow taggedInventory and compare SHA-256 values with the raw files in taggedData. The main branch changes.',
@@ -121,6 +121,7 @@ for(const t of get('public/data/response.json').records){
 }
 out('data/response-images.json',images)
 const recordsets=[
+ ['transfer.json','W41 predictions on eight held-out visits at R and C3, common masks, losses and aperture changes'],
  ['CITATION.cff','Citation metadata for the software release'],['continuity.json','Tagged source, citation, evidence checks and corrections'],
  ['observatories.json','Coverage by telescope, primary archives, selected records, work and experiment links'],['records.ndjson','One catalog record per line, release order'],['catalog.csv','Spreadsheet-safe bibliography'],['catalog.json','All records, JSON array'],['briefs.json','Short sourced answers and routing terms'],
  ['tasks.ndjson','Work summaries and packet links'],['tasks.json','Open work and stopping rules'],['runs.json','Results, limits and linked next steps'],['results.json','Original results through R10, control arms and denominators'],

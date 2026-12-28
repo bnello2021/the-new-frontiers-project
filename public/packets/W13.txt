@@ -1,6 +1,6 @@
 The New Frontiers Project · W13 · Reconcile two estimates of a cluster’s mass
 
-Release 2026-12-28 · v1.8.0 · https://newfrontiersproject.org/packets/W13.json
+Release 2026-12-28 · v1.9.0 · https://newfrontiersproject.org/packets/W13.json
 
 Are two measurements near Abell 3128 describing the same foreground mass?
 

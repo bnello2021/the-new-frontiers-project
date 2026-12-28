@@ -399,7 +399,7 @@
   {
     "id": "replications",
     "question": "What can I check against a result that is already available?",
-    "answer": "Six briefs have completed examples. Pick a result to reproduce, keep the answer aside until your own calculation is recorded, then compare the evidence and the limitations. W23 uses roughly 6 KB of measurements. W03 reproduces a table of objects missed by all three searches.",
+    "answer": "Seven briefs have completed examples. Pick a result to reproduce, keep the answer aside until your own calculation is recorded, then compare the evidence and the limitations. W23 uses roughly 6 KB of measurements. W03 reproduces a table of objects missed by all three searches.",
     "terms": "replication reproduce existing answers worked example already done completed results repeat checks validate",
     "records": [],
     "links": [],
@@ -466,10 +466,23 @@
   {
     "id": "streak",
     "question": "Did the diagonal streak change the measurement at R?",
-    "answer": "Fitting the streak outside the center reduced the October 29 to November 6 aperture change from 1.385 to 0.499 native units at R. That is 64% smaller. The method also removed light at comparison C3 on all four dates. We cannot infer a true brightness change from these coadds. W41 tests whether the same shape carries over to another date.",
-    "terms": "w37 w41 r18 streak fitted stripe diagonal band october november coadds aperture change",
-    "path": "/positions#streak",
-    "label": "Inspect the fits and controls",
+    "answer": "At R the Oct 29 to Nov 6 change was 1.385 native units. A separate stripe fit on each visit reduced it to 0.499, 64% smaller. A shape from the other dates gave 1.363, just 1.6% smaller. Both passed the checks on either side of the center on these dates. All transferred widths hit the upper limit. The images do not establish a real change in brightness.",
+    "terms": "w37 w41 r18 streak stripe diagonal band october november coadds aperture change other dates held out",
+    "path": "/positions#transfer",
+    "label": "Compare the two fits",
+    "records": [],
+    "links": [],
+    "observatories": [
+      "roman"
+    ]
+  },
+  {
+    "id": "later-streak",
+    "question": "Could a later observation change an earlier estimate?",
+    "answer": "When one visit helps set the stripe on another, changing November could alter an estimate for October. W42 proposes a controlled test. Add one simulated stripe only to a copy of November 6 and check whether six untouched October measurements change under the two methods. The result is still open.",
+    "terms": "w42 later streak earlier estimate october november change training image simulated",
+    "path": "/work?task=W42",
+    "label": "Try the paired control",
     "records": [],
     "links": [],
     "observatories": [

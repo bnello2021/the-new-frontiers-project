@@ -34,7 +34,7 @@ export function dailyLayout(fallback,ids){
  <div class="nf-box nf-feature"><div class="nf-between"><span class="nf-label">Experiment R18</span>${followButton('R18')}</div>
  <a href="/positions" class="nf-lead"><div class="nf-pair">${frame(1,1)}${frame(1,3)}<div>Oct 29</div><div>Nov 6</div></div>
  <h3>A peak or a streak? ${icon('arrow',18)}</h3></a><p>Compare four visits to the same patch of sky. Can you separate a faint peak from a diagonal streak?</p>
- <a href="/positions#streak" class="nf-secondary">Inspect the streak test ${icon('arrow',14)}</a>
+ <a href="/positions#transfer" class="nf-secondary">Compare two streak models ${icon('arrow',14)}</a>
  <a href="/review/revisit" class="nf-secondary">Try the anonymous review first ${icon('arrow',14)}</a></div>
  <div class="nf-box" id="nf-watches"><div class="nf-between"><h3>My watchlist</h3><button aria-expanded="false" aria-controls="nf-manager" id="nf-edit">Manage</button></div>
  <p id="nf-mine" aria-live="polite">Follow a study, topic or observatory. Choices stay on this device.</p><div id="nf-pins"></div>

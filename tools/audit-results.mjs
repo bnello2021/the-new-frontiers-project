@@ -4,6 +4,11 @@ import {site,release} from '../public/settings.mjs'
 import {checkResult} from '../public/agents/packet.mjs'
 
 const items={
+ W41:['transfer','inconclusive',
+ 'Hold out one visit at a time for R and C3. Pick an axial medoid angle and median aligned offset and width on the other three dates. Estimate the held-out background and height outside nine pixels. Test each model on the same two halves outside the hidden five-pixel center. Require lower median absolute error on both halves than a constant before adjusting the aperture.',
+ 'The transferred shape passed 3 of 4 R visits and 4 of 4 C3 visits. On October 7 at R one side had a negative height. The unchanged estimate was retained. R’s November 6 minus October 29 difference was 1.384743 originally, 0.498742 with separate same-date fits, and 1.362585 with the transferred shape. C3 gave 0.016384, 0.044756 and −0.078163 respectively. Transfer had smaller mean error than the same-date candidate on 0 of 3 comparable R visits and 2 of 4 C3 visits.',
+ 'The largest allowed width was selected on all eight trials. Each transferred offset at R was at the grid limit. Folds reuse visits. A good prediction on both sides still permits different amounts of light inside. The result cannot establish variability, the cause of the line or the identity of the peak.',
+ 'W42 adds a simulated stripe only to copies of the November images and checks for changes in October estimates. Seek separate exposures at different detector orientations with masks, registration and a calibrated point spread function.'],
  W37:['streak','inconclusive',
  'Use the W37 plan. Hide the central five-pixel radius. Choose a Gaussian stripe using the outer annulus and accept only when it predicts smaller median errors on both unused inner flanks. Compare unchanged and adjusted radius-three sums, centroids, fixed-template coefficients and local scatter on every date and position.',
  'Thirteen of twenty candidates improved both flanks. At R the November 6 minus October 29 sum changed from 1.384743 to 0.498742 native units, a decrease of 0.886001 or 64%. The centroid shifted by 0.400 pixels on October 29 and 0.283 pixels on November 6. The line passed on only one K visit. It passed on all four C3 comparison visits with angles of 128 to 130 degrees. Across neighboring apertures 364 of 1,376 met the same rule.',
@@ -50,7 +55,7 @@ export function publishExamples(tasks){
      const inputs=p.inputs.map(t=>t.sha256)
      if(JSON.stringify(inputs)!==JSON.stringify(Object.values(original[p.id])))throw Error('Audit input changed. Review before publishing.')
      const report={task:p.id,release,status,method,evidence:[site+path,file(path).sha256,...inputs],result,limits,next,
-       sources:[...p.inputs.map(t=>t.url),site+path,...(p.id==='W37'?[JSON.parse(read('public'+path)).plan,'https://github.com/bnello2021/the-new-frontiers-project/blob/main/research/streak.py']:['https://github.com/bnello2021/the-new-frontiers-project/blob/main/research/audit-plan.md'])]}
+       sources:[...p.inputs.map(t=>t.url),site+path,...(['W37','W41'].includes(p.id)?[JSON.parse(read('public'+path)).plan,'https://github.com/bnello2021/the-new-frontiers-project/blob/main/research/'+key+'.py']:['https://github.com/bnello2021/the-new-frontiers-project/blob/main/research/audit-plan.md'])]}
      mkdirSync('public'+dir,{recursive:true})
      write('public'+dir+'/result.json',JSON.stringify(report,null,2)+'\n')
      paths.push(path)

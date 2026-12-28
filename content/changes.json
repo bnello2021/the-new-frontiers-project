@@ -225,5 +225,26 @@
     "summary": "Cite a tagged release, verify a full daily edition or move saved records and watches between browsers. The public site and agent tools now use newfrontiersproject.org.",
     "path": "/about#continuity",
     "inventory": "https://newfrontiersproject.org/data/manifest.json"
+  },
+  {
+    "release": "2026-12-28",
+    "version": "1.9.0",
+    "published": "2026-12-28T02:26:28Z",
+    "action": "extend",
+    "records": 891,
+    "runs": [],
+    "tasks": [
+      "W42"
+    ],
+    "title": "What changes when the stripe comes from another date?",
+    "summary": "Compare all eight held-out visits at R and C3. Two methods that fit the surrounding light imply very different amounts of light in the center. W42 tests how a change on one date can affect earlier estimates.",
+    "path": "/positions#transfer",
+    "inventory": "https://newfrontiersproject.org/data/manifest.json",
+    "updatedTasks": [
+      "W41"
+    ],
+    "updatedRuns": [
+      "R18"
+    ]
   }
 ]

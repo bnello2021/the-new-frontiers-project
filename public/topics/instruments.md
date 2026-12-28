@@ -72,6 +72,8 @@ Some commissioning exposures were taken before final focus or without guiding. A
 
 - [W40 · Test whether a new image can answer an old question](https://newfrontiersproject.org/packets/W40.json) · 20 min · 0.15 MB
 
-- [W41 · Does a stripe keep its shape on another date?](https://newfrontiersproject.org/packets/W41.json) · 55 min · 1.5 MB
+- [W41 · Does a stripe keep its shape on another date?](https://newfrontiersproject.org/packets/W41.json) · 55 min · 1.5 MB · [prior result](https://newfrontiersproject.org/examples/W41/result.json)
+
+- [W42 · Can a later streak change an earlier measurement?](https://newfrontiersproject.org/packets/W42.json) · 45 min · 0.7 MB
 
 [Full subset](https://newfrontiersproject.org/topics/instruments.ndjson) · [Brief JSON](https://newfrontiersproject.org/topics/instruments.json) · [Library](https://newfrontiersproject.org/library?topic=instruments)

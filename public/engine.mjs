@@ -137,6 +137,7 @@ export function makeIndex(rows,briefs=[],model=null){
      [/\b(?:watchlist|watch list|atom feed|subscribe|notifications?)\b|\b(?:follow|watch|monitor)\b.*\b(?:topics?|telescopes?|stud(?:y|ies)|experiments?|r\d\d|positions?|alerts?|updates?|observatories)\b/,'watches'],
      [/\b(?:w38|anonymous position review|blank review sheet)\b|\bblind\b.*\b(?:two positions|four visits|r18)\b/,'blank'],
      [/\b(?:today|yesterday|daily brief|daily updates?|daily releases?|current edition|daily digest)\b|(?:how often|when).*(?:update|refresh)/,'daily'],
+     [/\bw42\b|\blater\b.*\b(?:observation|image|streak)\b.*\bearlier\b/,'later-streak'],
      [/\b(?:w37|w41|streak test|stripe model)\b|\b(?:streak|stripe|diagonal|band)\b.*\b(?:november|october|position|r18|brightness|aperture|measurement|fit|remove|change|spoil|r|k)\b|\b(?:november|october|position|r18|brightness|aperture|fit|fitted)\b.*\b(?:streak|stripe|diagonal|band)\b/,'streak'],
      [/(?:claude|gemini).*(?:planted|simulated|artificial|synthetic).*(?:arc|lens|curve)|(?:planted|simulated|artificial|synthetic).*(?:claude|gemini)/,'models'],
      [/\b(?:r18|two positions|positions? [kr]|k and r|r and k|four visits)\b|(?:claude|gemini).*(?:agree|october|november|two locations)/,'revisit'],

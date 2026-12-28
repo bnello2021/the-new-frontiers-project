@@ -35,7 +35,7 @@ The project was called Roman Fieldnotes through [v1.5.1](https://github.com/bnel
 
 ## What is here?
 
-The 2026-12-28 release includes 19 experiments, 41 tasks and the 2026-12-27 research snapshot. The snapshot indexes 891 public records with 883 distinct primary links. Entries can overlap. The library distinguishes observations, author claims, preparatory work and proposed surveys. There is no complete public registry of people using the data. The [source guide](https://newfrontiersproject.org/about#coverage) explains the selection.
+The 2026-12-28 release includes 19 experiments, 42 tasks and the 2026-12-27 research snapshot. The snapshot indexes 891 public records with 883 distinct primary links. Entries can overlap. The library distinguishes observations, author claims, preparatory work and proposed surveys. There is no complete public registry of people using the data. The [source guide](https://newfrontiersproject.org/about#coverage) explains the selection.
 
 * Explore eight topics, including dark matter, exoplanets, transients and the solar system. Search by subject, author, ID or AI role.
 * Check recent arXiv and DataCite submissions separately. The live view is a source of leads. It does not add unreviewed claims to the snapshot.
@@ -47,7 +47,9 @@ The 2026-12-28 release includes 19 experiments, 41 tasks and the 2026-12-27 rese
 
 ## How much light belongs to the streak?
 
-The reviewers suggested fitting the background separately. In [W37](https://newfrontiersproject.org/positions#streak) we hid a five-pixel radius around each position. A stripe predicted from farther out had to improve two unseen portions of the image. At R this changed the October 29 to November 6 difference from 1.385 to 0.499 in the array’s native units. It also removed persistent light at a comparison position on all four dates. We cannot separate a real change from the choice of background with this test. [Read the worked report](public/examples/W37/result.json) or [try the next test](https://newfrontiersproject.org/work?task=W41).
+The reviewers suggested fitting the background separately. In [W37](https://newfrontiersproject.org/positions#streak) we hid a five-pixel radius around each position. A stripe predicted from farther out had to improve two unseen portions of the image. At R this changed the October 29 to November 6 difference from 1.385 to 0.499 in the array’s native units. It also removed persistent light at a comparison position on all four dates. We cannot separate a real change from the choice of background with this test. [Read the worked report](public/examples/W37/result.json).
+
+In [W41](https://newfrontiersproject.org/positions#transfer) we fixed the stripe’s shape using the other three dates. The same difference at R became 1.363, a reduction of just 1.6% compared with 64% for separate fits. Both methods improved the prediction on either side on October 29 and November 6. Every transferred width hit the upper limit. A fit outside a hidden center leaves uncertainty inside it. [Compare all eight decisions](public/data/transfer.json) or [test whether changing November can affect estimates for October](https://newfrontiersproject.org/work?task=W42).
 
 ## A result worth checking
 

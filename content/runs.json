@@ -298,6 +298,7 @@
     "link": "/positions",
     "data": "/data/revisit.json",
     "next": [
+      "W42",
       "W41",
       "W37",
       "W38",
@@ -316,6 +317,14 @@
       "evidence": "https://newfrontiersproject.org/data/streak.json",
       "status": "inconclusive",
       "summary": "A straight-line model reduced the October 29 to November 6 aperture change at R by 64%. It also removed a repeated feature at comparison C3. The measured change depends on the chosen background."
+    },
+    "crossDate": {
+      "task": "W41",
+      "link": "https://newfrontiersproject.org/positions#transfer",
+      "result": "https://newfrontiersproject.org/examples/W41/result.json",
+      "evidence": "https://newfrontiersproject.org/data/transfer.json",
+      "status": "inconclusive",
+      "summary": "Giving the stripe a shape from the other visits reduced the R contrast by 1.6%, compared with 64% for the same-date fit. Both passed at R on October 29 and November 6. Every transferred width reached the largest value allowed."
     }
   }
 ]
