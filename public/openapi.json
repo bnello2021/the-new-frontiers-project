@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "The New Frontiers Project",
-    "version": "1.9.0",
+    "version": "1.9.1",
     "description": "Public astronomy research across observatories. Read-only, no API keys. No submissions via API."
   },
   "servers": [

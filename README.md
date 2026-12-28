@@ -51,6 +51,8 @@ The reviewers suggested fitting the background separately. In [W37](https://newf
 
 In [W41](https://newfrontiersproject.org/positions#transfer) we fixed the stripe’s shape using the other three dates. The same difference at R became 1.363, a reduction of just 1.6% compared with 64% for separate fits. Both methods improved the prediction on either side on October 29 and November 6. Every transferred width hit the upper limit. A fit outside a hidden center leaves uncertainty inside it. [Compare all eight decisions](public/data/transfer.json) or [test whether changing November can affect estimates for October](https://newfrontiersproject.org/work?task=W42).
 
+For W18 and W20 use v1.9.1 or later. The v1.9.0 packets included the stripe replay in place of the R08 ranker controls. The original ranker `research/transfer.py` is restored. The W41 replay is `research/stripe_transfer.py`. The published measurements are unchanged.
+
 ## A result worth checking
 
 All eight measured radii in the C3 cutouts fell outside our original simulation range. We changed the radius on 99 matched backgrounds and found that the all-direction light fit recovered both planted positions within four pixels in 40 of 99 reference scenes and only 45 of 693 repeated trials at the seven smaller sizes. The [interactive scale test](https://newfrontiersproject.org/experiments#scale) explains the denominator. Start with [the foreground summary](public/data/foreground.json) or the [reproduction instructions](research/README.md).

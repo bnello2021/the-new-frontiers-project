@@ -1143,7 +1143,7 @@
       "/data/streak.json",
       "/data/revisit.json",
       "repo:research/streak.py",
-      "repo:research/transfer.py",
+      "repo:research/stripe_transfer.py",
       "/cutouts/P1-0484-1874.npy",
       "/review/revisit/P1-0484-1874.npy",
       "/cutouts/P1-4580-1874.npy",

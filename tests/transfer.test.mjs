@@ -72,3 +72,18 @@ test('the rejected visit is unaltered and all reported contrasts have explicit d
  assert.equal((100-100*R.contrast.sameDate/R.contrast.original).toFixed(1),'64.0')
  assert(C3.contrast.original>0&&C3.contrast.transferred<0)
 })
+
+test('ranker controls and the stripe comparison keep separate source files',()=>{
+ const packet=id=>JSON.parse(read('public/packets/'+id+'.json'))
+ const ranker='d2b25c6978951dea5d812a303c019ca187843504976a962108e1136b4a2717ce'
+ assert.equal(sha(read('research/transfer.py')),ranker)
+ for(const id of ['W18','W20']){
+  const source=packet(id).inputs.find(t=>t.url.endsWith('/research/transfer.py'))
+  assert.equal(source.sha256,ranker)
+  assert(!packet(id).inputs.some(t=>t.url.includes('stripe_transfer.py')))
+ }
+ const stripe=packet('W42').inputs.find(t=>t.url.endsWith('/research/stripe_transfer.py'))
+ assert.equal(stripe.sha256,sha(read('research/stripe_transfer.py')))
+ assert.notEqual(stripe.sha256,ranker)
+ assert(JSON.parse(read('public/examples/W41/result.json')).sources.some(t=>t.endsWith('/research/stripe_transfer.py')))
+})

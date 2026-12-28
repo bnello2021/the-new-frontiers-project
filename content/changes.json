@@ -246,5 +246,24 @@
     "updatedRuns": [
       "R18"
     ]
+  },
+  {
+    "release": "2026-12-28",
+    "version": "1.9.1",
+    "published": "2026-12-28T02:35:54Z",
+    "action": "extend",
+    "records": 891,
+    "runs": [],
+    "tasks": [],
+    "title": "Separate the two transfer tests",
+    "summary": "Use this release for W18 and W20. Version 1.9.0 briefly linked those tasks to the new stripe script instead of the original R08 ranker. The original file is restored. W41 and W42 have a distinct replay path. Measurements are unchanged.",
+    "path": "/about#continuity",
+    "inventory": "https://newfrontiersproject.org/data/manifest.json",
+    "updatedTasks": [
+      "W18",
+      "W20",
+      "W41",
+      "W42"
+    ]
   }
 ]

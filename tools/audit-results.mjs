@@ -55,7 +55,7 @@ export function publishExamples(tasks){
      const inputs=p.inputs.map(t=>t.sha256)
      if(JSON.stringify(inputs)!==JSON.stringify(Object.values(original[p.id])))throw Error('Audit input changed. Review before publishing.')
      const report={task:p.id,release,status,method,evidence:[site+path,file(path).sha256,...inputs],result,limits,next,
-       sources:[...p.inputs.map(t=>t.url),site+path,...(['W37','W41'].includes(p.id)?[JSON.parse(read('public'+path)).plan,'https://github.com/bnello2021/the-new-frontiers-project/blob/main/research/'+key+'.py']:['https://github.com/bnello2021/the-new-frontiers-project/blob/main/research/audit-plan.md'])]}
+       sources:[...p.inputs.map(t=>t.url),site+path,...(['W37','W41'].includes(p.id)?[JSON.parse(read('public'+path)).plan,'https://github.com/bnello2021/the-new-frontiers-project/blob/main/research/'+(p.id==='W41'?'stripe_transfer':'streak')+'.py']:['https://github.com/bnello2021/the-new-frontiers-project/blob/main/research/audit-plan.md'])]}
      mkdirSync('public'+dir,{recursive:true})
      write('public'+dir+'/result.json',JSON.stringify(report,null,2)+'\n')
      paths.push(path)

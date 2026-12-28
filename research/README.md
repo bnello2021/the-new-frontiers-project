@@ -23,8 +23,8 @@ Eleven of 13 accepted W37 stripes reached the maximum allowed width. A stable or
 The [W41 plan](transfer-plan.md) records the eight comparisons and the [evidence](../public/data/transfer.json) includes the rejected October 7 prediction at R. Both that date and its rejected fit count in the denominator. The selection is exploratory and the training visits overlap. Use the same NumPy environment as W37.
 
 ```sh
-python research/transfer.py --synthetic-only
-python research/transfer.py
+python research/stripe_transfer.py --synthetic-only
+python research/stripe_transfer.py
 node --test tests/transfer.test.mjs
 ```
 
