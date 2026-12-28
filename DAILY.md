@@ -2,7 +2,7 @@
 
 **Editions close at 8 a.m. and 8 p.m. Eastern every day.** The first request after a cutoff refreshes the shared brief. A home or Today page with JavaScript, a daily API or feed request, or the MCP tool can start that check. A visible home or latest Today page rechecks at the cutoff and on return to a stale tab. A dated selection stays pinned.
 
-The site uses America/New_York. The overnight interval lasts 11 or 13 hours on daylight saving transitions. The start is inclusive and the end is exclusive. Read `scheduledAt` for the cutoff, `nextUpdateAt` for the next one and `readAt` for the actual refresh time. All three use UTC timestamps. A release exactly at the cutoff belongs to the next edition. Field and footprint inventories reflect the actual reads.
+The site uses America/New_York. The overnight interval lasts 11 or 13 hours on daylight saving transitions. The start is inclusive and the end is exclusive. Read `scheduledAt` for the cutoff, `nextUpdateAt` for the next one and `readAt` for the actual refresh time. All three use UTC timestamps. An edition is collected on first read, so `lateMinutes` gives the whole minutes from `scheduledAt` to `readAt`. History lists it for every saved edition, from `checkedAt`. A retry moves it later. The downloadable edition file does not carry it. A release exactly at the cutoff belongs to the next edition. Field and footprint inventories reflect the actual reads.
 
 There is no unattended timer. A period without readers produces no artificial snapshot. The next check starts at the last saved cutoff, up to 14 days earlier, and flags longer gaps. A source failure can also leave a gap. The first Eastern edition continues from the last UTC cutoff. If a requested refresh is still in progress, recheck after the notice clears.
 
@@ -38,7 +38,7 @@ The browser keeps watch choices in local storage on the current hostname. A filt
 
 | Source | Scope and limits |
 | --- | --- |
-| MAST totals | Public science images at calibration level two or above for Roman, Hubble and Webb. Several products can describe the same target. A correction to a previous count is called out. |
+| MAST totals | Archive product rows visible at first read, for public science images at calibration level two or above for Roman, Hubble and Webb. The count is provisional. Each row is one CAOM plane, and several rows can describe one exposure or target. An automated adversarial review commissioned by the project (AI reviewers; unpublished), 2026-12-28, found that the 34 rows of that morning were 14 exposures of 5 targets, and that a window showing 6 rows at first read returned 97 when the same query was rerun about 17 hours later. The two Roman products checked in review carried their observation date as release date, so a Roman zero may not mean no new Roman data. A correction to a previous count is called out. |
 | MAST recent products | Up to 1,000 entries, newest first, including earlier releases since tracking began within the lookback. The aggregate counts only the displayed release window. Late arrivals can make the list longer than that count. |
 | Roman inventory | Public F158 coadds for six selected grid cells from programs 1049 and 1084. Check up to 1,000 per program. Compare the URI, dates, exposure and processing version separately from an archive timestamp change. A grid match still needs a finite-pixel and mask check. |
 | arXiv | Up to 200 recent astro-ph entries matching selected telescope terms. Use version and update time. |

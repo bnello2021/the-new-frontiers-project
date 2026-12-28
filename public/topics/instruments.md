@@ -36,7 +36,7 @@ Some commissioning exposures were taken before final focus or without guiding. A
 
 - [R17 · How much of a faint image survives subtraction? (shape partly preserved)](https://newfrontiersproject.org/experiments#response)
 
-- [R18 · Did the peak vanish or did the detector miss it? (two positions remain unresolved)](https://newfrontiersproject.org/positions)
+- [R18 · Did the peak vanish or did the detector miss it? (in one control design a star-anchored band reproduces most or all of the rise at R)](https://newfrontiersproject.org/positions)
 
 ## Related methods outside the catalog
 

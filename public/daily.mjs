@@ -1,4 +1,5 @@
 import {renderItems,pretty,metrics,health,workItems,localHref} from './brief-ui.mjs'
+import {lateness,delayOf} from './brief-answer.mjs'
 import {watchKey as storageKey} from './collection.mjs'
 import {esc,icon} from './ui.mjs'
 
@@ -31,7 +32,7 @@ async function fetchJson(args){
  if(!response.ok)throw Error('Unavailable')
  return response.json()
 }
-const labelFor=m=>m.slot==='pm'?'8 PM ET':m.slot==='am'?'8 AM ET':'UTC'
+const labelFor=m=>m.slot==='pm'?'closed 8 PM ET':m.slot==='am'?'closed 8 AM ET':'UTC'
 const editionId=m=>m.editionId||m.edition||m.date
 const stamp=(s,minutes=false)=>new Date(s).toLocaleString('en-US',{
  timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',...(minutes?{minute:'2-digit'}:{})
@@ -72,7 +73,7 @@ async function home(){
   const m=await fetchJson({})
   const leads=m.counts.papers+m.counts.datasets
   nextHome(m)
-  holder.textContent=pretty(m.edition)+' · '+labelFor(m)+' · '+(m.notice?'Saved edition':m.health!=='ok'?'Partial coverage':m.releases.total+' image releases · '+leads+' research leads')
+  holder.textContent=pretty(m.edition)+' · '+labelFor(m)+' · '+(m.notice?'Saved edition':m.health!=='ok'?'Partial coverage':m.releases.total+' archive product rows at first read (provisional) · '+leads+' research leads')
  }catch{nextHome();holder.textContent='Check the most recent available edition'}
 }
 const observe = new Set(['image','field','footprint','backfill'])
@@ -180,11 +181,11 @@ async function start(){
   }
   m=value
   if(!day)historyRows=m.history
-  if(day&&!historyRows.some(t=>editionId(t)===editionId(m)))historyRows.push({date:m.edition,editionId:editionId(m),slot:m.slot})
+  if(day&&!historyRows.some(t=>editionId(t)===editionId(m)))historyRows.push({date:m.edition,editionId:editionId(m),slot:m.slot,scheduledAt:m.scheduledAt,checkedAt:m.readAt,lateMinutes:delayOf(m)})
   pinned=day?editionId(m):''
   const current=historyRows[0]
   const latest=`<option value="">Latest · ${labelFor(current)}</option>`
-  edition.innerHTML=latest+historyRows.map(h=>`<option value="${esc(editionId(h))}">${pretty(h.date,true)} · ${labelFor(h)}</option>`).join('')
+  edition.innerHTML=latest+historyRows.map(h=>`<option value="${esc(editionId(h))}">${pretty(h.date,true)} · ${labelFor(h)} · ${esc(lateness(h))}</option>`).join('')
   edition.value=pinned
   if(!pinned)next(m)
   edition.disabled=false
@@ -195,7 +196,7 @@ async function start(){
   byId('nf-window').textContent=m.slot==='utc'?'Release window · '+pretty(m.window.start,true)+' UTC':'Release window · '+range
   const bad=m.checks.filter(t=>t.status!=='ok'||t.gap).length
   status.className='nf-status'+(bad||m.notice||m.storage==='snapshot'?' nf-warn':'')
-  status.innerHTML=`<span>${m.notice?esc(m.notice)+' ':''}${m.storage==='memory'?'Local preview · ':''}Checked ${stamp(m.readAt,true)} ET${cutoff}${late}</span> <a href="#checks">${bad?bad+' checks limited or unavailable':m.checks.length+' checks complete'} ${icon('down',14)}</a>`
+  status.innerHTML=`<span>${m.notice?esc(m.notice)+' ':''}${m.storage==='memory'?'Local preview · ':''}Checked ${stamp(m.readAt,true)} ET${delayOf(m)===null?'':' · '+lateness(m)}${cutoff}${late}</span> <a href="#checks">${bad?bad+' checks limited or unavailable':m.checks.length+' checks complete'} ${icon('down',14)}</a>`
   byId('nf-numbers').innerHTML=metrics(m)
   byId('nf-health').innerHTML=health(m)
   byId('nf-export-day').hidden=!m.download

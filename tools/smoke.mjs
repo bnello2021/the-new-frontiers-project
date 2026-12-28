@@ -23,7 +23,7 @@ const req=(method,params={})=>({jsonrpc:'2.0',id:61,method,params})
 async function post(message,headers={}){
  return json('/mcp',200,{method:'POST',body:JSON.stringify(message),headers:{accept:'application/json, text/event-stream','content-type':'application/json',...headers}})
 }
-const pages={'/':'Explore','/today':'Research brief · 8 AM &amp; 8 PM ET','/positions':'A peak or a streak','/review/revisit':'Blind review sheet','/observatories':'Research by telescope','/ideas':'Methods worth borrowing','/library':'Research library','/projects':'Projects in view','/experiments':'Look twice','/work':'Open work','/for-agents':'Start with one request','/review/':'Look for the same curve twice','/updates':'Recent submissions','/about':'What the index counts','/llms.txt':'/mcp','/robots.txt':'Allow: /','/feed.xml':'<feed','/sitemap.xml':'<urlset'}
+const pages={'/':'Explore','/today':'Research brief · Closes 8 a.m. and 8 p.m. ET; collected on first read','/positions':'A peak or a streak','/review/revisit':'Blind review sheet','/observatories':'Research by telescope','/ideas':'Methods worth borrowing','/library':'Research library','/projects':'Projects in view','/experiments':'Look twice','/work':'Open work','/for-agents':'Start with one request','/review/':'Look for the same curve twice','/updates':'Recent submissions','/about':'What the index counts','/llms.txt':'/mcp','/robots.txt':'Allow: /','/feed.xml':'<feed','/sitemap.xml':'<urlset'}
 for(const [path,label]of Object.entries(pages)){
  await check(path,async()=>{
    const r=await get(path)
@@ -259,6 +259,9 @@ await check('Daily brief, watch routing, paginated history and MCP agreement',as
  assert.deepEqual(q.result.structuredContent,work)
  const history=await json('/api/today?view=history')
  assert(history.items.find(i=>i.editionId===t.editionId))
+ // An edition is collected on first read. Each one states its delay after the cutoff.
+ assert(t.lateMinutes===null||Number.isInteger(t.lateMinutes)&&t.lateMinutes>=0)
+ assert(history.items.every(i=>i.lateMinutes===null||Number.isInteger(i.lateMinutes)&&i.lateMinutes>=0))
  const archive=await json('/api/today?date='+t.editionId+'&view=sources')
  assert.equal(archive.total,6)
  assert.equal(archive.editionId,t.editionId)
@@ -324,6 +327,10 @@ await check('Other-date stripe predictions, failures and paired control',async()
  assert.equal((await json('/api/ask?q=What+is+W42')).id,'later-streak')
  const page=await (await get('/positions')).text()
  assert(page.includes('id="transfer"'))
+ assert(page.includes('id="correction"')&&!page.includes('remain unresolved'))
+ const star=await json('/data/star-check.json')
+ assert.equal(star.star.sourceId,'1652299521073043456')
+ assert.equal((await json('/data/scoring-sensitivity.json')).radii.length,4)
  assert((await get('/transfer.mjs')).ok)
 })
 await check('Citations, tagged releases and published reference links',async()=>{

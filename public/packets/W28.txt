@@ -1,6 +1,6 @@
 The New Frontiers Project · W28 · Which search adds the most to a team?
 
-Release 2026-12-28 · v1.10.0 · https://newfrontiersproject.org/packets/W28.json
+Release 2026-12-28 · v1.10.1 · https://newfrontiersproject.org/packets/W28.json
 
 How does each search contribute when another reviewer may already have found the same targets?
 
@@ -16,7 +16,7 @@ Check for earlier work before a costly experiment. If offline, note that the liv
 
 Return one JSON object with task (use W28), release (use 2026-12-28), status (positive, negative, inconclusive, blocked or correction), method, evidence (list of strings), result, limits and next. Use plain text for each field except evidence.
 
-Earlier work · R16 — Claude and Gemini missed 30 planted targets together. In 10,000 whole-scene shuffles within target count and streak groups the mean was 25.39 and the central 95% range was 22 to 29. Only 77 reached 30 or more. Retrospective diagnostic on the 120 planted targets from R06. Brightness within a class, background, placement and sheet context may all affect both reviewers. This cannot measure the number of real lenses missed.
+Earlier work · R16 — Under the published rule, 12.8-pixel grid cells scored at 8 pixels from the cell center, Claude and Gemini missed 30 planted targets together. In 10,000 whole-scene shuffles within target count and streak groups the mean was 25.39 and the central 95% range was 22 to 29. Only 77 reached 30 or more, and the exact count gives 0.764%. That figure is specific to this rule and this shuffle. With one shared miss fewer it would be 3.7%. Retrospective diagnostic on the 120 planted targets from R06. One of them cannot be hit under the 8-pixel rule. Brightness within a class, background, placement and sheet context may all affect both reviewers. A review reported 3% to 8% under shuffles that also condition on sky section or planted brightness, and an excess of shared misses that stayed positive under every rule it tried. Those figures are not yet reproduced in this repository. This cannot measure the number of real lenses missed.
 
 Input · https://newfrontiersproject.org/data/reviewer-overlap.json · SHA-256 of original file 21a5f87911ec4ed88229ed1cf81c34532aeda848afac80e752a0ea7280c6be0a
 

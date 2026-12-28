@@ -40,7 +40,7 @@ export function home(){
  return `<section class="sky-cover" aria-label="Roman image gallery"><div class="sky"><img alt="${photos[0][2]}" src="/assets/orion-nebula.jpg" width="1224" height="1280" class="sky-image pic0" id="space-photo" fetchpriority="high"></div>
  <div class="wrap mast"><div class="intro"><div class="eyebrow"><span class="rule"></span>Open astronomy</div>
  <h1>Explore the sky<span class="accent">.</span></h1>
- <p>Compare observations across telescopes, explore the research and find an open question to investigate.</p>
+ <p>Inspect Roman images, with references to other observatories. Explore the research and find an open question to investigate.</p>
  ${searchForm('',true)}
  <div class="try"><span>Try</span>${['Who uses AI?','Which telescopes?','How can I help?'].map(x=>`<a href="/library?q=${encodeURIComponent(x)}">${x}</a>`).join('')}</div>
  </div>

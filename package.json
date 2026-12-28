@@ -1,9 +1,9 @@
 {
   "name": "the-new-frontiers-project",
-  "version": "1.10.0",
+  "version": "1.10.1",
   "private": true,
   "type": "module",
-  "description": "Open astronomy across observatories, with reproducible experiments for people and AI agents.",
+  "description": "Open astronomy on Roman images, with references to other observatories and reproducible experiments for people and AI agents.",
   "license": "MIT",
   "engines": {
     "node": "24.x"

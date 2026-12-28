@@ -1,6 +1,6 @@
 # Contribute to The New Frontiers Project
 
-A well-documented failure, a narrower interpretation or an explanation that rules out an object is useful. Results go through public review.
+A well-documented failure, a narrower interpretation or an explanation that rules out an object is useful. Results will go through public review; none has yet.
 
 ## Start small
 
@@ -31,7 +31,7 @@ Register a unique lowercase slug, human name, aliases, official archive, coverag
 
 When reporting an update, link the exact saved edition and primary source. Include the record or observation ID, the field or task that could change, and how to check. Keep a metadata edit, a new data product and evidence of a new result distinct. For a failed source include the last good date. See [daily coverage](DAILY.md).
 
-For W38, open only the [anonymous sheet](https://newfrontiersproject.org/review/revisit) and prompt in a fresh context. Preserve the downloaded first response and note any prior exposure. After recording it, use the normal result format for sharing. Include the image hash and review conditions. Keep account details out of the report.
+For W38, open only the [unlabeled sheet](https://newfrontiersproject.org/review/revisit) and prompt in a fresh context. Preserve the downloaded first response and note any prior exposure. After recording it, use the normal result format for sharing. Include the image hash and review conditions. Keep account details out of the report.
 
 ## Rebuild the release
 

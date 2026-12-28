@@ -1,5 +1,31 @@
 import {topics} from './settings.mjs'
 
+/** Whole minutes from a cutoff to a collection. Null when either time is missing or the order is impossible. */
+export function minutesLate(scheduledAt,collectedAt){
+ const elapsed=Date.parse(collectedAt)-Date.parse(scheduledAt)
+ return Number.isFinite(elapsed)&&elapsed>=0?Math.floor(elapsed/60000):null
+}
+/** The delay of an edition or history row. Uses its lateMinutes, else its two times. A response cached
+ * from an earlier version has no lateMinutes. */
+export function delayOf(row){
+ if(Number.isInteger(row?.lateMinutes)&&row.lateMinutes>=0)return row.lateMinutes
+ return minutesLate(row?.scheduledAt,row?.readAt||row?.checkedAt)
+}
+// Minutes under two hours, hours under two days, then days. One decimal at most, never rounded up.
+function span(minutes){
+ if(minutes<120)return minutes+' min'
+ const [size,unit]=minutes<2880?[60,'hours']:[1440,'days']
+ return Math.floor(minutes*10/size)/10+' '+unit
+}
+/** Collection delay in words. An edition closes at its cutoff and is collected on the first read after it.
+ * Give the delay when it is known and the collection time when only that is known. Only the words
+ * change unit. The lateMinutes field is always whole minutes. */
+export function lateness(row){
+ const minutes=delayOf(row),collected=Date.parse(row?.readAt||row?.checkedAt)
+ if(minutes!==null)return minutes<1?'collected within a minute of the cutoff':'collected '+span(minutes)+' after the cutoff'
+ return Number.isFinite(collected)?'collected '+new Date(collected).toISOString().slice(0,16).replace('T',' ')+' UTC':'collected at an unrecorded time'
+}
+
 /** Select one supported public filter locally. Free-form user text never reaches archive queries. */
 export function dailyFilter(normalized){
  const exp=normalized.match(/\br(?:0\d|1[0-8])\b/g)
@@ -14,15 +40,16 @@ export function withBrief(note,brief){
  const label=brief.watch,counts=brief.counts,day=brief.window.start.slice(0,10)
  const partial=brief.health!=='ok'||!!brief.notice
  const howMany=(n,noun)=>n+' '+noun+(n===1?'':'s')
- const time=brief.slot==='am'?'8 a.m. ET':brief.slot==='pm'?'8 p.m. ET':'UTC'
- const text=['The '+brief.edition+' '+time+' edition covers '+(time==='UTC'?day:brief.window.start+' up to '+brief.window.endExclusive)+' and earlier updates.']
+ const cutoff=brief.slot==='am'?'8 a.m. ET':brief.slot==='pm'?'8 p.m. ET':null
+ const text=[cutoff?'The '+brief.edition+' edition closed at '+cutoff+' and was '+lateness(brief)+'. It covers '+brief.window.start+' up to '+brief.window.endExclusive+' and earlier updates.':
+  'The '+brief.edition+' UTC edition covers '+day+' and earlier updates.']
  if(brief.notice)text.push(brief.notice)
  if(label){
   text.push('For '+label+', '+howMany(counts.matched,'change')+' matched the available checks.')
  }else{
   if(brief.releases&&brief.checks.find(t=>t.id==='census')?.status==='ok'){
    const {total,roman,jwst,hst}=brief.releases
-   text.push(howMany(total,'image product')+' released (Roman '+roman+', Webb '+jwst+', Hubble '+hst+').')
+   text.push(howMany(total,'archive product row')+' visible at first read, provisional (Roman '+roman+', Webb '+jwst+', Hubble '+hst+'). A Roman zero may not mean no new Roman data.')
   }
   const available=id=>brief.checks.find(t=>t.id===id)?.status!=='unavailable'
   const parts=[

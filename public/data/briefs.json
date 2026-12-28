@@ -150,7 +150,7 @@
   {
     "id": "join",
     "question": "How can I help without coding?",
-    "answer": "Start with the blind review or compare two dates in the image inspector. You can also check whether a community report has a newer source. Galaxy Zoo and Roman Breaker Monitor describe other volunteer routes. Check their current queues before starting.",
+    "answer": "Start with the practice review or compare two dates in the image inspector. You can also check whether a community report has a newer source. Galaxy Zoo and Roman Breaker Monitor describe other volunteer routes. Check their current queues before starting.",
     "records": [
       "RF0042",
       "RF0043",
@@ -159,12 +159,12 @@
     "links": [],
     "terms": "help volunteer citizen science beginner contribute join do work people without coding no code human volunteers",
     "path": "/review/",
-    "label": "Try a blind review"
+    "label": "Try a practice review"
   },
   {
     "id": "models",
     "question": "What did Claude and Gemini miss?",
-    "answer": "On 120 planted arcs, Claude found 88 and Gemini found 28. Gemini alone caught two that Claude missed. A conventional image detector caught another 16 that both missed. Fourteen evaded all three. Camera noise, the display grid and image packaging can affect these results. The 60 extra unmodified pairs have no planted answer key.",
+    "answer": "On 120 planted arcs, Claude found 88 and Gemini found 28 under the published rule, a 12.8-pixel grid cell scored at 8 pixels from its center. At one cell width the same answers score 93 and 55. The wider radius was chosen after the fact and credits more chance matches. Gemini alone caught two that Claude missed. A conventional image detector caught another 16 that both missed. Fourteen evaded all three. Camera noise, the display grid and image packaging can affect these results. The 60 extra unmodified pairs have no planted answer key.",
     "records": [],
     "links": [],
     "terms": "Claude Gemini compare independent reviewers models tested disagreement misses consensus scores vision bot",
@@ -283,7 +283,7 @@
   {
     "id": "overlap",
     "question": "Can model agreement estimate how much both reviewers missed?",
-    "answer": "In our benchmark Claude and Gemini found 90 different planted targets between them. A simple wildlife survey formula would predict about five more unseen. We knew the full answer and counted 30 missed by both. The detector caught 16 of those. Two separate reviewers can share the same blind spots.",
+    "answer": "In our benchmark Claude and Gemini found 90 different planted targets between them. A simple wildlife survey formula would predict about five more unseen. We knew the full answer and counted 30 missed by both. The detector caught 16 of those. Counts use the published 8-pixel rule on 12.8-pixel cells; at one cell width the two reviewers share 19 misses. The wider radius was chosen after the fact and credits more chance matches. Two separate reviewers can share the same blind spots.",
     "terms": "agreement estimate overlap common unseen dependence capture recapture independent AI shared errors undercount both missed",
     "records": [],
     "links": [],
@@ -292,7 +292,7 @@
   {
     "id": "dependence",
     "question": "Do Claude and Gemini miss the same things even after adjusting for scene difficulty?",
-    "answer": "Yes in this benchmark, after a limited adjustment. Both missed 30 of 120 planted targets. Shuffling entire Gemini responses within groups with the same target count and streak status produced 25.4 shared misses on average. Only 77 of 10,000 shuffles reached 30. Scene details can still make a target hard for both. We cannot infer how many real lenses were missed.",
+    "answer": "Yes in this benchmark, after a limited adjustment. Both missed 30 of 120 planted targets. Shuffling entire Gemini responses within groups with the same target count and streak status produced 25.4 shared misses on average. Only 77 of 10,000 shuffles reached 30. That 0.77% is specific to the 8-pixel scoring rule and this shuffle. With one shared miss fewer the exact tail would be 3.7%. Scene details can still make a target hard for both. We cannot infer how many real lenses were missed.",
     "terms": "correlated errors correlated failures blind spots independent reviewers difficulty shuffled permutations common misses Claude Gemini same targets both agreement conditional",
     "records": [],
     "links": [],
@@ -453,7 +453,7 @@
   {
     "id": "revisit",
     "question": "What did Claude and Gemini see at K and R?",
-    "answer": "Each reviewer saw the same anonymous Roman images separately. They agreed on eight judgments, finding five clear peaks and marking three uncertain. At R both saw a peak on October 29 that the fixed detector missed. On November 6 it matched and both were unsure. Shared pixels and a streak limit the interpretation. Neither position is a confirmed discovery.",
+    "answer": "Each reviewer saw the same anonymous Roman images separately. They agreed on eight judgments, finding five clear peaks and marking three uncertain. At R both saw a peak on October 29 that the fixed detector missed. On November 6 it matched and both were unsure. Shared pixels and a streak limit the interpretation. Neither position is a confirmed discovery. The results page carries a correction for R: in one control design a band anchored on a catalogued star reproduces most or all of the rise, and a real brightening is not excluded.",
     "terms": "r18 k r two positions anonymous votes four visits october november claude gemini",
     "path": "/positions",
     "label": "See all eight judgments",
@@ -466,7 +466,7 @@
   {
     "id": "streak",
     "question": "Did the diagonal streak change the measurement at R?",
-    "answer": "At R the Oct 29 to Nov 6 change was 1.385 native units. A separate stripe fit on each visit reduced it to 0.499, 64% smaller. A shape from the other dates gave 1.363, just 1.6% smaller. Both passed the checks on either side of the center on these dates. All transferred widths hit the upper limit. The images do not establish a real change in brightness.",
+    "answer": "At R the Oct 29 to Nov 6 change was 1.385 native units. A separate stripe fit on each visit gave 0.499 and a shape from the other dates gave 1.363. Those reductions, 64% and 1.6%, are limits of the stripe grid and not shares of the light. In one control design a band anchored on a catalogued star about 9.7 arcsec away reproduces most or all of the rise. Its cause is unconfirmed. A review reported that a real brightening of up to about 45% to 70% of R’s 7 October level (about 1.0 in native units) is not excluded. The shipped check does not reproduce that bound.",
     "terms": "w37 w41 r18 streak stripe diagonal band october november coadds aperture change other dates held out",
     "path": "/positions#transfer",
     "label": "Compare the two fits",

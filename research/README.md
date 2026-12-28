@@ -16,7 +16,17 @@ The [W37 plan](streak-plan.md) and [first implementation](https://github.com/bne
 
 Run `python research/streak.py --synthetic-only` first. Then `python research/streak.py` verifies all 11 hashes in [the pinned list](audit-inputs.json), refits every window and compares with [the published numerical evidence](../public/data/streak.json). The replay requires NumPy, no network and no model subscription. Regenerate the JSON only with `--write`. The mask key and fitted geometry are stored per candidate. A failed fit leaves the central values untouched. The scatter of nearby windows can still change.
 
-Eleven of 13 accepted W37 stripes reached the maximum allowed width. A stable orientation or a better fit does not identify a detector artifact.
+Eleven of 13 accepted W37 stripes reached the maximum allowed width. A stable orientation or a better fit does not identify a detector artifact. The 64% change at R is a limit of the stripe grid, which clips offsets at 5 pixels and width at 3 pixels. It is not a share of the light.
+
+## Check whether a band anchored on a catalogued star reproduces the rise at R
+
+This check was added after an automated adversarial review commissioned by the project (AI reviewers; unpublished), 2026-12-28. In one control design a band anchored on Gaia DR3 1652299521073043456, about 9.7 arcsec from R, reproduces most or all of the October 29 to November 6 rise at R. A real brightening is not excluded. Our own Gaia DR4 searches used a 5 arcsec radius and did not reach that star.
+
+Run `python research/star_check.py --synthetic-only` first. Then `python research/star_check.py` verifies three pinned hashes from [the W37 list](audit-inputs.json) and the hash of [the source table](sources.json). It projects the five published positions about the coadd reference point with a gnomonic projection and fits an affine map to coadd pixels. The fit leaves about 0.0001 pixels at 0.0550 arcsec per pixel. It moves three Gaia DR3 stars by their proper motions from epoch 2016.0 to each observation date, finds the brightest straight band on each date and measures seven empty-sky apertures along the November 6 band with the three-pixel aperture and 7 to 11 pixel annulus used for R. It compares the result with [the published check](../public/data/star-check.json). The replay requires NumPy and no network. It takes a minute or two. Regenerate the JSON only with `--write`. The catalog rows are recorded in the script as returned on 2026-12-28. The script does not query Gaia.
+
+The four bands pass within about 0.4 arcsec of the star, inside a tolerance of 0.5 arcsec set after the misses were computed. The distances move by up to about 0.4 arcsec with the step and origin of the line search. They miss the two other stars brighter than G 15 in the field by more than 140 pixels. The controls extrapolate to +1.35 with a line-fit error of about 0.11 (+1.22 without the nearest control) against +1.385 observed. K’s four sums are consistent with a constant source given the published local scatter (chi-square about 5.0 for 3 degrees of freedom). That scatter is descriptive, not a calibrated uncertainty.
+
+The cause of the band is unconfirmed. No roll angle, exposure mask or point spread function was read, so a diffraction spike is one candidate among star-anchored structures. The control design was chosen after seeing the images, and the line-fit error does not cover that choice. The review reported that across 648 alternative designs the band supplied 48% to 223% of the change, with a median of 102%. A review reported that a real brightening of up to about 45% to 70% of R’s 7 October level (about 1.0 in native units) is not excluded. The shipped check does not reproduce that bound.
 
 ## Predict a fourth date from three others
 
@@ -43,6 +53,8 @@ The [interactive display](https://newfrontiersproject.org/experiments#response) 
 Use `python research/audits.py` (Python 3.12 standard library) to recompute [W25](../public/data/spacing.json), [W27](../public/data/conditional.json), [W17](../public/data/repeats.json) and [W23](../public/data/stability.json). The script verifies the [original input hashes](audit-inputs.json), then compares every output byte to the published result. Use `--write` only to regenerate outputs. See the [plan](audit-plan.md). Each of the four packets remains open for replication with an example linked separately.
 
 For R16 use `node tools/exact.mjs` (Node 24.2+) to check the published [exact distribution](../public/data/conditional-exact.json). We added this numerical check after seeing the 10,000 shuffles. It counts schedules within the original six strata. Each step assigns a whole remaining Gemini response to the next fixed Claude response. Responses with identical miss patterns share a state. An assignment receives the multiplicity of the still available responses of that type. Convolution combines strata. Every stratum sums to 20 factorial, including those with zero targets. No random draws enter this calculation. The same response table and conditional assumptions apply to both calculations.
+
+The R06, R14 and R16 counts depend on the scoring rule. Use `python research/scoring_check.py` (standard library only) to re-score [the recorded answers](../public/data/reviews.json) at 8, 9.06, 10 and 12.8 pixels and compare with [the published check](../public/data/scoring-sensitivity.json). This check was added after an automated adversarial review commissioned by the project (AI reviewers; unpublished), 2026-12-28. Reviewers answered in 12.8-pixel grid cells and a cell was scored at 8 pixels from its center. Claude and Gemini score 88 and 28 under that rule and 93 and 55 at one cell width. The wider radii were chosen after the fact and credit more chance matches. One planted target is 8.66 pixels from the nearest cell center and cannot be hit. The script also reads the exact tail for one shared miss fewer, 3.7% against 0.764%. The review reported 3% to 8% under shuffles that also condition on sky section or planted brightness. This script does not reproduce that range. Regenerate the JSON only with `--write`.
 
 ## Choose a scale
 
@@ -101,7 +113,7 @@ Avoid repeating the large download. A completed range cache can be reused for as
 
 ## Matching and interpretation
 
-All proposal positions are zero-based x right, y down in the displayed 128 × 128 window. Grid cells A–J and 0–9 use centers at `(index + 0.5) × 12.8 − 0.5`. R13 uses four native pixels as its primary tolerance. The earlier controlled match radius is eight native pixels and each planted target can earn at most one match. Observational recurrence in R01 uses three pixels. The R09 distance band has a separate definition. A mark not assigned to an injection may correspond to a genuine sky source.
+All proposal positions are zero-based x right, y down in the displayed 128 × 128 window. Grid cells A–J and 0–9 use centers at `(index + 0.5) × 12.8 − 0.5`. R13 uses four coadd pixels (0.055 arcsec; the detector pixel is 0.11) as its primary tolerance. The earlier controlled match radius is eight coadd pixels and each planted target can earn at most one match. Observational recurrence in R01 uses three coadd pixels. It counts first-visit peaks found again in the second visit. The two visits differ in depth, and the reverse direction is not yet reported. The R09 distance band has a separate definition. A mark not assigned to an injection may correspond to a genuine sky source.
 
 | Run | What to inspect |
 | --- | --- |
@@ -110,7 +122,7 @@ All proposal positions are zero-based x right, y down in the displayed 128 × 12
 | R03 | [Stress plan](followup-plan.md) and `stress.py`. One target location has four variants. Treat the rows as paired measurements. |
 | R04 | [Profile plan](profile-plan.md) and `profile_test.py`. Each of 730 remaining backgrounds receives both near and far placements. |
 | R05 | [Observed-line plan](natural-plan.md) and `natural.py`. Reuses 95 original flags. Three masks do not have an eligible interior placement. |
-| R06 | `panels.py`, the [review method](reviews/README.md) and [JS scorer](../public/review/score.mjs). The 60 untouched pairs supply no negative sky labels. |
+| R06 | `panels.py`, the [review method](reviews/README.md) and [JS scorer](../public/review/score.mjs). The 60 untouched pairs supply no negative sky labels. `scoring_check.py` re-scores the recorded answers at four match radii. |
 | R07 | [Matched design](paired-plan.md) and `paired.py`. Two new contexts for each of 40 reused backgrounds and eight unchanged controls. |
 | R08 | [Ranker plan](rank-plan.md), `rank.py`, `transfer.py` and [frozen weights](results/rank-model.json). Both methods reuse the original candidate list. R08 training excludes all COSMOS windows. |
 | R09 | [External check](external-plan.md), `external.py` and [one observed position](results/external.json). The image center is selected with the catalog, so this is a targeted demonstration. |

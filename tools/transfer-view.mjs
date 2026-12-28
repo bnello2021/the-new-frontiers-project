@@ -15,7 +15,7 @@ export function transferView(dates){
  <p>We changed one part of the test. We took the stripe’s direction, width and distance from the center from three other visits. We used the fourth image to estimate how bright the stripe was, keeping the center hidden. We repeated this for each date at R and C3.</p>
  <div class="xt-highlight">
  <div><span class="nf-label">R · November 6 minus October 29</span><h3>How much did the estimate change?</h3>
- <p>The first fit reduced the apparent change by 64%. The shape from the other dates reduced it by only 1.6%. Both passed the checks on each side of R on those dates.</p></div>
+ <p>The first fit reduced the apparent change by 64%. The shape from the other dates reduced it by 1.6%. Both figures are limits of the stripe grid, which clips offsets at 5 pixels and width at 3 pixels. Neither is a share of the light. Both fits passed the checks on each side of R on those dates.</p></div>
  <div class="xt-diffs" role="group" aria-label="Change in aperture sum in native units">${rows.map(([key,title])=>`<div class="xt-diff ${key}"><span>${title}</span><div><i style="width:${(numbers[key]/numbers.original*100).toFixed(2)}%"></i></div><strong>+${numbers[key].toFixed(3)}</strong></div>`).join('')}<p>Difference in the sum inside a three-pixel radius, in native image units.</p></div></div>
  <p>On November 6 the line fitted to that image passed three pixels from R. The other dates put it five pixels away, so the model subtracted less light from the center. Even a good fit to the surrounding sky leaves the central brightness uncertain.</p>
  <div class="st-view xt-view" id="compare">

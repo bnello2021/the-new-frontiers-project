@@ -29,7 +29,7 @@
   },
   {
     "id": "W02",
-    "title": "Try a blind sheet before seeing the answers",
+    "title": "Try a practice sheet before seeing the answers",
     "topic": "dark-matter",
     "type": "review",
     "who": "human",
@@ -46,7 +46,7 @@
     ],
     "method": "Open a single sheet. Use the two visits, mark up to two arcs and record a competing explanation. Save your decisions before revealing the score.",
     "deliver": "Submit 12 valid rows, the sheet number and whether you had seen the answers. A clean sheet with no marks is useful.",
-    "stop": "Finish once. Do not resubmit a corrected sheet as blind.",
+    "stop": "Finish once. Do not resubmit a corrected sheet as a first attempt.",
     "experiment": "models",
     "status": "open",
     "priority": 2,

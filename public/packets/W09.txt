@@ -1,6 +1,6 @@
 The New Frontiers Project · W09 · Check the red-dwarf dip against its observing window
 
-Release 2026-12-28 · v1.10.0 · https://newfrontiersproject.org/packets/W09.json
+Release 2026-12-28 · v1.10.1 · https://newfrontiersproject.org/packets/W09.json
 
 What periods could a single dimming event rule out given gaps between visits?
 

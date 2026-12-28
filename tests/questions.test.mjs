@@ -29,5 +29,5 @@ test('visitor questions point to the right source, action or experiment',()=>{
    assert(a.sources.every(v=>v.source.startsWith('https://')))
  }
  assert.equal(lookup('ask',{q:'How do I get started with farming?'}).kind,'unknown')
- assert.equal(lookup('ask',{q:'How do I get started?'}).sources.at(-1).title,'Try a blind review')
+ assert.equal(lookup('ask',{q:'How do I get started?'}).sources.at(-1).title,'Try a practice review')
 })

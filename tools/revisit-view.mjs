@@ -3,9 +3,28 @@ import {transferView} from './transfer-view.mjs'
 import {streak} from './streak-view.mjs'
 import {repo} from '../public/settings.mjs'
 import {icon,esc} from '../public/ui.mjs'
-import {followButton,pretty,frame} from '../public/brief-ui.mjs'
+import {followButton,pretty} from '../public/brief-ui.mjs'
 const load=k=>JSON.parse(read('public/data/'+k+'.json','utf8'))
 const r=load('revisit')
+const check=load('star-check')
+// Dated views of the W38 sheet belong on this unblinded page only. Keep them out of the browser modules.
+function frame(row,view,blurred=false){
+ const y=103+row*624+(blurred?294:0)
+ return `<svg aria-hidden="true" viewBox="${106+297*view} ${y} 261 261" class="nf-sky" preserveAspectRatio="xMidYMid meet"><image href="/review/revisit/field.png" width="1300" height="1372"/></svg>`
+}
+const signed=(n,digits=2)=>(n<0?'−':'+')+Math.abs(n).toFixed(digits)
+function correction(){
+ const {star,controls,extrapolation,projectSearch,bands,otherStars,tolerance,positionK}=check
+ const changes=controls.rows.map(t=>t.change)
+ const widest=Math.max(...bands.map(b=>Math.abs(b.missAtStarArcsec)))
+ const clear=Math.min(...otherStars.stars.flatMap(s=>s.missPixels.map(Math.abs)))
+ return `<aside class="nf-callout nf-correction" id="correction"><div class="nf-label">Correction · ${pretty('2026-12-28',true)}</div>
+ <h2>In one control design, a band anchored on a catalogued star reproduces most or all of the rise at R</h2>
+ <p>Found in an automated adversarial review commissioned by the project (AI reviewers; unpublished), 2026-12-28. The “unresolved” status is withdrawn for R: in one control design a band anchored on a catalogued star reproduces most or all of the rise. A real brightening is not excluded. The earlier pages did not claim a change at R. The W37 report already said the 64% does not assign a physical fraction to the streak.</p>
+ <p>The star is ${star.catalog} ${star.sourceId} at G ${star.gMag.toFixed(2)}, about ${star.separationArcsec.toFixed(1)} arcseconds from R on the observation dates. The brightest band on each of the ${bands.length} dates passes within about ${widest.toFixed(1)} arcsec of it, inside a tolerance of ${tolerance.arcsec} arcsec set after the misses were computed. Those bands miss the two other bright stars in the field by ${Math.floor(clear/10)*10} pixels or more. The ${controls.rows.length} empty-sky apertures along the ${pretty(controls.band)} band changed by ${signed(Math.max(...changes))} to ${signed(Math.min(...changes))} with distance from the star. They extrapolate to ${signed(extrapolation.predictedAtR)} with a line-fit error of about ${extrapolation.standardErrorAtR.toFixed(2)} (${signed(extrapolation.withoutNearestControl.predictedAtR)} without the nearest control) against ${signed(extrapolation.observedAtR,3)} observed.</p>
+ <p>The cause of the band, a diffraction spike or other star-anchored structure, is unconfirmed. A review reported that a real brightening of up to about 45% to 70% of R’s 7 October level (about 1.0 in native units) is not excluded. The shipped check does not reproduce that bound. Our own catalog search used a ${projectSearch.radiusArcsec} arcsecond radius and did not reach the star. K’s four sums are consistent with a constant source given the published local scatter (chi-square about ${positionK.chiSquare.toFixed(1)} for ${positionK.degreesOfFreedom} degrees of freedom). The 64% and 1.6% in the two streak tests below are limits of the stripe grid. Neither is a share of the light.</p>
+ <div class="nf-links"><a href="/data/star-check.json">Star, bands and controls · JSON</a><a href="${repo}/blob/main/research/star_check.py">Reproduce in Python</a></div></aside>`
+}
 const votes=r.reviews.reviewers
 const target=r.records.filter(c=>c.role==='target')
 const label={Y:'Clear',U:'Unsure',N:'No peak'}
@@ -42,7 +61,8 @@ export function positions(){
  <h1>A peak or a streak<span class="accent">?</span></h1>
  <p>Compare two positions in four Roman images. See how Claude and Gemini read the same pixels independently and where the peak detector disagreed.</p></div>
  <div class="nf-study-cta">${followButton('R18')}<a class="nf-control" href="/today?watch=R18">See updates ${icon('arrow',16)}</a><a href="#transfer" class="nf-secondary">Compare both streak tests ↓</a><span role="status" id="nf-saved-state"></span></div></div>
- <div class="nf-note"><strong>Want to make your own call?</strong> <a href="/review/revisit">Open the anonymous sheet before reading the results ${icon('arrow',15)}</a></div>
+ <div class="nf-note"><strong>Want to make your own call?</strong> <a href="/review/revisit">Open the unlabeled sheet before reading the results ${icon('arrow',15)}</a></div>
+ ${correction()}
  <div class="nf-between nf-comparison"><h2>Four visits, two positions</h2><div class="nf-tabs" role="group" aria-label="Pixel display"><button data-smooth="0" aria-pressed="true">Native</button><button data-smooth="1" aria-pressed="false">Smoothed</button></div></div>
  <p>Each panel shows the central 29 × 29 pixels in the same infrared filter. The center ticks mark the original position. A common display scale is used across dates within each row. The small V numbers give the shuffled view order.</p>
  ${target.map(strips).join('')}
@@ -68,7 +88,7 @@ export function positions(){
  <section class="nf-report"><h2>Reproduce this check</h2>
  <p>We checked 115 F158 products across six sky cells against 12 from the original study. Three additional P1 coadds were sampled. December 1 was the latest, November 6 used the largest file of that date as a coverage estimate, and October 29 used its first available visit for the targeted follow-up.</p>
  <p>For each image, the peak rule requires a normalized filter response of at least 3.25, a local maximum and a position within three pixels. On October 29, R reached 3.75 locally but failed the full peak rule. The aperture used a background annulus from 7 to 11 pixels. Changing the radius to 2 or 4 pixels is covered in the data file.</p>
- <p>We found no Gaia DR4 catalog positions within five arcseconds, without correcting for proper motion. After a MAST position request timed out, six ESASky Hubble and Webb image tables returned no footprint within one arcsecond. Positive controls returned records. The searches have limits in depth and coverage.</p>
+ <p>We found no Gaia DR4 catalog positions within five arcseconds, without correcting for proper motion. That radius did not reach ${check.star.catalog} ${check.star.sourceId}, which lies about ${check.star.separationArcsec.toFixed(1)} arcseconds from R. After a MAST position request timed out, six ESASky Hubble and Webb image tables returned no footprint within one arcsecond. Positive controls returned records. The searches have limits in depth and coverage.</p>
  <div class="nf-links"><a href="/data/sky-inventory.json">F158 inventory</a><a href="/data/revisit-trials.json">All windows and archive searches</a><a href="/data/revisit.json">R18 result</a><a href="${repo}/blob/main/research/revisit-plan.md">Study plan</a><a href="${repo}/blob/main/research/revisit.py">Analysis code</a></div>
- <p class="nf-credit">Roman WFI observations from program 1084, courtesy of NASA, STScI and Caltech/IPAC. Processed data retrieved through MAST. <a href="/about#credits">Credits and limits</a>.</p></section></article>`
+ <p class="nf-credit">Roman WFI observations from program 1084, courtesy of NASA, STScI and Caltech/IPAC. Processed data retrieved through MAST. Star positions and proper motions from ESA Gaia DR3, processed by DPAC. <a href="/about#credits">Credits and limits</a>.</p></section></article>`
 }
