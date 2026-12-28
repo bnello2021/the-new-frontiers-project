@@ -8,6 +8,7 @@ import {localHref} from '../public/brief-ui.mjs'
 import {watches,describe,editionFile,downloadInfo} from '../lib/daily-ledger.mjs'
 import {today} from '../lib/today.mjs'
 import {forProjectHost} from '../tools/client-compat.mjs'
+import {openInput} from '../public/agents/packet.mjs'
 import {atom} from '../api/digest.js'
 
 const data=name=>JSON.parse(read('public/data/'+name+'.json'))
@@ -144,4 +145,45 @@ test('the previous packet client keeps its origin check and verifies the same in
    assert(!input.url.startsWith(site+'/'))
   }
  }
+})
+
+test('a temporary raw source failure can use the same repository path at the packet tag',async()=>{
+ const info=data('continuity')
+ const work=data('tasks')
+ const originals=work.flatMap(t=>JSON.parse(read('public/packets/'+t.id+'.json')).inputs)
+ const raw=originals.filter(t=>t.url.startsWith('https://raw.githubusercontent.com/'))
+ assert(raw.length>=28)
+ for(const original of raw){
+  const calls=[]
+  const fetchFile=async (url,options)=>{
+   calls.push({url,options})
+   return calls.length===1?new Response('temporary',{status:503}):new Response('tagged file')
+  }
+  const {url}=original
+  const alt=await openInput(url,version,fetchFile)
+  assert.equal(await alt.text(),'tagged file')
+  assert.equal(calls.length,2)
+  const path=url.split('/main/')[1]
+  assert.equal(calls[1].url,info.alternate.template.replace('{path}',path))
+  assert.equal(calls[1].options.headers.accept,info.alternate.accept)
+  assert(calls.every(c=>c.options.credentials==='omit'&&c.options.redirect==='error'))
+ }
+ assert.equal(info.alternate.inventory,info.alternate.template.replace('{path}','public/data/manifest.json'))
+})
+
+test('the optional client never retries a denial, unexpected path, rate limit or hash failure',async()=>{
+ const url='https://raw.githubusercontent.com/bnello2021/the-new-frontiers-project/main/research/transfer.py'
+ const attempt=async (input,tag,status)=>{
+  const requests=[]
+  const response=await openInput(input,tag,async (u)=>{requests.push(u);return new Response('test',{status})})
+  assert.equal(response.status,status)
+  return requests.length
+ }
+ for(const code of [200,301,400,401,403,404,429,500])assert.equal(await attempt(url,version,code),1)
+ for(const code of [502,503,504])assert.equal(await attempt(url,version,code),2)
+ for(const path of [site+'/data/index.json',url+'?other',url+'#here',url.replace('/research/','/outside/'),url.replace('transfer.py','../README.md')]){
+  assert.equal(await attempt(path,version,503),1)
+ }
+ for(const tag of [undefined,'main','1.0.0&x=3'])assert.equal(await attempt(url,tag,503),1)
+ await assert.rejects(openInput(url,version,async()=>{throw Error('connection stopped')}))
 })

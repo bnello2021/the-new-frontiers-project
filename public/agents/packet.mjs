@@ -42,6 +42,19 @@ export function checkResult(obj,{ids,release,schema}){
  return problems
 }
 
+// Only a named source file may retry, on the project's tagged GitHub contents API.
+// Never turn an authorization denial, rate limit, redirect or checksum failure into a retry.
+export async function openInput(url,version,request=fetch){
+ const opts=()=>({redirect:'error',credentials:'omit',signal:AbortSignal.timeout(20000)})
+ const result=await request(url,opts())
+ if(![502,503,504].includes(result.status)||!url.startsWith(raw)||!/^\d+\.\d+\.\d+$/.test(version))return result
+ const path=url.slice(raw.length)
+ if(!/^research\/(?:results\/)?[A-Za-z0-9_-]+\.(?:md|py|csv|json)$/.test(path))return result
+ await result.body?.cancel()
+ const alternate='https://api.github.com/repos/'+project+'/contents/'+path+'?ref=v'+version
+ return request(alternate,{...opts(),headers:{accept:'application/vnd.github.raw+json'}})
+}
+
 async function main([action,arg,folder,cap='1',delivery='']){
  const {readFile,writeFile,mkdir}=await import('node:fs/promises')
  const {join}=await import('node:path')
@@ -49,8 +62,9 @@ async function main([action,arg,folder,cap='1',delivery='']){
  const hash=data=>createHash('sha256').update(data).digest('hex')
  const show=doc=>console.log(JSON.stringify(doc,null,2))
  const local=async file=>JSON.parse(await readFile(file,'utf8'))
- const request=async(url,limit)=>{
-  const r=await fetch(url,{redirect:'error',credentials:'omit',signal:AbortSignal.timeout(20000)})
+ const request=async(url,limit,version)=>{
+  const r=await openInput(url,version)
+  if(r.ok&&r.url!==url&&r.url.startsWith('https://api.github.com/repos/'+project+'/contents/'))console.error('Reading the same input from the tagged GitHub source.')
   assert(r.ok,'Request returned '+r.status+' for '+new URL(url).pathname)
   assert(Number(r.headers.get('content-length')||0)<=limit,'Input exceeds byte limit.')
   const parts=[]
@@ -107,7 +121,7 @@ async function main([action,arg,folder,cap='1',delivery='']){
  await save('submission.schema.json',JSON.stringify(schema,null,2)+'\n')
  const files=[]
  for(const [i,input] of packet.inputs.entries()){
-    const b=await request(input.url,input.bytes)
+    const b=await request(input.url,input.bytes,packet.version)
     verify(b,input)
     await save(name(i),b)
     files.push({local:name(i),source:input.url,bytes:b.length})

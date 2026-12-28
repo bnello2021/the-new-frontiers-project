@@ -265,5 +265,18 @@
       "W41",
       "W42"
     ]
+  },
+  {
+    "release": "2026-12-28",
+    "version": "1.9.2",
+    "published": "2026-12-28T02:38:42Z",
+    "action": "extend",
+    "records": 891,
+    "runs": [],
+    "tasks": [],
+    "title": "A second way to retrieve a tagged input",
+    "summary": "The agent guide and optional packet client can retrieve the same tagged project file through GitHub’s contents API during a temporary raw file service failure. Size and hash checks still apply.",
+    "path": "/for-agents",
+    "inventory": "https://newfrontiersproject.org/data/manifest.json"
   }
 ]

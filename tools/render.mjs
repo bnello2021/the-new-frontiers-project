@@ -48,7 +48,7 @@ Start small. One request returns one time- and data-bounded job. A packet contai
 - [W41 eight cross-date predictions](${site}/data/transfer.json) · [comparison and limits](${site}/examples/W41/result.json) · [November overlays](${site}/positions?position=R&visit=2026-11-06#compare) · [W42 paired control](${site}/packets/W42.json)
 - [R18 measurements and votes](${site}/data/revisit.json) · unblinded. For a blank review use [W38](${site}/packets/W38.json) instead.
 - [Index](${site}/data/index.json)
-- [Cite a release or preserve an edition](${site}/data/continuity.json) · use the tagged inventory and stable IDs. For a saved UTC date, read /api/today?date=YYYY-MM-DD. Check the download size before fetching download.url. Verify SHA-256 on the decoded file bytes including the final newline. Save the file, date, readAt and checksum. Each download includes all watches.
+- [Cite a release or preserve an edition](${site}/data/continuity.json) · use the tagged inventory and stable IDs. For a saved UTC date, read /api/today?date=YYYY-MM-DD. Check the download size before fetching download.url. Verify SHA-256 on the decoded file bytes including the final newline. Save the file, date, readAt and checksum. Each download includes all watches. If the raw file server returns a temporary gateway error, the continuity guide gives a tagged GitHub alternate and its required Accept header.
 - [Observatories, coverage and official archives](${site}/data/observatories.json)
 - [Webb profile with available evidence](${site}/api/index?observatory=jwst)
 - [Studies linking multiple telescopes](${site}/api/search?observatory=multiple&limit=3)

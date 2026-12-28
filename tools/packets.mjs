@@ -91,6 +91,9 @@ out('data/continuity.json',{
  format:'newfrontiers.continuity/1',name:projectName,home:site+'/',release,version,tag,repository:repo,
  source:repo+'/tree/'+tag,citation:citationFile,inventory:site+'/data/manifest.json',
  taggedInventory:pinned+'public/data/manifest.json',taggedData:pinned+'public/data/',
+ alternate:{inventory:'https://api.github.com/repos/'+repo.split('github.com/')[1]+'/contents/public/data/manifest.json?ref='+tag,
+  template:'https://api.github.com/repos/'+repo.split('github.com/')[1]+'/contents/{path}?ref='+tag,
+  accept:'application/vnd.github.raw+json',use:'For a 502, 503 or 504 from the raw file server, try the exact repository path with this Accept header. Verify byte size and SHA-256. Respect access restrictions and rate limits.'},
  identifiers:{record:site+'/library?record={RFid}',experiment:site+'/api/runs?id={Rid}',task:site+'/packets/{Wid}.json',stripeComparison:site+'/positions?position={R-or-C3}&visit={YYYY-MM-DD}#compare'},
  history:site+'/api/today?view=history',edition:site+'/api/today?date={YYYY-MM-DD}',
  instructions:[
