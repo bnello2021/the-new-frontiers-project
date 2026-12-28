@@ -207,7 +207,10 @@ def build(bank):
         for frame,epoch in zip(pixels,src['epochs']):
             item=assess(frame,src['x'],src['y'],bank)
             assert abs(item['original']['aperture']-epoch['apertures']['3']['sum'])<1e-6
-            assert item['line']['accepted'] or item['original']==item['corrected']
+            # Each comparison aperture tests its own stripe. Its scatter can change
+            # even when the candidate at the study coordinate is rejected.
+            if not item['line']['accepted']:
+                assert all(item['original'][k]==item['corrected'][k] for k in ('sky','aperture','centroid','coefficient','residualRMS'))
             rows.append(dict(label=src['label'],date=epoch['date'],**item))
     assert len(rows)==20
     oct29,nov6=[r for r in rows if r['label']=='R'][-2:]
