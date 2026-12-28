@@ -69,7 +69,39 @@ const directoryEntries=observatories.map(({id,label,name,provider,archive,covera
 })
 const coverage={release,version,scope:'An observatory tag links a record, task or experiment to a mission. It can indicate a comparison, method, plan or catalog. Tags overlap. Coverage describes material available here. Roman supplies our image collection. Today checks public metadata for Roman, Webb and Hubble.',linkedRecords,observatories:directoryEntries}
 out('data/observatories.json',coverage)
-const directory={client,dailyFeed:site+'/daily.xml',daily:site+'/api/today',watch:site+'/api/today?view=watch',history:site+'/api/today?view=history',priorities:site+'/api/today?view=work',observatoryGuide:site+'/data/observatories.json',linkedRecords,
+const tag='v'+version
+const pinned=raw.replace(/main\/$/,tag+'/')
+const citation=`cff-version: 1.2.0
+type: software
+message: "Cite this software version along with the original observations and publications you used."
+title: "${projectName}"
+authors:
+  - name: "${projectName} contributors"
+version: "${version}"
+date-released: "${release}"
+repository-code: "${repo}"
+url: "${site}/"
+license: MIT
+`
+write('CITATION.cff',citation)
+write('public/data/CITATION.cff',citation)
+const citationFile=site+'/data/CITATION.cff'
+const continuity=site+'/data/continuity.json'
+out('data/continuity.json',{
+ format:'newfrontiers.continuity/1',name:projectName,home:site+'/',release,version,tag,repository:repo,
+ source:repo+'/tree/'+tag,citation:citationFile,inventory:site+'/data/manifest.json',
+ taggedInventory:pinned+'public/data/manifest.json',taggedData:pinned+'public/data/',
+ identifiers:{record:site+'/library?record={RFid}',experiment:site+'/api/runs?id={Rid}',task:site+'/packets/{Wid}.json'},
+ history:site+'/api/today?view=history',edition:site+'/api/today?date={YYYY-MM-DD}',
+ instructions:[
+  'To reproduce a release, record its tag and commit, follow taggedInventory and compare SHA-256 values with the raw files in taggedData. The main branch changes.',
+  'Use a listed UTC date and check readAt, storage, health, gaps and source limits. The current edition can be revised on retry. A day without a visit may have no edition.',
+  'The summary download field covers all logged changes and source checks, even when a watch is selected. Save the downloaded JSON bytes, size and SHA-256. If the hash changed, refresh the summary before using the new revision.',
+  'Credit original data and research separately. Daily leads are unreviewed. Check terms before redistributing evidence.'
+ ],
+ terms:repo+'/blob/'+tag+'/NOTICE.md',corrections:repo+'/issues',guide:site+'/about#continuity'
+})
+const directory={client,citation:citationFile,continuity,dailyFeed:site+'/daily.xml',daily:site+'/api/today',watch:site+'/api/today?view=watch',history:site+'/api/today?view=history',priorities:site+'/api/today?view=work',observatoryGuide:site+'/data/observatories.json',linkedRecords,
  observatories:directoryEntries.map(({id,label,coverage,records,openTasks,profile})=>({id,label,coverage,records,openTasks,profile})),bundle:site+'/api/next?who=agent&stage=fresh&minutes=12&bundleBytes=10000',ideas:site+'/data/related-methods.json',input:site+'/api/input?id=W23&input=1',name:projectName,release,version,scope:'Independent astronomy index across observatories. The first collection covers Roman commissioning. Counts overlap across observatories and can include plans.',
 records:catalog.length,distinctSourceLinks:new Set(catalog.map(r=>r.url)).size,groups:counts,topics:byTopic(catalog,tasks,runs),
 replicationTasks:tasks.filter(t=>t.example).map(t=>t.id),fresh:site+'/api/next?who=agent&stage=fresh&delivery=inline&minutes=12&mb=0.01',researchRuns:runs.length,openTasks:tasks.filter(q=>q.status==='open').length,projects:site+'/projects',first:site+'/api/next?who=agent&minutes=15&mb=1&limit=1',
@@ -89,6 +121,7 @@ for(const t of get('public/data/response.json').records){
 }
 out('data/response-images.json',images)
 const recordsets=[
+ ['CITATION.cff','Citation metadata for the software release'],['continuity.json','Tagged source, citation, evidence checks and corrections'],
  ['observatories.json','Coverage by telescope, primary archives, selected records, work and experiment links'],['records.ndjson','One catalog record per line, release order'],['catalog.csv','Spreadsheet-safe bibliography'],['catalog.json','All records, JSON array'],['briefs.json','Short sourced answers and routing terms'],
  ['tasks.ndjson','Work summaries and packet links'],['tasks.json','Open work and stopping rules'],['runs.json','Results, limits and linked next steps'],['results.json','Original results through R10, control arms and denominators'],
  ['by-section.json','Sensitivity checks and geographic splits'],['flags.json','95 native line flags with approximate coordinates'],

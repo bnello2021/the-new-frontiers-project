@@ -212,5 +212,18 @@
     "updatedRuns": [
       "R18"
     ]
+  },
+  {
+    "release": "2026-12-28",
+    "version": "1.8.0",
+    "published": "2026-12-28T02:08:39Z",
+    "action": "extend",
+    "records": 891,
+    "runs": [],
+    "tasks": [],
+    "title": "A permanent address and portable research notes",
+    "summary": "Cite a tagged release, verify a full daily edition or move saved records and watches between browsers. The public site and agent tools now use newfrontiersproject.org.",
+    "path": "/about#continuity",
+    "inventory": "https://newfrontiersproject.org/data/manifest.json"
   }
 ]

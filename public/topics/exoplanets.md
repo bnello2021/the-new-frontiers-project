@@ -18,16 +18,16 @@ A large Kepler pixel can include light from neighboring stars. Roman’s sharper
 
 ## Related methods outside the catalog
 
-- [Look for a planet where there cannot be one](https://the-new-frontiers-project.vercel.app/ideas#M06) · Negative controls in epidemiology · [source](https://pubmed.ncbi.nlm.nih.gov/20335814/)
+- [Look for a planet where there cannot be one](https://newfrontiersproject.org/ideas#M06) · Negative controls in epidemiology · [source](https://pubmed.ncbi.nlm.nih.gov/20335814/)
 
-- [Calibrate what the subtraction erases](https://the-new-frontiers-project.vercel.app/ideas#M10) · Direct exoplanet imaging · [source](https://arxiv.org/abs/1604.06097)
+- [Calibrate what the subtraction erases](https://newfrontiersproject.org/ideas#M10) · Direct exoplanet imaging · [source](https://arxiv.org/abs/1604.06097)
 
 ## Open work
 
-- [W08 · Which Kepler host stars need another look?](https://the-new-frontiers-project.vercel.app/packets/W08.json) · 30 min · 2 MB
+- [W08 · Which Kepler host stars need another look?](https://newfrontiersproject.org/packets/W08.json) · 30 min · 2 MB
 
-- [W09 · Check the red-dwarf dip against its observing window](https://the-new-frontiers-project.vercel.app/packets/W09.json) · 25 min · 1 MB
+- [W09 · Check the red-dwarf dip against its observing window](https://newfrontiersproject.org/packets/W09.json) · 25 min · 1 MB
 
-- [W33 · Which telescope can identify the transit host?](https://the-new-frontiers-project.vercel.app/packets/W33.json) · 25 min · 0.02 MB
+- [W33 · Which telescope can identify the transit host?](https://newfrontiersproject.org/packets/W33.json) · 25 min · 0.02 MB
 
-[Full subset](https://the-new-frontiers-project.vercel.app/topics/exoplanets.ndjson) · [Brief JSON](https://the-new-frontiers-project.vercel.app/topics/exoplanets.json) · [Library](https://the-new-frontiers-project.vercel.app/library?topic=exoplanets)
+[Full subset](https://newfrontiersproject.org/topics/exoplanets.ndjson) · [Brief JSON](https://newfrontiersproject.org/topics/exoplanets.json) · [Library](https://newfrontiersproject.org/library?topic=exoplanets)

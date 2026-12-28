@@ -11,7 +11,7 @@ import {positions} from './revisit-view.mjs'
 import {dailyLayout} from '../public/brief-ui.mjs'
 import {describe} from '../lib/daily-ledger.mjs'
 import {actions} from '../lib/library.mjs'
-const dailyPage=()=>dailyLayout(describe(JSON.parse(read('public/data/daily-seed.json','utf8')),{view:'brief'}))
+const dailyPage=()=>dailyLayout(describe(JSON.parse(read('public/data/daily-seed.json','utf8')),{view:'brief'}),rows.map(row=>row.id))
 import {esc} from '../public/ui.mjs'
 const pages=[
  ['', 'Explore','Explore astronomy across observatories, inspect real sky images and find open research for people and AI agents.',home],
@@ -47,6 +47,7 @@ Start small. One request returns one time- and data-bounded job. A packet contai
 - [W37 streak predictions, failures and masks](${site}/data/streak.json) · [worked result](${site}/examples/W37/result.json) · [next test](${site}/packets/W41.json)
 - [R18 measurements and votes](${site}/data/revisit.json) · unblinded. For a blank review use [W38](${site}/packets/W38.json) instead.
 - [Index](${site}/data/index.json)
+- [Cite a release or preserve an edition](${site}/data/continuity.json) · use the tagged inventory and stable IDs. For a saved UTC date, read /api/today?date=YYYY-MM-DD. Check the download size before fetching download.url. Verify SHA-256 on the decoded file bytes including the final newline. Save the file, date, readAt and checksum. Each download includes all watches.
 - [Observatories, coverage and official archives](${site}/data/observatories.json)
 - [Webb profile with available evidence](${site}/api/index?observatory=jwst)
 - [Studies linking multiple telescopes](${site}/api/search?observatory=multiple&limit=3)

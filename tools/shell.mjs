@@ -15,7 +15,7 @@ const header=key=>`<a class="skip" href="#main">Skip to content</a><header class
 const foot=`<footer><div class="wrap"><div class="foot-main"><div>${brand}<p>Independent astronomy with public data. We have no affiliation with NASA, its New Frontiers program or the observatories listed here.</p></div>
 <div><h3>Explore</h3><a href="/today">Today &amp; watchlists</a><a href="/library">Research library</a><a href="/observatories">Observatories</a><a href="/projects">Project profiles</a><a href="/ideas">Research ideas</a><a href="/experiments">Our experiments</a><a href="/work">Open work</a><a href="/updates">Recent submissions</a></div>
 <div><h3>Build</h3><a href="/for-agents">For agents</a><a href="/llms.txt">llms.txt</a><a href="/openapi.json">OpenAPI</a><a href="${repo}">GitHub ${icon('diagonal',13)}</a></div>
-<div><h3>Project</h3><a href="/about">About &amp; methods</a><a href="/about#credits">Image credits</a><a href="/about#archive">Original field guide</a><a href="${repo}/blob/main/CONTRIBUTING.md">Contribute ${icon('diagonal',13)}</a></div></div>
+<div><h3>Project</h3><a href="/about">About &amp; methods</a><a href="/about#continuity">Cite &amp; reproduce</a><a href="/about#credits">Image credits</a><a href="/about#archive">Original field guide</a><a href="${repo}/blob/main/CONTRIBUTING.md">Contribute ${icon('diagonal',13)}</a></div></div>
 <div class="foot-meta"><span>Roman images courtesy of NASA, STScI and Caltech/IPAC. See individual credits.</span><span>Library snapshot · December 27, 2026</span></div></div></footer>`
 export function shell(key,title,sub,body){
  const name=key?title+' · The New Frontiers Project':'The New Frontiers Project · Open astronomy'

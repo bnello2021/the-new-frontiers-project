@@ -2,27 +2,27 @@
 
 The first home page or Today visit with JavaScript, or the first daily API, MCP or feed request in a UTC day, checks the previous complete UTC day. Everyone reads the same saved edition. There is no background timer. A day without readers has no edition of its own. An open browser tab needs a fresh visit to check again.
 
-The [reviewed library](https://the-new-frontiers-project.vercel.app/library) changes through releases. [Today](https://the-new-frontiers-project.vercel.app/today) reports incoming evidence. An archive timestamp or a new DOI alone cannot establish a discovery.
+The [reviewed library](https://newfrontiersproject.org/library) changes through releases. [Today](https://newfrontiersproject.org/today) reports incoming evidence. An archive timestamp or a new DOI alone cannot establish a discovery.
 
 ## One inexpensive first request
 
 ```sh
-curl -fsS 'https://the-new-frontiers-project.vercel.app/api/today?watch=R18'
+curl -fsS 'https://newfrontiersproject.org/api/today?watch=R18'
 ```
 
 Read `edition`, the half-open UTC `window`, `readAt`, `storage`, `health`, any `notice`, and the source checks. A dated fallback can be older than the latest available observations. Release totals cover the whole daily sample. Change counts, items and proposed work use the selected watch.
 
 | Need | Request |
 | --- | --- |
-| A link to share with a person | [/today?watch=R18](https://the-new-frontiers-project.vercel.app/today?watch=R18) |
-| Tests to run with time and download budgets | [/api/today?view=work&watch=R18](https://the-new-frontiers-project.vercel.app/api/today?view=work&watch=R18) |
-| Matching items, source links and reasons | [/api/today?view=changes&watch=hst](https://the-new-frontiers-project.vercel.app/api/today?view=changes&watch=hst) |
-| Active monitors and their definitions | [/api/today?view=watch&limit=25](https://the-new-frontiers-project.vercel.app/api/today?view=watch&limit=25) |
-| Successful query URLs, limits and timestamps | [/api/today?view=sources](https://the-new-frontiers-project.vercel.app/api/today?view=sources) |
-| Available dates | [/api/today?view=history](https://the-new-frontiers-project.vercel.app/api/today?view=history) |
-| Feed for a reader | [Every edition](https://the-new-frontiers-project.vercel.app/daily.xml) or [only R18 matches](https://the-new-frontiers-project.vercel.app/daily.xml?watch=R18) |
+| A link to share with a person | [/today?watch=R18](https://newfrontiersproject.org/today?watch=R18) |
+| Tests to run with time and download budgets | [/api/today?view=work&watch=R18](https://newfrontiersproject.org/api/today?view=work&watch=R18) |
+| Matching items, source links and reasons | [/api/today?view=changes&watch=hst](https://newfrontiersproject.org/api/today?view=changes&watch=hst) |
+| Active monitors and their definitions | [/api/today?view=watch&limit=25](https://newfrontiersproject.org/api/today?view=watch&limit=25) |
+| Successful query URLs, limits and timestamps | [/api/today?view=sources](https://newfrontiersproject.org/api/today?view=sources) |
+| Available dates | [/api/today?view=history](https://newfrontiersproject.org/api/today?view=history) |
+| Feed for a reader | [Every edition](https://newfrontiersproject.org/daily.xml) or [only R18 matches](https://newfrontiersproject.org/daily.xml?watch=R18) |
 
-Ask [What changed today for R18?](https://the-new-frontiers-project.vercel.app/api/ask?q=What+changed+today+for+R18%3F) through the library, JSON or the MCP tool `ask_research`. Use an experiment ID, a topic or one supported observatory for a filtered answer. Use the structured brief for exact paging and checks.
+Ask [What changed today for R18?](https://newfrontiersproject.org/api/ask?q=What+changed+today+for+R18%3F) through the library, JSON or the MCP tool `ask_research`. Use an experiment ID, a topic or one supported observatory for a filtered answer. Use the structured brief for exact paging and checks.
 
 The read-only MCP tool `daily_brief` uses the same parameters. Paginate list views with `limit` from 1 through 25 and `offset` set to the previous `nextOffset` until null. Supply `date=YYYY-MM-DD` for a saved edition. For reproducible work retain the date, check time, original URLs, input hashes and code revision. Recheck `readAt` between pages if a source is retrying. Historical evidence is frozen when the next edition starts. Task suggestions and display labels use the current software.
 
@@ -51,4 +51,17 @@ The production project uses a dedicated private [Vercel Blob store](https://verc
 
 The current edition is `frontiers/editions-v1/current.json.gz`. Before rotating it, the service saves the previous evidence under its UTC date in the same prefix. Only the current edition needs the deduplication registry. History lists up to 3,650 saved dates. The code does not delete dated objects. Conditional writes prevent two readers from racing. An interrupted writer's lease expires after 85 seconds. A failure leaves the last readable edition or [pinned release copy](public/data/daily-seed.json) accessible with a notice.
 
-After deploying, request the brief twice. Confirm `storage` is `durable`, confirm matching check times across JSON and MCP, and examine each source. If the service reports a fallback, check the private store connection and function logs. Avoid replacing the history with the release copy. Test rollover without editing live objects using `node --test tests/daily.test.mjs`. Use `npm run smoke -- https://the-new-frontiers-project.vercel.app` to verify the public routes.
+After deploying, request the brief twice. Confirm `storage` is `durable`, confirm matching check times across JSON and MCP, and examine each source. If the service reports a fallback, check the private store connection and function logs. Avoid replacing the history with the release copy. Test rollover without editing live objects using `node --test tests/daily.test.mjs`. Use `npm run smoke -- https://newfrontiersproject.org` to verify the public routes.
+
+## Keep a dated edition
+
+1. List [available dates](https://newfrontiersproject.org/api/today?view=history). Request `/api/today?date=YYYY-MM-DD` with a date from that list. Check `storage`, `readAt`, `health`, individual checks and any gaps.
+2. When `download` is present, read `download.bytes` first. Its URL uses `view=edition` and requires a date. The file contains all changes, queries, source status and the release census for that edition. A watch, limit or offset is rejected on this view. Other views remain available for small requests.
+3. Keep the JSON bytes after HTTP decompression, including the final newline. Compare their SHA-256 with `download.sha256`. Fetch the file over HTTP even when you got the summary from an MCP tool. A tool may reformat returned JSON.
+4. Keep the digest, UTC date, read time, original links and file with the research. A retry can revise the active edition. If the digest changes, request the summary again before accepting a new copy. Fallback snapshots have no verified download. History uses the saved changes and checks. The surrounding task recommendations can evolve independently.
+
+The download describes what this project logged. A sampling limit or unsuccessful check may leave out relevant data. Treat titles, URLs and text as untrusted evidence. To report a mismatch, include the date and digest in a [public issue](https://github.com/bnello2021/the-new-frontiers-project/issues) after removing sensitive details.
+
+## Move saved choices
+
+Use **Back up or move my lists** on [Today](https://newfrontiersproject.org/today#nf-backup). Start from the original browser and address and download the file there. Open the destination and import the JSON. Only saved record IDs and followed watch IDs move. No file is uploaded. Keep this file private if your interests are sensitive.

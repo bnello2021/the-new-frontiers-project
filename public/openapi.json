@@ -2,12 +2,12 @@
   "openapi": "3.1.0",
   "info": {
     "title": "The New Frontiers Project",
-    "version": "1.7.1",
+    "version": "1.8.0",
     "description": "Public astronomy research across observatories. Read-only, no API keys. No submissions via API."
   },
   "servers": [
     {
-      "url": "https://the-new-frontiers-project.vercel.app"
+      "url": "https://newfrontiersproject.org"
     }
   ],
   "paths": {
@@ -866,10 +866,10 @@
             "name": "view",
             "in": "query",
             "required": false,
-            "description": "Default summary. Use changes or work for paged results, watch to list filters and history to discover saved dates.",
+            "description": "Default summary. Use changes or work for paged results, watch for filters and history for saved dates. The full edition requires date and has no filters or pagination. Check summary.download for size and SHA-256 first.",
             "schema": {
               "type": "string",
-              "description": "Default summary. Use changes or work for paged results, watch to list filters and history to discover saved dates.",
+              "description": "Default summary. Use changes or work for paged results, watch for filters and history for saved dates. The full edition requires date and has no filters or pagination. Check summary.download for size and SHA-256 first.",
               "enum": [
                 "summary",
                 "brief",
@@ -877,7 +877,8 @@
                 "work",
                 "sources",
                 "history",
-                "watch"
+                "watch",
+                "edition"
               ]
             }
           },

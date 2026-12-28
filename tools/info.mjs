@@ -1,5 +1,5 @@
 import {head,heading,readJson,button,rows,work} from './shell.mjs'
-import {site,repo,release,urls,groups} from '../public/settings.mjs'
+import {site,repo,release,urls,groups,version} from '../public/settings.mjs'
 import {esc,icon,arrow,recordLine} from '../public/ui.mjs'
 export const snippet=(title,code)=>`<div class="sample"><div><span>${esc(title)}</span><button class="smallcopy" data-snippet>${icon('copy',16)} Copy</button></div><pre><code>${esc(code)}</code></pre></div>`
 const resource=(path,label,sub)=>`<a class="resource" href="${esc(path)}"><div><strong>${label}</strong><p>${sub}</p></div>${icon('diagonal',18)}</a>`
@@ -46,6 +46,7 @@ export function agents(){
  <p>An issue or pull request creates a public record for review. Include the exact version you tested. A correction or a negative result is welcome. No project endpoint accepts unreviewed writes.</p>
  <div class="buttons">${button('/data/submission.schema.json','Result schema',false,'code')}${button(repo+'/blob/main/CONTRIBUTING.md','Contribution guide',false,'github')}</div>
  </div><aside><h2>Try a live response</h2><div class="resource-list">
+ ${resource('/data/continuity.json','Cite and verify','Tagged files, daily downloads and corrections')}
  ${resource('/api/index?observatory=jwst','Webb coverage','Archive, linked studies, open work and experiment IDs')}
  ${resource('/api/topic?topic=exoplanets','Read a subject brief','Exoplanets, work in progress and a data subset')}
  ${resource('/api/search?q=lensing&limit=3','Search research','Top three lensing records')}
@@ -81,6 +82,12 @@ export function about(){
  <p>The <a href="/archive/Roman-field-guide.html">original guide</a> describes how sources were identified. We preserve its IDs where possible and assign fixed RF numbers in release order. Topic tags come from original subjects, keyword rules and editorial checks. Tags can overlap. The date field depends on the source. Undated software and awards remain undated.</p>
  <p>We keep official entries, author reports, volunteer work and plans distinct. A preprint may subsequently be peer reviewed. Titles in this index often summarize rather than quote the original. AI-use labels distinguish machine learning in a method, assistance with writing or code, tools and plans. Missing disclosure tells us little about actual usage.</p>
  <p><a href="/updates">Recent submissions</a> queries two external metadata feeds when requested. The main collection and its answers are versioned. Propose a source, update or correction on <a href="${repo}/issues">GitHub</a>.</p></section>
+ <section id="continuity"><h2>Cite and reproduce a result</h2>
+ <p>Use <a href="${site}">newfrontiersproject.org</a> when sharing a link. When writing up a result, include the record, experiment or task ID and cite the original authors, archive products and versions.</p>
+ <p><strong>For the software and library</strong>, cite The New Frontiers Project contributors (${release.slice(0,4)}), <em>The New Frontiers Project</em>, v${version}. Keep the <a href="${repo}/tree/v${version}">tagged source</a> and its commit ID. Compare files from that tag with the SHA-256 values in its <a href="${repo}/blob/v${version}/public/data/manifest.json">inventory</a>.</p>
+ <p><strong>For a daily lead</strong>, choose an edition on <a href="/today#checks">Today</a> and download the full JSON under Source checks. Keep its UTC date, check time, checksum and original archive links. A retry can revise the current edition. A day with no requests can be absent from <a href="/api/today?view=history">history</a>.</p>
+ <div class="buttons">${button('/data/CITATION.cff','Citation file',true,'note')}${button('/data/continuity.json','Agent guide',false,'code')}${button(repo+'/issues','Report a correction',false,'github')}</div>
+ <p>Keep your own copies for long-term research. Hosting and source availability can change. To move between devices or addresses, <a href="/today#nf-backup">export your lists</a> from the original browser, then import the file in the new one.</p></section>
  <section id="answers"><h2>Questions, models and privacy</h2><p>The library ranks text matches, subject terms and related concepts. A 32-dimensional latent semantic index was trained on the public catalog. Question routing selects an edited field note with sources when the wording matches. Otherwise, you get related records or a message explaining the gap.</p>
  <p>Copy a question and its source notes into your own assistant. If a browser reports that a local text model is ready, you can also request a draft on this device. The page skips model installation. A draft is labeled separately and may misread its sources. No personal model account or API key is required. The public API returns notes and records only.</p>
  <p>Library search and saved items work in your browser. Search terms can appear in URLs, browser history and hosting logs. Review text stays in the current tab until you export it. Do not enter sensitive information. External archive and GitHub links open services with their own terms.</p>

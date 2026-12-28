@@ -4,7 +4,7 @@
   "status": "inconclusive",
   "method": "Match each qualifying method to its own neither proposals using a four-pixel one-to-one assignment. Maximize stable marks, then minimize summed squared distance. Record missing proposals and reuse by method and streak.",
   "evidence": [
-    "https://the-new-frontiers-project.vercel.app/data/stability.json",
+    "https://newfrontiersproject.org/data/stability.json",
     "22d66d5117108074740c37f1255fddc2436144838909c257657df489b3f1c895",
     "137da43f20c00bf98f118e81e6b2dd2dbc27ffd08dcf3cd27b1042c86a5b95d3"
   ],
@@ -12,8 +12,8 @@
   "limits": "Only selected mistakes are included. A missing proposal cannot show that a feature disappeared. These are conditional counts with no population interpretation.",
   "next": "Check saved pixel values around the surviving positions before interpreting them as fixed sky structure.",
   "sources": [
-    "https://the-new-frontiers-project.vercel.app/data/control-cases.json",
-    "https://the-new-frontiers-project.vercel.app/data/stability.json",
+    "https://newfrontiersproject.org/data/control-cases.json",
+    "https://newfrontiersproject.org/data/stability.json",
     "https://github.com/bnello2021/the-new-frontiers-project/blob/main/research/audit-plan.md"
   ]
 }

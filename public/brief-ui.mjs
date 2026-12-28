@@ -1,3 +1,4 @@
+import {site,projectSite,previousSite} from './settings.mjs'
 import {esc,icon} from './ui.mjs'
 
 export const pretty=(d,y=false)=>d?new Date(d).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',...(y?{year:'numeric'}:{})}):'Unknown'
@@ -5,11 +6,16 @@ const obs={roman:'Roman',hst:'Hubble',jwst:'Webb'}
 const when=t=>t?pretty(t)+' · '+t.slice(11,16)+' UTC':'No successful check'
 const ext=t=>String(t).startsWith('https://')?esc(t):'#'
 export const followButton=(key,active=false)=>`<button type="button" class="nf-follow" data-follow="${esc(key)}" aria-pressed="${active}">${icon('mark',16)}<span>${active?'Watching':'Watch'}</span></button>`
-const href=t=>t.startsWith('https://the-new-frontiers-project.vercel.app/')?esc(t.slice('https://the-new-frontiers-project.vercel.app'.length)):ext(t)
+export function localHref(t){
+ const base=[site,projectSite,previousSite].find(origin=>t.startsWith(origin+'/'))
+ return base&&!/^[/\\]/.test(t[base.length+1]||'')?t.slice(base.length):t
+}
+const href=t=>extOrLocal(localHref(t))
+const extOrLocal=t=>/^\/(?![\/\\])/.test(t)?esc(t):ext(t)
 const plural=(n,noun,more=noun+'s')=>`${n} ${n===1?noun:more}`
 const linkOut=(url,text)=>`<a class="nf-out" href="${ext(url)}" rel="noreferrer" target="_blank">${esc(text)} ${icon('diagonal',14)}</a>`
 
-export function dailyLayout(fallback){
+export function dailyLayout(fallback,ids){
  return `<div class="wrap nf-page" id="day-top">
  <div class="nf-intro"><div><div class="eyebrow"><span class="rule"></span>Daily research brief</div><h1>Today<span class="accent">.</span></h1>
  <p>See what changed, follow a result and pick up the next test.</p></div>
@@ -34,13 +40,24 @@ export function dailyLayout(fallback){
  <p id="nf-mine" aria-live="polite">Follow a study, topic or observatory. Choices stay on this device.</p><div id="nf-pins"></div>
  <div class="nf-links nf-atom"><a id="nf-atom" href="/daily.xml">Daily Atom feed ↗</a><button id="nf-copy-feed" type="button">Copy link</button></div>
  <p id="nf-atom-msg" role="status">Select a filter for its feed. Use the link in your feed reader.</p>
- <div id="nf-manager" hidden><div id="nf-choices"></div></div></div>
+ <div id="nf-manager" hidden><div id="nf-choices"></div></div>
+ <details id="nf-backup" data-records="${esc(ids.join(' '))}" data-watches="${esc(fallback.watches.map(w=>w.id).join(' '))}">
+ <summary>Back up or move my lists</summary>
+ <p>Keep your <a href="/library?saved=1">saved records</a> and watches in one file. Importing adds missing items and keeps your current choices. The file stays on your device.</p>
+ <p id="nf-transfer-hint"></p>
+ <div class="nf-transfer"><button type="button" id="nf-export" class="nf-control">Download lists</button><button type="button" id="nf-import" class="nf-control">Import lists</button>
+ <input id="nf-file" type="file" hidden accept=".json,application/json" aria-label="Choose a lists file"></div>
+ <p id="nf-transfer-state" role="status"></p></details></div>
  <div class="nf-box"><div class="nf-between"><h3>Next tests</h3><a href="/api/today?view=work" id="work-json">JSON ${icon('diagonal',13)}</a></div><div id="nf-work">${workItems(fallback.work)}</div>
  <a class="nf-secondary" href="/work">All open work ${icon('arrow',15)}</a></div>
  </aside></div>
  <section class="nf-sources" id="checks"><div class="nf-between"><h2>Source checks</h2><a id="source-json" href="/api/today?view=sources">Queries ${icon('diagonal',15)}</a></div>
  <p>All dates use UTC. An unavailable check keeps its last successful date. It never means zero matches. Open a source for its limits and exact queries.</p>
  <div id="nf-health">${health(fallback)}</div></section>
+ <div class="nf-export-day" id="nf-export-day" hidden>
+ <a class="nf-control" id="nf-day-file" download>Download full edition</a>
+ <div><p id="nf-file-info"></p><details><summary>Verify this copy</summary>
+ <p>SHA-256 of the full JSON file</p><code id="nf-day-sha"></code><p>Save the file and this checksum together. A retry can change the current edition. <a class="link" href="/about#continuity">How to cite it</a></p></details></div></div>
  <section class="nf-about"><h3>How this brief stays current</h3><p>Opening the home page, Today, the Atom feed or its API refreshes the shared brief for a new UTC day. It covers the previous complete day. There is no background timer. Release counts and literature queries look back at least three extra days for corrections, with a 14-day limit after gaps. The short image list covers the latest complete day. Field checks compare the full selected inventory. New leads appear separately from the <a href="/library">reviewed library</a>.</p>
  <p>People and agents can use the same <a href="/api/today?view=history">edition history</a>, <a href="/api/today?view=watch">watch definitions</a> and <a href="/for-agents">research tools</a>. For recent Roman submissions between editions, use <a href="/updates">the live search</a>.</p></section></div>`
 }

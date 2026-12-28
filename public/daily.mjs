@@ -1,8 +1,8 @@
-import {renderItems,pretty,metrics,health,workItems} from './brief-ui.mjs'
+import {renderItems,pretty,metrics,health,workItems,localHref} from './brief-ui.mjs'
+import {watchKey as storageKey} from './collection.mjs'
 import {esc,icon} from './ui.mjs'
 
 const byId=id=>document.getElementById(id)
-const storageKey='newfrontiers.watches.1'
 const getStored=key=>{
  try{
   const items=JSON.parse(localStorage.getItem(key)||'[]')
@@ -87,7 +87,7 @@ async function start(){
   const prompt=mode==='saved'&&!saved.size?'Your watchlist is empty. Choose Manage to follow your first result.':
     limited?'No matches in the loaded records. Load the remaining records to check the rest.':
     m.health==='ok'?'No matching changes in this edition.':'No matching changes in the available checks. Some checks are incomplete.'
-  dayRows.innerHTML=(selected?`<div class="nf-monitor"><a class="link" href="${esc(selected.link)}">${esc(selected.label)}</a><p>${esc(selected.monitors)}</p><button class="nf-follow" data-follow="${selected.id}"><span>Watch</span></button></div>`:'')+
+  dayRows.innerHTML=(selected?`<div class="nf-monitor"><a class="link" href="${esc(localHref(selected.link))}">${esc(selected.label)}</a><p>${esc(selected.monitors)}</p><button class="nf-follow" data-follow="${selected.id}"><span>Watch</span></button></div>`:'')+
    (show.length?renderItems(show):`<div class="nf-empty">${prompt} <button id="nf-reset">Show everything</button></div>`)+
    (limited?`<button class="nf-control nf-extend" id="nf-more-items" ${loading?'disabled':''}>${loading?'Loading…':'Load more records'}</button>`:'')
   byId('nf-total').textContent=limited?filtered.length+' loaded matches':filtered.length+' '+(filtered.length===1?'match':'matches')
@@ -151,6 +151,14 @@ async function start(){
   status.innerHTML=`<span>${m.notice?esc(m.notice)+' ':''}${m.storage==='memory'?'Local preview · ':''}Checked ${pretty(m.readAt,true)} at ${m.readAt.slice(11,16)} UTC · Covers ${pretty(m.window.start,true)}${late}</span> <a href="#checks">${bad?bad+' checks limited or unavailable':m.checks.length+' checks complete'} ${icon('down',14)}</a>`
   byId('nf-numbers').innerHTML=metrics(m)
   byId('nf-health').innerHTML=health(m)
+  byId('nf-export-day').hidden=!m.download
+  if(m.download){
+   const link=byId('nf-day-file')
+   link.href=localHref(m.download.url)
+   link.download='frontiers-'+m.edition+'.json'
+   byId('nf-file-info').textContent=m.edition+' UTC · '+m.download.bytes.toLocaleString('en-US')+' bytes · All logged changes and checks, regardless of your filter.'
+   byId('nf-day-sha').textContent=m.download.sha256
+  }
   const requested=new URLSearchParams(location.search),id=requested.get('watch')
   controls()
   filter.disabled=false
@@ -219,7 +227,23 @@ document.addEventListener('click',e=>{
  if(signal)signal.textContent=(saved.has(id)?'Added to':'Removed from')+' your watchlist.'+(persistent?'':' Browser storage is unavailable.')
 })
 if(byId('nf-home-text'))home()
-if(byId('day-top'))start()
+function reloadWatches(){
+ const ids=getStored(storageKey)
+ saved.clear()
+ for(const id of ids)saved.add(id)
+ persistent=true
+ updateButtons()
+ document.dispatchEvent(new Event('watchchange'))
+}
+document.addEventListener('collectionchange',reloadWatches)
+window.addEventListener('storage',event=>{if(!event.key||event.key===storageKey)reloadWatches()})
+window.addEventListener('pageshow',event=>{if(event.persisted)reloadWatches()})
+if(byId('day-top')){
+ start()
+ import('./move.mjs').then(({setupTransfer})=>setupTransfer()).catch(()=>{
+  byId('nf-transfer-state').textContent='Could not load list tools. Reload to try again.'
+ })
+}
 
 for(const b of document.querySelectorAll('[data-smooth]'))b.onclick=()=>{
  document.querySelector('.nf-study').classList.toggle('nf-soft',b.dataset.smooth==='1')

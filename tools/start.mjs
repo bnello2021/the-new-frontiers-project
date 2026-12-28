@@ -5,7 +5,7 @@ import {route} from '../lib/http.mjs'
 import {actions} from '../lib/library.mjs'
 import {mcp} from '../lib/mcp.mjs'
 import digest from '../api/digest.js'
-const types={'.mjs':'text/javascript','.js':'text/javascript','.html':'text/html','.svg':'image/svg+xml','.css':'text/css','.xml':'application/xml','.json':'application/json','.txt':'text/plain','.md':'text/markdown','.ndjson':'application/x-ndjson','.csv':'text/csv','.pdf':'application/pdf','.zip':'application/zip','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2'}
+const types={'.cff':'application/yaml','.mjs':'text/javascript','.js':'text/javascript','.html':'text/html','.svg':'image/svg+xml','.css':'text/css','.xml':'application/xml','.json':'application/json','.txt':'text/plain','.md':'text/markdown','.ndjson':'application/x-ndjson','.csv':'text/csv','.pdf':'application/pdf','.zip':'application/zip','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2'}
 const root=resolve('public')
 const port=Number(process.env.PORT)||4173
 const app=createServer(async(req,res)=>{

@@ -18,16 +18,16 @@ Check whether the signal appears in several exposures, compare nearby stars and 
 
 ## Related methods outside the catalog
 
-- [Treat the sky background as a measured variable](https://the-new-frontiers-project.vercel.app/ideas#M02) · SPHEREx observations · [source](https://arxiv.org/abs/2612.38508)
+- [Treat the sky background as a measured variable](https://newfrontiersproject.org/ideas#M02) · SPHEREx observations · [source](https://arxiv.org/abs/2612.38508)
 
-- [Look for a planet where there cannot be one](https://the-new-frontiers-project.vercel.app/ideas#M06) · Negative controls in epidemiology · [source](https://pubmed.ncbi.nlm.nih.gov/20335814/)
+- [Look for a planet where there cannot be one](https://newfrontiersproject.org/ideas#M06) · Negative controls in epidemiology · [source](https://pubmed.ncbi.nlm.nih.gov/20335814/)
 
-- [Make a moving-object track predict a missing point](https://the-new-frontiers-project.vercel.app/ideas#M07) · Robust model fitting in computer vision · [source](https://www.sri.com/wp-content/uploads/2021/12/ransac-publication.pdf)
+- [Make a moving-object track predict a missing point](https://newfrontiersproject.org/ideas#M07) · Robust model fitting in computer vision · [source](https://www.sri.com/wp-content/uploads/2021/12/ransac-publication.pdf)
 
 ## Open work
 
-- [W12 · Look for synchrony in nearby light curves](https://the-new-frontiers-project.vercel.app/packets/W12.json) · 45 min · 5 MB
+- [W12 · Look for synchrony in nearby light curves](https://newfrontiersproject.org/packets/W12.json) · 45 min · 5 MB
 
-- [W39 · Separate a new DOI from a new result](https://the-new-frontiers-project.vercel.app/packets/W39.json) · 20 min · 0.02 MB
+- [W39 · Separate a new DOI from a new result](https://newfrontiersproject.org/packets/W39.json) · 20 min · 0.02 MB
 
-[Full subset](https://the-new-frontiers-project.vercel.app/topics/transients.ndjson) · [Brief JSON](https://the-new-frontiers-project.vercel.app/topics/transients.json) · [Library](https://the-new-frontiers-project.vercel.app/library?topic=transients)
+[Full subset](https://newfrontiersproject.org/topics/transients.ndjson) · [Brief JSON](https://newfrontiersproject.org/topics/transients.json) · [Library](https://newfrontiersproject.org/library?topic=transients)

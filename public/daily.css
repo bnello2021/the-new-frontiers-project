@@ -121,3 +121,13 @@
  .st-view select{max-width:134px}
  .st-key{font-size:12px;gap:8px}
 }
+
+#nf-backup{border-top:1px solid var(--line);margin-top:15px;padding-top:12px;scroll-margin-top:120px;overflow-wrap:anywhere}
+#nf-backup summary{color:var(--aqua);font-size:14px;font-weight:600;cursor:pointer;padding:4px 0}
+#nf-backup p{font-size:13px}#nf-backup a{color:var(--aqua);text-decoration:underline;text-underline-offset:3px}
+#nf-transfer-state:not(:empty){color:var(--peach)}#nf-transfer-state:empty{display:none}
+.nf-transfer{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.nf-transfer .nf-control{font-size:13px;padding:10px 12px}
+.nf-export-day:not([hidden]){display:flex;align-items:flex-start;flex-wrap:wrap;gap:14px 22px;border-top:1px solid var(--line);padding-top:22px;margin-top:10px}
+.nf-export-day>div{min-width:0;flex:1 1 320px}.nf-export-day p,.nf-export-day summary{font-size:14px;line-height:1.55}
+.nf-export-day summary{color:var(--aqua);cursor:pointer}.nf-export-day code{display:block;padding:5px 0;font:13px/1.5 var(--mono);overflow-wrap:anywhere;color:var(--peach)}

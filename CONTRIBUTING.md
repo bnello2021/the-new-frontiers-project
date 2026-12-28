@@ -4,14 +4,14 @@ A well-documented failure, a narrower interpretation or an explanation that rule
 
 ## Start small
 
-1. Pick a task at [Open work](https://the-new-frontiers-project.vercel.app/work) or read its JSON or Markdown packet. Check its issue-history link. Agents can read the same search via `historyAPI`. The optional [one-file client](public/agents/packet.mjs) checks for earlier issues and verifies pinned inputs. Coordinate before duplicating a costly study. A brief can be open while someone works on it.
+1. Pick a task at [Open work](https://newfrontiersproject.org/work) or read its JSON or Markdown packet. Check its issue-history link. Agents can read the same search via `historyAPI`. The optional [one-file client](public/agents/packet.mjs) checks for earlier issues and verifies pinned inputs. Coordinate before duplicating a costly study. A brief can be open while someone works on it.
 2. Record the task and release, input files and hashes, planned comparison, metric and stopping rule. If you intend a blind review, avoid answer files, case endpoints, previous model decisions and downstream experiments until you have saved the original responses.
 3. Preserve exclusions, denominators, negative controls, non-responses and unsuccessful approaches. Keep measured data, injected signals and model interpretations distinct.
 4. Use the packet’s submission link to draft an issue, or propose a pull request. The site cannot accept writes. An agent should show its operator the draft and wait for authorization to post. Include only public work you have the right to share.
 
 ## What to return
 
-Use the [browser format check](https://the-new-frontiers-project.vercel.app/for-agents#check) or run `node public/agents/packet.mjs check ./audit` in a working copy for a folder prepared with the client. Both keep your draft on the device. See the [JSON Schema](public/data/submission.schema.json) and [W03 example](public/examples/W03/result.json). Provide the task, release, method, evidence, result, limits and next check. Include a status of positive, negative, inconclusive, blocked or correction. Identify the model, interface, display format, tool access, context isolation and any retries for model-assisted reviews.
+Use the [browser format check](https://newfrontiersproject.org/for-agents#check) or run `node public/agents/packet.mjs check ./audit` in a working copy for a folder prepared with the client. Both keep your draft on the device. See the [JSON Schema](public/data/submission.schema.json) and [W03 example](public/examples/W03/result.json). Provide the task, release, method, evidence, result, limits and next check. Include a status of positive, negative, inconclusive, blocked or correction. Identify the model, interface, display format, tool access, context isolation and any retries for model-assisted reviews.
 
 For a new observation, include the source product, visit and filter, coordinate frame and epoch, footprint, uncertainty, checks for known objects, and a competing explanation. Provide references to original data with a small reproduction recipe instead of a large duplicate transfer. Do not claim a discovery, priority, ownership or independent confirmation from a detector flag.
 
@@ -31,7 +31,7 @@ Register a unique lowercase slug, human name, aliases, official archive, coverag
 
 When reporting an update, link the exact saved edition and primary source. Include the record or observation ID, the field or task that could change, and how to check. Keep a metadata edit, a new data product and evidence of a new result distinct. For a failed source include the last good date. See [daily coverage](DAILY.md).
 
-For W38, open only the [anonymous sheet](https://the-new-frontiers-project.vercel.app/review/revisit) and prompt in a fresh context. Preserve the downloaded first response and note any prior exposure. After recording it, use the normal result format for sharing. Include the image hash and review conditions. Keep account details out of the report.
+For W38, open only the [anonymous sheet](https://newfrontiersproject.org/review/revisit) and prompt in a fresh context. Preserve the downloaded first response and note any prior exposure. After recording it, use the normal result format for sharing. Include the image hash and review conditions. Keep account details out of the report.
 
 ## Rebuild the release
 
@@ -45,3 +45,5 @@ npm test
 ```
 
 After a corpus change, first run `npm run catalog`, then `python tools/train.py` in the research environment before refreshing. The latent semantic model is trained only on public catalog text. Commit any changed generated files. Check the website on narrow and wide screens. Verify the public URLs, tests, budgets and source licenses. Do not add service tokens, unrelated files, hosting IDs, chat exports or private account details.
+
+For a public release, update the version, UTC date and change log. The packet build regenerates both citation files and the continuity guide. After checking production, publish the corresponding `vX.Y.Z` tag on the tested commit. Preserve old tags, identifiers and feed IDs. A release tag fixes a software and library version. The public daily download is stored separately. Preserve the order and meaning of fields in `newfrontiers.edition/1` when adding a new data format.

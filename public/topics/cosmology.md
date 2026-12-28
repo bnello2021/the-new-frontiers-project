@@ -16,10 +16,10 @@ Roman and Euclid both see a bright source whose colors suggest a redshift near 1
 
 ## Related methods outside the catalog
 
-- [Use a second reconstruction as a disagreement map](https://the-new-frontiers-project.vercel.app/ideas#M03) · JWST cluster observations · [source](https://arxiv.org/abs/2612.39760)
+- [Use a second reconstruction as a disagreement map](https://newfrontiersproject.org/ideas#M03) · JWST cluster observations · [source](https://arxiv.org/abs/2612.39760)
 
 ## Open work
 
-- [W13 · Reconcile two estimates of a cluster’s mass](https://the-new-frontiers-project.vercel.app/packets/W13.json) · 25 min · 2 MB
+- [W13 · Reconcile two estimates of a cluster’s mass](https://newfrontiersproject.org/packets/W13.json) · 25 min · 2 MB
 
-[Full subset](https://the-new-frontiers-project.vercel.app/topics/cosmology.ndjson) · [Brief JSON](https://the-new-frontiers-project.vercel.app/topics/cosmology.json) · [Library](https://the-new-frontiers-project.vercel.app/library?topic=cosmology)
+[Full subset](https://newfrontiersproject.org/topics/cosmology.ndjson) · [Brief JSON](https://newfrontiersproject.org/topics/cosmology.json) · [Library](https://newfrontiersproject.org/library?topic=cosmology)

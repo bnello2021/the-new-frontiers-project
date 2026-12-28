@@ -1,6 +1,6 @@
 The New Frontiers Project · W28 · Which search adds the most to a team?
 
-Release 2026-12-28 · v1.7.1 · https://the-new-frontiers-project.vercel.app/packets/W28.json
+Release 2026-12-28 · v1.8.0 · https://newfrontiersproject.org/packets/W28.json
 
 How does each search contribute when another reviewer may already have found the same targets?
 
@@ -18,6 +18,6 @@ Return one JSON object with task (use W28), release (use 2026-12-28), status (po
 
 Earlier work · R16 — Claude and Gemini missed 30 planted targets together. In 10,000 whole-scene shuffles within target count and streak groups the mean was 25.39 and the central 95% range was 22 to 29. Only 77 reached 30 or more. Retrospective diagnostic on the 120 planted targets from R06. Brightness within a class, background, placement and sheet context may all affect both reviewers. This cannot measure the number of real lenses missed.
 
-Input · https://the-new-frontiers-project.vercel.app/data/reviewer-overlap.json · SHA-256 of original file 21a5f87911ec4ed88229ed1cf81c34532aeda848afac80e752a0ea7280c6be0a
+Input · https://newfrontiersproject.org/data/reviewer-overlap.json · SHA-256 of original file 21a5f87911ec4ed88229ed1cf81c34532aeda848afac80e752a0ea7280c6be0a
 
 {"study":"R14","source":"/data/reviews.json","subset":"R06 benchmark only, one-to-one hits at eight pixels","rule":"First hits times second hits divided by shared hits. Undefined at zero shared. Subtract distinct hits for implied unseen.","caution":"Retrospective diagnostic. Varying detectability and correlated errors can bias this estimate. The true count is known from injections.","all":[{"first":"claude","second":"gemini","firstHits":88,"secondHits":28,"shared":26,"seen":90,"known":120,"estimated":94.7692,"impliedUnseen":4.7692,"actualUnseen":30},{"first":"claude","second":"detector","firstHits":88,"secondHits":82,"shared":64,"seen":106,"known":120,"estimated":112.75,"impliedUnseen":6.75,"actualUnseen":14},{"first":"gemini","second":"detector","firstHits":28,"secondHits":82,"shared":20,"seen":90,"known":120,"estimated":114.8,"impliedUnseen":24.8,"actualUnseen":30}],"byType":{"bright":{"first":"claude","second":"gemini","firstHits":37,"secondHits":13,"shared":13,"seen":37,"known":40,"estimated":37,"impliedUnseen":0,"actualUnseen":3},"solo":{"first":"claude","second":"gemini","firstHits":26,"secondHits":10,"shared":8,"seen":28,"known":40,"estimated":32.5,"impliedUnseen":4.5,"actualUnseen":12},"paired":{"first":"claude","second":"gemini","firstHits":25,"secondHits":5,"shared":5,"seen":25,"known":40,"estimated":25,"impliedUnseen":0,"actualUnseen":15}}}

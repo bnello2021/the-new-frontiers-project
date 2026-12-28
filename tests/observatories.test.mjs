@@ -5,7 +5,7 @@ import {lookup,actions} from '../lib/library.mjs'
 import {rpc} from '../lib/mcp.mjs'
 import {extend} from '../tools/additions.mjs'
 import {observatories,validObservatories} from '../public/observatories.mjs'
-import {site,repo,projectName,slug,version} from '../public/settings.mjs'
+import {site,repo,projectName,slug,version,projectSite} from '../public/settings.mjs'
 import {makeIndex} from '../public/engine.mjs'
 const read=p=>readFileSync('public/'+p,'utf8')
 const rows=JSON.parse(read('data/catalog.json'))
@@ -20,7 +20,8 @@ test('the website, downloads, feed, agent config and MCP share one project ident
  assert.equal(directory.name,projectName)
  assert.equal(directory.version,version)
  assert.equal(directory.repo,repo)
- assert.equal(new URL(site).hostname,slug+'.vercel.app')
+ assert.equal(site,'https://newfrontiersproject.org')
+ assert.equal(new URL(projectSite).hostname,slug+'.vercel.app')
  assert.equal(JSON.parse(read('openapi.json')).info.title,projectName)
  assert.equal(JSON.parse(read('agents/mcp.json')).mcpServers[slug].url,site+'/mcp')
  assert(read('llms.txt').startsWith('# '+projectName))

@@ -2,7 +2,7 @@
   "mcpServers": {
     "the-new-frontiers-project": {
       "type": "http",
-      "url": "https://the-new-frontiers-project.vercel.app/mcp"
+      "url": "https://newfrontiersproject.org/mcp"
     }
   }
 }

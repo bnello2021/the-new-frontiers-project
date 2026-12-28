@@ -4,7 +4,7 @@
   "status": "inconclusive",
   "method": "Compare each unordered cell set, matched B cell, detection and alternative explanation on the eight repeated controls in the two matched review rounds. Use the original grid and eight-pixel radius.",
   "evidence": [
-    "https://the-new-frontiers-project.vercel.app/data/repeats.json",
+    "https://newfrontiersproject.org/data/repeats.json",
     "5e5128dec3d7a95949065aff6bb300caa737ba79e20d6da86ff09e93a013bfab",
     "6d585fc77c21b86bd45aed910357ef0bd6e80af7d692c102684b55872699d88b",
     "77c0771c7037106c3720e83550de66bdd2300c5f4eabf2fa0b8b5c2de5011800",
@@ -14,10 +14,10 @@
   "limits": "The eight pairs appeared in different sheet contexts. They cannot estimate general model reliability or separate context from model sampling.",
   "next": "Test the same lossless image in multiple independently shuffled sheets and single-image presentations under a fixed model revision.",
   "sources": [
-    "https://the-new-frontiers-project.vercel.app/data/paired.json",
-    "https://the-new-frontiers-project.vercel.app/data/results.json",
+    "https://newfrontiersproject.org/data/paired.json",
+    "https://newfrontiersproject.org/data/results.json",
     "https://raw.githubusercontent.com/bnello2021/the-new-frontiers-project/main/research/paired-plan.md",
-    "https://the-new-frontiers-project.vercel.app/data/repeats.json",
+    "https://newfrontiersproject.org/data/repeats.json",
     "https://github.com/bnello2021/the-new-frontiers-project/blob/main/research/audit-plan.md"
   ]
 }

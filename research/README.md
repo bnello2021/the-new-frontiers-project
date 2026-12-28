@@ -24,7 +24,7 @@ The [R17 plan](throughput-plan.md) adapts a calibration idea from direct exoplan
 
 If the verified C30 and C31 strip files are available, add `--archive YOUR_CACHE` to reproduce all 64 comparison placements. For output in a new location, add `--dest OUTPUT_FOLDER`. The [catalog rows](../public/data/response.csv) contain 384 visit, angle and amplitude combinations. The [other rows](../public/data/response-comparisons.csv) contain 3,072 combinations at 56 distinct peaks. Each row includes both signs. An empty movement measurement means a center was unavailable at one or both steps.
 
-The [interactive display](https://the-new-frontiers-project.vercel.app/experiments#response) uses the amplitude 3 probe at 0 degrees, scaled identically across the three signed panels with asinh(value / 0.19) divided by asinh(3 / 0.19) and clipped to ±1. The sky panel has its own grayscale stretch. Cropping for display changes no scores. The largest radius supplied 66% of the summed gain in the original eight positions. We checked that sensitivity after viewing the results.
+The [interactive display](https://newfrontiersproject.org/experiments#response) uses the amplitude 3 probe at 0 degrees, scaled identically across the three signed panels with asinh(value / 0.19) divided by asinh(3 / 0.19) and clipped to ±1. The sky panel has its own grayscale stretch. Cropping for display changes no scores. The largest radius supplied 66% of the summed gain in the original eight positions. We checked that sensitivity after viewing the results.
 
 ## Four checks with no new downloads
 
@@ -37,7 +37,7 @@ For R16 use `node tools/exact.mjs` (Node 24.2+) to check the published [exact di
 | Scope | Input | What it supports |
 | --- | --- | --- |
 | Check an aggregate | [Original counts](../public/data/results.json) and [foreground tests](../public/data/foreground.json) | Comparisons and denominators |
-| One observed pair | [Metadata and NPY](https://the-new-frontiers-project.vercel.app/api/case?id=P1-3428-1234) | Pixel values, visits and screen positions |
+| One observed pair | [Metadata and NPY](https://newfrontiersproject.org/api/case?id=P1-3428-1234) | Pixel values, visits and screen positions |
 | One region | One `samples/*.npy` and its JSON, about 15.7 MB | 120 observations in pairs and controlled recovery |
 | Five regions | Five arrays, about 78.6 MB | Main study, panel construction, paired scenes, training and primary test |
 | R00–R10 | 454,764,240 bytes of verified Roman ranges plus a 131,462-byte external table | All rows, one-date controls, native flags, external comparison and lens test |

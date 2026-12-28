@@ -1,7 +1,7 @@
 /** Exercise only anonymous reads against your local preview or deployed project site. */
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
-import {site,projectName,version,previousSite} from '../public/settings.mjs'
+import {site,projectName,version,previousSite,projectSite} from '../public/settings.mjs'
 const base=process.argv[2]||'http://127.0.0.1:4173'
 const origin=new URL(base).origin
 const get=(path,opts={})=>fetch(origin+path,{signal:AbortSignal.timeout(path.startsWith('/api/today')?74000:30000),...opts})
@@ -33,7 +33,7 @@ for(const [path,label]of Object.entries(pages)){
    assert(t.includes(label),'Unexpected response for '+path)
  })
 }
-for(const path of ['/site.mjs','/observatories.mjs','/compare.mjs','/review/panel.mjs','/assist.mjs','/inspector.mjs','/probe.mjs']){
+for(const path of ['/site.mjs','/move.mjs','/collection.mjs','/observatories.mjs','/compare.mjs','/review/panel.mjs','/assist.mjs','/inspector.mjs','/probe.mjs']){
  await check(path,async()=>{
    const r=await get(path)
    assert.equal(r.status,200)
@@ -187,12 +187,14 @@ await check('MCP negotiation and calls',async()=>{
  const getOnly=await get('/mcp')
  assert.equal(getOnly.status,405)
 })
-await check('MCP telescope profiles, legacy calls and both supported sites',async()=>{
+await check('MCP telescope profiles, legacy calls and all supported sites',async()=>{
  const show=await post(req('tools/call',{name:'observatory_guide',arguments:{observatory:'jwst'}}),{origin:site})
  assert.equal(show.result.structuredContent.id,'jwst')
  const args={q:'Which telescopes?'}
  const current=await post(req('tools/call',{name:'ask_research',arguments:args}),{origin:site})
  const legacy=await post(req('tools/call',{name:'ask_fieldnotes',arguments:args}),{origin:previousSite})
+ const prior=await post(req('tools/call',{name:'ask_research',arguments:args}),{origin:projectSite})
+ assert.deepEqual(current.result.structuredContent,prior.result.structuredContent)
  assert.equal(current.result.structuredContent.id,'observatories')
  assert.deepEqual(current.result.structuredContent,legacy.result.structuredContent)
  const denied=await get('/mcp',{method:'OPTIONS',headers:{Origin:'https://example.invalid'}})
@@ -295,6 +297,47 @@ await check('Live question, W37 replay and cross-date work',async()=>{
  assert.equal(packet.stage,'fresh')
  assert((await json('/api/today?view=work&watch=R18')).items.some(t=>t.id==='W41'))
 })
+await check('Citations, tagged releases and published reference links',async()=>{
+ const links=await json('/data/continuity.json')
+ assert.equal(links.home,site+'/')
+ assert.equal(links.tag,'v'+version)
+ const cff=await get('/data/CITATION.cff')
+ assert.equal(cff.status,200)
+ assert.equal(cff.headers.get('access-control-allow-origin'),'*')
+ assert((await cff.text()).includes('version: "'+version+'"'))
+ const sitePage=await get('/about')
+ const html=await sitePage.text()
+ assert(html.includes('id="continuity"'))
+ assert(html.includes('rel="canonical" href="'+site+'/about"'))
+ const packet=await json('/packets/W23.json')
+ assert(packet.inputs[0].url.startsWith((origin===projectSite?projectSite:site)+'/'))
+})
+await check('Exact dated export, no watch or pagination',async()=>{
+ const all=await json('/api/today')
+ const path='/api/today?view=edition&date='+all.edition
+ await json('/api/today?view=edition',400)
+ await json(path+'&watch=R18',400)
+ await json(path+'&limit=1',400)
+ if(all.storage==='snapshot'){
+  assert.equal(all.download,null)
+  return
+ }
+ assert.equal(all.download.url,site+path)
+ const r=await get(path)
+ assert.equal(r.status,200)
+ assert(r.headers.get('content-disposition').includes('frontiers-'+all.edition+'.json'))
+ const b=Buffer.from(await r.arrayBuffer())
+ assert.equal(b.length,all.download.bytes)
+ assert.equal(hash(b),all.download.sha256)
+ const file=JSON.parse(b)
+ assert.equal(file.readAt,all.readAt)
+ assert.equal(file.checks.length,all.checks.length)
+ assert.equal(file.items.length,all.counts.matched)
+ assert.equal(file.format,'newfrontiers.edition/1')
+ assert(!file.registry&&!file.history)
+ const {result}=await post(req('tools/call',{name:'daily_brief',arguments:{date:all.edition}}))
+ assert.deepEqual(result.structuredContent.download,all.download)
+})
 await check('Daily Atom feed and individual watch',async()=>{
  for(const url of ['/daily.xml','/daily.xml?watch=R18']){
   const response=await get(url)
@@ -303,6 +346,8 @@ await check('Daily Atom feed and individual watch',async()=>{
   assert.equal(response.headers.get('access-control-allow-origin'),'*')
   const contents=await response.text()
   assert(contents.includes('<feed xmlns="http://www.w3.org/2005/Atom">'))
+  assert(contents.includes('<id>'+projectSite+url+'</id>'))
+  assert(contents.includes('href="'+site+url+'"'))
   if(url.includes('R18'))assert(contents.includes('/daily.xml?watch=R18'))
   else assert(contents.includes('<entry>'))
   assert.equal((await get(url,{headers:{'if-none-match':response.headers.get('etag')}})).status,304)

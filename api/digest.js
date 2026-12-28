@@ -1,8 +1,10 @@
 import {createHash} from 'node:crypto'
 import {digestSource} from '../lib/today.mjs'
 import {watches} from '../lib/daily-ledger.mjs'
-import {site,projectName} from '../public/settings.mjs'
+import {site,projectName,projectSite} from '../public/settings.mjs'
 
+// Atom IDs are opaque. Leave them unchanged so existing readers recognize older entries.
+const identifier=url=>projectSite+url.slice(site.length)
 const xml=value=>String(value).toWellFormed().replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&apos;')
 const link=href=>'<link rel="alternate" href="'+xml(href)+'"/>'
 const plural=n=>n+' '+(n===1?'change':'changes')
@@ -19,9 +21,9 @@ export function atom(source,watch){
   const n=watch?match.count:day.items
   const text=['Covers '+day.windowDay+' UTC and earlier updates.',watch?'':day.released==null?'Release totals unavailable.':day.released+' public image releases.',
    day.health==='ok'?'':'Coverage is incomplete. See source checks.',match?'First match. '+match.first:'','Check the evidence before treating a lead as a finding.'].filter(Boolean).join(' ')
-  return '<entry><id>'+xml(page)+'</id><title>'+xml(day.date+' · '+plural(n)+(watch?' for '+watch.id:''))+'</title><updated>'+xml(day.checkedAt)+'</updated>'+link(page)+'<summary type="text">'+xml(text)+'</summary></entry>'
+  return '<entry><id>'+xml(identifier(page))+'</id><title>'+xml(day.date+' · '+plural(n)+(watch?' for '+watch.id:''))+'</title><updated>'+xml(day.checkedAt)+'</updated>'+link(page)+'<summary type="text">'+xml(text)+'</summary></entry>'
  }).join('\n')
- return '<?xml version="1.0" encoding="UTF-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>'+xml(title)+'</title><id>'+xml(self)+'</id><link rel="self" type="application/atom+xml" href="'+xml(self)+'"/>'+link(home)+'<updated>'+xml(source.readAt)+'</updated><author><name>'+xml(projectName)+'</name></author><subtitle>'+xml((source.notice?source.notice+' ':'')+(watch?'Matching editions among the last 31 saved briefs. ':'The last 31 saved briefs. ')+'Public metadata, refreshed on access each UTC day.')+'</subtitle>\n'+entries+'\n</feed>\n'
+ return '<?xml version="1.0" encoding="UTF-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>'+xml(title)+'</title><id>'+xml(identifier(self))+'</id><link rel="self" type="application/atom+xml" href="'+xml(self)+'"/>'+link(home)+'<updated>'+xml(source.readAt)+'</updated><author><name>'+xml(projectName)+'</name></author><subtitle>'+xml((source.notice?source.notice+' ':'')+(watch?'Matching editions among the last 31 saved briefs. ':'The last 31 saved briefs. ')+'Public metadata, refreshed on access each UTC day.')+'</subtitle>\n'+entries+'\n</feed>\n'
 }
 
 export default async function digest(req,res){

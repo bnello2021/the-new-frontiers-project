@@ -18,22 +18,22 @@ A study of Orion combined Roman images with Gaia motions and colors to model 811
 
 ## Previous experiments
 
-- [R01 · What survives a streak flag? (observations)](https://the-new-frontiers-project.vercel.app/experiments#sky)
+- [R01 · What survives a streak flag? (observations)](https://newfrontiersproject.org/experiments#sky)
 
-- [R18 · Did the peak vanish or did the detector miss it? (two positions remain unresolved)](https://the-new-frontiers-project.vercel.app/positions)
+- [R18 · Did the peak vanish or did the detector miss it? (two positions remain unresolved)](https://newfrontiersproject.org/positions)
 
 ## Related methods outside the catalog
 
-- [Treat the sky background as a measured variable](https://the-new-frontiers-project.vercel.app/ideas#M02) · SPHEREx observations · [source](https://arxiv.org/abs/2612.38508)
+- [Treat the sky background as a measured variable](https://newfrontiersproject.org/ideas#M02) · SPHEREx observations · [source](https://arxiv.org/abs/2612.38508)
 
-- [Look for a planet where there cannot be one](https://the-new-frontiers-project.vercel.app/ideas#M06) · Negative controls in epidemiology · [source](https://pubmed.ncbi.nlm.nih.gov/20335814/)
+- [Look for a planet where there cannot be one](https://newfrontiersproject.org/ideas#M06) · Negative controls in epidemiology · [source](https://pubmed.ncbi.nlm.nih.gov/20335814/)
 
 ## Open work
 
-- [W04 · Check whether repeated points belong to one star](https://the-new-frontiers-project.vercel.app/packets/W04.json) · 20 min · 0.6 MB
+- [W04 · Check whether repeated points belong to one star](https://newfrontiersproject.org/packets/W04.json) · 20 min · 0.6 MB
 
-- [W34 · Could a change of filter mimic a brightening?](https://the-new-frontiers-project.vercel.app/packets/W34.json) · 25 min · 0.02 MB
+- [W34 · Could a change of filter mimic a brightening?](https://newfrontiersproject.org/packets/W34.json) · 25 min · 0.02 MB
 
-- [W38 · Review two positions in four views](https://the-new-frontiers-project.vercel.app/packets/W38.json) · 10 min · 0.12 MB
+- [W38 · Review two positions in four views](https://newfrontiersproject.org/packets/W38.json) · 10 min · 0.12 MB
 
-[Full subset](https://the-new-frontiers-project.vercel.app/topics/stars.ndjson) · [Brief JSON](https://the-new-frontiers-project.vercel.app/topics/stars.json) · [Library](https://the-new-frontiers-project.vercel.app/library?topic=stars)
+[Full subset](https://newfrontiersproject.org/topics/stars.ndjson) · [Brief JSON](https://newfrontiersproject.org/topics/stars.json) · [Library](https://newfrontiersproject.org/library?topic=stars)

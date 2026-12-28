@@ -25,7 +25,7 @@ test('published W37 input hashes, accepted and failed fits, numerical contrast, 
  assert.equal(sha(read('research/streak-plan.md')),evidence.planSHA256)
  for(const input of w.inputs)assert.equal(evidence.inputs['public'+new URL(input.url).pathname],input.sha256)
  const run=lookup('runs',{id:'R18'})
- assert.equal(run.followUp.evidence,'https://the-new-frontiers-project.vercel.app/data/streak.json')
+ assert.equal(run.followUp.evidence,'https://newfrontiersproject.org/data/streak.json')
  assert(run.next.includes('W41'))
  const next=lookup('task',{id:'W41'})
  assert.equal(next.stage,'fresh')

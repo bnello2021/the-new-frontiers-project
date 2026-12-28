@@ -7,7 +7,7 @@
  * node packet.mjs get W23 ./audit 0.01
  * node packet.mjs check ./audit
  */
-const origin='https://the-new-frontiers-project.vercel.app'
+const origin='https://newfrontiersproject.org'
 const project='bnello2021/the-new-frontiers-project'
 const raw='https://raw.githubusercontent.com/'+project+'/main/'
 const idPattern=/^W\d{2}$/

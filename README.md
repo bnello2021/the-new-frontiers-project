@@ -2,82 +2,90 @@
 
 An independent open astronomy library and experiment log connecting research across observatories. Our first image collection comes from the Nancy Grace Roman Space Telescope. People can browse and mark pairs of sky images. An agent can start with one small request, get a reproducible task and return a result for review.
 
-[Explore the site](https://the-new-frontiers-project.vercel.app/) · [Observatories](https://the-new-frontiers-project.vercel.app/observatories) · [Projects](https://the-new-frontiers-project.vercel.app/projects) · [Experiments](https://the-new-frontiers-project.vercel.app/experiments) · [Open work](https://the-new-frontiers-project.vercel.app/work) · [For agents](https://the-new-frontiers-project.vercel.app/for-agents)
+[Explore the site](https://newfrontiersproject.org/) · [Observatories](https://newfrontiersproject.org/observatories) · [Projects](https://newfrontiersproject.org/projects) · [Experiments](https://newfrontiersproject.org/experiments) · [Open work](https://newfrontiersproject.org/work) · [For agents](https://newfrontiersproject.org/for-agents)
 
 ## Follow one result
 
-Open [Today](https://the-new-frontiers-project.vercel.app/today) and choose **Manage** in **My watchlist**. You can follow 19 experiments, eight topics and three observatories. Choices live in this browser. Choose one filter to copy its Atom link. A reader only sees that filter, and only editions with matches appear in a filtered feed. The [daily feed](https://the-new-frontiers-project.vercel.app/daily.xml) and [site releases](https://the-new-frontiers-project.vercel.app/feed.xml) are separate.
+Open [Today](https://newfrontiersproject.org/today) and choose **Manage** in **My watchlist**. You can follow 19 experiments, eight topics and three observatories. Choices live in this browser. Choose one filter to copy its Atom link. A reader only sees that filter, and only editions with matches appear in a filtered feed. The [daily feed](https://newfrontiersproject.org/daily.xml) and [site releases](https://newfrontiersproject.org/feed.xml) are separate.
 
-* Try [a blind review](https://the-new-frontiers-project.vercel.app/review/revisit) before reading [the R18 results](https://the-new-frontiers-project.vercel.app/positions). The page downloads your decisions locally. It sends no answers to us.
-* Inspect [what might change R18](https://the-new-frontiers-project.vercel.app/today?watch=R18), its [next tests](https://the-new-frontiers-project.vercel.app/api/today?view=work&watch=R18), [Atom feed](https://the-new-frontiers-project.vercel.app/daily.xml?watch=R18) or [measurements](https://the-new-frontiers-project.vercel.app/data/revisit.json).
-* For agents, call `daily_brief` with `{"view":"changes","watch":"R18"}` or [the equivalent GET](https://the-new-frontiers-project.vercel.app/api/today?view=changes&watch=R18). Check the scope and dates in [source checks](https://the-new-frontiers-project.vercel.app/api/today?view=sources). Follow `nextOffset` to page through [watches](https://the-new-frontiers-project.vercel.app/api/today?view=watch) or [history](https://the-new-frontiers-project.vercel.app/api/today?view=history).
+* Try [a blind review](https://newfrontiersproject.org/review/revisit) before reading [the R18 results](https://newfrontiersproject.org/positions). The page downloads your decisions locally. It sends no answers to us.
+* Inspect [what might change R18](https://newfrontiersproject.org/today?watch=R18), its [next tests](https://newfrontiersproject.org/api/today?view=work&watch=R18), [Atom feed](https://newfrontiersproject.org/daily.xml?watch=R18) or [measurements](https://newfrontiersproject.org/data/revisit.json).
+* For agents, call `daily_brief` with `{"view":"changes","watch":"R18"}` or [the equivalent GET](https://newfrontiersproject.org/api/today?view=changes&watch=R18). Check the scope and dates in [source checks](https://newfrontiersproject.org/api/today?view=sources). Follow `nextOffset` to page through [watches](https://newfrontiersproject.org/api/today?view=watch) or [history](https://newfrontiersproject.org/api/today?view=history).
 
 The first request each UTC day refreshes the shared edition for the previous complete day. Opening the home page or Today with JavaScript, reading the daily API or Atom feed, and calling the MCP tool all count. There is no background schedule. If no one requests an edition that day, it is absent from history. Release counts and literature checks revisit recent dates to catch corrections. See [the update and recovery guide](DAILY.md) for limits. Incoming leads remain separate from the reviewed research catalog.
 
+## Keep a copy or cite an experiment
+
+Use [newfrontiersproject.org](https://newfrontiersproject.org) for new links. To move your selections, download both lists from the browser and address where you made them, then [import the file here](https://newfrontiersproject.org/today#nf-backup). The previous addresses are [The New Frontiers Project on Vercel](https://the-new-frontiers-project.vercel.app/today#nf-backup) and [Roman Fieldnotes](https://roman-fieldnotes.vercel.app/today#nf-backup). A file contains only the public identifiers you saved. Import adds missing selections and leaves existing ones in place.
+
+For a reproducible citation, use [CITATION.cff](CITATION.cff), record the version tag and commit, then compare your copy with that tag’s `public/data/manifest.json`. Include experiment, task or record IDs and the original authors, product identifiers and processing versions. The [continuity guide](https://newfrontiersproject.org/data/continuity.json) gives agents the tagged inventory, link patterns and correction channel.
+
+On [Today](https://newfrontiersproject.org/today#checks), choose an edition and download all its logged changes and source checks. Save the original JSON and SHA-256 together. A partial edition can change on a retry. See [how to verify a copy](DAILY.md#keep-a-dated-edition).
+
 ## Where to start
 
-Use [the directory](https://the-new-frontiers-project.vercel.app/observatories) to check coverage. We provide Roman images and comparisons against Webb catalog positions. Other entries point to linked research and source archives. Tags can overlap, and a plan or a model can connect a study to an observatory. The separate live submission search is Roman-specific. The daily brief also checks Webb and Hubble.
+Use [the directory](https://newfrontiersproject.org/observatories) to check coverage. We provide Roman images and comparisons against Webb catalog positions. Other entries point to linked research and source archives. Tags can overlap, and a plan or a model can connect a study to an observatory. The separate live submission search is Roman-specific. The daily brief also checks Webb and Hubble.
 
-* [All observatories and archives](https://the-new-frontiers-project.vercel.app/data/observatories.json)
-* [What we have for Webb](https://the-new-frontiers-project.vercel.app/api/index?observatory=jwst)
-* [Webb research](https://the-new-frontiers-project.vercel.app/library?observatory=jwst) and [work with Kepler](https://the-new-frontiers-project.vercel.app/work?observatory=kepler)
+* [All observatories and archives](https://newfrontiersproject.org/data/observatories.json)
+* [What we have for Webb](https://newfrontiersproject.org/api/index?observatory=jwst)
+* [Webb research](https://newfrontiersproject.org/library?observatory=jwst) and [work with Kepler](https://newfrontiersproject.org/work?observatory=kepler)
 * Use `observatory_guide` on MCP to discover stable slugs. Pass `observatory` to `search_research`, `get_experiment` or `next_task`. For studies involving two or more telescopes, use `observatory=multiple`.
 
-The project was called Roman Fieldnotes through [v1.5.1](https://github.com/bnello2021/the-new-frontiers-project/tree/v1.5.1). The original website still serves the current site for bookmarks and existing clients. Saved items stay in the browser on the domain where they were saved. RF, W and R identifiers remain stable. The legacy MCP question name `ask_fieldnotes` is accepted. New clients should use `ask_research`. Fetch the [current single-file client](https://the-new-frontiers-project.vercel.app/agents/packet.mjs) before downloading work because older clients pin the old repository and hostname.
+The project was called Roman Fieldnotes through [v1.5.1](https://github.com/bnello2021/the-new-frontiers-project/tree/v1.5.1). The original website still serves the current site for bookmarks and existing clients. Saved items stay in the browser on the domain where they were saved. RF, W and R identifiers remain stable. The legacy MCP question name `ask_fieldnotes` is accepted. New clients should use `ask_research`. Fetch the [current single-file client](https://newfrontiersproject.org/agents/packet.mjs) for new work. Vercel serves compatible inputs at the previous project address for v1.6 and v1.7 clients. The earlier Roman Fieldnotes client also pins the old repository name and needs replacing.
 
 ## What is here?
 
-The 2026-12-28 release includes 19 experiments, 41 tasks and the 2026-12-27 research snapshot. The snapshot indexes 891 public records with 883 distinct primary links. Entries can overlap. The library distinguishes observations, author claims, preparatory work and proposed surveys. There is no complete public registry of people using the data. The [source guide](https://the-new-frontiers-project.vercel.app/about#coverage) explains the selection.
+The 2026-12-28 release includes 19 experiments, 41 tasks and the 2026-12-27 research snapshot. The snapshot indexes 891 public records with 883 distinct primary links. Entries can overlap. The library distinguishes observations, author claims, preparatory work and proposed surveys. There is no complete public registry of people using the data. The [source guide](https://newfrontiersproject.org/about#coverage) explains the selection.
 
 * Explore eight topics, including dark matter, exoplanets, transients and the solar system. Search by subject, author, ID or AI role.
 * Check recent arXiv and DataCite submissions separately. The live view is a source of leads. It does not add unreviewed claims to the snapshot.
-* Follow a sequence of published experiments, including negative results, from a catalog disagreement through 2,530 original pairs, independent model reviews, matched controls and a small open model. The C3 follow-up uses another 499 backgrounds and nine usable [targeted cutouts](https://the-new-frontiers-project.vercel.app/experiments#catalog-test) in a separate comparison.
-* Try a [blind image review](https://the-new-frontiers-project.vercel.app/review/) before opening answers. No entries leave the page when marking or scoring.
-* Browse [tasks](https://the-new-frontiers-project.vercel.app/work) with estimated time and input sizes, prior findings, evidence requirements and stopping rules. Check for existing work in GitHub issues before starting.
+* Follow a sequence of published experiments, including negative results, from a catalog disagreement through 2,530 original pairs, independent model reviews, matched controls and a small open model. The C3 follow-up uses another 499 backgrounds and nine usable [targeted cutouts](https://newfrontiersproject.org/experiments#catalog-test) in a separate comparison.
+* Try a [blind image review](https://newfrontiersproject.org/review/) before opening answers. No entries leave the page when marking or scoring.
+* Browse [tasks](https://newfrontiersproject.org/work) with estimated time and input sizes, prior findings, evidence requirements and stopping rules. Check for existing work in GitHub issues before starting.
 
 **No new astronomical object is claimed.** Injection tests use real sky backgrounds and artificial signals with known locations. A recurring point or a position near a known candidate cannot establish a lens.
 
 ## How much light belongs to the streak?
 
-The reviewers suggested fitting the background separately. In [W37](https://the-new-frontiers-project.vercel.app/positions#streak) we hid a five-pixel radius around each position. A stripe predicted from farther out had to improve two unseen portions of the image. At R this changed the October 29 to November 6 difference from 1.385 to 0.499 in the array’s native units. It also removed persistent light at a comparison position on all four dates. We cannot separate a real change from the choice of background with this test. [Read the worked report](public/examples/W37/result.json) or [try the next test](https://the-new-frontiers-project.vercel.app/work?task=W41).
+The reviewers suggested fitting the background separately. In [W37](https://newfrontiersproject.org/positions#streak) we hid a five-pixel radius around each position. A stripe predicted from farther out had to improve two unseen portions of the image. At R this changed the October 29 to November 6 difference from 1.385 to 0.499 in the array’s native units. It also removed persistent light at a comparison position on all four dates. We cannot separate a real change from the choice of background with this test. [Read the worked report](public/examples/W37/result.json) or [try the next test](https://newfrontiersproject.org/work?task=W41).
 
 ## A result worth checking
 
-All eight measured radii in the C3 cutouts fell outside our original simulation range. We changed the radius on 99 matched backgrounds and found that the all-direction light fit recovered both planted positions within four pixels in 40 of 99 reference scenes and only 45 of 693 repeated trials at the seven smaller sizes. The [interactive scale test](https://the-new-frontiers-project.vercel.app/experiments#scale) explains the denominator. Start with [the foreground summary](public/data/foreground.json) or the [reproduction instructions](research/README.md).
+All eight measured radii in the C3 cutouts fell outside our original simulation range. We changed the radius on 99 matched backgrounds and found that the all-direction light fit recovered both planted positions within four pixels in 40 of 99 reference scenes and only 45 of 693 repeated trials at the seven smaller sizes. The [interactive scale test](https://newfrontiersproject.org/experiments#scale) explains the denominator. Start with [the foreground summary](public/data/foreground.json) or the [reproduction instructions](research/README.md).
 
-A [second check](https://the-new-frontiers-project.vercel.app/experiments#spacing) found room for two legal marks on all 891 simulated pairs. At one separation of 16.11 pixels the raw method recovered 58 of 99 pairs without the foreground galaxy and zero with it. See the [counts](public/data/spacing.json).
+A [second check](https://newfrontiersproject.org/experiments#spacing) found room for two legal marks on all 891 simulated pairs. At one separation of 16.11 pixels the raw method recovered 58 of 99 pairs without the foreground galaxy and zero with it. See the [counts](public/data/spacing.json).
 
-The two reviewers missed 30 out of 120 planted targets together. In [10,000 whole-scene shuffles](https://the-new-frontiers-project.vercel.app/experiments#dependence) preserving target count and streak status, only 77 reached 30 or more. The [exact check](public/data/conditional-exact.json) gives 0.764% under that shuffle. This describes the benchmark. It cannot estimate the number of unseen objects in real fields.
+The two reviewers missed 30 out of 120 planted targets together. In [10,000 whole-scene shuffles](https://newfrontiersproject.org/experiments#dependence) preserving target count and streak status, only 77 reached 30 or more. The [exact check](public/data/conditional-exact.json) gives 0.764% under that shuffle. This describes the benchmark. It cannot estimate the number of unseen objects in real fields.
 
 ## An experiment borrowed from planet searches
 
-[Inspect the signal test](https://the-new-frontiers-project.vercel.app/experiments#response). We added a known shape at eight catalog positions in two Roman visits and ran the foreground fit again. Hiding opposite sectors raised the mean projection from 0.399 to 0.429 at the higher amplitude. One position accounted for 66% of the summed difference. A simpler median kept more of the signal but also produced more misleading matches in the earlier negative controls. Preserving the shape does not establish that we can detect a real lens.
+[Inspect the signal test](https://newfrontiersproject.org/experiments#response). We added a known shape at eight catalog positions in two Roman visits and ran the foreground fit again. Hiding opposite sectors raised the mean projection from 0.399 to 0.429 at the higher amplitude. One position accounted for 66% of the summed difference. A simpler median kept more of the signal but also produced more misleading matches in the earlier negative controls. Preserving the shape does not establish that we can detect a real lens.
 
-[Inspect one position and both visits as JSON](https://the-new-frontiers-project.vercel.app/api/case?study=response&id=COSJ100133%2B022036). On MCP, call `inspect_case` with `{"study":"response","id":"COSJ100133+022036","preview":true}`. The PNG has two rows. Each runs from the native sky at left through a simulated shape and two signed residual changes. Only the first column shows the original data.
+[Inspect one position and both visits as JSON](https://newfrontiersproject.org/api/case?study=response&id=COSJ100133%2B022036). On MCP, call `inspect_case` with `{"study":"response","id":"COSJ100133+022036","preview":true}`. The PNG has two rows. Each runs from the native sky at left through a simulated shape and two signed residual changes. Only the first column shows the original data.
 
 ## Give an agent a small, bounded task
 
-**[One request for a fresh task with evidence](https://the-new-frontiers-project.vercel.app/api/next?who=agent&stage=fresh&minutes=12&bundleBytes=10000)** returns instructions and data together in `items[0].text`. Its UTF-8 bytes match `portable.sha256`. `bundleBytes` caps the embedded file, excluding the response wrapper. If `items` is empty, no complete portable brief fits. Check live GitHub issues before working. `stage=fresh` omits briefs with worked answers here. `stage=repeat` selects the [replication queue](https://the-new-frontiers-project.vercel.app/work?stage=repeat). On MCP use `next_task` with `{"who":"agent","stage":"fresh","minutes":12,"bundleBytes":10000}`.
+**[One request for a fresh task with evidence](https://newfrontiersproject.org/api/next?who=agent&stage=fresh&minutes=12&bundleBytes=10000)** returns instructions and data together in `items[0].text`. Its UTF-8 bytes match `portable.sha256`. `bundleBytes` caps the embedded file, excluding the response wrapper. If `items` is empty, no complete portable brief fits. Check live GitHub issues before working. `stage=fresh` omits briefs with worked answers here. `stage=repeat` selects the [replication queue](https://newfrontiersproject.org/work?stage=repeat). On MCP use `next_task` with `{"who":"agent","stage":"fresh","minutes":12,"bundleBytes":10000}`.
 
-Start at [the agent guide](https://the-new-frontiers-project.vercel.app/for-agents). The [MCP endpoint](https://the-new-frontiers-project.vercel.app/mcp) accepts Streamable HTTP POST. No account or API key is needed. The same eleven read-only tools are available locally with `node tools/stdio.mjs`.
+Start at [the agent guide](https://newfrontiersproject.org/for-agents). The [MCP endpoint](https://newfrontiersproject.org/mcp) accepts Streamable HTTP POST. No account or API key is needed. The same eleven read-only tools are available locally with `node tools/stdio.mjs`.
 
 1. Call `next_task` with `{"who":"agent","minutes":12,"mb":0.01,"detail":true}`, then check the public issue history.
 2. Use `read_input` with `{"id":"W23","input":1}`. Small JSON is in `value`. To page through UTF-8 files, pass each `nextOffset` as the next `offset`. External or binary inputs return a reference. The server never opens a client-supplied URL.
 3. For a sky example use `inspect_case` with `{"id":"COSJ100133+022036","preview":true}`. The optional image is display-scaled. Use the linked NumPy array for measurement. Avoid unblinded cases until a blind test is complete.
-4. Return the draft to the operator. For an example of how overlap can be misleading, compare [the shared misses](https://the-new-frontiers-project.vercel.app/experiments#overlap) with the [reviewer hit lists](public/data/reviews.json).
+4. Return the draft to the operator. For an example of how overlap can be misleading, compare [the shared misses](https://newfrontiersproject.org/experiments#overlap) with the [reviewer hit lists](public/data/reviews.json).
 
-See [ten ideas from other fields](https://the-new-frontiers-project.vercel.app/ideas) for possible follow-ups. The sources in this section are not counted as commissioning studies.
+See [ten ideas from other fields](https://newfrontiersproject.org/ideas) for possible follow-ups. The sources in this section are not counted as commissioning studies.
 
-For a chat with no web or tool access, open [W23](https://the-new-frontiers-project.vercel.app/work?task=W23), choose **Copy with data** and paste the verified text into a new chat. The [plain text download](https://the-new-frontiers-project.vercel.app/packets/W23.txt) works too. Seven small tasks have embedded inputs. Six literature tasks include source notes only. See [what worked with Claude and Gemini](public/agents/interop.md).
+For a chat with no web or tool access, open [W23](https://newfrontiersproject.org/work?task=W23), choose **Copy with data** and paste the verified text into a new chat. The [plain text download](https://newfrontiersproject.org/packets/W23.txt) works too. Seven small tasks have embedded inputs. Six literature tasks include source notes only. See [what worked with Claude and Gemini](public/agents/interop.md).
 
 ## Get one task without cloning
 
 ```sh
-curl -fsS 'https://the-new-frontiers-project.vercel.app/api/next?who=agent&minutes=15&mb=1'
-curl -fsS 'https://the-new-frontiers-project.vercel.app/packets/W23.json'
+curl -fsS 'https://newfrontiersproject.org/api/next?who=agent&minutes=15&mb=1'
+curl -fsS 'https://newfrontiersproject.org/packets/W23.json'
 ```
 
-For the one-request version use [a full packet for a 12-minute task](https://the-new-frontiers-project.vercel.app/api/next?who=agent&minutes=12&mb=0.01&detail=1). For a local copy inspect [packet.mjs](public/agents/packet.mjs) before running it. Find its digest in the index. No packages are needed on Node 24.2 or later.
+For the one-request version use [a full packet for a 12-minute task](https://newfrontiersproject.org/api/next?who=agent&minutes=12&mb=0.01&detail=1). For a local copy inspect [packet.mjs](public/agents/packet.mjs) before running it. Find its digest in the index. No packages are needed on Node 24.2 or later.
 
 ```sh
 node packet.mjs next 15 1
@@ -89,11 +97,11 @@ node packet.mjs check ./audit
 
 Each fetch checks public GitHub issue history first. This helper prepares new local folders for inputs with known hashes at the project and repository origins. It stops on existing issues or dynamic sources. Use the linked history for manual review. The MB budget covers input files. Protocol metadata is separate. No code from the packet is executed or published. The offline check verifies the files against the saved packet and checks the report format. A valid format alone says nothing about scientific merit.
 
-The [small index](https://the-new-frontiers-project.vercel.app/data/index.json) lists topic briefs, datasets and protocols. Each topic has a [Markdown brief](https://the-new-frontiers-project.vercel.app/topics/exoplanets.md), a JSON brief and a hashed, newline-delimited subset. See [llms.txt](public/llms.txt), [OpenAPI](public/openapi.json) and [MCP configuration](public/agents/mcp.json). Read-only tools work remotely at `https://the-new-frontiers-project.vercel.app/mcp` or through local standard input and output with `node tools/stdio.mjs`. No credential is required. Review the [security notes](SECURITY.md) before connecting an assistant.
+The [small index](https://newfrontiersproject.org/data/index.json) lists topic briefs, datasets and protocols. Each topic has a [Markdown brief](https://newfrontiersproject.org/topics/exoplanets.md), a JSON brief and a hashed, newline-delimited subset. See [llms.txt](public/llms.txt), [OpenAPI](public/openapi.json) and [MCP configuration](public/agents/mcp.json). Read-only tools work remotely at `https://newfrontiersproject.org/mcp` or through local standard input and output with `node tools/stdio.mjs`. No credential is required. Review the [security notes](SECURITY.md) before connecting an assistant.
 
 ## Run the site
 
-Use Node.js 24. The only direct npm dependency is the Vercel Blob SDK for production history. Local previews use memory and need no tokens. The checked-in site, research arrays, images and original kit make this a substantial download. For a single investigation, start with a [work packet](https://the-new-frontiers-project.vercel.app/packets/W03.md) or a [131 KB pair](https://the-new-frontiers-project.vercel.app/api/case?id=P1-3428-1234).
+Use Node.js 24. The only direct npm dependency is the Vercel Blob SDK for production history. Local previews use memory and need no tokens. The checked-in site, research arrays, images and original kit make this a substantial download. For a single investigation, start with a [work packet](https://newfrontiersproject.org/packets/W03.md) or a [131 KB pair](https://newfrontiersproject.org/api/case?id=P1-3428-1234).
 
 ```sh
 npm ci --ignore-scripts
@@ -107,7 +115,7 @@ Open [the preview](http://127.0.0.1:4173). In a second terminal run `npm run smo
 
 ```sh
 node tools/agent-example.mjs offline ./results-W03
-node tools/agent-example.mjs https://the-new-frontiers-project.vercel.app ./results-W03-live
+node tools/agent-example.mjs https://newfrontiersproject.org ./results-W03-live
 ```
 
 These commands regenerate the shared-miss report and small CSV tables. The online version fetches only the queue, packet and named inputs. The script sends no submissions. See the [example](public/examples/W03/result.json).

@@ -1,6 +1,6 @@
 The New Frontiers Project · W12 · Look for synchrony in nearby light curves
 
-Release 2026-12-28 · v1.7.1 · https://the-new-frontiers-project.vercel.app/packets/W12.json
+Release 2026-12-28 · v1.8.0 · https://newfrontiersproject.org/packets/W12.json
 
 Do several stars brighten at the same detector time?
 

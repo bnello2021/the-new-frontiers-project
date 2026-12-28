@@ -1,3 +1,4 @@
+import {recordKey as saveKey} from './collection.mjs'
 import {dailyQuery,withBrief} from './brief-answer.mjs'
 import {groups,site,repo,labels} from './settings.mjs'
 import {byObservatory,coverageLabels,matchesObservatory} from './observatories.mjs'
@@ -23,10 +24,16 @@ function change(changes,replace=false){
  const all={...Object.fromEntries(query()),...changes}
  history[replace?'replaceState':'pushState'](null,'',urlParams(all))
 }
-// Keep existing saved records accessible on the original domain.
-const saveKey='fieldnotes.saved.1'
 const saved=new Set()
-try{for(const k of JSON.parse(localStorage.getItem(saveKey)||'[]'))if(/^RF\d{4}$/.test(k))saved.add(k)}catch{}
+function readSaved(){
+ try{
+  const ids=JSON.parse(localStorage.getItem(saveKey)||'[]')
+  if(!Array.isArray(ids))return
+  saved.clear()
+  for(const id of ids)if(typeof id==='string'&&/^RF\d{4}$/.test(id))saved.add(id)
+ }catch{}
+}
+readSaved()
 function syncSaves(){
  const count=$('[data-count]')
  count.hidden=!saved.size
@@ -214,7 +221,7 @@ async function updateLibrary(){
  }
  $('#total').textContent=rows.length+' record'+(rows.length===1?'':'s')
  const url=urlParams(selection,'/api/search')
- $('#query-actions').innerHTML=onlySaved?'Saved on this device':arrow(url,'JSON')+`<button type="button" class="smallcopy" data-copy="${esc(site+url)}">${icon('copy',14)} Copy API link</button>`
+ $('#query-actions').innerHTML=onlySaved?'<a class="link" href="/today#nf-backup">Back up or move saved records</a>':arrow(url,'JSON')+`<button type="button" class="smallcopy" data-copy="${esc(site+url)}">${icon('copy',14)} Copy API link</button>`
  $('#list').innerHTML=rows.length?rows.slice((pageNo-1)*12,pageNo*12).map(q=>recordLine(q,saved.has(q.id))).join(''):`<div class="empty"><h3>${onlySaved&&!saved.size?'No saved records yet':'No matching records'}</h3>${onlySaved&&!saved.size?'Use the bookmark icon on a record to keep it here.':'Try a different term or remove one of the filters.'}<br>${arrow('/library','Browse all records')}</div>`
  const jump=(n,label)=>`<button class="button" data-page-n="${n}" ${n<1||n>pages?'disabled':''}>${label}</button>`
  $('#paginator').innerHTML=pages>1?`<nav aria-label="Pages" class="pager">${jump(pageNo-1,'Previous')} <span>${pageNo} of ${pages}</span> ${jump(pageNo+1,'Next')}</nav>`:''
@@ -369,6 +376,13 @@ function start(){
  if(page==='updates')updateLeads()
  loadPage().catch(failure)
  window.addEventListener('popstate',()=>loadPage().catch(failure))
- window.addEventListener('pageshow',event=>{if(event.persisted)syncSaves()})
+ function reloadSaved(){
+  readSaved()
+  syncSaves()
+  if(page==='library'&&query().get('saved')==='1')updateLibrary().catch(failure)
+ }
+ document.addEventListener('collectionchange',reloadSaved)
+ window.addEventListener('storage',event=>{if(!event.key||event.key===saveKey)reloadSaved()})
+ window.addEventListener('pageshow',event=>{if(event.persisted)reloadSaved()})
 }
 start()

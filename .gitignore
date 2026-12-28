@@ -14,3 +14,4 @@ recheck/
 Thumbs.db
 *.local.*
 scratch/
+public/packets/client-v1/
