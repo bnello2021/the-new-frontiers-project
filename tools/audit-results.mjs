@@ -4,6 +4,11 @@ import {site,release} from '../public/settings.mjs'
 import {checkResult} from '../public/agents/packet.mjs'
 
 const items={
+ W37:['streak','inconclusive',
+ 'Use the W37 plan. Hide the central five-pixel radius. Choose a Gaussian stripe using the outer annulus and accept only when it predicts smaller median errors on both unused inner flanks. Compare unchanged and adjusted radius-three sums, centroids, fixed-template coefficients and local scatter on every date and position.',
+ 'Thirteen of twenty candidates improved both flanks. At R the November 6 minus October 29 sum changed from 1.384743 to 0.498742 native units, a decrease of 0.886001 or 64%. The centroid shifted by 0.400 pixels on October 29 and 0.283 pixels on November 6. The line passed on only one K visit. It passed on all four C3 comparison visits with angles of 128 to 130 degrees. Across neighboring apertures 364 of 1,376 met the same rule.',
+ 'These are overlapping windows on selected coadds. The widest tested line was selected in 11 of 13 accepted fits, including all accepted R visits. Stable structure at C3 can be real sky light. There is no independent point spread function, exposure mask or calibrated flux error. The test establishes sensitivity to background choices. A 64% change in the estimate does not assign a physical fraction to the streak.',
+ 'Use W41 to predict an independent date from the other visits, starting at R and C3. Check detector orientation and single-exposure masks before any variability claim.'],
  W17:['repeats','inconclusive',
  'Compare each unordered cell set, matched B cell, detection and alternative explanation on the eight repeated controls in the two matched review rounds. Use the original grid and eight-pixel radius.',
  'On identical controls Claude changed two sets of marks, one B outcome and zero reasons. One change moved to another cell still within tolerance. Gemini changed three sets, zero B outcomes and two reasons. No Gemini B match moved within tolerance.',
@@ -45,7 +50,7 @@ export function publishExamples(tasks){
      const inputs=p.inputs.map(t=>t.sha256)
      if(JSON.stringify(inputs)!==JSON.stringify(Object.values(original[p.id])))throw Error('Audit input changed. Review before publishing.')
      const report={task:p.id,release,status,method,evidence:[site+path,file(path).sha256,...inputs],result,limits,next,
-       sources:[...p.inputs.map(t=>t.url),site+path,'https://github.com/bnello2021/the-new-frontiers-project/blob/main/research/audit-plan.md']}
+       sources:[...p.inputs.map(t=>t.url),site+path,...(p.id==='W37'?[JSON.parse(read('public'+path)).plan,'https://github.com/bnello2021/the-new-frontiers-project/blob/main/research/streak.py']:['https://github.com/bnello2021/the-new-frontiers-project/blob/main/research/audit-plan.md'])]}
      mkdirSync('public'+dir,{recursive:true})
      write('public'+dir+'/result.json',JSON.stringify(report,null,2)+'\n')
      paths.push(path)

@@ -122,7 +122,7 @@ await check('Bounded all-in-one jobs, previous reports and experiment checks',as
  assert.equal(hash(Buffer.from(w.text)),w.portable.sha256)
  assert.equal(w.stage,'fresh')
  assert.equal((await json('/api/next?bundleBytes=10')).items.length,0)
- assert.equal((await json('/api/next?stage=repeat&limit=25')).total,5)
+ assert.equal((await json('/api/next?stage=repeat&limit=25')).total,6)
  assert.equal((await json('/api/runs?id=R15&detail=1')).counts.verifiedScores,8910)
  assert.equal((await json('/api/runs?id=R16&detail=1')).counts.atLeastObserved,77)
  const examples=(await json('/data/manifest.json')).examples
@@ -274,6 +274,26 @@ await check('Anonymous W38 inputs, the R18 measurements and two first responses'
  const run=await json('/api/runs?id=R18&detail=1')
  assert.equal(run.counts.agreed,8)
  assert.deepEqual(run.counts,r.counts)
+})
+await check('Live question, W37 replay and cross-date work',async()=>{
+ for(const [q,id]of [['What about position R?','revisit'],['How do I follow an experiment?','watches'],['What happened with the November streak?','streak'],['What is W38?','blank']]){
+  assert.equal((await json('/api/ask?q='+encodeURIComponent(q))).id,id)
+ }
+ const q='What changed today for R18?'
+ const reply=await json('/api/ask?q='+encodeURIComponent(q))
+ const brief=await json('/api/today?watch=R18')
+ assert.equal(reply.edition,brief.edition)
+ assert.equal(reply.watch,'R18')
+ assert.equal(reply.sources[1].source,brief.links.changes)
+ assert.deepEqual((await post(req('tools/call',{name:'ask_research',arguments:{q}}))).result.structuredContent,reply)
+ const packet=await json('/packets/W41.json'),evidence=await get('/data/streak.json')
+ const bytes=Buffer.from(await evidence.arrayBuffer())
+ assert.equal(hash(bytes),packet.inputs[0].sha256)
+ assert.equal(JSON.parse(bytes).accepted,13)
+ const done=await json('/api/task?id=W37')
+ assert.equal(done.stage,'repeat')
+ assert.equal(packet.stage,'fresh')
+ assert((await json('/api/today?view=work&watch=R18')).items.some(t=>t.id==='W41'))
 })
 await check('Daily Atom feed and individual watch',async()=>{
  for(const url of ['/daily.xml','/daily.xml?watch=R18']){

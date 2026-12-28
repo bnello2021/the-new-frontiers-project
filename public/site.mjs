@@ -1,3 +1,4 @@
+import {dailyQuery,withBrief} from './brief-answer.mjs'
 import {groups,site,repo,labels} from './settings.mjs'
 import {byObservatory,coverageLabels,matchesObservatory} from './observatories.mjs'
 import {icon,arrow,esc,bookmark,recordLine,workLine,date,badge} from './ui.mjs'
@@ -199,7 +200,18 @@ async function updateLibrary(){
  const ans=q&&!onlySaved?db.answer(q):null
  if(selection.observatory&&ans?.sources.some(s=>s.id&&!matchesObservatory(db.byId[s.id],selection.observatory)))ans.kind='outside-filter'
  $('#answer').innerHTML=ans&&ans.kind!=='outside-filter'&&(ans.kind==='field-note'||!rows.length||/[?]/.test(q))?fieldAnswer(ans):''
- if(ans&&$('.answer-note'))attach($('.answer-note'),contextFor(q,ans,db.byId),copyBtn,esc).catch(failure)
+ if(ans&&$('.answer-note')){
+  const current=$('.answer-note')
+  if(ans.id==='daily'){
+   // Only the public watch slug is sent. A later search always supersedes this one.
+   fetch(dailyQuery(ans.watch),{signal:AbortSignal.timeout(65000)}).then(r=>r.ok?r.json():Promise.reject()).then(brief=>{
+    if(!current.isConnected)return
+    const reply=withBrief(ans,brief)
+    $('#answer').innerHTML=fieldAnswer(reply)
+    attach($('.answer-note'),contextFor(q,reply,db.byId),copyBtn,esc).catch(failure)
+   }).catch(()=>{if(current.isConnected)attach(current,contextFor(q,ans,db.byId),copyBtn,esc).catch(failure)})
+  }else attach(current,contextFor(q,ans,db.byId),copyBtn,esc).catch(failure)
+ }
  $('#total').textContent=rows.length+' record'+(rows.length===1?'':'s')
  const url=urlParams(selection,'/api/search')
  $('#query-actions').innerHTML=onlySaved?'Saved on this device':arrow(url,'JSON')+`<button type="button" class="smallcopy" data-copy="${esc(site+url)}">${icon('copy',14)} Copy API link</button>`

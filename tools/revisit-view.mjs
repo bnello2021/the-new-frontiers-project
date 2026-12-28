@@ -1,4 +1,5 @@
 import {readFileSync as read} from 'node:fs'
+import {streak} from './streak-view.mjs'
 import {repo} from '../public/settings.mjs'
 import {icon,esc} from '../public/ui.mjs'
 import {followButton,pretty,frame} from '../public/brief-ui.mjs'
@@ -39,7 +40,7 @@ export function positions(){
  <div class="nf-intro"><div><div class="eyebrow"><a href="/experiments">Experiments</a> &nbsp;/&nbsp; R18 · Roman WFI</div>
  <h1>A peak or a streak<span class="accent">?</span></h1>
  <p>Compare two positions in four Roman images. See how Claude and Gemini read the same pixels independently and where the peak detector disagreed.</p></div>
- <div class="nf-study-cta">${followButton('R18')}<a class="nf-control" href="/today?watch=R18">See updates ${icon('arrow',16)}</a><span role="status" id="nf-saved-state"></span></div></div>
+ <div class="nf-study-cta">${followButton('R18')}<a class="nf-control" href="/today?watch=R18">See updates ${icon('arrow',16)}</a><a href="#streak" class="nf-secondary">Jump to the streak test ↓</a><span role="status" id="nf-saved-state"></span></div></div>
  <div class="nf-note"><strong>Want to make your own call?</strong> <a href="/review/revisit">Open the anonymous sheet before reading the results ${icon('arrow',15)}</a></div>
  <div class="nf-between nf-comparison"><h2>Four visits, two positions</h2><div class="nf-tabs" role="group" aria-label="Pixel display"><button data-smooth="0" aria-pressed="true">Native</button><button data-smooth="1" aria-pressed="false">Smoothed</button></div></div>
  <p>Each panel shows the central 29 × 29 pixels in the same infrared filter. The center ticks mark the original position. A common display scale is used across dates within each row. The small V numbers give the shuffled view order.</p>
@@ -59,8 +60,9 @@ export function positions(){
  <p>We summed the light within three pixels of each fixed coordinate and subtracted a local background. All three comparison positions matched on all four dates. The sum at R increased to 2.236 in November, when a bright streak crossed the aperture.</p>
  <p>Light from that streak can enter the measurement. These values alone cannot establish that the source changed. The smaller digits show scatter in nearby apertures, a measure of local variation. A calibrated uncertainty would require more work.</p></div>
  <div>${measureTable()}<p class="nf-legend">Native array units · K and R are the two targets. C1–C3 here denote comparison positions. Their brightness is not known to be constant.</p></div></section>
- <aside class="nf-callout"><div class="nf-label">Open test · W37</div><h2>Could the streak shift the peak?</h2><p>Model the diagonal feature outside the center. Compare the residual with the original image and apply the same treatment to all three comparison positions.</p>
- <div class="nf-links"><a class="nf-control" href="/work?task=W37">Open the test ${icon('arrow',16)}</a><a href="/packets/W37.json">Agent packet</a><a href="/data/revisit.json">Measurements</a></div></aside>
+ ${streak(r)}
+ <aside class="nf-callout"><div class="nf-label">Open test · W41</div><h2>Will the same shape predict another visit?</h2><p>Hold back one visit at a time. Use the others to predict the band at R and comparison C3, then test that prediction outside the hidden center.</p>
+ <div class="nf-links"><a class="nf-control" href="/work?task=W41">Open the test ${icon('arrow',16)}</a><a href="/packets/W41.json">Agent packet</a><a href="/data/revisit.json">Measurements</a></div></aside>
  <section class="nf-report"><h2>Reproduce this check</h2>
  <p>We checked 115 F158 products across six sky cells against 12 from the original study. Three additional P1 coadds were sampled. December 1 was the latest, November 6 used the largest file of that date as a coverage estimate, and October 29 used its first available visit for the targeted follow-up.</p>
  <p>For each image, the peak rule requires a normalized filter response of at least 3.25, a local maximum and a position within three pixels. On October 29, R reached 3.75 locally but failed the full peak rule. The aperture used a background annulus from 7 to 11 pixels. Changing the radius to 2 or 4 pixels is covered in the data file.</p>

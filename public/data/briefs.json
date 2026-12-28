@@ -355,7 +355,7 @@
   {
     "id": "latest",
     "question": "Where can I check the latest reported findings?",
-    "answer": "Recent submissions checks arXiv and DataCite when you open the page. It labels a dated fallback if a feed is unavailable. Use the links to check authors, revisions and supporting evidence. An alert, draft paper or candidate report can change. The reviewed index is a December 27 snapshot.",
+    "answer": "Today checks releases and research leads for Roman, Webb and Hubble. Between daily editions, Recent submissions checks arXiv and DataCite for Roman. Check original sources and their revision history before interpreting a report.",
     "terms": "latest release news newest recent discoveries reports papers preprints submissions fresh results updates changes",
     "records": [],
     "links": [],
@@ -399,7 +399,7 @@
   {
     "id": "replications",
     "question": "What can I check against a result that is already available?",
-    "answer": "Five briefs have completed examples. Pick a result to reproduce, keep the answer aside until your own calculation is recorded, then compare the evidence and the limitations. W23 uses roughly 6 KB of measurements. W03 reproduces a table of objects missed by all three searches.",
+    "answer": "Six briefs have completed examples. Pick a result to reproduce, keep the answer aside until your own calculation is recorded, then compare the evidence and the limitations. W23 uses roughly 6 KB of measurements. W03 reproduces a table of objects missed by all three searches.",
     "terms": "replication reproduce existing answers worked example already done completed results repeat checks validate",
     "records": [],
     "links": [],
@@ -419,5 +419,74 @@
     "path": "/observatories",
     "label": "Observatories and archives",
     "terms": "which telescopes missions multiple observatories archive coverage compare across sky new frontiers project"
+  },
+  {
+    "id": "daily",
+    "question": "What changed today?",
+    "answer": "Open Today for the most recent edition, changes, coverage and suggested work. The first reader each UTC day refreshes the previous complete day. A day without requests has no edition. Check each source for a date and status.",
+    "terms": "daily today update change latest releases brief",
+    "path": "/today",
+    "label": "Check today’s brief",
+    "records": [],
+    "links": [],
+    "observatories": [
+      "roman",
+      "jwst",
+      "hst"
+    ]
+  },
+  {
+    "id": "watches",
+    "question": "How can I follow an experiment?",
+    "answer": "Open Today and choose Manage under My watchlist. Pick an experiment, subject or telescope. Your choices stay in this browser. Select one filter to copy its Atom feed into your reader. Agents can call daily_brief with a watch such as R18.",
+    "terms": "watchlist watch follow updates atom subscribe monitor notifications",
+    "path": "/today#nf-watches",
+    "label": "Manage watches",
+    "records": [],
+    "links": [],
+    "observatories": [
+      "roman",
+      "jwst",
+      "hst"
+    ]
+  },
+  {
+    "id": "revisit",
+    "question": "What did Claude and Gemini see at K and R?",
+    "answer": "Each reviewer saw the same anonymous Roman images separately. They agreed on eight judgments, finding five clear peaks and marking three uncertain. At R both saw a peak on October 29 that the fixed detector missed. On November 6 it matched and both were unsure. Shared pixels and a streak limit the interpretation. Neither position is a confirmed discovery.",
+    "terms": "r18 k r two positions anonymous votes four visits october november claude gemini",
+    "path": "/positions",
+    "label": "See all eight judgments",
+    "records": [],
+    "links": [],
+    "observatories": [
+      "roman"
+    ]
+  },
+  {
+    "id": "streak",
+    "question": "Did the diagonal streak change the measurement at R?",
+    "answer": "Fitting the streak outside the center reduced the October 29 to November 6 aperture change from 1.385 to 0.499 native units at R. That is 64% smaller. The method also removed light at comparison C3 on all four dates. We cannot infer a true brightness change from these coadds. W41 tests whether the same shape carries over to another date.",
+    "terms": "w37 w41 r18 streak fitted stripe diagonal band october november coadds aperture change",
+    "path": "/positions#streak",
+    "label": "Inspect the fits and controls",
+    "records": [],
+    "links": [],
+    "observatories": [
+      "roman"
+    ]
+  },
+  {
+    "id": "blank",
+    "question": "How can I try the anonymous position review?",
+    "answer": "Open W38 in a fresh session. Use only the image and prompt. Record the eight decisions before checking any other work. The page saves a JSON file locally. Disclose any prior exposure to answers when sharing your work.",
+    "terms": "w38 anonymous review two positions blind sheet",
+    "path": "/review/revisit",
+    "label": "Try W38 without answers",
+    "records": [],
+    "links": [],
+    "observatories": [
+      "roman"
+    ]
   }
 ]

@@ -1,0 +1,40 @@
+{
+  "task": "W37",
+  "release": "2026-12-28",
+  "status": "inconclusive",
+  "method": "Use the W37 plan. Hide the central five-pixel radius. Choose a Gaussian stripe using the outer annulus and accept only when it predicts smaller median errors on both unused inner flanks. Compare unchanged and adjusted radius-three sums, centroids, fixed-template coefficients and local scatter on every date and position.",
+  "evidence": [
+    "https://the-new-frontiers-project.vercel.app/data/streak.json",
+    "5d73ad2ad8eb1e4f16202b0fdd3f3a0a3004968e0ddf0a0620950a38ff92f7a0",
+    "97e485b7a5fbf03b695abbbe9f0786f14a6bcda47dc4c512eb70284243b58023",
+    "b5893c9fbe14cd6bc4b3f049cdb097cac29d18f7c8b40193d736494d20da67fb",
+    "2735553f81ed08f448b0561da7419adb417d66a0af2c2261e3f06f2b87eac0e1",
+    "689506a5b5f3eaacf4aae8a55fed83e9aa0f7d3c14c2711fef25f8e5dbcfbe10",
+    "cad32fc17ad31d52f5c4bdfa05299bbb3454c52f808a6b86677d8af971c34649",
+    "a635becfcd813f6fd3d4d9a07e0e7806ca0969912332da1938e5b979984f899d",
+    "7c96f34f943e8c56a3dbc8ffde50ebd1659caa741d49f444a695c248f2b2aa97",
+    "4d95678e28bc0ddb7d3395354ffea0aac0ea10ecd762d0ba23b117ea65a0f1d4",
+    "c1b0e00ff0a381382f1ed5d77165cdf88cc1bf279a51f8a02b394717d2f6f734",
+    "88b0fbb52f987d91b64d3556f4af51904057f1f529ffc4e3e8a7d883ad3da2e5",
+    "a0720673cbe96004142b44ad298e305e195c42c18eba044f1f871b56e59d73e3"
+  ],
+  "result": "Thirteen of twenty candidates improved both flanks. At R the November 6 minus October 29 sum changed from 1.384743 to 0.498742 native units, a decrease of 0.886001 or 64%. The centroid shifted by 0.400 pixels on October 29 and 0.283 pixels on November 6. The line passed on only one K visit. It passed on all four C3 comparison visits with angles of 128 to 130 degrees. Across neighboring apertures 364 of 1,376 met the same rule.",
+  "limits": "These are overlapping windows on selected coadds. The widest tested line was selected in 11 of 13 accepted fits, including all accepted R visits. Stable structure at C3 can be real sky light. There is no independent point spread function, exposure mask or calibrated flux error. The test establishes sensitivity to background choices. A 64% change in the estimate does not assign a physical fraction to the streak.",
+  "next": "Use W41 to predict an independent date from the other visits, starting at R and C3. Check detector orientation and single-exposure masks before any variability claim.",
+  "sources": [
+    "https://the-new-frontiers-project.vercel.app/data/revisit.json",
+    "https://the-new-frontiers-project.vercel.app/cutouts/P1-0228-1746.npy",
+    "https://the-new-frontiers-project.vercel.app/review/revisit/P1-0228-1746.npy",
+    "https://the-new-frontiers-project.vercel.app/cutouts/P1-0356-1746.npy",
+    "https://the-new-frontiers-project.vercel.app/review/revisit/P1-0356-1746.npy",
+    "https://the-new-frontiers-project.vercel.app/cutouts/P1-2020-1746.npy",
+    "https://the-new-frontiers-project.vercel.app/review/revisit/P1-2020-1746.npy",
+    "https://the-new-frontiers-project.vercel.app/cutouts/P1-0484-1874.npy",
+    "https://the-new-frontiers-project.vercel.app/review/revisit/P1-0484-1874.npy",
+    "https://the-new-frontiers-project.vercel.app/cutouts/P1-4580-1874.npy",
+    "https://the-new-frontiers-project.vercel.app/review/revisit/P1-4580-1874.npy",
+    "https://the-new-frontiers-project.vercel.app/data/streak.json",
+    "https://github.com/bnello2021/the-new-frontiers-project/blob/5bbe8b662b66e2a57c9764e908f6e13d1b3ac417/research/streak-plan.md",
+    "https://github.com/bnello2021/the-new-frontiers-project/blob/main/research/streak.py"
+  ]
+}

@@ -1,6 +1,6 @@
 The New Frontiers Project · W23 · How stable are the misleading pairs?
 
-Release 2026-12-28 · v1.7.0 · https://the-new-frontiers-project.vercel.app/packets/W23.json
+Release 2026-12-28 · v1.7.1 · https://the-new-frontiers-project.vercel.app/packets/W23.json
 
 Independent replication. A worked answer is available at https://the-new-frontiers-project.vercel.app/examples/W23/result.json. Check it only after recording your own result.
 

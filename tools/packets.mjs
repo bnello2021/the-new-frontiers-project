@@ -15,7 +15,7 @@ for(const item of [...catalog,...queue,...runs]){
 }
 const sections=get('public/data/sections.json')
 const pieces=Object.values(sections).map(t=>t.test)
-const examples=['W03','W17','W23','W25','W27']
+const examples=['W03','W17','W23','W25','W27','W37']
 const tasks=queue.map(w=>{
  const repeat=examples.includes(w.id)
  const inputs=w.inputs.map(path=>{
@@ -103,7 +103,7 @@ const recordsets=[
  ['related-methods.json','Ten adjacent research methods and testable questions outside the main release counts'],['reviewer-overlap.json','R14 independent reviewer overlap estimates versus known counts'],
  ['conditional-exact.json','Independent calculation of the R16 permutation probabilities'],['spacing.json','R15 feasible placements and recoveries'],['conditional.json','R16 shared misses after matching on target count and streak'],
  ['repeats.json','W17 eight repeat controls per reviewer'],['stability.json','W23 trigger positions versus neither for each flagged method'],
- ['revisit.json','R18 positions, fixed aperture measurements and independent reviews'],['revisit-trials.json','R18 coverage, exclusions, queries and shifted controls'],['sky-inventory.json','Baseline of 115 public Roman F158 products'],['intake-baseline.json','Version relationships for 25 pilot leads'],['daily-seed.json','Dated recovery copy for the first research brief'],
+ ['streak.json','W37 line predictions, rejected fits, masks and control measurements'],['revisit.json','R18 positions, fixed aperture measurements and independent reviews'],['revisit-trials.json','R18 coverage, exclusions, queries and shifted controls'],['sky-inventory.json','Baseline of 115 public Roman F158 products'],['intake-baseline.json','Version relationships for 25 pilot leads'],['daily-seed.json','Dated recovery copy for the first research brief'],
  ['response.json','R17 response per catalog position and direction'],['response.csv','R17 additions and subtractions on observed cutouts'],['response-images.json','R17 preview hashes and 0-degree values by visit'],
  ['response-comparisons.json','R17 matched comparison averages'],['response-comparisons.csv','R17 paired comparison measurements'],
  ['submission.schema.json','Form for contributing a finding']

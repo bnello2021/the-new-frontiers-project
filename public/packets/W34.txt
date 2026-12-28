@@ -1,6 +1,6 @@
 The New Frontiers Project · W34 · Could a change of filter mimic a brightening?
 
-Release 2026-12-28 · v1.7.0 · https://the-new-frontiers-project.vercel.app/packets/W34.json
+Release 2026-12-28 · v1.7.1 · https://the-new-frontiers-project.vercel.app/packets/W34.json
 
 Does the evidence for a variable nebula survive the change of telescope and filter?
 

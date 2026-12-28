@@ -10,6 +10,14 @@ From the repository root with the Python dependencies in `research/requirements.
 
 Only for missing October 29 and November 6 pairs, `python research/revisit.py --download` requests about 16.85 MB of compressed byte ranges from MAST. The tool checks source hashes. Keep the committed PNG for byte identity across font and rendering platforms. Use `--write` only to regenerate the derived JSON. Distinguish missing pixels from a failed peak match. A comparison position can itself vary. These five positions cannot establish a population rate or confirm a variable source.
 
+## Test how much a diagonal band affects the measurement
+
+The [W37 plan](streak-plan.md) and [first implementation](https://github.com/bnello2021/the-new-frontiers-project/commit/fac927df9ecd9fcbc0838b21aebbf1eb3eccfcca) precede the measurement. The first replay stopped at an assertion that wrongly required the entire neighborhood to stay unchanged when the central prediction failed. The [correction](https://github.com/bnello2021/the-new-frontiers-project/commit/04b7eb2) limits that equality check to the central measurements. Each grid window has its own fit. No line parameters or acceptance rules changed.
+
+Run `python research/streak.py --synthetic-only` first. Then `python research/streak.py` verifies all 11 hashes in [the pinned list](audit-inputs.json), refits every window and compares with [the published numerical evidence](../public/data/streak.json). The replay requires NumPy, no network and no model subscription. Regenerate the JSON only with `--write`. The mask key and fitted geometry are stored per candidate. A failed fit leaves the central values untouched. The scatter of nearby windows can still change.
+
+Use [W41](../public/packets/W41.json) to test prediction on other dates. Eleven of 13 accepted stripes reached the maximum allowed width. A stable orientation or a better fit does not identify a detector artifact.
+
 ## Measure signal loss on eight paired cutouts
 
 The [R17 plan](throughput-plan.md) adapts a calibration idea from direct exoplanet imaging to the galaxy fits. To reproduce the eight positions and the diagnostic images after installing the pinned requirements, run `python research/throughput.py`. There is no network access. It verifies each saved cutout against the R12 manifest and compares the new results and diagnostic PNGs byte for byte with the published files. Only eight unmodified NumPy pairs, about 1.05 MB, are needed as pixel inputs for this part.

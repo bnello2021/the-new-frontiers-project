@@ -1,6 +1,6 @@
 The New Frontiers Project · W33 · Which telescope can identify the transit host?
 
-Release 2026-12-28 · v1.7.0 · https://the-new-frontiers-project.vercel.app/packets/W33.json
+Release 2026-12-28 · v1.7.1 · https://the-new-frontiers-project.vercel.app/packets/W33.json
 
 For one proposed planet, which data constrain the host star and which only show a change in brightness?
 

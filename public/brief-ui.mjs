@@ -28,6 +28,7 @@ export function dailyLayout(fallback){
  <div class="nf-box nf-feature"><div class="nf-between"><span class="nf-label">Experiment R18</span>${followButton('R18')}</div>
  <a href="/positions" class="nf-lead"><div class="nf-pair">${frame(1,1)}${frame(1,3)}<div>Oct 29</div><div>Nov 6</div></div>
  <h3>A peak or a streak? ${icon('arrow',18)}</h3></a><p>Compare four visits to the same patch of sky. Can you separate a faint peak from a diagonal streak?</p>
+ <a href="/positions#streak" class="nf-secondary">Inspect the streak test ${icon('arrow',14)}</a>
  <a href="/review/revisit" class="nf-secondary">Try the anonymous review first ${icon('arrow',14)}</a></div>
  <div class="nf-box" id="nf-watches"><div class="nf-between"><h3>My watchlist</h3><button aria-expanded="false" aria-controls="nf-manager" id="nf-edit">Manage</button></div>
  <p id="nf-mine" aria-live="polite">Follow a study, topic or observatory. Choices stay on this device.</p><div id="nf-pins"></div>
@@ -59,7 +60,7 @@ export function metrics(m){
  const hits=c.fields+c.footprints
  return `<div class="nf-strip">
  <div><div class="nf-label">${good('census')?'Image releases':'Last count'} · ${pretty(m.window.start)}</div><div class="nf-big">${a?.total??'—'} ${a?mini(m.census):''}</div><p>${a?`Roman ${a.roman} · Webb ${a.jwst} · Hubble ${a.hst}`:'Totals unavailable'}</p></div>
- <div><div class="nf-label">Research leads</div><div class="nf-big">${paperOK?c.papers+c.datasets:'Partial'}</div><p>${paperOK?`${plural(c.papers,'preprint')} · ${plural(c.datasets,'dataset record')}`:'Check the source limits below'}</p></div>
+ <div><div class="nf-label">Research leads</div><div class="nf-big">${paperOK?c.papers+c.datasets:'Partial'}</div><p>${paperOK?`${plural(c.papers,'preprint')} · ${plural(c.datasets,'DataCite record')}`:'Check the source limits below'}</p></div>
  <div><div class="nf-label">Field changes</div><div class="nf-big">${watchOK?hits:'Partial'}</div><p>${watchOK?`${m.amounts.sky} Roman products monitored`:'One or more checks incomplete'}</p></div>
  </div>`
 }
@@ -86,5 +87,5 @@ export function renderItems(rows){
  }).join('').replace(/[ \t]+$/gm,'')
 }
 export function workItems(work){
- return work.slice(0,3).map(t=>`<article class="nf-task"><div class="nf-label">${t.id} · ${t.minutes} min</div><a href="${href(t.open)}">${esc(t.title)} ${icon('arrow',14)}</a><p>${esc(t.why)}</p><a class="nf-packet" href="${href(t.packet)}">Task packet</a></article>`).join('')||'<p>No task linked to this filter yet. Check the open work queue.</p>'
+ return work.slice(0,3).map(t=>`<article class="nf-task"><div class="nf-label">${t.id} · ${t.minutes} min${t.stage==='repeat'?' · Replication':''}</div><a href="${href(t.open)}">${esc(t.title)} ${icon('arrow',14)}</a><p>${esc(t.why)}</p><a class="nf-packet" href="${href(t.packet)}">Task packet</a></article>`).join('')||'<p>No task linked to this filter yet. Check the open work queue.</p>'
 }

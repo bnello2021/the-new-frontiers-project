@@ -191,5 +191,26 @@
     "summary": "Compare recent releases with prior analyses, follow an experiment and inspect two anonymized positions reviewed separately by Claude and Gemini. The daily brief refreshes on access and keeps source status separate from the reviewed library.",
     "path": "/today",
     "inventory": "https://the-new-frontiers-project.vercel.app/data/manifest.json"
+  },
+  {
+    "release": "2026-12-28",
+    "version": "1.7.1",
+    "published": "2026-12-28T01:10:00Z",
+    "action": "extend",
+    "records": 891,
+    "runs": [],
+    "tasks": [
+      "W41"
+    ],
+    "title": "How much light belongs to the streak?",
+    "summary": "W37 hides the central pixels and tests the predicted line on both sides. Inspect all 20 fits, seven failed predictions and the measured change at R. W41 asks whether the feature repeats across dates.",
+    "path": "/positions#streak",
+    "inventory": "https://the-new-frontiers-project.vercel.app/data/manifest.json",
+    "updatedTasks": [
+      "W37"
+    ],
+    "updatedRuns": [
+      "R18"
+    ]
   }
 ]

@@ -31,7 +31,7 @@ test('a fresh task comes with all its evidence under one byte cap via JSON or MC
 test('only records with worked reports are marked repeat',()=>{
  const examples=get('manifest').examples
  const jobs=lookup('next',{stage:'repeat',limit:25}).items
- assert.equal(jobs.length,5)
+ assert.deepEqual(jobs.map(j=>j.id).sort(),['W03','W17','W23','W25','W27','W37'])
  for(const job of jobs){
    const file=examples.find(r=>r.task===job.id).result
    assert.equal(job.example,file.url)

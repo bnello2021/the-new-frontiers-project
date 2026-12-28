@@ -298,6 +298,7 @@
     "link": "/positions",
     "data": "/data/revisit.json",
     "next": [
+      "W41",
       "W37",
       "W38",
       "W40"
@@ -307,6 +308,14 @@
       "hst",
       "jwst",
       "gaia"
-    ]
+    ],
+    "followUp": {
+      "task": "W37",
+      "link": "https://the-new-frontiers-project.vercel.app/positions#streak",
+      "result": "https://the-new-frontiers-project.vercel.app/examples/W37/result.json",
+      "evidence": "https://the-new-frontiers-project.vercel.app/data/streak.json",
+      "status": "inconclusive",
+      "summary": "A straight-line model reduced the October 29 to November 6 aperture change at R by 64%. It also removed a repeated feature at comparison C3. The measured change depends on the chosen background."
+    }
   }
 ]

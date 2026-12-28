@@ -1,3 +1,4 @@
+import {dailyFilter} from './brief-answer.mjs'
 import {urls,groups,labels,site} from './settings.mjs'
 import {observatories,matchesObservatory} from './observatories.mjs'
 const omit=new Set('the a an for of to into with that does can how it from use uses is in on by at any been what which are has have on some project projects who get about there i me using these find show us could would do our this we yet please their new so as be will and or was were they did why where done work you want know my tell look looking telescope nancy space grace roman'.split(' '))
@@ -133,6 +134,12 @@ export function makeIndex(rows,briefs=[],model=null){
    if(direct)return direct
    // Prefer the specific experiment or use case over a broad match on "AI" or "data".
    const preferred=[
+     [/\b(?:watchlist|watch list|atom feed|subscribe|notifications?)\b|\b(?:follow|watch|monitor)\b.*\b(?:topics?|telescopes?|stud(?:y|ies)|experiments?|r\d\d|positions?|alerts?|updates?|observatories)\b/,'watches'],
+     [/\b(?:w38|anonymous position review|blank review sheet)\b|\bblind\b.*\b(?:two positions|four visits|r18)\b/,'blank'],
+     [/\b(?:today|yesterday|daily brief|daily updates?|daily releases?|current edition|daily digest)\b|(?:how often|when).*(?:update|refresh)/,'daily'],
+     [/\b(?:w37|w41|streak test|stripe model)\b|\b(?:streak|stripe|diagonal|band)\b.*\b(?:november|october|position|r18|brightness|aperture|measurement|fit|remove|change|spoil|r|k)\b|\b(?:november|october|position|r18|brightness|aperture|fit|fitted)\b.*\b(?:streak|stripe|diagonal|band)\b/,'streak'],
+     [/(?:claude|gemini).*(?:planted|simulated|artificial|synthetic).*(?:arc|lens|curve)|(?:planted|simulated|artificial|synthetic).*(?:claude|gemini)/,'models'],
+     [/\b(?:r18|two positions|positions? [kr]|k and r|r and k|four visits)\b|(?:claude|gemini).*(?:agree|october|november|two locations)/,'revisit'],
      [/\b(?:observatories|which telescopes|other telescopes|multiple telescopes|different telescopes|all telescopes|compare telescopes|new frontiers project)\b/,'observatories'],
      [/\b(?:r17|throughput|self subtraction|signal loss)\b|(?:signal|shape|faint image|light|arc).*(?:surviv|eras|retain|preserv)|(?:remov|subtract|eras|preserv).*(?:signal|surviv|calibrat|eras|retain)|(?:artificial|add).*(?:lens|arc).*(?:test|surviv)/,'response'],
      [/\b(?:r16|permutation|permutations|shuffles?|shuffled|correlated errors|shared difficulty)\b|(?:adjust|control).*(?:difficulty|scene)|independen.*(?:errors|misses)|(?:miss|error).*(?:by chance|difficult|coinciden|correlat)/,'dependence'],
@@ -191,7 +198,7 @@ export function makeIndex(rows,briefs=[],model=null){
    const b=supportsScope?intent:null
    const matches=search({q}).slice(0,5)
    if(!b)return {kind:matches.length&&keys.length?'matches':'unknown',answer:matches.length&&keys.length?'These records match your wording. No prepared answer covers that question.':'I could not find a supported answer in this collection. Try a source ID or a field name.',sources:keys.length?matches.map(compact):[]}
-   return {kind:'field-note',...briefCard(b),sources:[...b.records.map(k=>compact(byId[k])),...b.links.map(k=>({title:({mast:'MAST release',faq:'Roman data access FAQ',quick:'MAST quick start',images:'NASA first images'})[k]||k,source:urls[k]})),...b.path?[{title:b.label||'The New Frontiers Project · supporting material',source:site+b.path}]:[]]}
+   return {kind:'field-note',...briefCard(b),...b.id==='daily'?{watch:dailyFilter(normalized)}:{},sources:[...b.records.map(k=>compact(byId[k])),...b.links.map(k=>({title:({mast:'MAST release',faq:'Roman data access FAQ',quick:'MAST quick start',images:'NASA first images'})[k]||k,source:urls[k]})),...b.path?[{title:b.label||'The New Frontiers Project · supporting material',source:site+b.path}]:[]]}
  }
  return {rows,byId,search,related,answer}
 }

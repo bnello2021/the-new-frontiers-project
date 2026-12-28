@@ -5,7 +5,7 @@ export const site='https://the-new-frontiers-project.vercel.app'
 export const repo='https://github.com/bnello2021/the-new-frontiers-project'
 export const raw='https://raw.githubusercontent.com/bnello2021/the-new-frontiers-project/main/'
 export const release='2026-12-28'
-export const version='1.7.0'
+export const version='1.7.1'
 export const topics=[
  ['dark-matter','Dark matter','Lensing & mass maps'],
  ['exoplanets','Exoplanets','Planets & host stars'],

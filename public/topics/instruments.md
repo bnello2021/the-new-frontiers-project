@@ -68,8 +68,10 @@ Some commissioning exposures were taken before final focus or without guiding. A
 
 - [W32 · Does moving the fitted center distort the signal?](https://the-new-frontiers-project.vercel.app/packets/W32.json) · 25 min · 0.45 MB
 
-- [W37 · Can a diagonal streak move a peak?](https://the-new-frontiers-project.vercel.app/packets/W37.json) · 40 min · 1.45 MB
+- [W37 · Can a diagonal streak move a peak?](https://the-new-frontiers-project.vercel.app/packets/W37.json) · 40 min · 1.45 MB · [prior result](https://the-new-frontiers-project.vercel.app/examples/W37/result.json)
 
 - [W40 · Test whether a new image can answer an old question](https://the-new-frontiers-project.vercel.app/packets/W40.json) · 20 min · 0.15 MB
+
+- [W41 · Does a stripe keep its shape on another date?](https://the-new-frontiers-project.vercel.app/packets/W41.json) · 55 min · 1.5 MB
 
 [Full subset](https://the-new-frontiers-project.vercel.app/topics/instruments.ndjson) · [Brief JSON](https://the-new-frontiers-project.vercel.app/topics/instruments.json) · [Library](https://the-new-frontiers-project.vercel.app/library?topic=instruments)

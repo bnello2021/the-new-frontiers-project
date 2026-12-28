@@ -22,6 +22,8 @@ Read `edition`, the half-open UTC `window`, `readAt`, `storage`, `health`, any `
 | Available dates | [/api/today?view=history](https://the-new-frontiers-project.vercel.app/api/today?view=history) |
 | Feed for a reader | [Every edition](https://the-new-frontiers-project.vercel.app/daily.xml) or [only R18 matches](https://the-new-frontiers-project.vercel.app/daily.xml?watch=R18) |
 
+Ask [What changed today for R18?](https://the-new-frontiers-project.vercel.app/api/ask?q=What+changed+today+for+R18%3F) through the library, JSON or the MCP tool `ask_research`. Use an experiment ID, a topic or one supported observatory for a filtered answer. Use the structured brief for exact paging and checks.
+
 The read-only MCP tool `daily_brief` uses the same parameters. Paginate list views with `limit` from 1 through 25 and `offset` set to the previous `nextOffset` until null. Supply `date=YYYY-MM-DD` for a saved edition. For reproducible work retain the date, check time, original URLs, input hashes and code revision. Recheck `readAt` between pages if a source is retrying. Historical evidence is frozen when the next edition starts. Task suggestions and display labels use the current software.
 
 Watches include experiments, topics and observatories. JSON clients can also filter by a library RF ID. Watch definitions connect an experiment to the fields it uses and the references of its next tasks. R18 also checks Hubble and Webb footprints. Topic matching uses known library links and title words. An association can be incidental. Confirm actual data use at the source.

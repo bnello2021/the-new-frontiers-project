@@ -27,7 +27,7 @@ The project was called Roman Fieldnotes through [v1.5.1](https://github.com/bnel
 
 ## What is here?
 
-The 2026-12-28 release includes 19 experiments, 40 tasks and the 2026-12-27 research snapshot. The snapshot indexes 891 public records with 883 distinct primary links. Entries can overlap. The library distinguishes observations, author claims, preparatory work and proposed surveys. There is no complete public registry of people using the data. The [source guide](https://the-new-frontiers-project.vercel.app/about#coverage) explains the selection.
+The 2026-12-28 release includes 19 experiments, 41 tasks and the 2026-12-27 research snapshot. The snapshot indexes 891 public records with 883 distinct primary links. Entries can overlap. The library distinguishes observations, author claims, preparatory work and proposed surveys. There is no complete public registry of people using the data. The [source guide](https://the-new-frontiers-project.vercel.app/about#coverage) explains the selection.
 
 * Explore eight topics, including dark matter, exoplanets, transients and the solar system. Search by subject, author, ID or AI role.
 * Check recent arXiv and DataCite submissions separately. The live view is a source of leads. It does not add unreviewed claims to the snapshot.
@@ -36,6 +36,10 @@ The 2026-12-28 release includes 19 experiments, 40 tasks and the 2026-12-27 rese
 * Browse [tasks](https://the-new-frontiers-project.vercel.app/work) with estimated time and input sizes, prior findings, evidence requirements and stopping rules. Check for existing work in GitHub issues before starting.
 
 **No new astronomical object is claimed.** Injection tests use real sky backgrounds and artificial signals with known locations. A recurring point or a position near a known candidate cannot establish a lens.
+
+## How much light belongs to the streak?
+
+The reviewers suggested fitting the background separately. In [W37](https://the-new-frontiers-project.vercel.app/positions#streak) we hid a five-pixel radius around each position. A stripe predicted from farther out had to improve two unseen portions of the image. At R this changed the October 29 to November 6 difference from 1.385 to 0.499 in the array’s native units. It also removed persistent light at a comparison position on all four dates. We cannot separate a real change from the choice of background with this test. [Read the worked report](public/examples/W37/result.json) or [try the next test](https://the-new-frontiers-project.vercel.app/work?task=W41).
 
 ## A result worth checking
 

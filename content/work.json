@@ -1092,5 +1092,41 @@
       "hst",
       "jwst"
     ]
+  },
+  {
+    "id": "W41",
+    "title": "Does a stripe keep its shape on another date?",
+    "topic": "instruments",
+    "type": "experiment",
+    "who": "human+agent",
+    "minutes": 55,
+    "mb": 1.5,
+    "question": "Can the line on comparison C3 predict light in a different visit? How does it compare with R?",
+    "inputs": [
+      "/data/streak.json",
+      "/data/revisit.json",
+      "/cutouts/P1-0228-1746.npy",
+      "/review/revisit/P1-0228-1746.npy",
+      "/cutouts/P1-0356-1746.npy",
+      "/review/revisit/P1-0356-1746.npy",
+      "/cutouts/P1-2020-1746.npy",
+      "/review/revisit/P1-2020-1746.npy",
+      "/cutouts/P1-0484-1874.npy",
+      "/review/revisit/P1-0484-1874.npy",
+      "/cutouts/P1-4580-1874.npy",
+      "/review/revisit/P1-4580-1874.npy"
+    ],
+    "records": [
+      "RF0780"
+    ],
+    "method": "Before measuring, fix a loss and a rule for combining angles modulo 180 degrees. At R and comparison C3, leave out each visit in turn. Fix a stripe from the other visits, reserving the central radius of five pixels. Use only the outer training ring in the held-out visit to scale its height. Compare predictions with a constant and the W37 fit on the same two validation halves. Report boundary fits and rejected predictions. Do not choose a better mask per visit.",
+    "deliver": "Return all eight rows including held-out dates, prediction errors, baselines, change in fixed-radius sums and all failures. Say which additional observations would separate sky structure from detector effects.",
+    "stop": "Use the stored arrays only. Stop after the eight held-out checks. Stable orientation alone cannot distinguish a sky feature from a systematic effect.",
+    "experiment": "positions",
+    "status": "open",
+    "priority": 41,
+    "observatories": [
+      "roman"
+    ]
   }
 ]

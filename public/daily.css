@@ -58,3 +58,66 @@
 .nf-atom{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);justify-content:space-between;flex-wrap:wrap}
 #nf-atom-msg{font-size:13px;overflow-wrap:anywhere}
 .nf-atom button{white-space:nowrap}
+
+/* W37. Keep one intensity scale across the three panels in each comparison. */
+.st-box{scroll-margin-top:96px}
+.st-box .nf-label+h2{margin-top:10px}
+.st-insight,.st-view{margin:28px 0;padding:clamp(18px,3vw,34px);border:1px solid var(--line);background:var(--panel);border-radius:17px}
+.st-insight{display:grid;grid-template-columns:.9fr 1.15fr;gap:38px;align-items:center}
+.st-insight>div:first-child strong{display:block;color:var(--aqua);font-size:clamp(30px,3.5vw,45px);letter-spacing:-.045em;line-height:1.12;margin-top:12px}
+.nf-report .st-insight p{font-size:15px;line-height:1.65;margin:12px 0 0}
+.st-between,.st-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.st-chart-row{font-size:14px;line-height:1.5}
+.st-chart-row+.st-chart-row{margin-top:22px}
+.st-chart-row .st-between{gap:2px 12px;margin-bottom:8px}
+.st-chart-row .st-between span{color:var(--gray)}
+.st-chart-row b{font-variant-numeric:tabular-nums;color:var(--ink)}
+.st-bar{display:grid;grid-template-columns:3.8em 1fr 3em;align-items:center;gap:10px;margin:7px 0}
+.st-bar span{color:var(--gray)}
+.st-bar b{text-align:right}
+.st-bar div{height:10px;background:rgba(173,190,214,.12);border-radius:3px}
+.st-bar i{display:block;height:100%;background:var(--aqua);border-radius:3px}
+.st-bar:nth-child(2) i{background:#afabf2}
+.st-view .st-between h3{margin:0;font-size:24px;letter-spacing:-.035em}
+.st-view label{font-size:14px;color:var(--gray);display:inline-flex;align-items:center;gap:8px}
+.st-view select{height:40px;max-width:175px}
+.st-tools{margin:20px 0 18px}
+.st-tools input{accent-color:var(--aqua);width:17px;height:17px}
+.st-figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0}
+.st-figures figure{min-width:0;margin:0}
+.st-figures canvas{display:block;width:100%;height:auto;aspect-ratio:1;image-rendering:pixelated;border-radius:7px;background:#090e14}
+.st-wait canvas{opacity:.12}
+.st-figures figcaption{font-size:14px;color:var(--gray);margin-top:9px;text-align:center;line-height:1.4}
+.st-caption,.nf-report .st-explainer{color:var(--gray);font-size:14px;line-height:1.55;margin:9px 0}
+#st-image-status{text-align:center;font-size:13px;color:var(--aqua);margin:17px 0}
+.st-finding{margin:20px 0 6px;font-size:17px;line-height:1.55}
+.st-finding strong{display:inline-block;color:var(--aqua);padding-right:12px}
+.st-finding strong.st-rejected{color:#ffb28a}
+.st-view table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;margin:20px 0}
+.st-view th,.st-view td{border-bottom:1px solid var(--line);text-align:right;padding:9px 3px}
+.st-view th:first-child{text-align:left}
+.st-view tbody th{color:var(--gray);font-weight:450}
+.st-view .nf-links,.st-box details .nf-links{margin-top:20px}
+.st-key{display:none;gap:16px;flex-wrap:wrap;justify-content:center;font-size:13px}
+.st-view:has(#st-mask:checked) .st-key{display:flex}
+.st-key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:#fd9d6a;margin-right:5px}
+.st-key span:nth-child(2)::before{background:#37dcc6}
+.st-key span:nth-child(3)::before{background:#9d9dff}
+@media(max-width:780px){
+ .st-insight{grid-template-columns:1fr;gap:22px}
+ .st-view .nf-tabs{display:grid;grid-template-columns:repeat(4,1fr);width:100%}
+ .st-view .nf-tabs button{padding:7px 2px;font-size:13px}
+ .st-figures{gap:6px}
+ .st-figures figcaption,.st-caption,.nf-report .st-explainer{font-size:13px}
+ .st-view .st-between h3{font-size:21px}
+ .st-view label{font-size:13px}
+ .st-view table{font-size:13px}
+ .st-view td{white-space:nowrap}
+}
+@media(max-width:420px){
+ .st-view,.st-insight{padding:14px}
+ .st-view .nf-tabs button,.st-figures figcaption{font-size:12px}
+ .st-view table{font-size:11.5px}
+ .st-view select{max-width:134px}
+ .st-key{font-size:12px;gap:8px}
+}
