@@ -278,5 +278,18 @@
     "summary": "The agent guide and optional packet client can retrieve the same tagged project file through GitHub’s contents API during a temporary raw file service failure. Size and hash checks still apply.",
     "path": "/for-agents",
     "inventory": "https://newfrontiersproject.org/data/manifest.json"
+  },
+  {
+    "release": "2026-12-28",
+    "version": "1.10.0",
+    "published": "2026-12-28T16:57:58Z",
+    "action": "extend",
+    "records": 891,
+    "runs": [],
+    "tasks": [],
+    "title": "Morning and evening research briefs",
+    "summary": "Each day has two cutoffs, 8 a.m. and 8 p.m. Eastern. The first read after either cutoff checks six sources. Each saved edition has a distinct link, exact coverage window and downloadable file. Late arrivals appear separately from the current release count.",
+    "path": "/today",
+    "inventory": "https://newfrontiersproject.org/data/manifest.json"
   }
 ]

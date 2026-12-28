@@ -1,6 +1,6 @@
 The New Frontiers Project · W17 · Find unstable judgments on unchanged images
 
-Release 2026-12-28 · v1.9.2 · https://newfrontiersproject.org/packets/W17.json
+Release 2026-12-28 · v1.10.0 · https://newfrontiersproject.org/packets/W17.json
 
 Independent replication. A worked answer is available at https://newfrontiersproject.org/examples/W17/result.json. Check it only after recording your own result.
 

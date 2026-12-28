@@ -23,7 +23,7 @@ const req=(method,params={})=>({jsonrpc:'2.0',id:61,method,params})
 async function post(message,headers={}){
  return json('/mcp',200,{method:'POST',body:JSON.stringify(message),headers:{accept:'application/json, text/event-stream','content-type':'application/json',...headers}})
 }
-const pages={'/':'Explore','/today':'Daily research brief','/positions':'A peak or a streak','/review/revisit':'Blind review sheet','/observatories':'Research by telescope','/ideas':'Methods worth borrowing','/library':'Research library','/projects':'Projects in view','/experiments':'Look twice','/work':'Open work','/for-agents':'Start with one request','/review/':'Look for the same curve twice','/updates':'Recent submissions','/about':'What the index counts','/llms.txt':'/mcp','/robots.txt':'Allow: /','/feed.xml':'<feed','/sitemap.xml':'<urlset'}
+const pages={'/':'Explore','/today':'Research brief · 8 AM &amp; 8 PM ET','/positions':'A peak or a streak','/review/revisit':'Blind review sheet','/observatories':'Research by telescope','/ideas':'Methods worth borrowing','/library':'Research library','/projects':'Projects in view','/experiments':'Look twice','/work':'Open work','/for-agents':'Start with one request','/review/':'Look for the same curve twice','/updates':'Recent submissions','/about':'What the index counts','/llms.txt':'/mcp','/robots.txt':'Allow: /','/feed.xml':'<feed','/sitemap.xml':'<urlset'}
 for(const [path,label]of Object.entries(pages)){
  await check(path,async()=>{
    const r=await get(path)
@@ -237,8 +237,17 @@ await check('Daily brief, watch routing, paginated history and MCP agreement',as
  const t=await r.json()
  assert.equal(t.checks.length,6)
  assert.equal(t.version,version)
- assert.equal(Date.parse(t.window.endExclusive)-Date.parse(t.window.start),86400000)
- console.log('Daily',t.edition,t.storage,t.health,t.counts.matched,t.notice||'')
+ const span=Date.parse(t.window.endExclusive)-Date.parse(t.window.start)
+ assert(span>0&&span<=14*86400000)
+ if(t.slot!=='utc'){
+  assert.equal(t.timeZone,'America/New_York')
+  assert.equal(t.editionId,t.edition+'-'+t.slot)
+  assert.equal(t.scheduledAt,t.window.endExclusive)
+  assert(Date.parse(t.nextUpdateAt)>Date.parse(t.scheduledAt))
+  const clock=new Intl.DateTimeFormat('en-US',{timeZone:t.timeZone,hour:'numeric',hourCycle:'h23'})
+  assert.equal(Number(clock.format(new Date(t.scheduledAt))),t.slot==='am'?8:20)
+ }
+ console.log('Daily',t.editionId,t.storage,t.health,t.counts.matched,t.notice||'')
  if(origin===site)assert.equal(t.storage,'durable')
  const watch=await json('/api/today?view=watch&limit=25')
  assert.equal(watch.total,30)
@@ -249,9 +258,10 @@ await check('Daily brief, watch routing, paginated history and MCP agreement',as
  const q=await post(req('tools/call',{name:'daily_brief',arguments:{view:'work',watch:'R18'}}))
  assert.deepEqual(q.result.structuredContent,work)
  const history=await json('/api/today?view=history')
- assert(history.items.find(i=>i.date===t.edition))
- const archive=await json('/api/today?date='+t.edition+'&view=sources')
+ assert(history.items.find(i=>i.editionId===t.editionId))
+ const archive=await json('/api/today?date='+t.editionId+'&view=sources')
  assert.equal(archive.total,6)
+ assert.equal(archive.editionId,t.editionId)
  await json('/api/today?view=changes&watch=R99',404)
  await json('/api/today?view=changes&limit=26',400)
  await json('/api/today?date=2026-02-30',400)
@@ -285,6 +295,7 @@ await check('Live question, W37 replay and cross-date work',async()=>{
  const reply=await json('/api/ask?q='+encodeURIComponent(q))
  const brief=await json('/api/today?watch=R18')
  assert.equal(reply.edition,brief.edition)
+ assert.equal(reply.editionId,brief.editionId)
  assert.equal(reply.watch,'R18')
  assert.equal(reply.sources[1].source,brief.links.changes)
  assert.deepEqual((await post(req('tools/call',{name:'ask_research',arguments:{q}}))).result.structuredContent,reply)
@@ -332,7 +343,7 @@ await check('Citations, tagged releases and published reference links',async()=>
 })
 await check('Exact dated export, no watch or pagination',async()=>{
  const all=await json('/api/today')
- const path='/api/today?view=edition&date='+all.edition
+ const path='/api/today?view=edition&date='+all.editionId
  await json('/api/today?view=edition',400)
  await json(path+'&watch=R18',400)
  await json(path+'&limit=1',400)
@@ -343,7 +354,7 @@ await check('Exact dated export, no watch or pagination',async()=>{
  assert.equal(all.download.url,site+path)
  const r=await get(path)
  assert.equal(r.status,200)
- assert(r.headers.get('content-disposition').includes('frontiers-'+all.edition+'.json'))
+ assert(r.headers.get('content-disposition').includes('frontiers-'+all.editionId+'.json'))
  const b=Buffer.from(await r.arrayBuffer())
  assert.equal(b.length,all.download.bytes)
  assert.equal(hash(b),all.download.sha256)
@@ -351,9 +362,13 @@ await check('Exact dated export, no watch or pagination',async()=>{
  assert.equal(file.readAt,all.readAt)
  assert.equal(file.checks.length,all.checks.length)
  assert.equal(file.items.length,all.counts.matched)
- assert.equal(file.format,'newfrontiers.edition/1')
+ assert.equal(file.format,all.slot==='utc'?'newfrontiers.edition/1':'newfrontiers.edition/2')
+ if(all.slot!=='utc'){
+  assert.equal(file.editionId,all.editionId)
+  assert.deepEqual(file.window,all.window)
+ }
  assert(!file.registry&&!file.history)
- const {result}=await post(req('tools/call',{name:'daily_brief',arguments:{date:all.edition}}))
+ const {result}=await post(req('tools/call',{name:'daily_brief',arguments:{date:all.editionId}}))
  assert.deepEqual(result.structuredContent.download,all.download)
 })
 await check('Daily Atom feed and individual watch',async()=>{

@@ -14,7 +14,8 @@ export function withBrief(note,brief){
  const label=brief.watch,counts=brief.counts,day=brief.window.start.slice(0,10)
  const partial=brief.health!=='ok'||!!brief.notice
  const howMany=(n,noun)=>n+' '+noun+(n===1?'':'s')
- const text=['The '+brief.edition+' UTC edition covers '+day+' and any earlier updates.']
+ const time=brief.slot==='am'?'8 a.m. ET':brief.slot==='pm'?'8 p.m. ET':'UTC'
+ const text=['The '+brief.edition+' '+time+' edition covers '+(time==='UTC'?day:brief.window.start+' up to '+brief.window.endExclusive)+' and earlier updates.']
  if(brief.notice)text.push(brief.notice)
  if(label){
   text.push('For '+label+', '+howMany(counts.matched,'change')+' matched the available checks.')
@@ -32,7 +33,7 @@ export function withBrief(note,brief){
   text.push(parts.join(' · ')+'.')
  }
  if(partial)text.push('Coverage may be incomplete. Check source dates before interpreting a missing match.')
- text.push('These are leads for review. The first reader each UTC day refreshes the brief.')
- return {...note,answer:text.join(' '),edition:brief.edition,health:brief.health,watch:label,checked:brief.readAt,
+ text.push('These leads need review. The brief refreshes on the first read after 8 a.m. and 8 p.m. Eastern.')
+ return {...note,answer:text.join(' '),edition:brief.edition,editionId:brief.editionId,nextUpdateAt:brief.nextUpdateAt,health:brief.health,watch:label,checked:brief.readAt,
    sources:[{title:'Open this brief',source:brief.links.today},{title:'Daily evidence',source:brief.links.changes},{title:'Source checks',source:brief.links.sources}]}
 }

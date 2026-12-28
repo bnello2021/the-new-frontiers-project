@@ -3,17 +3,18 @@ import assert from 'node:assert/strict'
 import {readFileSync as read} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {DAY,collect,date,iso,providers,parseArxiv,parseDataCite} from '../lib/daily-sources.mjs'
+import {editionAt} from '../lib/edition-time.mjs'
 import {initial,due,windowFor,runQueries,advance,describe,hasWatch,researchRecord,watches} from '../lib/daily-ledger.mjs'
 import {makeReader,memoryStore,today} from '../lib/today.mjs'
 
 const data=key=>JSON.parse(read('public/data/'+key+'.json'))
 const seed=data('daily-seed')
-const base=Date.parse(seed.edition)+12*3600000
+const base=Date.parse(seed.edition)+14*3600000
 const keys=Object.keys(providers)
 const report=(when,rows,extra={})=>({checked:iso(when),partial:false,scanned:rows.length,rows,from:date(when-DAY),urls:['https://example.org/'],...extra})
 const fake=(when,fields={})=>Object.fromEntries(keys.map(k=>[k,Object.hasOwn(fields,k)?fields[k]:report(when,[])]))
-const totals=(when,hst)=>({id:date(when-DAY),hst,roman:1,jwst:0})
-const paper=(when,revision='v1')=>({id:'arxiv:9901.99999',source:'https://arxiv.org/abs/9901.99999',title:'Transits of a Webb exoplanet',observatories:['jwst'],revision,created:iso(when-2*DAY),updated:iso(when-DAY)})
+const totals=(when,hst)=>({id:editionAt(when).editionId,...editionAt(when).window,hst,roman:1,jwst:0})
+const paper=(when,revision='v1')=>({id:'arxiv:9901.99999',source:'https://arxiv.org/abs/9901.99999',title:'Transits of a Webb exoplanet',observatories:['jwst'],revision,created:iso(when-2*DAY),updated:iso(when-3*3600000)})
 
 test('all watches are addressable, paginated, and point to real studies or library topics',()=>{
  assert.equal(watches.length,30)
@@ -48,22 +49,25 @@ test('lease admits one concurrent writer across instances and a new instance reu
  assert.equal(again.storage,'memory')
  assert.equal(count,1)
 })
-test('first visit on a new UTC day freezes the prior edition, even across the midnight cache boundary',async()=>{
- let now=Date.parse(seed.edition)+DAY-500
+test('an evening request freezes the morning edition and leaves the UTC permalink intact',async()=>{
+ let now=Date.parse(seed.edition)+DAY+3600000-500
  const store=memoryStore()
  const reader=makeReader({clock:()=>now,store,sample:seed,query:async(_,when)=>fake(when,{census:report(when,[totals(when,4)])})})
  const original=await reader()
  now+=600
  const fresh=await reader()
- assert.notEqual(fresh.edition,original.edition)
+ assert.equal(fresh.edition,original.edition)
+ assert.equal(fresh.editionId,seed.edition+'-pm')
+ assert.equal(original.editionId,seed.edition+'-am')
  assert.equal(fresh.counts.matched,0)
  assert.equal(fresh.releases.total,5)
- assert.deepEqual((await reader({view:'history'})).items.map(r=>r.date),[date(now),seed.edition])
- const saved=await reader({date:seed.edition})
+ assert.deepEqual((await reader({view:'history'})).items.map(r=>r.editionId),[fresh.editionId,original.editionId,seed.edition])
+ assert.equal((await reader({date:seed.edition})).readAt,seed.at)
+ const saved=await reader({date:original.editionId})
  assert.equal(saved.storage,'archive')
  assert.equal(saved.readAt,original.readAt)
  assert.deepEqual(saved.counts,original.counts)
- assert(saved.links.changes.endsWith('&date='+seed.edition))
+ assert(saved.links.changes.endsWith('&date='+original.editionId))
  await assert.rejects(reader({date:'2000-01-01'}),{status:404})
 })
 test('an interrupted refresh expires, can be recovered, and does not write the archive twice',async()=>{
@@ -124,8 +128,8 @@ test('replay suppresses duplicates, flags revisions, late arrivals and archive b
  assert(gap.gap)
  const reports=await runQueries(changed,far,async()=>report(far,[]))
  assert(reports.arxiv.gap&&reports.census.gap)
- assert(!reports.sky.gap&&!reports.images.gap)
- assert.equal(reports.images.from,date(far-DAY))
+ assert(!reports.sky.gap&&reports.images.gap)
+ assert.equal(reports.images.from,iso(gap.start))
  assert.equal(reports.sky.from,null)
  assert.equal(describe(advance(changed,reports,far)).health,'sample')
 })
@@ -155,13 +159,13 @@ test('unavailable storage, invalid views, impossible dates and unrecognized watc
 test('only a recognized, successful empty archive response can mean zero releases',async()=>{
  const args=[Date.parse(seed.edition)-DAY,Date.parse(seed.edition)]
  const response=cols=>async()=>JSON.stringify({metadata:cols.map(name=>({name})),data:[]})
- const empty=await collect('census',...args,{request:response(['collection','daynumber','n'])})
- assert.deepEqual(empty.rows,[{id:seed.day,roman:0,hst:0,jwst:0}])
+ const empty=await collect('census',...args,{request:response(['collection','hournumber','n'])})
+ assert.deepEqual(empty.rows,[{id:seed.day,start:iso(args[0]),endExclusive:iso(args[1]),roman:0,hst:0,jwst:0}])
  await assert.rejects(collect('census',...args,{request:response(['error'])}))
  await assert.rejects(collect('overlap',...args,{request:response(['message'])}))
  await assert.rejects(collect('images',...args,{request:async()=>'<html>unavailable</html>'}))
- const sample=await collect('images',...args,{request:async()=>JSON.stringify({info:['collection','productid','releasedate','observationid','trgname'].map(name=>({name})),data:Array.from({length:201},(_,i)=>['HST','p'+i,args[0]/DAY+40587,'visit','a'])})})
- assert.equal(sample.rows.length,200)
+ const sample=await collect('images',...args,{request:async()=>JSON.stringify({info:['collection','productid','releasedate','observationid','trgname'].map(name=>({name})),data:Array.from({length:1001},(_,i)=>['HST','p'+i,args[0]/DAY+40587,'visit','a'])})})
+ assert.equal(sample.rows.length,1000)
  assert(sample.partial)
 })
 test('bibliography parsers exclude parent containers, filter dates, keep version evidence, and never use supplied link schemes',()=>{

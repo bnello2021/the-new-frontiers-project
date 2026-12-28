@@ -31,19 +31,57 @@ async function fetchJson(args){
  if(!response.ok)throw Error('Unavailable')
  return response.json()
 }
+const labelFor=m=>m.slot==='pm'?'8 PM ET':m.slot==='am'?'8 AM ET':'UTC'
+const editionId=m=>m.editionId||m.edition||m.date
+const stamp=(s,minutes=false)=>new Date(s).toLocaleString('en-US',{
+ timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',...(minutes?{minute:'2-digit'}:{})
+}).replaceAll('\u202f',' ')
+
+// Revalidate only a visible, live page. A reader can keep a dated issue on
+// screen indefinitely. Returning to a sleeping tab also checks its expiry.
+function liveView(refresh){
+ let expiry=Infinity,timer,retries=0
+ function check(){
+  clearTimeout(timer)
+  if(document.hidden||!Number.isFinite(expiry))return
+  const delay=expiry-Date.now()
+  if(delay>0){timer=setTimeout(check,Math.min(delay,86400000));return}
+  expiry=Infinity
+  refresh()
+ }
+ window.addEventListener('pageshow',check)
+ window.addEventListener('focus',check)
+ document.addEventListener('visibilitychange',check)
+ return data=>{
+  expiry=Infinity
+  const until=Date.parse(data?.retryAt||data?.nextUpdateAt)
+  if(Number.isFinite(until)&&until>Date.now()){
+   retries=0
+   expiry=until+500
+  }else if(data!==null&&retries<3){
+   retries++
+   expiry=Date.now()+30000
+  }
+  check()
+ }
+}
+const nextHome=byId('nf-home-text')?liveView(home):null
 async function home(){
  const holder=byId('nf-home-text')
  try{
   const m=await fetchJson({})
   const leads=m.counts.papers+m.counts.datasets
-  holder.textContent=pretty(m.edition)+' UTC · '+(m.notice?'Saved edition':m.health!=='ok'?'Partial coverage':m.releases.total+' image releases · '+leads+' research leads')
- }catch{holder.textContent='Check the most recent available edition'}
+  nextHome(m)
+  holder.textContent=pretty(m.edition)+' · '+labelFor(m)+' · '+(m.notice?'Saved edition':m.health!=='ok'?'Partial coverage':m.releases.total+' image releases · '+leads+' research leads')
+ }catch{nextHome();holder.textContent='Check the most recent available edition'}
 }
 const observe = new Set(['image','field','footprint','backfill'])
 async function start(){
  let m,rows=[],historyRows=[],index=0,mode='all',revision=0,loading=false
  const params=new URLSearchParams(location.search),edition=byId('edition'),filter=byId('nf-watch-filter')
  const status=byId('freshness'),dayRows=byId('day-rows'),pager=byId('nf-pager')
+ const next=liveView(()=>refresh(''))
+ let pinned=''
  const size=6
  filter.disabled=true
  function nav(){
@@ -109,12 +147,13 @@ async function start(){
   const rev=++revision
   if(!filter.value){byId('nf-work').innerHTML=workItems(m.work);return}
   byId('nf-work').textContent='Checking linked tasks…'
-  fetchJson({view:'work',watch:filter.value,date:edition.value,limit:3}).then(x=>{
+  fetchJson({view:'work',watch:filter.value,date:editionId(m),limit:3}).then(x=>{
    if(rev===revision)byId('nf-work').innerHTML=workItems(x.items)
   }).catch(()=>{if(rev===revision)byId('nf-work').textContent='Task list temporarily unavailable.'})
  }
 
  async function refresh(day){
+  next(null)
   edition.disabled=true
   let value
   try{
@@ -133,30 +172,38 @@ async function start(){
     return
    }
    edition.disabled=false
-   if(m)edition.value=m.storage==='archive'?m.edition:''
+   if(m)edition.value=pinned
+   if(!pinned)next()
    status.textContent='Refresh unavailable. Showing the '+(m?pretty(m.edition,true):'dated release')+' copy. Try again later.'
    status.className='nf-status nf-warn'
    return
   }
   m=value
   if(!day)historyRows=m.history
-  if(day&&!historyRows.some(t=>t.date===m.edition))historyRows.push({date:m.edition})
-  edition.innerHTML=historyRows.map((h,i)=>`<option value="${i?h.date:''}">${pretty(h.date,true)}${i?'':' · Latest'}</option>`).join('')
-  edition.value=day===historyRows[0]?.date?'':day
+  if(day&&!historyRows.some(t=>editionId(t)===editionId(m)))historyRows.push({date:m.edition,editionId:editionId(m),slot:m.slot})
+  pinned=day?editionId(m):''
+  const current=historyRows[0]
+  const latest=`<option value="">Latest · ${labelFor(current)}</option>`
+  edition.innerHTML=latest+historyRows.map(h=>`<option value="${esc(editionId(h))}">${pretty(h.date,true)} · ${labelFor(h)}</option>`).join('')
+  edition.value=pinned
+  if(!pinned)next(m)
   edition.disabled=false
   rows=m.items.slice()
   const late=m.counts.late?' · '+m.counts.late+' earlier updates':''
+  const cutoff=!pinned&&m.nextUpdateAt&&Date.parse(m.nextUpdateAt)>Date.now()?' · Next cutoff '+stamp(m.nextUpdateAt)+' ET':''
+  const range=stamp(m.window.start)+' – '+stamp(m.window.endExclusive)+' ET'
+  byId('nf-window').textContent=m.slot==='utc'?'Release window · '+pretty(m.window.start,true)+' UTC':'Release window · '+range
   const bad=m.checks.filter(t=>t.status!=='ok'||t.gap).length
   status.className='nf-status'+(bad||m.notice||m.storage==='snapshot'?' nf-warn':'')
-  status.innerHTML=`<span>${m.notice?esc(m.notice)+' ':''}${m.storage==='memory'?'Local preview · ':''}Checked ${pretty(m.readAt,true)} at ${m.readAt.slice(11,16)} UTC · Covers ${pretty(m.window.start,true)}${late}</span> <a href="#checks">${bad?bad+' checks limited or unavailable':m.checks.length+' checks complete'} ${icon('down',14)}</a>`
+  status.innerHTML=`<span>${m.notice?esc(m.notice)+' ':''}${m.storage==='memory'?'Local preview · ':''}Checked ${stamp(m.readAt,true)} ET${cutoff}${late}</span> <a href="#checks">${bad?bad+' checks limited or unavailable':m.checks.length+' checks complete'} ${icon('down',14)}</a>`
   byId('nf-numbers').innerHTML=metrics(m)
   byId('nf-health').innerHTML=health(m)
   byId('nf-export-day').hidden=!m.download
   if(m.download){
    const link=byId('nf-day-file')
    link.href=localHref(m.download.url)
-   link.download='frontiers-'+m.edition+'.json'
-   byId('nf-file-info').textContent=m.edition+' UTC · '+m.download.bytes.toLocaleString('en-US')+' bytes · All logged changes and checks, regardless of your filter.'
+   link.download='frontiers-'+editionId(m)+'.json'
+   byId('nf-file-info').textContent=pretty(m.edition,true)+' · '+labelFor(m)+' · '+m.download.bytes.toLocaleString('en-US')+' bytes · All logged changes and checks, regardless of your filter.'
    byId('nf-day-sha').textContent=m.download.sha256
   }
   const requested=new URLSearchParams(location.search),id=requested.get('watch')
@@ -171,7 +218,7 @@ async function start(){
   loading=true
   render()
   try{
-   const reply=await fetchJson({view:'changes',date:m.edition,limit:25,offset:rows.length})
+   const reply=await fetchJson({view:'changes',date:editionId(m),limit:25,offset:rows.length})
    if(m!==model)return
    if(reply.readAt!==m.readAt){await refresh(edition.value);return}
    rows.push(...reply.items)

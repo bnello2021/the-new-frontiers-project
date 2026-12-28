@@ -17,12 +17,13 @@ const linkOut=(url,text)=>`<a class="nf-out" href="${ext(url)}" rel="noreferrer"
 
 export function dailyLayout(fallback,ids){
  return `<div class="wrap nf-page" id="day-top">
- <div class="nf-intro"><div><div class="eyebrow"><span class="rule"></span>Daily research brief</div><h1>Today<span class="accent">.</span></h1>
+ <div class="nf-intro"><div><div class="eyebrow"><span class="rule"></span>Research brief · 8 AM &amp; 8 PM ET</div><h1>Today<span class="accent">.</span></h1>
  <p>See what changed, follow a result and pick up the next test.</p></div>
- <div class="nf-head-actions"><label>Edition · UTC <select id="edition" disabled aria-label="Select daily edition"><option value="">Latest</option></select></label>
+ <div class="nf-head-actions"><label>Edition <select id="edition" disabled aria-label="Select daily edition"><option value="">Latest</option></select></label>
  <a class="nf-control" id="json-button" href="/api/today">Agent JSON ${icon('diagonal',15)}</a></div></div>
  <div class="nf-status" id="freshness" role="status">Dated example · Checking the latest available edition…</div>
  <noscript><p>This is the representative release snapshot. <a href="/api/today">Read the current brief in JSON</a>. Enable JavaScript to follow results on this device.</p></noscript>
+ <p id="nf-window"></p>
  <div id="nf-numbers">${metrics(fallback)}</div>
  <div class="nf-columns"><div class="nf-feed">
  <div class="nf-between"><h2>What changed</h2><a id="feed-json" href="/api/today?view=changes">Changes JSON ${icon('diagonal',14)}</a></div>
@@ -52,13 +53,13 @@ export function dailyLayout(fallback,ids){
  <a class="nf-secondary" href="/work">All open work ${icon('arrow',15)}</a></div>
  </aside></div>
  <section class="nf-sources" id="checks"><div class="nf-between"><h2>Source checks</h2><a id="source-json" href="/api/today?view=sources">Queries ${icon('diagonal',15)}</a></div>
- <p>All dates use UTC. An unavailable check keeps its last successful date. It never means zero matches. Open a source for its limits and exact queries.</p>
+ <p>Editions use Eastern time. Source timestamps below use UTC. An unavailable check keeps its last successful date. It never means zero matches. Open a source for its limits and exact queries.</p>
  <div id="nf-health">${health(fallback)}</div></section>
  <div class="nf-export-day" id="nf-export-day" hidden>
  <a class="nf-control" id="nf-day-file" download>Download full edition</a>
  <div><p id="nf-file-info"></p><details><summary>Verify this copy</summary>
  <p>SHA-256 of the full JSON file</p><code id="nf-day-sha"></code><p>Save the file and this checksum together. A retry can change the current edition. <a class="link" href="/about#continuity">How to cite it</a></p></details></div></div>
- <section class="nf-about"><h3>How this brief stays current</h3><p>Opening the home page, Today, the Atom feed or its API refreshes the shared brief for a new UTC day. It covers the previous complete day. There is no background timer. Release counts and literature queries look back at least three extra days for corrections, with a 14-day limit after gaps. The short image list covers the latest complete day. Field checks compare the full selected inventory. New leads appear separately from the <a href="/library">reviewed library</a>.</p>
+ <section class="nf-about"><h3>How this brief stays current</h3><p>The first visit or feed, API or MCP request after 8 a.m. and 8 p.m. Eastern checks all six sources. A visible home page or the latest edition checks again at each cutoff. If nobody reads an edition, the next check covers the missed interval, up to 14 days. Release totals cover the displayed window. The list also includes late records and revisions. Field checks reflect what the archive returned at the time shown. New leads appear separately from the <a href="/library">reviewed library</a>.</p>
  <p>People and agents can use the same <a href="/api/today?view=history">edition history</a>, <a href="/api/today?view=watch">watch definitions</a> and <a href="/for-agents">research tools</a>. For recent Roman submissions between editions, use <a href="/updates">the live search</a>.</p></section></div>`
 }
 export function frame(row,view,blurred=false){
@@ -76,7 +77,7 @@ export function metrics(m){
  const watchOK=good('sky')&&good('overlap'),paperOK=good('arxiv')&&good('datacite')
  const hits=c.fields+c.footprints
  return `<div class="nf-strip">
- <div><div class="nf-label">${good('census')?'Image releases':'Last count'} · ${pretty(m.window.start)}</div><div class="nf-big">${a?.total??'—'} ${a?mini(m.census):''}</div><p>${a?`Roman ${a.roman} · Webb ${a.jwst} · Hubble ${a.hst}`:'Totals unavailable'}</p></div>
+ <div><div class="nf-label">${good('census')?'Image releases':'Count unavailable'}</div><div class="nf-big">${a?.total??'—'} ${a?mini(m.census):''}</div><p>${a?`Roman ${a.roman} · Webb ${a.jwst} · Hubble ${a.hst}`:'Totals unavailable'}</p></div>
  <div><div class="nf-label">Research leads</div><div class="nf-big">${paperOK?c.papers+c.datasets:'Partial'}</div><p>${paperOK?`${plural(c.papers,'preprint')} · ${plural(c.datasets,'DataCite record')}`:'Check the source limits below'}</p></div>
  <div><div class="nf-label">Field changes</div><div class="nf-big">${watchOK?hits:'Partial'}</div><p>${watchOK?`${m.amounts.sky} Roman products monitored`:'One or more checks incomplete'}</p></div>
  </div>`
@@ -94,7 +95,7 @@ export function renderItems(rows){
   const info=t.kind==='image'?[t.product,t.band,t.instrument,'Program '+t.program].filter(Boolean).join(' · '):t.reason
   const day=t.updated||t.released||t.firstSeen
   return `<article class="nf-item" data-kind="${t.kind}"><div class="nf-context"><span>${kinds[t.kind]} · ${t.observatories.map(k=>obs[k]).join(' + ')}</span>
-   <b>${esc(t.action)}</b>${t.late?'<b>Earlier date</b>':''}</div>
+   <b>${esc(t.action)}</b>${t.late?'<b>Earlier update</b>':''}</div>
    <h3><a href="${ext(t.source)}" target="_blank" rel="noreferrer">${esc(t.title)} ${icon('diagonal',16)}</a></h3>
    <p>${esc(info)}</p><div class="nf-links"><span>${t.released?'Released':t.updated?'Updated':'Seen'} ${pretty(day)}</span>${t.observed?`<span>Observed ${pretty(t.observed,true)}</span>`:''}
    ${t.related?`<a href="${href(t.related)}">Open ${esc(t.record)}</a>`:''}

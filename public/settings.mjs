@@ -6,7 +6,7 @@ export const site='https://newfrontiersproject.org'
 export const repo='https://github.com/bnello2021/the-new-frontiers-project'
 export const raw='https://raw.githubusercontent.com/bnello2021/the-new-frontiers-project/main/'
 export const release='2026-12-28'
-export const version='1.9.2'
+export const version='1.10.0'
 export const topics=[
  ['dark-matter','Dark matter','Lensing & mass maps'],
  ['exoplanets','Exoplanets','Planets & host stars'],

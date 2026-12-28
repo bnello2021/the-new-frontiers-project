@@ -423,7 +423,7 @@
   {
     "id": "daily",
     "question": "What changed today?",
-    "answer": "Open Today for the most recent edition, changes, coverage and suggested work. The first reader each UTC day refreshes the previous complete day. A day without requests has no edition. Check each source for a date and status.",
+    "answer": "Open Today for the most recent edition, changes, coverage and suggested work. The first read after 8 a.m. and 8 p.m. Eastern checks for updates. A missed interval carries into the next read for up to 14 days. Check each source for a time and status.",
     "terms": "daily today update change latest releases brief",
     "path": "/today",
     "label": "Check today’s brief",

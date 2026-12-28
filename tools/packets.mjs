@@ -95,10 +95,11 @@ out('data/continuity.json',{
   template:'https://api.github.com/repos/'+repo.split('github.com/')[1]+'/contents/{path}?ref='+tag,
   accept:'application/vnd.github.raw+json',use:'For a 502, 503 or 504 from the raw file server, try the exact repository path with this Accept header. Verify byte size and SHA-256. Respect access restrictions and rate limits.'},
  identifiers:{record:site+'/library?record={RFid}',experiment:site+'/api/runs?id={Rid}',task:site+'/packets/{Wid}.json',stripeComparison:site+'/positions?position={R-or-C3}&visit={YYYY-MM-DD}#compare'},
- history:site+'/api/today?view=history',edition:site+'/api/today?date={YYYY-MM-DD}',
+ history:site+'/api/today?view=history',edition:site+'/api/today?date={editionId}',
+ schedule:{timeZone:'America/New_York',times:['08:00','20:00'],refresh:'on first read',id:'YYYY-MM-DD-am or YYYY-MM-DD-pm. Always use an editionId from history.'},
  instructions:[
   'To reproduce a release, record its tag and commit, follow taggedInventory and compare SHA-256 values with the raw files in taggedData. The main branch changes.',
-  'Use a listed UTC date and check readAt, storage, health, gaps and source limits. The current edition can be revised on retry. A day without a visit may have no edition.',
+  'Pass a listed editionId as date and check readAt, nextUpdateAt, storage, health, gaps and source limits. A retry can revise the current edition. A missed interval rolls into the next read for up to 14 days.',
   'The summary download field covers all logged changes and source checks, even when a watch is selected. Save the downloaded JSON bytes, size and SHA-256. If the hash changed, refresh the summary before using the new revision.',
   'Credit original data and research separately. Daily leads are unreviewed. Check terms before redistributing evidence.'
  ],

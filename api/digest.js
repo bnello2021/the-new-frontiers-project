@@ -1,5 +1,6 @@
 import {createHash} from 'node:crypto'
 import {digestSource} from '../lib/today.mjs'
+import {cacheSeconds,editionKey} from '../lib/edition-time.mjs'
 import {watches} from '../lib/daily-ledger.mjs'
 import {site,projectName,projectSite} from '../public/settings.mjs'
 
@@ -17,13 +18,15 @@ export function atom(source,watch){
  const entries=source.days.map(day=>{
   const match=day.digest?.[watch?.id||'all']
   if(watch&&!match)return ''
-  const page=site+'/today?date='+day.date+(criteria?'&'+criteria:'')
+  const page=site+'/today?date='+editionKey(day)+(criteria?'&'+criteria:'')
   const n=watch?match.count:day.items
-  const text=['Covers '+day.windowDay+' UTC and earlier updates.',watch?'':day.released==null?'Release totals unavailable.':day.released+' public image releases.',
+  const label=day.date+(day.slot==='am'?' · 8 a.m. ET':day.slot==='pm'?' · 8 p.m. ET':'')
+  const window=day.window&&day.slot!=='utc'?day.window.start+' to '+day.window.endExclusive+' (exclusive)':day.windowDay+' UTC'
+  const text=['Covers '+window+' and earlier updates.',watch?'':day.released==null?'Release totals unavailable.':day.released+' public image releases.',
    day.health==='ok'?'':'Coverage is incomplete. See source checks.',match?'First match. '+match.first:'','Check the evidence before treating a lead as a finding.'].filter(Boolean).join(' ')
-  return '<entry><id>'+xml(identifier(page))+'</id><title>'+xml(day.date+' · '+plural(n)+(watch?' for '+watch.id:''))+'</title><updated>'+xml(day.checkedAt)+'</updated>'+link(page)+'<summary type="text">'+xml(text)+'</summary></entry>'
+  return '<entry><id>'+xml(identifier(page))+'</id><title>'+xml(label+' · '+plural(n)+(watch?' for '+watch.id:''))+'</title><updated>'+xml(day.checkedAt)+'</updated>'+link(page)+'<summary type="text">'+xml(text)+'</summary></entry>'
  }).join('\n')
- return '<?xml version="1.0" encoding="UTF-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>'+xml(title)+'</title><id>'+xml(identifier(self))+'</id><link rel="self" type="application/atom+xml" href="'+xml(self)+'"/>'+link(home)+'<updated>'+xml(source.readAt)+'</updated><author><name>'+xml(projectName)+'</name></author><subtitle>'+xml((source.notice?source.notice+' ':'')+(watch?'Matching editions among the last 31 saved briefs. ':'The last 31 saved briefs. ')+'Public metadata, refreshed on access each UTC day.')+'</subtitle>\n'+entries+'\n</feed>\n'
+ return '<?xml version="1.0" encoding="UTF-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>'+xml(title)+'</title><id>'+xml(identifier(self))+'</id><link rel="self" type="application/atom+xml" href="'+xml(self)+'"/>'+link(home)+'<updated>'+xml(source.readAt)+'</updated><author><name>'+xml(projectName)+'</name></author><subtitle>'+xml((source.notice?source.notice+' ':'')+(watch?'Matching editions among the last 31 saved briefs. ':'The last 31 saved briefs. ')+'Public metadata, refreshed on the first read after 8 a.m. and 8 p.m. Eastern.')+'</subtitle>\n'+entries+'\n</feed>\n'
 }
 
 export default async function digest(req,res){
@@ -43,8 +46,7 @@ export default async function digest(req,res){
   const source=await digestSource()
   const body=atom(source,watch)
   const etag='"'+createHash('sha256').update(body).digest('hex').slice(0,24)+'"'
-  const remaining=Math.floor((86400000-Date.now()%86400000)/1000)
-  const ttl=Math.min(remaining,source.notice?20:source.health==='partial'?120:600)
+  const ttl=cacheSeconds(source)
   res.setHeader('Content-Type','application/atom+xml; charset=utf-8')
   res.setHeader('ETag',etag)
   res.setHeader('Cache-Control','public, max-age=0, must-revalidate, s-maxage='+ttl)

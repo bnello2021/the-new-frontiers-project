@@ -1,6 +1,6 @@
 {
   "name": "the-new-frontiers-project",
-  "version": "1.9.2",
+  "version": "1.10.0",
   "private": true,
   "type": "module",
   "description": "Open astronomy across observatories, with reproducible experiments for people and AI agents.",

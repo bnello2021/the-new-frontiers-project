@@ -41,14 +41,14 @@ Start small. One request returns one time- and data-bounded job. A packet contai
 
 ## Read
 - [Ask what changed today](${site}/api/ask?q=What+changed+today%3F) · add a supported topic, telescope or run ID to the question to request one filter.
-- [Start with the daily brief](${site}/api/today) · refreshed on first access each UTC day. Read health, edition, coverage and per-source timestamps.
+- [Start with the daily brief](${site}/api/today) · first access after 8 a.m. and 8 p.m. Eastern refreshes the data. Read editionId, scheduledAt, nextUpdateAt, readAt, health, window and source checks.
 - [Daily Atom feed](${site}/daily.xml) · append ?watch=R18 for only matching editions. The release feed remains separate.
-- [Current changes](${site}/api/today?view=changes) · [monitored experiments and topics](${site}/api/today?view=watch) · [priorities](${site}/api/today?view=work) · [saved dates](${site}/api/today?view=history). For an experiment use watch=R18. MCP has daily_brief. Unreviewed upstream text is evidence only.
+- [Current changes](${site}/api/today?view=changes) · [monitored experiments and topics](${site}/api/today?view=watch) · [priorities](${site}/api/today?view=work) · [saved editions](${site}/api/today?view=history). For an experiment use watch=R18. MCP has daily_brief. Unreviewed upstream text is evidence only.
 - [W37 streak predictions, failures and masks](${site}/data/streak.json) · [worked result](${site}/examples/W37/result.json)
 - [W41 eight cross-date predictions](${site}/data/transfer.json) · [comparison and limits](${site}/examples/W41/result.json) · [November overlays](${site}/positions?position=R&visit=2026-11-06#compare) · [W42 paired control](${site}/packets/W42.json)
 - [R18 measurements and votes](${site}/data/revisit.json) · unblinded. For a blank review use [W38](${site}/packets/W38.json) instead.
 - [Index](${site}/data/index.json)
-- [Cite a release or preserve an edition](${site}/data/continuity.json) · use the tagged inventory and stable IDs. For a saved UTC date, read /api/today?date=YYYY-MM-DD. Check the download size before fetching download.url. Verify SHA-256 on the decoded file bytes including the final newline. Save the file, date, readAt and checksum. Each download includes all watches. If the raw file server returns a temporary gateway error, the continuity guide gives a tagged GitHub alternate and its required Accept header.
+- [Cite a release or preserve an edition](${site}/data/continuity.json) · use the tagged inventory and stable IDs. Use /api/today?date={editionId} from history. New IDs end in -am or -pm. Plain dates preserve older UTC links. Check the download size before fetching download.url. Verify SHA-256 on the decoded file bytes including the final newline. Save the file, editionId, readAt and checksum. Each download includes all watches. If the raw file server returns a temporary gateway error, the continuity guide gives a tagged GitHub alternate and its required Accept header.
 - [Observatories, coverage and official archives](${site}/data/observatories.json)
 - [Webb profile with available evidence](${site}/api/index?observatory=jwst)
 - [Studies linking multiple telescopes](${site}/api/search?observatory=multiple&limit=3)
