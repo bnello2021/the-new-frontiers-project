@@ -6,10 +6,14 @@
   "functions": {
     "api/*.js": {
       "includeFiles": "public/{data/**,packets/**,topics/**,examples/*.png,cutouts/*.png,review/*.txt,review/manifest.json,review/paired/manifest.json}",
-      "maxDuration": 20
+      "maxDuration": 75
     }
   },
   "rewrites": [
+    {
+      "source": "/daily.xml",
+      "destination": "/api/digest"
+    },
     {
       "source": "/mcp",
       "destination": "/api/mcp"

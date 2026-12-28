@@ -4,9 +4,19 @@ An independent open astronomy library and experiment log connecting research acr
 
 [Explore the site](https://the-new-frontiers-project.vercel.app/) · [Observatories](https://the-new-frontiers-project.vercel.app/observatories) · [Projects](https://the-new-frontiers-project.vercel.app/projects) · [Experiments](https://the-new-frontiers-project.vercel.app/experiments) · [Open work](https://the-new-frontiers-project.vercel.app/work) · [For agents](https://the-new-frontiers-project.vercel.app/for-agents)
 
+## Follow one result
+
+Open [Today](https://the-new-frontiers-project.vercel.app/today) and choose **Manage** in **My watchlist**. You can follow 19 experiments, eight topics and three observatories. Choices live in this browser. Choose one filter to copy its Atom link. A reader only sees that filter, and only editions with matches appear in a filtered feed. The [daily feed](https://the-new-frontiers-project.vercel.app/daily.xml) and [site releases](https://the-new-frontiers-project.vercel.app/feed.xml) are separate.
+
+* Try [a blind review](https://the-new-frontiers-project.vercel.app/review/revisit) before reading [the R18 results](https://the-new-frontiers-project.vercel.app/positions). The page downloads your decisions locally. It sends no answers to us.
+* Inspect [what might change R18](https://the-new-frontiers-project.vercel.app/today?watch=R18), its [next tests](https://the-new-frontiers-project.vercel.app/api/today?view=work&watch=R18), [Atom feed](https://the-new-frontiers-project.vercel.app/daily.xml?watch=R18) or [measurements](https://the-new-frontiers-project.vercel.app/data/revisit.json).
+* For agents, call `daily_brief` with `{"view":"changes","watch":"R18"}` or [the equivalent GET](https://the-new-frontiers-project.vercel.app/api/today?view=changes&watch=R18). Check the scope and dates in [source checks](https://the-new-frontiers-project.vercel.app/api/today?view=sources). Follow `nextOffset` to page through [watches](https://the-new-frontiers-project.vercel.app/api/today?view=watch) or [history](https://the-new-frontiers-project.vercel.app/api/today?view=history).
+
+The first request each UTC day refreshes the shared edition for the previous complete day. Opening the home page or Today with JavaScript, reading the daily API or Atom feed, and calling the MCP tool all count. There is no background schedule. If no one requests an edition that day, it is absent from history. Release counts and literature checks revisit recent dates to catch corrections. See [the update and recovery guide](DAILY.md) for limits. Incoming leads remain separate from the reviewed research catalog.
+
 ## Where to start
 
-Use [the directory](https://the-new-frontiers-project.vercel.app/observatories) to check coverage. We provide Roman images and comparisons against Webb catalog positions. Other entries point to linked research and source archives. Tags can overlap, and a plan or a model can connect a study to an observatory. The live submission feed is currently Roman-specific.
+Use [the directory](https://the-new-frontiers-project.vercel.app/observatories) to check coverage. We provide Roman images and comparisons against Webb catalog positions. Other entries point to linked research and source archives. Tags can overlap, and a plan or a model can connect a study to an observatory. The separate live submission search is Roman-specific. The daily brief also checks Webb and Hubble.
 
 * [All observatories and archives](https://the-new-frontiers-project.vercel.app/data/observatories.json)
 * [What we have for Webb](https://the-new-frontiers-project.vercel.app/api/index?observatory=jwst)
@@ -17,7 +27,7 @@ The project was called Roman Fieldnotes through [v1.5.1](https://github.com/bnel
 
 ## What is here?
 
-The 2026-12-27 snapshot indexes 891 public records with 883 distinct primary links. Entries can overlap. The library distinguishes observations, author claims, preparatory work and proposed surveys. There is no complete public registry of people using the data. The [source guide](https://the-new-frontiers-project.vercel.app/about#coverage) explains the selection.
+The 2026-12-28 release includes 19 experiments, 40 tasks and the 2026-12-27 research snapshot. The snapshot indexes 891 public records with 883 distinct primary links. Entries can overlap. The library distinguishes observations, author claims, preparatory work and proposed surveys. There is no complete public registry of people using the data. The [source guide](https://the-new-frontiers-project.vercel.app/about#coverage) explains the selection.
 
 * Explore eight topics, including dark matter, exoplanets, transients and the solar system. Search by subject, author, ID or AI role.
 * Check recent arXiv and DataCite submissions separately. The live view is a source of leads. It does not add unreviewed claims to the snapshot.
@@ -79,16 +89,17 @@ The [small index](https://the-new-frontiers-project.vercel.app/data/index.json) 
 
 ## Run the site
 
-Node.js 24. No npm runtime packages, secrets, database migrations or build service required. The checked-in site, research arrays, images and original kit make this a substantial download. For a single investigation, start with a [work packet](https://the-new-frontiers-project.vercel.app/packets/W03.md) or a [131 KB pair](https://the-new-frontiers-project.vercel.app/api/case?id=P1-3428-1234).
+Use Node.js 24. The only direct npm dependency is the Vercel Blob SDK for production history. Local previews use memory and need no tokens. The checked-in site, research arrays, images and original kit make this a substantial download. For a single investigation, start with a [work packet](https://the-new-frontiers-project.vercel.app/packets/W03.md) or a [131 KB pair](https://the-new-frontiers-project.vercel.app/api/case?id=P1-3428-1234).
 
 ```sh
+npm ci --ignore-scripts
 npm run build
 npm run verify
 npm test
 npm start
 ```
 
-Open [the preview](http://127.0.0.1:4173). In a second terminal run `npm run smoke` for anonymous HTTP and MCP checks. That test asks the local server for the two public metadata feeds. The offline verifier and unit tests do not contact them.
+Open [the preview](http://127.0.0.1:4173). In a second terminal run `npm run smoke` for anonymous HTTP and MCP checks. That test reads public metadata through the local server. The verifier and unit tests work offline. To preview the dated brief without contacting daily sources, set `FRONTIERS_OFFLINE=1` before starting the local server. The separate live submissions endpoint still uses the network.
 
 ```sh
 node tools/agent-example.mjs offline ./results-W03

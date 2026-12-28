@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto'
 import {site,projectName,version,previousSite} from '../public/settings.mjs'
 const base=process.argv[2]||'http://127.0.0.1:4173'
 const origin=new URL(base).origin
-const get=(path,opts={})=>fetch(origin+path,{signal:AbortSignal.timeout(22000),...opts})
+const get=(path,opts={})=>fetch(origin+path,{signal:AbortSignal.timeout(path.startsWith('/api/today')?74000:30000),...opts})
 const checks=[]
 async function check(path,fn){
  try{await fn();checks.push(path);console.log('OK',path)}
@@ -23,7 +23,7 @@ const req=(method,params={})=>({jsonrpc:'2.0',id:61,method,params})
 async function post(message,headers={}){
  return json('/mcp',200,{method:'POST',body:JSON.stringify(message),headers:{accept:'application/json, text/event-stream','content-type':'application/json',...headers}})
 }
-const pages={'/':'Explore','/observatories':'Research by telescope','/ideas':'Methods worth borrowing','/library':'Research library','/projects':'Projects in view','/experiments':'Look twice','/work':'Open work','/for-agents':'Start with one request','/review/':'Look for the same curve twice','/updates':'Recent submissions','/about':'What the index counts','/llms.txt':'/mcp','/robots.txt':'Allow: /','/feed.xml':'<feed','/sitemap.xml':'<urlset'}
+const pages={'/':'Explore','/today':'Daily research brief','/positions':'A peak or a streak','/review/revisit':'Blind review sheet','/observatories':'Research by telescope','/ideas':'Methods worth borrowing','/library':'Research library','/projects':'Projects in view','/experiments':'Look twice','/work':'Open work','/for-agents':'Start with one request','/review/':'Look for the same curve twice','/updates':'Recent submissions','/about':'What the index counts','/llms.txt':'/mcp','/robots.txt':'Allow: /','/feed.xml':'<feed','/sitemap.xml':'<urlset'}
 for(const [path,label]of Object.entries(pages)){
  await check(path,async()=>{
    const r=await get(path)
@@ -46,9 +46,9 @@ await check('Discovery',async()=>{
  assert.equal(index.records,891)
  assert.equal(index.name,projectName)
  assert.equal(index.version,version)
- assert.equal(index.researchRuns,18)
+ assert.equal(index.researchRuns,19)
  const protocol=await json('/openapi.json')
- assert.equal(Object.keys(protocol.paths).length,11)
+ assert.equal(Object.keys(protocol.paths).length,12)
  const t=await json('/api/topic?topic=exoplanets')
  assert.equal(t.records,60)
  const subset=await get('/topics/exoplanets.ndjson')
@@ -181,7 +181,7 @@ await check('MCP negotiation and calls',async()=>{
  const hdr={'mcp-protocol-version':version,'mcp-method':'server/discover'}
  assert((await post(req('server/discover',{_meta}),hdr)).result.supportedVersions.includes(version))
  const list=await post(req('tools/list',{_meta}),{...hdr,'mcp-method':'tools/list'})
- assert.equal(list.result.tools.length,11)
+ assert.equal(list.result.tools.length,12)
  const detail=await post(req('tools/call',{_meta,name:'get_packet',arguments:{id:'W03'}}),{...hdr,'mcp-method':'tools/call','mcp-name':'get_packet'})
  assert.equal(detail.result.structuredContent.id,'W03')
  const getOnly=await get('/mcp')
@@ -226,6 +226,69 @@ await check('Signed signal probe, two visits, 12 angles and a verified image',as
  assert.equal(summary.higher,7)
  assert.equal(summary.primary.diff,.030134)
  await json('/api/case?study=response&id=COSJ100134%2B022039',404)
+})
+await check('Daily brief, watch routing, paginated history and MCP agreement',async()=>{
+ const r=await get('/api/today')
+ assert.equal(r.status,200)
+ assert.equal(r.headers.get('access-control-allow-origin'),'*')
+ assert.match(r.headers.get('cache-control')||'',/max-age=0/)
+ const t=await r.json()
+ assert.equal(t.checks.length,6)
+ assert.equal(t.version,version)
+ assert.equal(Date.parse(t.window.endExclusive)-Date.parse(t.window.start),86400000)
+ console.log('Daily',t.edition,t.storage,t.health,t.counts.matched,t.notice||'')
+ if(origin===site)assert.equal(t.storage,'durable')
+ const watch=await json('/api/today?view=watch&limit=25')
+ assert.equal(watch.total,30)
+ assert.equal(watch.nextOffset,25)
+ assert(watch.items.some(w=>w.id==='R18'))
+ const work=await json('/api/today?view=work&watch=R18')
+ assert(work.items.find(t=>t.id==='W37'))
+ const q=await post(req('tools/call',{name:'daily_brief',arguments:{view:'work',watch:'R18'}}))
+ assert.deepEqual(q.result.structuredContent,work)
+ const history=await json('/api/today?view=history')
+ assert(history.items.find(i=>i.date===t.edition))
+ const archive=await json('/api/today?date='+t.edition+'&view=sources')
+ assert.equal(archive.total,6)
+ await json('/api/today?view=changes&watch=R99',404)
+ await json('/api/today?view=changes&limit=26',400)
+ await json('/api/today?date=2026-02-30',400)
+ await json('/api/today?watch=R18&watch=roman',400)
+ await json('/api/today',405,{method:'POST'})
+})
+await check('Anonymous W38 inputs, the R18 measurements and two first responses',async()=>{
+ const packet=await json('/packets/W38.json')
+ assert.equal(packet.inputs.length,2)
+ for(const f of packet.inputs){
+  const p=new URL(f.url).pathname
+  assert(p.startsWith('/review/revisit/'))
+  const r=await get(p)
+  const bytes=Buffer.from(await r.arrayBuffer())
+  assert.equal(bytes.length,f.bytes)
+  assert.equal(hash(bytes),f.sha256)
+ }
+ const r=await json('/data/revisit.json')
+ assert.equal(r.records.length,5)
+ assert.equal(r.reviews.reviewers.length,2)
+ assert.equal(r.reviews.reviewers[0].votes.R[3],'U')
+ const run=await json('/api/runs?id=R18&detail=1')
+ assert.equal(run.counts.agreed,8)
+ assert.deepEqual(run.counts,r.counts)
+})
+await check('Daily Atom feed and individual watch',async()=>{
+ for(const url of ['/daily.xml','/daily.xml?watch=R18']){
+  const response=await get(url)
+  assert.equal(response.status,200)
+  assert.match(response.headers.get('content-type'),/application\/atom\+xml/)
+  assert.equal(response.headers.get('access-control-allow-origin'),'*')
+  const contents=await response.text()
+  assert(contents.includes('<feed xmlns="http://www.w3.org/2005/Atom">'))
+  if(url.includes('R18'))assert(contents.includes('/daily.xml?watch=R18'))
+  else assert(contents.includes('<entry>'))
+  assert.equal((await get(url,{headers:{'if-none-match':response.headers.get('etag')}})).status,304)
+ }
+ assert.equal((await get('/daily.xml?watch=R18&watch=roman')).status,400)
+ assert.equal((await get('/daily.xml?watch=unknown')).status,400)
 })
 await check('Unreviewed metadata or labeled fallback',async()=>{
  const feed=await json('/api/latest?limit=20')

@@ -288,5 +288,25 @@
       "roman",
       "jwst"
     ]
+  },
+  {
+    "id": "R18",
+    "title": "Did the peak vanish or did the detector miss it?",
+    "status": "two positions remain unresolved",
+    "summary": "A November image recovered 17 of 17 previously repeated positions and 2 of 20 seen once. Claude and Gemini agreed on eight visual judgments of the two latter positions on four dates. Both saw a compact peak near R on October 29, where the fixed rule missed. Both marked its November 6 view uncertain despite a detector match.",
+    "limits": "The reviews share the same images. One position lies near a diagonal streak. Aperture sums and local scatter cannot establish a change in intrinsic brightness. December 1 had no usable pixels in these windows.",
+    "link": "/positions",
+    "data": "/data/revisit.json",
+    "next": [
+      "W37",
+      "W38",
+      "W40"
+    ],
+    "observatories": [
+      "roman",
+      "hst",
+      "jwst",
+      "gaia"
+    ]
   }
 ]

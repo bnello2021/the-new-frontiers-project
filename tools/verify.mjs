@@ -25,7 +25,12 @@ function local(url){
 function checkURL(url,parent){
  if(!url||url.startsWith('data:')||url.startsWith('#'))return
  const path=local(url)
- if(!path||path.startsWith('public/api/')||path==='public/mcp')return
+ if(!path||path.startsWith('public/api/'))return
+ if(path==='public/mcp'||path==='public/daily.xml'){
+  const route=JSON.parse(read('vercel.json')).rewrites.find(r=>r.source===path.slice(6))
+  assert(route&&existsSync(route.destination.slice(1)+'.js'),parent+' needs a deployed route for '+url)
+  return
+ }
  assert(existsSync(path),parent+' links to missing '+path)
  if(statSync(path).isDirectory())assert(existsSync(path+'/index.html'),path+' index missing')
 }

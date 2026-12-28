@@ -26,3 +26,7 @@ The site uses web-size versions and crops of Roman’s first public images. They
 * [Fornax A and NGC 1317](https://science.nasa.gov/asset/roman/fornax-a/). NASA, STScI and Caltech/IPAC. Processing by Alyssa Pagan, Joseph DePasquale, Robert Hurt, Dario Fadda and Maxime Rizzo.
 
 DM Sans is distributed under the [SIL Open Font License](public/assets/DM-Sans-LICENSE.txt).
+
+## Daily brief and the four-visit study
+
+The brief links to the [MAST archive](https://mast.stsci.edu/), [ESA ESASky](https://sky.esa.int/), [arXiv](https://arxiv.org/) and [DataCite](https://datacite.org/). Use the original query links under [source checks](https://the-new-frontiers-project.vercel.app/api/today?view=sources) for selection, dates and limits. R18 uses Roman WFI F158 coadds from program 1084. The [study inventory](research/revisit-inputs.json) identifies its products. The anonymous image sheet is a display of those pixels. Archive checks also include Gaia. Claude and Gemini judgments are attributed to their respective services in the [review log](research/reviews/positions.json). Publication of a review does not imply endorsement or scientific confirmation.

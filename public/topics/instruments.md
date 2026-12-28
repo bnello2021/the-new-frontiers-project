@@ -1,6 +1,6 @@
 # Instruments · The New Frontiers Project
 
-2026-12-27 · 176 records
+2026-12-28 · 176 records
 
 Entries overlap. Separate plans and reports from measured results. Follow primary sources for updates.
 
@@ -36,6 +36,8 @@ Some commissioning exposures were taken before final focus or without guiding. A
 
 - [R17 · How much of a faint image survives subtraction? (shape partly preserved)](https://the-new-frontiers-project.vercel.app/experiments#response)
 
+- [R18 · Did the peak vanish or did the detector miss it? (two positions remain unresolved)](https://the-new-frontiers-project.vercel.app/positions)
+
 ## Related methods outside the catalog
 
 - [Generate a harder test sky](https://the-new-frontiers-project.vercel.app/ideas#M01) · Simulated galaxies · [source](https://arxiv.org/abs/2612.35838)
@@ -65,5 +67,9 @@ Some commissioning exposures were taken before final focus or without guiding. A
 - [W29 · Would choosing when to subtract be enough?](https://the-new-frontiers-project.vercel.app/packets/W29.json) · 25 min · 0.7 MB
 
 - [W32 · Does moving the fitted center distort the signal?](https://the-new-frontiers-project.vercel.app/packets/W32.json) · 25 min · 0.45 MB
+
+- [W37 · Can a diagonal streak move a peak?](https://the-new-frontiers-project.vercel.app/packets/W37.json) · 40 min · 1.45 MB
+
+- [W40 · Test whether a new image can answer an old question](https://the-new-frontiers-project.vercel.app/packets/W40.json) · 20 min · 0.15 MB
 
 [Full subset](https://the-new-frontiers-project.vercel.app/topics/instruments.ndjson) · [Brief JSON](https://the-new-frontiers-project.vercel.app/topics/instruments.json) · [Library](https://the-new-frontiers-project.vercel.app/library?topic=instruments)

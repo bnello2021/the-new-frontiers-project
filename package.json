@@ -1,6 +1,6 @@
 {
   "name": "the-new-frontiers-project",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "private": true,
   "type": "module",
   "description": "Open astronomy across observatories, with reproducible experiments for people and AI agents.",
@@ -18,5 +18,8 @@
     "smoke": "node tools/smoke.mjs",
     "refresh": "node tools/catalog.mjs && node tools/research.mjs && node tools/exact.mjs --write && node tools/packets.mjs && node tools/agent-example.mjs offline public/examples/W03 && node tools/audit-results.mjs && node tools/render.mjs",
     "mcp": "node tools/stdio.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "3.0.1"
   }
 }

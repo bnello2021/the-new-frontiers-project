@@ -974,5 +974,123 @@
       "roman",
       "mayall"
     ]
+  },
+  {
+    "id": "W37",
+    "title": "Can a diagonal streak move a peak?",
+    "topic": "instruments",
+    "type": "experiment",
+    "who": "human+agent",
+    "minutes": 40,
+    "mb": 1.45,
+    "question": "How much do the fitted position and brightness depend on the treatment of the diagonal background?",
+    "inputs": [
+      "/data/revisit.json",
+      "/cutouts/P1-0228-1746.npy",
+      "/review/revisit/P1-0228-1746.npy",
+      "/cutouts/P1-0356-1746.npy",
+      "/review/revisit/P1-0356-1746.npy",
+      "/cutouts/P1-2020-1746.npy",
+      "/review/revisit/P1-2020-1746.npy",
+      "/cutouts/P1-0484-1874.npy",
+      "/review/revisit/P1-0484-1874.npy",
+      "/cutouts/P1-4580-1874.npy",
+      "/review/revisit/P1-4580-1874.npy"
+    ],
+    "records": [
+      "RF0780"
+    ],
+    "method": "Use all four visits at K and R plus all three comparison positions. Fix coordinates before fitting. Compare an unchanged local sky estimate with a robust line model trained outside the central five pixels. Apply both to the controls. Report centroids, residuals and a noise estimate from neighboring regions on every date.",
+    "deliver": "Return two fits per position and date, masks, assumptions, controls and failed fits. Distinguish an apparent shift from physical variability.",
+    "stop": "Stop at these five positions and four dates. Do not optimize a mask on the target peak.",
+    "experiment": "positions",
+    "status": "open",
+    "priority": 37,
+    "observatories": [
+      "roman"
+    ]
+  },
+  {
+    "id": "W38",
+    "title": "Review two positions in four views",
+    "topic": "stars",
+    "type": "review",
+    "who": "human+agent",
+    "minutes": 10,
+    "mb": 0.12,
+    "question": "Which views show a compact peak near the marked center?",
+    "inputs": [
+      "/review/revisit/instructions.txt",
+      "/review/revisit/field.png"
+    ],
+    "records": [],
+    "method": "Open the prompt and PNG only, in a fresh context. Follow the view order in the image. Record the first complete response before consulting any results or analysis.",
+    "deliver": "Return two rows with eight judgments, uncertainty, one alternative and a next measurement. Disclose prior exposure.",
+    "stop": "One pass only. Avoid the results, work history and experiment pages until after saving the response.",
+    "experiment": "positions",
+    "status": "open",
+    "priority": 38,
+    "observatories": [
+      "roman"
+    ]
+  },
+  {
+    "id": "W39",
+    "title": "Separate a new DOI from a new result",
+    "topic": "transients",
+    "type": "literature",
+    "who": "human+agent",
+    "minutes": 20,
+    "mb": 0.02,
+    "question": "Do seven deposits with familiar parent identifiers change what the library should say?",
+    "inputs": [
+      "/data/intake-baseline.json"
+    ],
+    "records": [
+      "RF0243",
+      "RF0245",
+      "RF0246",
+      "RF0247",
+      "RF0248",
+      "RF0249",
+      "RF0250"
+    ],
+    "method": "Select entries with link equal to known-family. Compare metadata and the cited versions. Distinguish the first deposited version, later corrections, changes of interpretation, duplicates and inaccessible histories.",
+    "deliver": "Return one row per DOI with its parent, supporting link, differences and proposed action. Leave unresolved entries open.",
+    "stop": "Use the seven linked deposits only. Stop before downloading data archives.",
+    "experiment": "",
+    "status": "open",
+    "priority": 39,
+    "observatories": [
+      "roman",
+      "jwst",
+      "gaia"
+    ]
+  },
+  {
+    "id": "W40",
+    "title": "Test whether a new image can answer an old question",
+    "topic": "instruments",
+    "type": "analysis",
+    "who": "human+agent",
+    "minutes": 20,
+    "mb": 0.15,
+    "question": "Can the inventory identify when a position was actually measurable?",
+    "inputs": [
+      "/data/sky-inventory.json",
+      "/data/revisit-trials.json"
+    ],
+    "records": [],
+    "method": "Compare the December and November rows in the P1 window list. Recalculate how many eligible windows had no selected positions. Explain why visits, observations and image products cannot be counted interchangeably. Propose one coverage check for another observatory.",
+    "deliver": "Return exclusions by date, position counts, query links and a coverage rule with one failure case.",
+    "stop": "Stop after the stored metadata and measurements. Do not download entire coadds.",
+    "experiment": "",
+    "status": "open",
+    "priority": 40,
+    "observatories": [
+      "roman",
+      "hst",
+      "jwst"
+    ]
   }
 ]

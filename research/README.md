@@ -2,6 +2,14 @@
 
 The measured data are public F158 science arrays from Roman Wide Field Instrument Level 3 products. The added features are simple diagnostic shapes or idealized models. A successful match is a localization in a controlled test. We have no ground truth for unknown objects on the native sky.
 
+## Revisit the two Roman positions
+
+For a blind review, stop here and use [only W38](../public/packets/W38.json). Everyone else can inspect [the plan](revisit-plan.md), [input descriptions](revisit-inputs.json), [earlier coverage and exclusions](../public/data/revisit-trials.json), [first responses](reviews/positions.json) and [measurement table](../public/data/revisit.json).
+
+From the repository root with the Python dependencies in `research/requirements.txt`, run `python research/revisit.py`. It checks original and additional cutouts, remeasures the four epochs, checks the anonymous PNG and prompt, converts the shuffled responses to chronological order and compares its JSON with the published values. This path uses checked-in arrays and never calls a model or an archive.
+
+Only for missing October 29 and November 6 pairs, `python research/revisit.py --download` requests about 16.85 MB of compressed byte ranges from MAST. The tool checks source hashes. Keep the committed PNG for byte identity across font and rendering platforms. Use `--write` only to regenerate the derived JSON. Distinguish missing pixels from a failed peak match. A comparison position can itself vary. These five positions cannot establish a population rate or confirm a variable source.
+
 ## Measure signal loss on eight paired cutouts
 
 The [R17 plan](throughput-plan.md) adapts a calibration idea from direct exoplanet imaging to the galaxy fits. To reproduce the eight positions and the diagnostic images after installing the pinned requirements, run `python research/throughput.py`. There is no network access. It verifies each saved cutout against the R12 manifest and compares the new results and diagnostic PNGs byte for byte with the published files. Only eight unmodified NumPy pairs, about 1.05 MB, are needed as pixel inputs for this part.

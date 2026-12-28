@@ -1,0 +1,932 @@
+{
+  "run": "R18",
+  "observatory": "roman",
+  "program": "1084",
+  "band": "F158",
+  "tile": "261p72x35y65",
+  "scope": "Unmodified Roman coadds. Two selected positions, three comparison positions. No simulated sources.",
+  "dates": [
+    "2026-10-07",
+    "2026-10-14",
+    "2026-10-29",
+    "2026-11-06"
+  ],
+  "viewOrder": [
+    "2026-10-14",
+    "2026-10-29",
+    "2026-10-07",
+    "2026-11-06"
+  ],
+  "products": [
+    "r01084_p_v05002001001001_261p72x35y65_f158_coadd.asdf",
+    "r01084_p_v08003001001001_261p72x35y65_f158_coadd.asdf",
+    "r01084_p_v09001001001001_261p72x35y65_f158_coadd.asdf",
+    "r01084_p_v10002001001002_261p72x35y65_f158_coadd.asdf"
+  ],
+  "counts": {
+    "positions": 2,
+    "comparisonPositions": 3,
+    "viewJudgments": 8,
+    "agreed": 8,
+    "eligibleTargetEpochs": 8
+  },
+  "method": "Measurements in chronological order. Array files each contain two dates in source row order. Reverse the row axis for display. Offsets are right and down from the original position. Peak rule uses a normalized difference of Gaussians at 1.25 and 6.5 pixels, threshold 3.25, local maximum within 5 pixels on both axes and a 3-pixel matching radius.",
+  "aperture": "Background-subtracted sums in native array units, 2, 3 or 4 pixels in radius. Sky is the median from radii 7 through 11. Scatter is 1.4826 times MAD across other local apertures at grid spacing 8 and at least 15 pixels from the target. The ratio subtracts their median. It is not a signal-to-noise measurement or a calibrated flux uncertainty.",
+  "display": "29 x 29 pixels, fixed stretch by position. Upper panels use native samples. Lower panels show the same data smoothed with a one-pixel Gaussian. No clipping. Tick marks indicate the center.",
+  "limitations": "Selected cases, correlated backgrounds, unequal exposures, no per-exposure masks or PSF fits. The reviewers share the same pixels. Agreement does not establish a source, variability or the physical cause of a streak.",
+  "records": [
+    {
+      "label": "C1",
+      "role": "comparison",
+      "id": "P1-0228-1746",
+      "ra": 264.8776369,
+      "dec": 72.98425754,
+      "x": 27,
+      "y": 102,
+      "inputs": [
+        {
+          "path": "/cutouts/P1-0228-1746.npy",
+          "bytes": 131200,
+          "sha256": "b5893c9fbe14cd6bc4b3f049cdb097cac29d18f7c8b40193d736494d20da67fb"
+        },
+        {
+          "path": "/review/revisit/P1-0228-1746.npy",
+          "bytes": 131200,
+          "sha256": "2735553f81ed08f448b0561da7419adb417d66a0af2c2261e3f06f2b87eac0e1"
+        }
+      ],
+      "epochs": [
+        {
+          "date": "2026-10-07",
+          "view": 3,
+          "peakMatch": true,
+          "maxResponse": 15.9529562,
+          "localOffset": [
+            0,
+            0
+          ],
+          "nearestPeak": [
+            0,
+            0
+          ],
+          "distance": 0.0,
+          "gridSamples": 186,
+          "apertures": {
+            "2": {
+              "sum": 1.0243074,
+              "localMedian": 0.0011733,
+              "scatter": 0.020939,
+              "relativeToScatter": 48.86
+            },
+            "3": {
+              "sum": 1.6191519,
+              "localMedian": -0.0024463,
+              "scatter": 0.0372243,
+              "relativeToScatter": 43.56
+            },
+            "4": {
+              "sum": 2.0265068,
+              "localMedian": -0.0001196,
+              "scatter": 0.0557949,
+              "relativeToScatter": 36.32
+            }
+          }
+        },
+        {
+          "date": "2026-10-14",
+          "view": 1,
+          "peakMatch": true,
+          "maxResponse": 8.4795322,
+          "localOffset": [
+            0,
+            -1
+          ],
+          "nearestPeak": [
+            0,
+            -1
+          ],
+          "distance": 1.0,
+          "gridSamples": 186,
+          "apertures": {
+            "2": {
+              "sum": 1.0518946,
+              "localMedian": 0.0011982,
+              "scatter": 0.0504645,
+              "relativeToScatter": 20.82
+            },
+            "3": {
+              "sum": 1.7524409,
+              "localMedian": -0.0038155,
+              "scatter": 0.0978818,
+              "relativeToScatter": 17.94
+            },
+            "4": {
+              "sum": 2.2290476,
+              "localMedian": -0.0091754,
+              "scatter": 0.1381003,
+              "relativeToScatter": 16.21
+            }
+          }
+        },
+        {
+          "date": "2026-10-29",
+          "view": 2,
+          "peakMatch": true,
+          "maxResponse": 14.0099831,
+          "localOffset": [
+            0,
+            0
+          ],
+          "nearestPeak": [
+            0,
+            0
+          ],
+          "distance": 0.0,
+          "gridSamples": 186,
+          "apertures": {
+            "2": {
+              "sum": 1.062685,
+              "localMedian": -0.0018424,
+              "scatter": 0.0339904,
+              "relativeToScatter": 31.32
+            },
+            "3": {
+              "sum": 1.7166597,
+              "localMedian": -0.0041125,
+              "scatter": 0.0642656,
+              "relativeToScatter": 26.78
+            },
+            "4": {
+              "sum": 2.1652444,
+              "localMedian": 0.0026457,
+              "scatter": 0.0761178,
+              "relativeToScatter": 28.41
+            }
+          }
+        },
+        {
+          "date": "2026-11-06",
+          "view": 4,
+          "peakMatch": true,
+          "maxResponse": 8.6545496,
+          "localOffset": [
+            -1,
+            0
+          ],
+          "nearestPeak": [
+            -1,
+            0
+          ],
+          "distance": 1.0,
+          "gridSamples": 186,
+          "apertures": {
+            "2": {
+              "sum": 1.0767526,
+              "localMedian": -0.0029203,
+              "scatter": 0.0583234,
+              "relativeToScatter": 18.51
+            },
+            "3": {
+              "sum": 1.822303,
+              "localMedian": -0.0051844,
+              "scatter": 0.0975827,
+              "relativeToScatter": 18.73
+            },
+            "4": {
+              "sum": 2.3749527,
+              "localMedian": 0.0101384,
+              "scatter": 0.1467606,
+              "relativeToScatter": 16.11
+            }
+          }
+        }
+      ]
+    },
+    {
+      "label": "C2",
+      "role": "comparison",
+      "id": "P1-0356-1746",
+      "ra": 264.86989285,
+      "dec": 72.98565896,
+      "x": 53,
+      "y": 20,
+      "inputs": [
+        {
+          "path": "/cutouts/P1-0356-1746.npy",
+          "bytes": 131200,
+          "sha256": "689506a5b5f3eaacf4aae8a55fed83e9aa0f7d3c14c2711fef25f8e5dbcfbe10"
+        },
+        {
+          "path": "/review/revisit/P1-0356-1746.npy",
+          "bytes": 131200,
+          "sha256": "cad32fc17ad31d52f5c4bdfa05299bbb3454c52f808a6b86677d8af971c34649"
+        }
+      ],
+      "epochs": [
+        {
+          "date": "2026-10-07",
+          "view": 3,
+          "peakMatch": true,
+          "maxResponse": 14.2082968,
+          "localOffset": [
+            0,
+            0
+          ],
+          "nearestPeak": [
+            0,
+            0
+          ],
+          "distance": 0.0,
+          "gridSamples": 187,
+          "apertures": {
+            "2": {
+              "sum": 0.7636021,
+              "localMedian": 0.0003233,
+              "scatter": 0.0197157,
+              "relativeToScatter": 38.71
+            },
+            "3": {
+              "sum": 1.3007649,
+              "localMedian": 0.0029343,
+              "scatter": 0.0348959,
+              "relativeToScatter": 37.19
+            },
+            "4": {
+              "sum": 1.6685215,
+              "localMedian": 0.0047874,
+              "scatter": 0.0511833,
+              "relativeToScatter": 32.51
+            }
+          }
+        },
+        {
+          "date": "2026-10-14",
+          "view": 1,
+          "peakMatch": true,
+          "maxResponse": 6.8424821,
+          "localOffset": [
+            0,
+            0
+          ],
+          "nearestPeak": [
+            0,
+            0
+          ],
+          "distance": 0.0,
+          "gridSamples": 187,
+          "apertures": {
+            "2": {
+              "sum": 0.8518053,
+              "localMedian": -0.0006778,
+              "scatter": 0.0557154,
+              "relativeToScatter": 15.3
+            },
+            "3": {
+              "sum": 1.5010371,
+              "localMedian": 0.0176845,
+              "scatter": 0.0978209,
+              "relativeToScatter": 15.16
+            },
+            "4": {
+              "sum": 1.9280595,
+              "localMedian": 0.0249538,
+              "scatter": 0.1343593,
+              "relativeToScatter": 14.16
+            }
+          }
+        },
+        {
+          "date": "2026-10-29",
+          "view": 2,
+          "peakMatch": true,
+          "maxResponse": 9.5329151,
+          "localOffset": [
+            0,
+            0
+          ],
+          "nearestPeak": [
+            0,
+            0
+          ],
+          "distance": 0.0,
+          "gridSamples": 187,
+          "apertures": {
+            "2": {
+              "sum": 0.7274829,
+              "localMedian": 0.0002872,
+              "scatter": 0.0373775,
+              "relativeToScatter": 19.46
+            },
+            "3": {
+              "sum": 1.2565784,
+              "localMedian": 0.0014073,
+              "scatter": 0.0595965,
+              "relativeToScatter": 21.06
+            },
+            "4": {
+              "sum": 1.6253513,
+              "localMedian": -0.0023676,
+              "scatter": 0.0829387,
+              "relativeToScatter": 19.63
+            }
+          }
+        },
+        {
+          "date": "2026-11-06",
+          "view": 4,
+          "peakMatch": true,
+          "maxResponse": 6.5208435,
+          "localOffset": [
+            0,
+            0
+          ],
+          "nearestPeak": [
+            0,
+            0
+          ],
+          "distance": 0.0,
+          "gridSamples": 187,
+          "apertures": {
+            "2": {
+              "sum": 0.8049594,
+              "localMedian": 0.0014046,
+              "scatter": 0.0549159,
+              "relativeToScatter": 14.63
+            },
+            "3": {
+              "sum": 1.4957584,
+              "localMedian": -0.0002502,
+              "scatter": 0.1074163,
+              "relativeToScatter": 13.93
+            },
+            "4": {
+              "sum": 1.9877135,
+              "localMedian": -0.017134,
+              "scatter": 0.1644979,
+              "relativeToScatter": 12.19
+            }
+          }
+        }
+      ]
+    },
+    {
+      "label": "K",
+      "role": "target",
+      "id": "P1-2020-1746",
+      "ra": 264.78104307,
+      "dec": 72.98706113,
+      "x": 94,
+      "y": 37,
+      "inputs": [
+        {
+          "path": "/cutouts/P1-2020-1746.npy",
+          "bytes": 131200,
+          "sha256": "a635becfcd813f6fd3d4d9a07e0e7806ca0969912332da1938e5b979984f899d"
+        },
+        {
+          "path": "/review/revisit/P1-2020-1746.npy",
+          "bytes": 131200,
+          "sha256": "7c96f34f943e8c56a3dbc8ffde50ebd1659caa741d49f444a695c248f2b2aa97"
+        }
+      ],
+      "epochs": [
+        {
+          "date": "2026-10-07",
+          "view": 3,
+          "peakMatch": true,
+          "maxResponse": 4.2845349,
+          "localOffset": [
+            0,
+            0
+          ],
+          "nearestPeak": [
+            0,
+            0
+          ],
+          "distance": 0.0,
+          "gridSamples": 186,
+          "apertures": {
+            "2": {
+              "sum": 0.446394,
+              "localMedian": -0.0045466,
+              "scatter": 0.0357903,
+              "relativeToScatter": 12.6
+            },
+            "3": {
+              "sum": 0.7674489,
+              "localMedian": -0.0048283,
+              "scatter": 0.073266,
+              "relativeToScatter": 10.54
+            },
+            "4": {
+              "sum": 1.0298138,
+              "localMedian": -0.0054671,
+              "scatter": 0.1195745,
+              "relativeToScatter": 8.66
+            }
+          }
+        },
+        {
+          "date": "2026-10-14",
+          "view": 1,
+          "peakMatch": false,
+          "maxResponse": 2.3165979,
+          "localOffset": [
+            -1,
+            0
+          ],
+          "nearestPeak": [
+            -10,
+            74
+          ],
+          "distance": 74.673,
+          "gridSamples": 186,
+          "apertures": {
+            "2": {
+              "sum": 0.3236654,
+              "localMedian": -0.0026534,
+              "scatter": 0.0740523,
+              "relativeToScatter": 4.41
+            },
+            "3": {
+              "sum": 0.5816082,
+              "localMedian": -0.0123661,
+              "scatter": 0.1278658,
+              "relativeToScatter": 4.65
+            },
+            "4": {
+              "sum": 0.8232717,
+              "localMedian": -0.0164973,
+              "scatter": 0.1914041,
+              "relativeToScatter": 4.39
+            }
+          }
+        },
+        {
+          "date": "2026-10-29",
+          "view": 2,
+          "peakMatch": true,
+          "maxResponse": 4.363039,
+          "localOffset": [
+            0,
+            0
+          ],
+          "nearestPeak": [
+            0,
+            0
+          ],
+          "distance": 0.0,
+          "gridSamples": 186,
+          "apertures": {
+            "2": {
+              "sum": 0.4865654,
+              "localMedian": -0.0050145,
+              "scatter": 0.0497345,
+              "relativeToScatter": 9.88
+            },
+            "3": {
+              "sum": 0.8530736,
+              "localMedian": -0.0099104,
+              "scatter": 0.081786,
+              "relativeToScatter": 10.55
+            },
+            "4": {
+              "sum": 1.1390997,
+              "localMedian": -0.0130743,
+              "scatter": 0.1191158,
+              "relativeToScatter": 9.67
+            }
+          }
+        },
+        {
+          "date": "2026-11-06",
+          "view": 4,
+          "peakMatch": true,
+          "maxResponse": 3.6739118,
+          "localOffset": [
+            0,
+            0
+          ],
+          "nearestPeak": [
+            0,
+            0
+          ],
+          "distance": 0.0,
+          "gridSamples": 186,
+          "apertures": {
+            "2": {
+              "sum": 0.5473139,
+              "localMedian": 0.0019616,
+              "scatter": 0.0789045,
+              "relativeToScatter": 6.91
+            },
+            "3": {
+              "sum": 0.9660098,
+              "localMedian": -0.0082224,
+              "scatter": 0.1354669,
+              "relativeToScatter": 7.19
+            },
+            "4": {
+              "sum": 1.2723808,
+              "localMedian": -0.0151538,
+              "scatter": 0.211498,
+              "relativeToScatter": 6.09
+            }
+          }
+        }
+      ]
+    },
+    {
+      "label": "C3",
+      "role": "comparison",
+      "id": "P1-0484-1874",
+      "ra": 264.86080608,
+      "dec": 72.98642749,
+      "x": 102,
+      "y": 109,
+      "inputs": [
+        {
+          "path": "/cutouts/P1-0484-1874.npy",
+          "bytes": 131200,
+          "sha256": "4d95678e28bc0ddb7d3395354ffea0aac0ea10ecd762d0ba23b117ea65a0f1d4"
+        },
+        {
+          "path": "/review/revisit/P1-0484-1874.npy",
+          "bytes": 131200,
+          "sha256": "c1b0e00ff0a381382f1ed5d77165cdf88cc1bf279a51f8a02b394717d2f6f734"
+        }
+      ],
+      "epochs": [
+        {
+          "date": "2026-10-07",
+          "view": 3,
+          "peakMatch": true,
+          "maxResponse": 28.6626511,
+          "localOffset": [
+            0,
+            0
+          ],
+          "nearestPeak": [
+            0,
+            0
+          ],
+          "distance": 0.0,
+          "gridSamples": 186,
+          "apertures": {
+            "2": {
+              "sum": 1.6209682,
+              "localMedian": -0.0004276,
+              "scatter": 0.0183356,
+              "relativeToScatter": 88.43
+            },
+            "3": {
+              "sum": 3.1461566,
+              "localMedian": -0.0024784,
+              "scatter": 0.0386587,
+              "relativeToScatter": 81.45
+            },
+            "4": {
+              "sum": 4.6325944,
+              "localMedian": -0.0071999,
+              "scatter": 0.0605863,
+              "relativeToScatter": 76.58
+            }
+          }
+        },
+        {
+          "date": "2026-10-14",
+          "view": 1,
+          "peakMatch": true,
+          "maxResponse": 11.8177042,
+          "localOffset": [
+            0,
+            0
+          ],
+          "nearestPeak": [
+            0,
+            0
+          ],
+          "distance": 0.0,
+          "gridSamples": 186,
+          "apertures": {
+            "2": {
+              "sum": 1.6332695,
+              "localMedian": 0.0004455,
+              "scatter": 0.0629228,
+              "relativeToScatter": 25.95
+            },
+            "3": {
+              "sum": 3.0610504,
+              "localMedian": -0.0029609,
+              "scatter": 0.0930798,
+              "relativeToScatter": 32.92
+            },
+            "4": {
+              "sum": 4.4567797,
+              "localMedian": 0.0095601,
+              "scatter": 0.1332199,
+              "relativeToScatter": 33.38
+            }
+          }
+        },
+        {
+          "date": "2026-10-29",
+          "view": 2,
+          "peakMatch": true,
+          "maxResponse": 18.2169342,
+          "localOffset": [
+            0,
+            0
+          ],
+          "nearestPeak": [
+            0,
+            0
+          ],
+          "distance": 0.0,
+          "gridSamples": 186,
+          "apertures": {
+            "2": {
+              "sum": 1.5437688,
+              "localMedian": -0.0036105,
+              "scatter": 0.0345423,
+              "relativeToScatter": 44.8
+            },
+            "3": {
+              "sum": 3.0066126,
+              "localMedian": -0.0045197,
+              "scatter": 0.0659884,
+              "relativeToScatter": 45.63
+            },
+            "4": {
+              "sum": 4.3574758,
+              "localMedian": -0.011962,
+              "scatter": 0.0873705,
+              "relativeToScatter": 50.01
+            }
+          }
+        },
+        {
+          "date": "2026-11-06",
+          "view": 4,
+          "peakMatch": true,
+          "maxResponse": 11.0221529,
+          "localOffset": [
+            0,
+            0
+          ],
+          "nearestPeak": [
+            0,
+            0
+          ],
+          "distance": 0.0,
+          "gridSamples": 186,
+          "apertures": {
+            "2": {
+              "sum": 1.5772783,
+              "localMedian": -0.0137047,
+              "scatter": 0.0553039,
+              "relativeToScatter": 28.77
+            },
+            "3": {
+              "sum": 3.0229966,
+              "localMedian": -0.0184138,
+              "scatter": 0.102694,
+              "relativeToScatter": 29.62
+            },
+            "4": {
+              "sum": 4.4267735,
+              "localMedian": -0.0053711,
+              "scatter": 0.1456872,
+              "relativeToScatter": 30.42
+            }
+          }
+        }
+      ]
+    },
+    {
+      "label": "R",
+      "role": "target",
+      "id": "P1-4580-1874",
+      "ra": 264.65211354,
+      "dec": 72.9906433,
+      "x": 14,
+      "y": 84,
+      "inputs": [
+        {
+          "path": "/cutouts/P1-4580-1874.npy",
+          "bytes": 131200,
+          "sha256": "88b0fbb52f987d91b64d3556f4af51904057f1f529ffc4e3e8a7d883ad3da2e5"
+        },
+        {
+          "path": "/review/revisit/P1-4580-1874.npy",
+          "bytes": 131200,
+          "sha256": "a0720673cbe96004142b44ad298e305e195c42c18eba044f1f871b56e59d73e3"
+        }
+      ],
+      "epochs": [
+        {
+          "date": "2026-10-07",
+          "view": 3,
+          "peakMatch": true,
+          "maxResponse": 8.3887119,
+          "localOffset": [
+            0,
+            0
+          ],
+          "nearestPeak": [
+            0,
+            0
+          ],
+          "distance": 0.0,
+          "gridSamples": 189,
+          "apertures": {
+            "2": {
+              "sum": 0.6044492,
+              "localMedian": -0.0008147,
+              "scatter": 0.0229347,
+              "relativeToScatter": 26.39
+            },
+            "3": {
+              "sum": 1.0121398,
+              "localMedian": -0.0020552,
+              "scatter": 0.0403933,
+              "relativeToScatter": 25.11
+            },
+            "4": {
+              "sum": 1.2799421,
+              "localMedian": 0.0006246,
+              "scatter": 0.0651438,
+              "relativeToScatter": 19.64
+            }
+          }
+        },
+        {
+          "date": "2026-10-14",
+          "view": 1,
+          "peakMatch": false,
+          "maxResponse": 2.0219455,
+          "localOffset": [
+            -1,
+            0
+          ],
+          "nearestPeak": null,
+          "distance": null,
+          "gridSamples": 189,
+          "apertures": {
+            "2": {
+              "sum": 0.3949878,
+              "localMedian": -0.0034361,
+              "scatter": 0.0646627,
+              "relativeToScatter": 6.16
+            },
+            "3": {
+              "sum": 0.6604238,
+              "localMedian": 0.0007591,
+              "scatter": 0.1004481,
+              "relativeToScatter": 6.57
+            },
+            "4": {
+              "sum": 0.9491343,
+              "localMedian": 0.0012875,
+              "scatter": 0.1413709,
+              "relativeToScatter": 6.7
+            }
+          }
+        },
+        {
+          "date": "2026-10-29",
+          "view": 2,
+          "peakMatch": false,
+          "maxResponse": 3.7539845,
+          "localOffset": [
+            -1,
+            0
+          ],
+          "nearestPeak": [
+            5,
+            -2
+          ],
+          "distance": 5.385,
+          "gridSamples": 189,
+          "apertures": {
+            "2": {
+              "sum": 0.4886326,
+              "localMedian": -0.0010556,
+              "scatter": 0.0385712,
+              "relativeToScatter": 12.7
+            },
+            "3": {
+              "sum": 0.85089,
+              "localMedian": 0.0014143,
+              "scatter": 0.0613653,
+              "relativeToScatter": 13.84
+            },
+            "4": {
+              "sum": 1.1850989,
+              "localMedian": 0.000924,
+              "scatter": 0.0893837,
+              "relativeToScatter": 13.25
+            }
+          }
+        },
+        {
+          "date": "2026-11-06",
+          "view": 4,
+          "peakMatch": true,
+          "maxResponse": 9.2086906,
+          "localOffset": [
+            1,
+            -1
+          ],
+          "nearestPeak": [
+            1,
+            -1
+          ],
+          "distance": 1.414,
+          "gridSamples": 189,
+          "apertures": {
+            "2": {
+              "sum": 1.2026701,
+              "localMedian": 0.0002237,
+              "scatter": 0.0477138,
+              "relativeToScatter": 25.2
+            },
+            "3": {
+              "sum": 2.2356329,
+              "localMedian": 0.0030509,
+              "scatter": 0.084313,
+              "relativeToScatter": 26.48
+            },
+            "4": {
+              "sum": 3.2058408,
+              "localMedian": -0.0005218,
+              "scatter": 0.1303355,
+              "relativeToScatter": 24.6
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "blindInputs": [
+    {
+      "path": "/review/revisit/field.png",
+      "bytes": 98442,
+      "sha256": "2d2f77b3211514bf92102c0144e58755563e2556820d46b681368d5df5a95a1c"
+    },
+    {
+      "path": "/review/revisit/instructions.txt",
+      "bytes": 1458,
+      "sha256": "16551e0ea8e6275a542134eae8a857cb046300fb2f6372a5631e4e4d9fd525c6"
+    }
+  ],
+  "reviews": {
+    "sha256": "2d2f77b3211514bf92102c0144e58755563e2556820d46b681368d5df5a95a1c",
+    "promptSha256": "16551e0ea8e6275a542134eae8a857cb046300fb2f6372a5631e4e4d9fd525c6",
+    "date": "2026-12-28",
+    "protocol": "Identical image and user prompt sent separately. Reviewers received no sky coordinates, dates, earlier scores or other response. Preserved the first complete answers with whitespace normalized. File selection for Gemini used Drive after local upload was unavailable. No answer preceded the attached image. The services may resample images. Underlying model independence is unknown.",
+    "reviewers": [
+      {
+        "name": "Claude",
+        "model": "claude-sonnet-5-6",
+        "interface": "Claude Code, Sonnet, medium effort, tools and persistence off",
+        "system": "You are an independent visual reviewer for an astronomy test. Only use the supplied image. No tools. Provide observations in the requested format.",
+        "response": "K | 1:U 2:Y 3:Y 4:Y | 1: ~1 px left, broad and vertically elongated; 2–4: ≤1 px, essentially central | A persistent compact source at or very near the center; the diagonal band in view 3 is a separate contaminant | A blend or extended structure, with noise shaping the weaker view 1 peak | PSF fit with centroid and calibrated flux errors in each view, compared with field stars and modeling the view 3 band | medium\nR | 1:U 2:Y 3:Y 4:U | 1: ~1 px left, blended; 2: ~1–1.5 px left; 3: ≤1 px, slightly up and left; 4: near center, not separable from the band | A persistent compact source near the center, clearest in view 3, overlapped by a diagonal band in views 1, 2 and 4 | A knot or residual within linear structure, with view 3 showing a separate or time-variable source | Fit and subtract the band, then PSF-fit the residuals using a common centroid and calibrated fluxes or upper limits | medium",
+        "votes": {
+          "K": [
+            "Y",
+            "U",
+            "Y",
+            "Y"
+          ],
+          "R": [
+            "Y",
+            "U",
+            "Y",
+            "U"
+          ]
+        }
+      },
+      {
+        "name": "Gemini",
+        "model": "Auto, revision not shown",
+        "interface": "Gemini web, temporary chat, no requested tools",
+        "response": "K | 1:U 2:Y 3:Y 4:Y | 1:unclear, 2:~0 px, 3:~1 px NE, 4:~0-1 px | compact source present at/near center across views with varying noise and a diagonal feature in View 3 | background/blended structure or residual artifact along View 3 streak | PSF-fitted centroiding with masked streak/background across matched depths | medium\nR | 1:U 2:Y 3:Y 4:U | 1:~1 px SW (blended), 2:~0-1 px, 3:~0 px, 4:blended on streak | compact source near center overlapped by a strong diagonal feature in Views 1, 2, and 4 | extended/linear feature crossing a chance central peak or alignment/background-subtraction residual | PSF subtraction of the diagonal feature and astrometric residual check | low",
+        "votes": {
+          "K": [
+            "Y",
+            "U",
+            "Y",
+            "Y"
+          ],
+          "R": [
+            "Y",
+            "U",
+            "Y",
+            "U"
+          ]
+        }
+      }
+    ]
+  }
+}

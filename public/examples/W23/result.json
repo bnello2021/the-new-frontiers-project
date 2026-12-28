@@ -1,6 +1,6 @@
 {
   "task": "W23",
-  "release": "2026-12-27",
+  "release": "2026-12-28",
   "status": "inconclusive",
   "method": "Match each qualifying method to its own neither proposals using a four-pixel one-to-one assignment. Maximize stable marks, then minimize summed squared distance. Record missing proposals and reuse by method and streak.",
   "evidence": [

@@ -1,6 +1,6 @@
 {
   "task": "W17",
-  "release": "2026-12-27",
+  "release": "2026-12-28",
   "status": "inconclusive",
   "method": "Compare each unordered cell set, matched B cell, detection and alternative explanation on the eight repeated controls in the two matched review rounds. Use the original grid and eight-pixel radius.",
   "evidence": [

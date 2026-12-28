@@ -1,0 +1,70 @@
+import {readFileSync as read} from 'node:fs'
+import {repo} from '../public/settings.mjs'
+import {icon,esc} from '../public/ui.mjs'
+import {followButton,pretty,frame} from '../public/brief-ui.mjs'
+const load=k=>JSON.parse(read('public/data/'+k+'.json','utf8'))
+const r=load('revisit')
+const votes=r.reviews.reviewers
+const target=r.records.filter(c=>c.role==='target')
+const label={Y:'Clear',U:'Unsure',N:'No peak'}
+const metric=d=>d.apertures['3']
+function strips(c,i){
+ return `<article class="nf-object"><div class="nf-between"><h3>Position ${c.label}</h3><code>${c.id}</code></div>
+ <div class="nf-views">${c.epochs.map((t,j)=>{
+ const a=votes[0].votes[c.label][j],b=votes[1].votes[c.label][j]
+ const different=t.peakMatch?(a!=='Y'||b!=='Y'):(a==='Y'||b==='Y')
+ return `<div class="nf-frame ${different?'nf-check':''}">
+ <div class="nf-between"><strong>${pretty(t.date)}</strong><span>V${t.view}</span></div>
+ <div class="nf-sample" role="img" aria-label="${c.label}, ${pretty(t.date)}, sky cutout centered on the original position">
+ <span class="nf-raw">${frame(i,t.view-1)}</span><span class="nf-blur">${frame(i,t.view-1,true)}</span></div>
+ <div class="nf-votes"><span>Claude <b class="vote-${a}">${label[a]}</b></span><span>Gemini <b class="vote-${b}">${label[b]}</b></span>
+ <span>Detector <b class="vote-${t.peakMatch?'Y':'N'}">${t.peakMatch?'Match':'Miss'}</b></span></div>
+ </div>`}).join('')}</div>
+ <p>${i===0?'Both reviewers saw a compact peak in three views. On October 14, both were unsure and the detector response was 2.32, below its threshold of 3.25. The reviewers also noticed a diagonal feature in the October 7 view.':'The nearest qualifying peak on October 29 was 5.4 pixels away. On November 6 the detector matched, yet neither reviewer could separate the peak confidently from the bright diagonal band.'}</p>
+ <div class="nf-links"><span>RA ${c.ra}°</span><span>Dec +${c.dec}°</span><a href="${c.inputs[0].path}">Oct 7 + 14 arrays</a><a href="${c.inputs[1].path}">Oct 29 + Nov 6 arrays</a></div></article>`
+}
+function measureTable(){
+ return `<div class="nf-matrix"><table><caption>Fixed three-pixel aperture sums and nearby scatter</caption><thead><tr><th>Position</th>${r.dates.map(t=>`<th>${pretty(t)}</th>`).join('')}</tr></thead>
+ <tbody>${[...target,...r.records.filter(x=>x.role!=='target')].map(c=>`<tr><th>${c.label}</th>${c.epochs.map(e=>`<td>${metric(e).sum.toFixed(3)}<small>${metric(e).scatter.toFixed(3)}</small></td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+}
+const count=(obj,member)=>obj.filter(t=>t[member]).length
+export function positions(){
+ const trials=load('revisit-trials'),[dec,nov]=trials.visits
+ const grid=nov.windows.map(v=>{
+  const [,x,y]=v.id.split('-').map(Number)
+  const mark=target.find(t=>t.id===v.id)
+  return `<rect x="${((x-100)/128*12+1)}" y="${((2258-y)/128*12+1)}" width="10" height="10" rx="1.5" class="${v.status==='scored'?'full':'gap'}${mark?' target':''}"><title>${v.id} · ${v.finitePixels} finite pixels on Nov 6 · none on Dec 1</title></rect>`
+ }).join('')
+ return `<article class="wrap nf-page nf-study">
+ <div class="nf-intro"><div><div class="eyebrow"><a href="/experiments">Experiments</a> &nbsp;/&nbsp; R18 · Roman WFI</div>
+ <h1>A peak or a streak<span class="accent">?</span></h1>
+ <p>Compare two positions in four Roman images. See how Claude and Gemini read the same pixels independently and where the peak detector disagreed.</p></div>
+ <div class="nf-study-cta">${followButton('R18')}<a class="nf-control" href="/today?watch=R18">See updates ${icon('arrow',16)}</a><span role="status" id="nf-saved-state"></span></div></div>
+ <div class="nf-note"><strong>Want to make your own call?</strong> <a href="/review/revisit">Open the anonymous sheet before reading the results ${icon('arrow',15)}</a></div>
+ <div class="nf-between nf-comparison"><h2>Four visits, two positions</h2><div class="nf-tabs" role="group" aria-label="Pixel display"><button data-smooth="0" aria-pressed="true">Native</button><button data-smooth="1" aria-pressed="false">Smoothed</button></div></div>
+ <p>Each panel shows the central 29 × 29 pixels in the same infrared filter. The center ticks mark the original position. A common display scale is used across dates within each row. The small V numbers give the shuffled view order.</p>
+ ${target.map(strips).join('')}
+ <section class="nf-report"><h2>What the reviewers saw</h2><p>Claude and Gemini agreed on all eight visual judgments. They saw five compact peaks and marked three views uncertain. These are two readings of the same pixels.</p>
+ <p>Both favored a compact source near K and considered blending or background structure. At R, both noticed a diagonal band in three views. Claude rated that interpretation medium confidence. Gemini rated it low. The two services saw the same pixels, so their agreement cannot independently establish a physical source.</p>
+ ${votes.map(v=>`<details><summary>${esc(v.name)} · first response</summary><p>${esc(v.interface)} · ${esc(v.model)}</p><blockquote>${esc(v.response)}</blockquote></details>`).join('')}
+ <p>Each service received the same <a href="/review/revisit/field.png">PNG</a> and <a href="/review/revisit/instructions.txt">user prompt</a> in separate conversations. Neither received the dates, coordinates, previous scores or the other answer. Model settings and image resampling may differ. <a href="${repo}/blob/main/research/reviews/positions.json">Read the protocol and response text</a>.</p></section>
+ <section class="nf-evidence-columns"><div><div class="nf-label">Check 01 · Coverage</div><h2>The latest image had no data here</h2>
+ <p>We followed up on <a href="/experiments#sky">43 previously flagged windows</a> in field P1. The December 1 image shared the grid, but none of those windows had usable pixels. November 6 covered 34 completely. Only 26 of those contained selected positions.</p>
+ <p>All 17 eligible positions that had matched twice before matched again. So did 2 of 20 seen only once. Those two are K and R. Only 2 of 296 deliberately shifted checks matched. The comparisons share a field, and these are descriptive counts.</p></div>
+ <div class="nf-cover"><div class="nf-between"><b>43 windows</b><div class="nf-tabs" role="group" aria-label="Coverage date"><button data-coverage="nov" aria-pressed="true">Nov 6</button><button data-coverage="dec" aria-pressed="false">Dec 1</button></div></div>
+ <svg role="img" aria-label="Tested positions on a 37 by 17 grid. Two orange cells contain K and R." viewBox="0 0 444 204">
+ <defs><pattern id="grid" patternUnits="userSpaceOnUse" width="12" height="12"><path d="M0,12V0H12" fill="none" stroke="#364557"/></pattern></defs><rect width="444" height="204" fill="url(#grid)"/>${grid}</svg>
+ <p id="nf-coverage-note" aria-live="polite">${count(nov.windows.map(w=>({eligible:w.status==='scored'})),'eligible')} complete · 9 incomplete · Orange marks K and R.</p></div></section>
+ <section class="nf-evidence-columns"><div><div class="nf-label">Check 02 · Brightness</div><h2>Measure even when a peak is missed</h2>
+ <p>We summed the light within three pixels of each fixed coordinate and subtracted a local background. All three comparison positions matched on all four dates. The sum at R increased to 2.236 in November, when a bright streak crossed the aperture.</p>
+ <p>Light from that streak can enter the measurement. These values alone cannot establish that the source changed. The smaller digits show scatter in nearby apertures, a measure of local variation. A calibrated uncertainty would require more work.</p></div>
+ <div>${measureTable()}<p class="nf-legend">Native array units · K and R are the two targets. C1–C3 here denote comparison positions. Their brightness is not known to be constant.</p></div></section>
+ <aside class="nf-callout"><div class="nf-label">Open test · W37</div><h2>Could the streak shift the peak?</h2><p>Model the diagonal feature outside the center. Compare the residual with the original image and apply the same treatment to all three comparison positions.</p>
+ <div class="nf-links"><a class="nf-control" href="/work?task=W37">Open the test ${icon('arrow',16)}</a><a href="/packets/W37.json">Agent packet</a><a href="/data/revisit.json">Measurements</a></div></aside>
+ <section class="nf-report"><h2>Reproduce this check</h2>
+ <p>We checked 115 F158 products across six sky cells against 12 from the original study. Three additional P1 coadds were sampled. December 1 was the latest, November 6 used the largest file of that date as a coverage estimate, and October 29 used its first available visit for the targeted follow-up.</p>
+ <p>For each image, the peak rule requires a normalized filter response of at least 3.25, a local maximum and a position within three pixels. On October 29, R reached 3.75 locally but failed the full peak rule. The aperture used a background annulus from 7 to 11 pixels. Changing the radius to 2 or 4 pixels is covered in the data file.</p>
+ <p>We found no Gaia DR4 catalog positions within five arcseconds, without correcting for proper motion. After a MAST position request timed out, six ESASky Hubble and Webb image tables returned no footprint within one arcsecond. Positive controls returned records. The searches have limits in depth and coverage.</p>
+ <div class="nf-links"><a href="/data/sky-inventory.json">F158 inventory</a><a href="/data/revisit-trials.json">All windows and archive searches</a><a href="/data/revisit.json">R18 result</a><a href="${repo}/blob/main/research/revisit-plan.md">Study plan</a><a href="${repo}/blob/main/research/revisit.py">Analysis code</a></div>
+ <p class="nf-credit">Roman WFI observations from program 1084, courtesy of NASA, STScI and Caltech/IPAC. Processed data retrieved through MAST. <a href="/about#credits">Credits and limits</a>.</p></section></article>`
+}

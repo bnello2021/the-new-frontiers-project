@@ -1,6 +1,6 @@
 # Cosmology · The New Frontiers Project
 
-2026-12-27 · 80 records
+2026-12-28 · 80 records
 
 Entries overlap. Separate plans and reports from measured results. Follow primary sources for updates.
 

@@ -1,0 +1,52 @@
+import {createHash} from 'node:crypto'
+import {digestSource} from '../lib/today.mjs'
+import {watches} from '../lib/daily-ledger.mjs'
+import {site,projectName} from '../public/settings.mjs'
+
+const xml=value=>String(value).toWellFormed().replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&apos;')
+const link=href=>'<link rel="alternate" href="'+xml(href)+'"/>'
+const plural=n=>n+' '+(n===1?'change':'changes')
+
+export function atom(source,watch){
+ const criteria=watch?'watch='+watch.id:''
+ const title=projectName+' · '+(watch?(watch.kind==='experiment'?watch.id+' · ':'')+watch.label:'Daily brief')
+ const self=site+'/daily.xml'+(criteria?'?'+criteria:'')
+ const home=site+'/today'+(criteria?'?'+criteria:'')
+ const entries=source.days.map(day=>{
+  const match=day.digest?.[watch?.id||'all']
+  if(watch&&!match)return ''
+  const page=site+'/today?date='+day.date+(criteria?'&'+criteria:'')
+  const n=watch?match.count:day.items
+  const text=['Covers '+day.windowDay+' UTC and earlier updates.',watch?'':day.released==null?'Release totals unavailable.':day.released+' public image releases.',
+   day.health==='ok'?'':'Coverage is incomplete. See source checks.',match?'First match. '+match.first:'','Check the evidence before treating a lead as a finding.'].filter(Boolean).join(' ')
+  return '<entry><id>'+xml(page)+'</id><title>'+xml(day.date+' · '+plural(n)+(watch?' for '+watch.id:''))+'</title><updated>'+xml(day.checkedAt)+'</updated>'+link(page)+'<summary type="text">'+xml(text)+'</summary></entry>'
+ }).join('\n')
+ return '<?xml version="1.0" encoding="UTF-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>'+xml(title)+'</title><id>'+xml(self)+'</id><link rel="self" type="application/atom+xml" href="'+xml(self)+'"/>'+link(home)+'<updated>'+xml(source.readAt)+'</updated><author><name>'+xml(projectName)+'</name></author><subtitle>'+xml((source.notice?source.notice+' ':'')+(watch?'Matching editions among the last 31 saved briefs. ':'The last 31 saved briefs. ')+'Public metadata, refreshed on access each UTC day.')+'</subtitle>\n'+entries+'\n</feed>\n'
+}
+
+export default async function digest(req,res){
+ res.setHeader('Access-Control-Allow-Origin','*')
+ res.setHeader('Access-Control-Allow-Methods','GET, HEAD, OPTIONS')
+ res.setHeader('Access-Control-Allow-Headers','If-None-Match, Accept')
+ res.setHeader('Access-Control-Expose-Headers','ETag')
+ res.setHeader('X-Content-Type-Options','nosniff')
+ res.setHeader('Allow','GET, HEAD, OPTIONS')
+ const end=(code,body='')=>{res.statusCode=code;res.end(req.method==='HEAD'?'':body)}
+ if(req.method==='OPTIONS')return end(204)
+ if(!['GET','HEAD'].includes(req.method))return end(405)
+ try{
+  const q=new URL(req.url,site).searchParams
+  const watch=watches.find(w=>w.id===q.get('watch'))
+  if(q.size&&(q.size!==1||!watch))return end(400,'Use a single named watch from /api/today?view=watch.')
+  const source=await digestSource()
+  const body=atom(source,watch)
+  const etag='"'+createHash('sha256').update(body).digest('hex').slice(0,24)+'"'
+  const remaining=Math.floor((86400000-Date.now()%86400000)/1000)
+  const ttl=Math.min(remaining,source.notice?20:source.health==='partial'?120:600)
+  res.setHeader('Content-Type','application/atom+xml; charset=utf-8')
+  res.setHeader('ETag',etag)
+  res.setHeader('Cache-Control','public, max-age=0, must-revalidate, s-maxage='+ttl)
+  if(req.headers['if-none-match']===etag)return end(304)
+  return end(200,body)
+ }catch{return end(503,'Daily brief unavailable.')}
+}

@@ -27,11 +27,18 @@ Register a unique lowercase slug, human name, aliases, official archive, coverag
 
 `content/observatory-links.json` adds selected associations to the 891 frozen records. A field name alone is insufficient. For new records, tasks and runs, put `observatories` on the item directly. Tag a run with a catalog used to set positions or scales and identify the actual image origin in its text. Keep the source, instrument, product version, units, coordinate convention and calibration history with any added pixels. The live metadata reader in `lib/latest.mjs` remains scoped to Roman. Adding a directory entry does not enable a feed.
 
+## Daily leads
+
+When reporting an update, link the exact saved edition and primary source. Include the record or observation ID, the field or task that could change, and how to check. Keep a metadata edit, a new data product and evidence of a new result distinct. For a failed source include the last good date. See [daily coverage](DAILY.md).
+
+For W38, open only the [anonymous sheet](https://the-new-frontiers-project.vercel.app/review/revisit) and prompt in a fresh context. Preserve the downloaded first response and note any prior exposure. After recording it, use the normal result format for sharing. Include the image hash and review conditions. Keep account details out of the report.
+
 ## Rebuild the release
 
 Use Node 24. Edit `content/work.json` and `content/runs.json`, original notes in `public/data/briefs.json` or the source tools. The web templates are in `tools/`. Browser logic and styles are in `public/`. Generated HTML, packet files and JSON tables are committed so a website build requires no data download.
 
 ```sh
+npm ci --ignore-scripts
 npm run refresh
 npm run verify
 npm test

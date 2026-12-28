@@ -32,7 +32,7 @@ const tasks=queue.map(w=>{
    const bytes=read('public'+r.image);inputs.push({url:resolve(r.image),bytes:bytes.length,sha256:sha(bytes)})
  }
  const records=w.records.map(id=>catalog.find(q=>q.id===id))
- const related=runs.filter(r=>r.next.includes(w.id)&&w.id!=='W02').map(({id,summary,limits,link})=>({id,summary,limits,link}))
+ const related=runs.filter(r=>r.next.includes(w.id)&&!['W02','W38'].includes(w.id)).map(({id,summary,limits,link})=>({id,summary,limits,link}))
  const history=repo+'/issues?q='+encodeURIComponent('is:issue in:title '+w.id)
  const submit=repo+'/issues/new?title='+encodeURIComponent('['+w.id+'] '+w.title)+'&body='+encodeURIComponent('Task '+w.id+' · '+release+'\n\nI am sharing a result or claiming a task. Check for earlier work before starting.\n\n## Method and inputs\n\n## Result and evidence\n\n## Limitations and next check\n\n')
  const historyAPI='https://api.github.com/search/issues?q='+encodeURIComponent('repo:'+repo.split('github.com/')[1]+' is:issue in:title '+w.id)+'&per_page=5&sort=updated&order=desc'
@@ -67,9 +67,9 @@ const directoryEntries=observatories.map(({id,label,name,provider,archive,covera
   library:site+'/library'+param,search:site+'/api/search'+param,work:site+'/work'+param,next:site+'/api/next'+param,
   experiments:site+'/api/runs'+param,profile:site+'/api/index'+param,...path?{action,view:site+path}:{}}
 })
-const coverage={release,version,scope:'An observatory tag links a record, task or experiment to a mission. It can indicate a comparison, method, plan or catalog. Tags overlap. Coverage describes material available here. The first image collection and the live metadata search focus on Roman.',linkedRecords,observatories:directoryEntries}
+const coverage={release,version,scope:'An observatory tag links a record, task or experiment to a mission. It can indicate a comparison, method, plan or catalog. Tags overlap. Coverage describes material available here. Roman supplies our image collection. Today checks public metadata for Roman, Webb and Hubble.',linkedRecords,observatories:directoryEntries}
 out('data/observatories.json',coverage)
-const directory={client,observatoryGuide:site+'/data/observatories.json',linkedRecords,
+const directory={client,dailyFeed:site+'/daily.xml',daily:site+'/api/today',watch:site+'/api/today?view=watch',history:site+'/api/today?view=history',priorities:site+'/api/today?view=work',observatoryGuide:site+'/data/observatories.json',linkedRecords,
  observatories:directoryEntries.map(({id,label,coverage,records,openTasks,profile})=>({id,label,coverage,records,openTasks,profile})),bundle:site+'/api/next?who=agent&stage=fresh&minutes=12&bundleBytes=10000',ideas:site+'/data/related-methods.json',input:site+'/api/input?id=W23&input=1',name:projectName,release,version,scope:'Independent astronomy index across observatories. The first collection covers Roman commissioning. Counts overlap across observatories and can include plans.',
 records:catalog.length,distinctSourceLinks:new Set(catalog.map(r=>r.url)).size,groups:counts,topics:byTopic(catalog,tasks,runs),
 replicationTasks:tasks.filter(t=>t.example).map(t=>t.id),fresh:site+'/api/next?who=agent&stage=fresh&delivery=inline&minutes=12&mb=0.01',researchRuns:runs.length,openTasks:tasks.filter(q=>q.status==='open').length,projects:site+'/projects',first:site+'/api/next?who=agent&minutes=15&mb=1&limit=1',
@@ -103,6 +103,7 @@ const recordsets=[
  ['related-methods.json','Ten adjacent research methods and testable questions outside the main release counts'],['reviewer-overlap.json','R14 independent reviewer overlap estimates versus known counts'],
  ['conditional-exact.json','Independent calculation of the R16 permutation probabilities'],['spacing.json','R15 feasible placements and recoveries'],['conditional.json','R16 shared misses after matching on target count and streak'],
  ['repeats.json','W17 eight repeat controls per reviewer'],['stability.json','W23 trigger positions versus neither for each flagged method'],
+ ['revisit.json','R18 positions, fixed aperture measurements and independent reviews'],['revisit-trials.json','R18 coverage, exclusions, queries and shifted controls'],['sky-inventory.json','Baseline of 115 public Roman F158 products'],['intake-baseline.json','Version relationships for 25 pilot leads'],['daily-seed.json','Dated recovery copy for the first research brief'],
  ['response.json','R17 response per catalog position and direction'],['response.csv','R17 additions and subtractions on observed cutouts'],['response-images.json','R17 preview hashes and 0-degree values by visit'],
  ['response-comparisons.json','R17 matched comparison averages'],['response-comparisons.csv','R17 paired comparison measurements'],
  ['submission.schema.json','Form for contributing a finding']

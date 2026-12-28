@@ -1,0 +1,77 @@
+{
+  "observations": [
+    {
+      "name": "r01084_p_v09001001001001_261p72x35y65_f158_coadd.asdf",
+      "size": 504168472,
+      "position": 34269357,
+      "start": 8,
+      "bytes": 8421522,
+      "digest": "e9fb1885e88359b73c24df49b5e3e4a2129baf8da358cf037f199b269c8b3a08"
+    },
+    {
+      "name": "r01084_p_v10002001001002_261p72x35y65_f158_coadd.asdf",
+      "size": 503292594,
+      "position": 33865041,
+      "start": 8,
+      "bytes": 8421524,
+      "digest": "a85e405d0558fdcb3938b54ce9f3694b169a7bfb693ca49d8cf8b8a08621e545"
+    }
+  ],
+  "cases": [
+    {
+      "id": "P1-0228-1746",
+      "role": "comparison",
+      "x": 27,
+      "y": 102,
+      "ra": 264.8776369,
+      "dec": 72.98425754,
+      "octoberPairSHA256": "b5893c9fbe14cd6bc4b3f049cdb097cac29d18f7c8b40193d736494d20da67fb",
+      "november6SHA256": "9500fdab651749570e79e3901de6730fbc9bf66708043f661d4a5af1140ab2d2",
+      "october29SHA256": "852eff2697dbb76dcbf6995f1a0683e8bf9ed0a49357b4a9d016d1958bbf7914"
+    },
+    {
+      "id": "P1-0356-1746",
+      "role": "comparison",
+      "x": 53,
+      "y": 20,
+      "ra": 264.86989285,
+      "dec": 72.98565896,
+      "octoberPairSHA256": "689506a5b5f3eaacf4aae8a55fed83e9aa0f7d3c14c2711fef25f8e5dbcfbe10",
+      "november6SHA256": "f42cdcaf9b794cd988e4e038fbce6624036e7495be801ead4306ebe21bcd9a1a",
+      "october29SHA256": "6d69386c358fd471d06ab3c35a06ef61f13ed5199dc4aced3095287c1557ecde"
+    },
+    {
+      "id": "P1-2020-1746",
+      "role": "target",
+      "x": 94,
+      "y": 37,
+      "ra": 264.78104307,
+      "dec": 72.98706113,
+      "octoberPairSHA256": "a635becfcd813f6fd3d4d9a07e0e7806ca0969912332da1938e5b979984f899d",
+      "november6SHA256": "23bc9e3030cc763c10cf6afbb527332b5f1d3a06199b198ccaaec9936bfc1237",
+      "october29SHA256": "32197a1dfdfda9860101d7204026b16f7de278608f0b0f3519aaa0c178138b6d"
+    },
+    {
+      "id": "P1-0484-1874",
+      "role": "comparison",
+      "x": 102,
+      "y": 109,
+      "ra": 264.86080608,
+      "dec": 72.98642749,
+      "octoberPairSHA256": "4d95678e28bc0ddb7d3395354ffea0aac0ea10ecd762d0ba23b117ea65a0f1d4",
+      "november6SHA256": "1edd1ac4488a62994cde2715da1aad36b1c81d31a3d58c320ae027471b442d61",
+      "october29SHA256": "6124654347fc23d813151f34699f19ed4db9cb8ab940a1be5ebaba1dac64101a"
+    },
+    {
+      "id": "P1-4580-1874",
+      "role": "target",
+      "x": 14,
+      "y": 84,
+      "ra": 264.65211354,
+      "dec": 72.9906433,
+      "octoberPairSHA256": "88b0fbb52f987d91b64d3556f4af51904057f1f529ffc4e3e8a7d883ad3da2e5",
+      "november6SHA256": "e15eec62de8782c40b23d53fbbe9c0d36bd5fb2add42ca488274a3c407d3c242",
+      "october29SHA256": "9ca0edb10c929cf527b979bd75e81dd84387f76427fcc4c1a652fdf440bdfec1"
+    }
+  ]
+}

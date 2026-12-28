@@ -1,0 +1,244 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync as read} from 'node:fs'
+import {createHash} from 'node:crypto'
+import {DAY,collect,date,iso,providers,parseArxiv,parseDataCite} from '../lib/daily-sources.mjs'
+import {initial,due,windowFor,runQueries,advance,describe,hasWatch,researchRecord,watches} from '../lib/daily-ledger.mjs'
+import {makeReader,memoryStore,today} from '../lib/today.mjs'
+
+const data=key=>JSON.parse(read('public/data/'+key+'.json'))
+const seed=data('daily-seed')
+const base=Date.parse(seed.edition)+12*3600000
+const keys=Object.keys(providers)
+const report=(when,rows,extra={})=>({checked:iso(when),partial:false,scanned:rows.length,rows,from:date(when-DAY),urls:['https://example.org/'],...extra})
+const fake=(when,fields={})=>Object.fromEntries(keys.map(k=>[k,Object.hasOwn(fields,k)?fields[k]:report(when,[])]))
+const totals=(when,hst)=>({id:date(when-DAY),hst,roman:1,jwst:0})
+const paper=(when,revision='v1')=>({id:'arxiv:9901.99999',source:'https://arxiv.org/abs/9901.99999',title:'Transits of a Webb exoplanet',observatories:['jwst'],revision,created:iso(when-2*DAY),updated:iso(when-DAY)})
+
+test('all watches are addressable, paginated, and point to real studies or library topics',()=>{
+ assert.equal(watches.length,30)
+ assert.equal(new Set(watches.map(w=>w.id)).size,watches.length)
+ assert(watches.every(w=>hasWatch(w.id)))
+ assert(hasWatch('RF0001'))
+ assert(!hasWatch('RF9999'))
+ const a=describe(seed,{view:'watch',limit:25})
+ const b=describe(seed,{view:'watch',offset:a.nextOffset,limit:25})
+ assert.deepEqual([...a.items,...b.items].map(t=>t.id),watches.map(w=>w.id))
+ assert.equal(b.nextOffset,null)
+ assert.equal(describe(seed,{watch:'R18'}).topWork[0].id,'W37')
+ assert(!describe(seed,{watch:'RF0242',view:'work'}).items.some(t=>t.id==='W39'))
+ assert.equal(describe(seed,{view:'history'}).items[0].date,seed.edition)
+})
+
+test('lease admits one concurrent writer across instances and a new instance reuses the committed edition',async()=>{
+ const store=memoryStore()
+ let count=0
+ const options={store,clock:()=>base,sample:seed,query:async()=>{
+  count++
+  await new Promise(resolve=>setImmediate(resolve))
+  return fake(base)
+ }}
+ const a=makeReader(options),b=makeReader(options)
+ const answers=await Promise.all([a(),b(),a(),a({view:'work'})])
+ assert.equal(count,1)
+ assert(answers.some(r=>r.notice?.includes('refresh')))
+ assert.equal(answers[0].readAt,answers[2].readAt)
+ const again=await makeReader(options)()
+ assert.equal(again.readAt,iso(base))
+ assert.equal(again.storage,'memory')
+ assert.equal(count,1)
+})
+test('first visit on a new UTC day freezes the prior edition, even across the midnight cache boundary',async()=>{
+ let now=Date.parse(seed.edition)+DAY-500
+ const store=memoryStore()
+ const reader=makeReader({clock:()=>now,store,sample:seed,query:async(_,when)=>fake(when,{census:report(when,[totals(when,4)])})})
+ const original=await reader()
+ now+=600
+ const fresh=await reader()
+ assert.notEqual(fresh.edition,original.edition)
+ assert.equal(fresh.counts.matched,0)
+ assert.equal(fresh.releases.total,5)
+ assert.deepEqual((await reader({view:'history'})).items.map(r=>r.date),[date(now),seed.edition])
+ const saved=await reader({date:seed.edition})
+ assert.equal(saved.storage,'archive')
+ assert.equal(saved.readAt,original.readAt)
+ assert.deepEqual(saved.counts,original.counts)
+ assert(saved.links.changes.endsWith('&date='+seed.edition))
+ await assert.rejects(reader({date:'2000-01-01'}),{status:404})
+})
+test('an interrupted refresh expires, can be recovered, and does not write the archive twice',async()=>{
+ let now=base+DAY
+ const store=memoryStore(),key='frontiers/editions-v1/'
+ await store.put(key+'current.json.gz',{...seed,busyUntil:now+85000})
+ await store.put(key+seed.edition+'.json.gz',{...seed,history:[],registry:{}})
+ let runs=0
+ const reader=makeReader({store,clock:()=>now,sample:seed,query:async()=>{runs++;return fake(now)}})
+ assert.match((await reader()).notice,/progress/)
+ assert.equal(runs,0)
+ now+=90000
+ assert.equal((await reader()).edition,date(now))
+ assert.equal(runs,1)
+ const archived=await reader({date:seed.edition})
+ assert.equal(archived.storage,'archive')
+})
+test('a failed check keeps its last good date, retries that source after 45 minutes and stops after four attempts',async()=>{
+ let now=base+DAY
+ let state=advance(seed,fake(now,{census:null}),now)
+ let a=describe(state)
+ assert.equal(a.health,'partial')
+ assert.equal(a.releases,null)
+ assert.equal(a.checks.find(c=>c.id==='census').lastGood,seed.sources.census.checked)
+ assert.deepEqual(due(state,now+44*60000),[])
+ const first=state
+ for(let i=2;i<=4;i++){
+  now+=45*60000
+  assert.deepEqual(due(state,now),['census'])
+  state=advance(state,{census:null},now)
+ }
+ assert.deepEqual(due(state,now+3600000),[])
+ assert.deepEqual(due(state,now+DAY),keys)
+ const calls=[]
+ const reports=await runQueries(first,now,async(k)=>{calls.push(k);return report(now,[totals(now,1)])})
+ const recovered=describe(advance(first,reports,now))
+ assert.deepEqual(calls,['census'])
+ assert.equal(recovered.health,'ok')
+ assert.equal(recovered.releases.total,2)
+})
+test('replay suppresses duplicates, flags revisions, late arrivals and archive backfills, and marks gaps',async()=>{
+ const a=advance(initial(),fake(base,{census:report(base,[totals(base,4)]),arxiv:report(base,[paper(base)])}),base)
+ assert.equal(a.changes.length,1)
+ const next=base+DAY
+ const duplicate=advance(a,fake(next,{arxiv:report(next,[paper(base)])}),next)
+ assert.equal(duplicate.changes.length,0)
+ const changed=advance(a,fake(next,{census:report(next,[totals(next,6),totals(base,5)]),arxiv:report(next,[paper(base,'v2'),paper(base,'v2')])}),next)
+ assert.equal(changed.changes.length,2)
+ assert.equal(changed.changes[0].kind,'backfill')
+ assert.deepEqual(changed.changes[0].watches,['hst'])
+ assert.equal(changed.changes[1].late,true)
+ assert.equal(changed.changes[1].action,'Compare changes')
+ assert.equal(describe(changed,{watch:'exoplanets'}).counts.papers,1)
+ assert.equal(describe(changed,{watch:'hst'}).counts.papers,0)
+ const far=next+24*DAY
+ const gap=windowFor(changed.sources.arxiv,far)
+ assert.equal(gap.end-gap.start,14*DAY)
+ assert(gap.gap)
+ const reports=await runQueries(changed,far,async()=>report(far,[]))
+ assert(reports.arxiv.gap&&reports.census.gap)
+ assert(!reports.sky.gap&&!reports.images.gap)
+ assert.equal(reports.images.from,date(far-DAY))
+ assert.equal(reports.sky.from,null)
+ assert.equal(describe(advance(changed,reports,far)).health,'sample')
+})
+test('P1 and C3 field changes reach the correct watches and metadata touches stay distinct from processing changes',()=>{
+ const rows=data('sky-inventory').items
+ const a=rows.find(r=>r.section==='P1'),b=rows.find(r=>r.section==='C3')
+ const first=advance(initial(),fake(base,{sky:report(base,[a,b])}),base)
+ assert.equal(first.changes.length,0)
+ const edited=advance(first,fake(base+DAY,{sky:report(base+DAY,[{...a,recordmodified:iso(base)},{...b,pipeline:'updated'}])}),base+DAY)
+ assert.equal(edited.changes.length,2)
+ const p1=describe(edited,{view:'changes',watch:'R18'})
+ assert.equal(p1.total,1)
+ assert.equal(p1.items[0].action,'Metadata touched')
+ const c3=describe(edited,{view:'changes',watch:'R17'})
+ assert.equal(c3.total,1)
+ assert.equal(c3.items[0].action,'Product fields changed')
+ const overlap=advance(edited,{overlap:report(base+DAY,[{id:'hst:11',visit:'11',observatories:['hst'],source:'https://example.org'}])},base+DAY)
+ assert.equal(describe(overlap,{watch:'R18'}).topWork[0].id,'W40')
+})
+
+test('unavailable storage, invalid views, impossible dates and unrecognized watches cannot force a fetch',async()=>{
+ const saved=await makeReader({store:null,clock:()=>base,query:async()=>assert.fail()})()
+ assert.equal(saved.storage,'snapshot')
+ assert.match(saved.notice,/Dated/)
+ for(const bad of [{view:'publish'},{watch:'https://example.org/'},{date:'2026-02-30'},{watch:'R18',view:'sources'},{offset:0},{limit:1},{view:'changes',limit:26},{date:'yesterday'},{url:'example'}])await assert.rejects(today(bad))
+})
+test('only a recognized, successful empty archive response can mean zero releases',async()=>{
+ const args=[Date.parse(seed.edition)-DAY,Date.parse(seed.edition)]
+ const response=cols=>async()=>JSON.stringify({metadata:cols.map(name=>({name})),data:[]})
+ const empty=await collect('census',...args,{request:response(['collection','daynumber','n'])})
+ assert.deepEqual(empty.rows,[{id:seed.day,roman:0,hst:0,jwst:0}])
+ await assert.rejects(collect('census',...args,{request:response(['error'])}))
+ await assert.rejects(collect('overlap',...args,{request:response(['message'])}))
+ await assert.rejects(collect('images',...args,{request:async()=>'<html>unavailable</html>'}))
+ const sample=await collect('images',...args,{request:async()=>JSON.stringify({info:['collection','productid','releasedate','observationid','trgname'].map(name=>({name})),data:Array.from({length:201},(_,i)=>['HST','p'+i,args[0]/DAY+40587,'visit','a'])})})
+ assert.equal(sample.rows.length,200)
+ assert(sample.partial)
+})
+test('bibliography parsers exclude parent containers, filter dates, keep version evidence, and never use supplied link schemes',()=>{
+ const start=Date.parse(seed.edition)-DAY,end=start+DAY
+ const row={id:'10.1234/example',attributes:{updated:iso(start),created:iso(start-DAY),titles:[{title:'Webb <script>galaxy</script>'}],relatedIdentifiers:[{relationType:'IsVersionOf',relatedIdentifier:'10.1234/parent'}]}}
+ const body={data:[row,{...row,id:'javascript:alert(1)'},{...row,attributes:{...row.attributes,updated:iso(end)}},{...row,attributes:{...row.attributes,relatedIdentifiers:[{relationType:'HasVersion'}]}}],meta:{total:4}}
+ const records=parseDataCite(JSON.stringify(body),start,end)
+ assert.equal(records.rows.length,1)
+ assert.equal(records.rows[0].parent,'https://doi.org/10.1234/parent')
+ assert.equal(records.rows[0].title,'Webb galaxy')
+ assert(researchRecord(records.rows[0]).topics.includes('galaxies'))
+ const feed='<feed><opensearch:totalResults>8</opensearch:totalResults><entry><id>https://arxiv.org/abs/2601.00001v2</id><title>Roman &amp; JWST</title><updated>'+iso(start+2)+'</updated><published>'+iso(start)+'</published></entry></feed>'
+ const arxiv=parseArxiv(feed,start,end)
+ assert(arxiv.partial)
+ assert.deepEqual(arxiv.rows[0].observatories,['roman','jwst'])
+ assert.equal(arxiv.rows[0].revision,'v2')
+ assert.throws(()=>parseArxiv('<feed><title>Error</title></feed>',start,end))
+})
+
+test('R18 has a genuinely separate blind packet, byte-verified images, chronological votes and explicit coverage exclusions',()=>{
+ const r=data('revisit'),packet=JSON.parse(read('public/packets/W38.json'))
+ assert.equal(r.records.length,5)
+ assert.equal(packet.inputs.length,2)
+ assert(!/Claude|Gemini|P1-|votes|2026-10-|2026-11-/.test(JSON.stringify(packet)))
+ for(const f of [...r.blindInputs,...r.records.flatMap(p=>p.inputs)]){
+  const bytes=read('public'+f.path)
+  assert.equal(bytes.length,f.bytes)
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),f.sha256)
+ }
+ assert.deepEqual(packet.inputs.map(f=>f.sha256).sort(),r.blindInputs.map(f=>f.sha256).sort())
+ assert.equal(r.reviews.sha256,r.blindInputs.find(f=>f.path.endsWith('.png')).sha256)
+ assert.equal(r.reviews.promptSha256,r.blindInputs.find(f=>f.path.endsWith('.txt')).sha256)
+ assert.deepEqual(r.reviews.reviewers.map(v=>v.name),['Claude','Gemini'])
+ for(const reviewer of r.reviews.reviewers){
+  for(const label of ['K','R']){
+   const row=reviewer.response.split('\n').find(t=>t.trim().startsWith(label+' |'))
+   const ratings=Array.from(row.matchAll(/([1-4]):([YUN])/g),m=>m[2]).slice(0,4)
+   assert.equal(ratings.length,4)
+   assert.deepEqual(r.dates.map(d=>ratings[r.viewOrder.indexOf(d)]),reviewer.votes[label])
+  }
+ }
+ const [a,b]=r.reviews.reviewers
+ assert.deepEqual(a.votes,b.votes)
+ assert.equal(Object.values(a.votes).flat().filter(x=>x==='Y').length,5)
+ for(const position of r.records){
+  assert.deepEqual(position.epochs.map(e=>e.date),r.dates)
+  for(const e of position.epochs){
+   assert.equal(e.date,r.viewOrder[e.view-1])
+   assert.equal(e.peakMatch,e.distance!==null&&e.distance<=3)
+   if(position.role==='comparison')assert(e.peakMatch)
+  }
+ }
+ const t=r.records.find(p=>p.label==='R')
+ assert.deepEqual(t.epochs.map(e=>e.peakMatch),[true,false,false,true])
+ assert(t.epochs[2].maxResponse>3.25&&t.epochs[2].distance>5)
+ assert.deepEqual(data('revisit-trials').visits.slice(0,2).map(v=>[v.windows.length,v.windows.filter(t=>t.status==='scored').length]),[[43,0],[43,34]])
+})
+
+test('the watch feed retains earlier matches, escapes archive text and omits quiet editions',async()=>{
+ const {atom}=await import('../api/digest.js')
+ const item={...paper(base),title:'Webb transits & <telescope> "title"'}
+ const first=advance(initial(),fake(base,{arxiv:report(base,[item])}),base)
+ const second=advance(first,fake(base+DAY),base+DAY)
+ const data=describe(second,{view:'digest'})
+ const result=atom(data,watches.find(w=>w.id==='jwst'))
+ assert.equal((result.match(/<entry>/g)||[]).length,1)
+ assert.match(result,/&amp; &lt;telescope&gt; &quot;title&quot;/)
+ assert.match(result,/&amp;watch=jwst/)
+ assert(!result.includes('<telescope>'))
+ assert(!atom(data,watches.find(w=>w.id==='hst')).includes('<entry>'))
+ assert.equal((atom(data).match(/<entry>/g)||[]).length,2)
+ const again=describe(second,{view:'history'})
+ assert(!again.items.some(r=>r.digest))
+ await assert.rejects(today({view:'digest'}))
+ let latest=second
+ for(let i=2;i<36;i++)latest=advance(latest,fake(base+i*DAY),base+i*DAY)
+ assert.equal(describe(latest,{view:'digest'}).days.length,31)
+ assert(!latest.history[30].digest)
+ assert.equal(latest.history.length,35)
+})

@@ -171,5 +171,25 @@
     "summary": "Roman Fieldnotes expands into an observatory directory and a searchable cross-observatory library. Filter studies, open work and experiment history by telescope. Roman remains the first image collection.",
     "path": "/observatories",
     "inventory": "https://the-new-frontiers-project.vercel.app/data/manifest.json"
+  },
+  {
+    "release": "2026-12-28",
+    "version": "1.7.0",
+    "published": "2026-12-28T00:58:00Z",
+    "action": "extend",
+    "records": 891,
+    "runs": [
+      "R18"
+    ],
+    "tasks": [
+      "W37",
+      "W38",
+      "W39",
+      "W40"
+    ],
+    "title": "Daily brief and experiment watchlists",
+    "summary": "Compare recent releases with prior analyses, follow an experiment and inspect two anonymized positions reviewed separately by Claude and Gemini. The daily brief refreshes on access and keeps source status separate from the reviewed library.",
+    "path": "/today",
+    "inventory": "https://the-new-frontiers-project.vercel.app/data/manifest.json"
   }
 ]

@@ -1,6 +1,6 @@
 # Transients · The New Frontiers Project
 
-2026-12-27 · 217 records
+2026-12-28 · 217 records
 
 Entries overlap. Separate plans and reports from measured results. Follow primary sources for updates.
 
@@ -27,5 +27,7 @@ Check whether the signal appears in several exposures, compare nearby stars and 
 ## Open work
 
 - [W12 · Look for synchrony in nearby light curves](https://the-new-frontiers-project.vercel.app/packets/W12.json) · 45 min · 5 MB
+
+- [W39 · Separate a new DOI from a new result](https://the-new-frontiers-project.vercel.app/packets/W39.json) · 20 min · 0.02 MB
 
 [Full subset](https://the-new-frontiers-project.vercel.app/topics/transients.ndjson) · [Brief JSON](https://the-new-frontiers-project.vercel.app/topics/transients.json) · [Library](https://the-new-frontiers-project.vercel.app/library?topic=transients)

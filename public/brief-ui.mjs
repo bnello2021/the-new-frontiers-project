@@ -1,0 +1,90 @@
+import {esc,icon} from './ui.mjs'
+
+export const pretty=(d,y=false)=>d?new Date(d).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',...(y?{year:'numeric'}:{})}):'Unknown'
+const obs={roman:'Roman',hst:'Hubble',jwst:'Webb'}
+const when=t=>t?pretty(t)+' · '+t.slice(11,16)+' UTC':'No successful check'
+const ext=t=>String(t).startsWith('https://')?esc(t):'#'
+export const followButton=(key,active=false)=>`<button type="button" class="nf-follow" data-follow="${esc(key)}" aria-pressed="${active}">${icon('mark',16)}<span>${active?'Watching':'Watch'}</span></button>`
+const href=t=>t.startsWith('https://the-new-frontiers-project.vercel.app/')?esc(t.slice('https://the-new-frontiers-project.vercel.app'.length)):ext(t)
+const plural=(n,noun,more=noun+'s')=>`${n} ${n===1?noun:more}`
+const linkOut=(url,text)=>`<a class="nf-out" href="${ext(url)}" rel="noreferrer" target="_blank">${esc(text)} ${icon('diagonal',14)}</a>`
+
+export function dailyLayout(fallback){
+ return `<div class="wrap nf-page" id="day-top">
+ <div class="nf-intro"><div><div class="eyebrow"><span class="rule"></span>Daily research brief</div><h1>Today<span class="accent">.</span></h1>
+ <p>See what changed, follow a result and pick up the next test.</p></div>
+ <div class="nf-head-actions"><label>Edition · UTC <select id="edition" disabled aria-label="Select daily edition"><option value="">Latest</option></select></label>
+ <a class="nf-control" id="json-button" href="/api/today">Agent JSON ${icon('diagonal',15)}</a></div></div>
+ <div class="nf-status" id="freshness" role="status">Dated example · Checking the latest available edition…</div>
+ <noscript><p>This is the representative release snapshot. <a href="/api/today">Read the current brief in JSON</a>. Enable JavaScript to follow results on this device.</p></noscript>
+ <div id="nf-numbers">${metrics(fallback)}</div>
+ <div class="nf-columns"><div class="nf-feed">
+ <div class="nf-between"><h2>What changed</h2><a id="feed-json" href="/api/today?view=changes">Changes JSON ${icon('diagonal',14)}</a></div>
+ <div class="nf-tabs" role="group" aria-label="Show changes"><button data-show="all" aria-pressed="true">All</button><button data-show="images" aria-pressed="false">Images</button><button data-show="research" aria-pressed="false">Research</button><button data-show="saved" aria-pressed="false">Watching</button></div>
+ <div class="nf-filter"><label>Filter <select id="nf-watch-filter" disabled aria-label="Filter by watch"><option value="">All watches</option></select></label><span id="nf-total" aria-live="polite"></span></div>
+ <div id="day-rows">${renderItems(fallback.items.slice(0,5))}</div>
+ <div class="nf-between nf-pager" id="nf-pager" hidden><button id="nf-back" class="nf-control">${icon('left',16)} Previous</button><span id="nf-page-counter"></span><button id="nf-next" class="nf-control">More ${icon('arrow',16)}</button></div>
+ </div><aside class="nf-aside">
+ <div class="nf-box nf-feature"><div class="nf-between"><span class="nf-label">Experiment R18</span>${followButton('R18')}</div>
+ <a href="/positions" class="nf-lead"><div class="nf-pair">${frame(1,1)}${frame(1,3)}<div>Oct 29</div><div>Nov 6</div></div>
+ <h3>A peak or a streak? ${icon('arrow',18)}</h3></a><p>Compare four visits to the same patch of sky. Can you separate a faint peak from a diagonal streak?</p>
+ <a href="/review/revisit" class="nf-secondary">Try the anonymous review first ${icon('arrow',14)}</a></div>
+ <div class="nf-box" id="nf-watches"><div class="nf-between"><h3>My watchlist</h3><button aria-expanded="false" aria-controls="nf-manager" id="nf-edit">Manage</button></div>
+ <p id="nf-mine" aria-live="polite">Follow a study, topic or observatory. Choices stay on this device.</p><div id="nf-pins"></div>
+ <div class="nf-links nf-atom"><a id="nf-atom" href="/daily.xml">Daily Atom feed ↗</a><button id="nf-copy-feed" type="button">Copy link</button></div>
+ <p id="nf-atom-msg" role="status">Select a filter for its feed. Use the link in your feed reader.</p>
+ <div id="nf-manager" hidden><div id="nf-choices"></div></div></div>
+ <div class="nf-box"><div class="nf-between"><h3>Next tests</h3><a href="/api/today?view=work" id="work-json">JSON ${icon('diagonal',13)}</a></div><div id="nf-work">${workItems(fallback.work)}</div>
+ <a class="nf-secondary" href="/work">All open work ${icon('arrow',15)}</a></div>
+ </aside></div>
+ <section class="nf-sources" id="checks"><div class="nf-between"><h2>Source checks</h2><a id="source-json" href="/api/today?view=sources">Queries ${icon('diagonal',15)}</a></div>
+ <p>All dates use UTC. An unavailable check keeps its last successful date. It never means zero matches. Open a source for its limits and exact queries.</p>
+ <div id="nf-health">${health(fallback)}</div></section>
+ <section class="nf-about"><h3>How this brief stays current</h3><p>Opening the home page, Today, the Atom feed or its API refreshes the shared brief for a new UTC day. It covers the previous complete day. There is no background timer. Release counts and literature queries look back at least three extra days for corrections, with a 14-day limit after gaps. The short image list covers the latest complete day. Field checks compare the full selected inventory. New leads appear separately from the <a href="/library">reviewed library</a>.</p>
+ <p>People and agents can use the same <a href="/api/today?view=history">edition history</a>, <a href="/api/today?view=watch">watch definitions</a> and <a href="/for-agents">research tools</a>. For recent Roman submissions between editions, use <a href="/updates">the live search</a>.</p></section></div>`
+}
+export function frame(row,view,blurred=false){
+ const y=103+row*624+(blurred?294:0)
+ return `<svg aria-hidden="true" viewBox="${106+297*view} ${y} 261 261" class="nf-sky" preserveAspectRatio="xMidYMid meet"><image href="/review/revisit/field.png" width="1300" height="1372"/></svg>`
+}
+
+function mini(census){
+ const list=census.slice(-7),max=Math.max(...list.map(t=>t.roman+t.hst+t.jwst),1)
+ return `<div class="nf-mini" aria-hidden="true">${list.map(r=>`<span title="${r.id} · ${r.roman+r.hst+r.jwst}"><i style="height:${Math.max(3,Math.round(100*(r.roman+r.hst+r.jwst)/max))}%"></i></span>`).join('')}</div>`
+}
+export function metrics(m){
+ const a=m.releases,c=m.counts
+ const good=id=>m.checks.find(q=>q.id===id)?.status==='ok'
+ const watchOK=good('sky')&&good('overlap'),paperOK=good('arxiv')&&good('datacite')
+ const hits=c.fields+c.footprints
+ return `<div class="nf-strip">
+ <div><div class="nf-label">${good('census')?'Image releases':'Last count'} · ${pretty(m.window.start)}</div><div class="nf-big">${a?.total??'—'} ${a?mini(m.census):''}</div><p>${a?`Roman ${a.roman} · Webb ${a.jwst} · Hubble ${a.hst}`:'Totals unavailable'}</p></div>
+ <div><div class="nf-label">Research leads</div><div class="nf-big">${paperOK?c.papers+c.datasets:'Partial'}</div><p>${paperOK?`${plural(c.papers,'preprint')} · ${plural(c.datasets,'dataset record')}`:'Check the source limits below'}</p></div>
+ <div><div class="nf-label">Field changes</div><div class="nf-big">${watchOK?hits:'Partial'}</div><p>${watchOK?`${m.amounts.sky} Roman products monitored`:'One or more checks incomplete'}</p></div>
+ </div>`
+}
+export function health(m){
+ return m.checks.map(c=>`<details><summary><span>${esc(c.label)}</span><span class="nf-timestamp">${c.status==='unavailable'?'Last good · ':''}${when(c.lastGood)}</span><b class="nf-health-${c.status}">${c.status==='ok'?c.gap?'Date gap':'Checked':c.status==='sample'?'Limited':'Unavailable'}</b></summary>
+ <div><p>${esc(c.scope)} ${c.gap?'A gap exceeds the lookback period. Earlier days may be missing.':''}</p>
+ <p>${c.rows==null?'No saved response':`${c.scanned} source rows checked · ${c.rows} kept after grouping or filtering`}.</p>
+ <div class="nf-links">${c.queries.map((t,i)=>linkOut(t,c.queries.length>1?'Query '+(i+1):'Original query')).join('')}</div></div></details>`).join('')
+}
+const kinds={dataset:'DataCite',paper:'arXiv',footprint:'ESASky',image:'MAST',field:'Roman WFI',backfill:'MAST'}
+export function renderItems(rows){
+ return rows.map(t=>{
+  const selected=t.watches.filter(k=>/^R[0-9]/.test(k))
+  const info=t.kind==='image'?[t.product,t.band,t.instrument,'Program '+t.program].filter(Boolean).join(' · '):t.reason
+  const day=t.updated||t.released||t.firstSeen
+  return `<article class="nf-item" data-kind="${t.kind}"><div class="nf-context"><span>${kinds[t.kind]} · ${t.observatories.map(k=>obs[k]).join(' + ')}</span>
+   <b>${esc(t.action)}</b>${t.late?'<b>Earlier date</b>':''}</div>
+   <h3><a href="${ext(t.source)}" target="_blank" rel="noreferrer">${esc(t.title)} ${icon('diagonal',16)}</a></h3>
+   <p>${esc(info)}</p><div class="nf-links"><span>${t.released?'Released':t.updated?'Updated':'Seen'} ${pretty(day)}</span>${t.observed?`<span>Observed ${pretty(t.observed,true)}</span>`:''}
+   ${t.related?`<a href="${href(t.related)}">Open ${esc(t.record)}</a>`:''}
+   ${t.parent?linkOut(t.parent,'Parent DOI'):''}
+   ${selected.slice(0,3).map(id=>`<button data-filter="${id}">${id} ↗</button>`).join('')}
+   <details><summary>Evidence</summary><div class="nf-proof">${linkOut(t.source,t.id)}<br>First logged ${when(t.firstSeen)}. ${esc(t.reason)}${t.revision?' '+esc(t.revision):''}</div></details></div></article>`
+ }).join('').replace(/[ \t]+$/gm,'')
+}
+export function workItems(work){
+ return work.slice(0,3).map(t=>`<article class="nf-task"><div class="nf-label">${t.id} · ${t.minutes} min</div><a href="${href(t.open)}">${esc(t.title)} ${icon('arrow',14)}</a><p>${esc(t.why)}</p><a class="nf-packet" href="${href(t.packet)}">Task packet</a></article>`).join('')||'<p>No task linked to this filter yet. Check the open work queue.</p>'
+}

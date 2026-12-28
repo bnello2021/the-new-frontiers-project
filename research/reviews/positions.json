@@ -1,0 +1,21 @@
+{
+  "sha256": "2d2f77b3211514bf92102c0144e58755563e2556820d46b681368d5df5a95a1c",
+  "promptSha256": "16551e0ea8e6275a542134eae8a857cb046300fb2f6372a5631e4e4d9fd525c6",
+  "date": "2026-12-28",
+  "protocol": "Identical image and user prompt sent separately. Reviewers received no sky coordinates, dates, earlier scores or other response. Preserved the first complete answers with whitespace normalized. File selection for Gemini used Drive after local upload was unavailable. No answer preceded the attached image. The services may resample images. Underlying model independence is unknown.",
+  "reviewers": [
+    {
+      "name": "Claude",
+      "model": "claude-sonnet-5-6",
+      "interface": "Claude Code, Sonnet, medium effort, tools and persistence off",
+      "system": "You are an independent visual reviewer for an astronomy test. Only use the supplied image. No tools. Provide observations in the requested format.",
+      "response": "K | 1:U 2:Y 3:Y 4:Y | 1: ~1 px left, broad and vertically elongated; 2–4: ≤1 px, essentially central | A persistent compact source at or very near the center; the diagonal band in view 3 is a separate contaminant | A blend or extended structure, with noise shaping the weaker view 1 peak | PSF fit with centroid and calibrated flux errors in each view, compared with field stars and modeling the view 3 band | medium\nR | 1:U 2:Y 3:Y 4:U | 1: ~1 px left, blended; 2: ~1–1.5 px left; 3: ≤1 px, slightly up and left; 4: near center, not separable from the band | A persistent compact source near the center, clearest in view 3, overlapped by a diagonal band in views 1, 2 and 4 | A knot or residual within linear structure, with view 3 showing a separate or time-variable source | Fit and subtract the band, then PSF-fit the residuals using a common centroid and calibrated fluxes or upper limits | medium"
+    },
+    {
+      "name": "Gemini",
+      "model": "Auto, revision not shown",
+      "interface": "Gemini web, temporary chat, no requested tools",
+      "response": "K | 1:U 2:Y 3:Y 4:Y | 1:unclear, 2:~0 px, 3:~1 px NE, 4:~0-1 px | compact source present at/near center across views with varying noise and a diagonal feature in View 3 | background/blended structure or residual artifact along View 3 streak | PSF-fitted centroiding with masked streak/background across matched depths | medium\nR | 1:U 2:Y 3:Y 4:U | 1:~1 px SW (blended), 2:~0-1 px, 3:~0 px, 4:blended on streak | compact source near center overlapped by a strong diagonal feature in Views 1, 2, and 4 | extended/linear feature crossing a chance central peak or alignment/background-subtraction residual | PSF subtraction of the diagonal feature and astrometric residual check | low"
+    }
+  ]
+}
