@@ -54,7 +54,7 @@ export const featuredIds=key=>(featured[key]||featured.all).map(x=>'RF'+String(x
 export function cardGrid(key,rows,bookmarks=new Set()){
  return featured[key].map(([n,src,topic,title],i)=>{
   const r=rows[n-1],label=art[src][0],alt=art[src][1]
-  return `<article class="story"><div class="art"><img width="760" height="428" src="/assets/${src}.jpg" alt="${alt}" loading="${i?'lazy':'eager'}"><small class="credit" title="Illustration from Roman’s first images">${label}</small>${bookmark(r,bookmarks.has(r.id))}</div>
+  return `<article class="story"><div class="art"><img width="760" height="428" src="/assets/${src}.jpg" alt="${alt}" loading="${i?'lazy':'eager'}"><small class="credit">Illustration · Roman · ${label}</small>${bookmark(r,bookmarks.has(r.id))}</div>
    <div class="storytext"><div class="meta"><span class="tone">${topic}</span> <span class="tiny-dot"></span> ${r.date?date(r.date):esc(r.ref)}</div>
    <h3><a href="/library?record=${r.id}" data-record="${r.id}">${esc(title)}</a> ${icon('diagonal',19)}</h3></div></article>`
  }).join('')

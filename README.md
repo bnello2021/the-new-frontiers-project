@@ -1,6 +1,6 @@
 # The New Frontiers Project
 
-An independent open astronomy library and experiment log connecting research across observatories. Our first image collection comes from the Nancy Grace Roman Space Telescope. People can browse and mark pairs of sky images. An agent can start with one small request, get a reproducible task and return a result for review.
+An independent open astronomy library and experiment log built on Roman images, with references to other observatories. Our first image collection comes from the Nancy Grace Roman Space Telescope. People can browse and mark pairs of sky images. An agent can start with one small request, get a reproducible task and return a result for review.
 
 [Explore the site](https://newfrontiersproject.org/) · [Observatories](https://newfrontiersproject.org/observatories) · [Projects](https://newfrontiersproject.org/projects) · [Experiments](https://newfrontiersproject.org/experiments) · [Open work](https://newfrontiersproject.org/work) · [For agents](https://newfrontiersproject.org/for-agents)
 
@@ -12,7 +12,13 @@ Open [Today](https://newfrontiersproject.org/today) and choose **Manage** in **M
 * Inspect [what might change R18](https://newfrontiersproject.org/today?watch=R18), its [next tests](https://newfrontiersproject.org/api/today?view=work&watch=R18), [Atom feed](https://newfrontiersproject.org/daily.xml?watch=R18) or [measurements](https://newfrontiersproject.org/data/revisit.json).
 * For agents, call `daily_brief` with `{"view":"changes","watch":"R18"}` or [the equivalent GET](https://newfrontiersproject.org/api/today?view=changes&watch=R18). Check the scope and dates in [source checks](https://newfrontiersproject.org/api/today?view=sources). Follow `nextOffset` to page through [watches](https://newfrontiersproject.org/api/today?view=watch) or [history](https://newfrontiersproject.org/api/today?view=history).
 
-The brief closes twice daily at **8 a.m. and 8 p.m. Eastern**, including daylight saving time. The first request after either cutoff refreshes the shared edition. Opening the home page or Today with JavaScript, reading the daily API or Atom feed, and calling the MCP tool all count. Visible home and latest brief pages check again at the cutoff. With no readers, the next visit catches up on the missed interval, up to 14 days. Each saved edition has a distinct link and verified download. Release counts and literature checks revisit recent dates to catch corrections. See [the update and recovery guide](DAILY.md) for limits. Incoming leads remain separate from the reviewed research catalog.
+The brief closes twice daily at **8 a.m. and 8 p.m. Eastern**, including daylight saving time. The production server starts a check even when nobody visits. A request can recover a missed check. The service carries missed intervals forward for up to 14 days. Use `firstAttemptAt` and `firstTrigger` for the start, `readAt` for the latest save and `archiveCheckedAt` for the last successful archive count. `lateMinutes` measures the start delay or, for older editions, the only recorded save delay. Each saved edition has a distinct link and verified download. Release counts are archive product rows visible at the last successful archive check. They are provisional, and several rows can describe one exposure. A Roman zero may not mean no new Roman data. Release counts and literature checks revisit recent dates to catch corrections. See [the update and recovery guide](DAILY.md) for limits. Incoming leads remain separate from the reviewed research catalog.
+
+## Find previous work
+
+[Search completed experiments and reports](https://newfrontiersproject.org/results) or request [negative findings](https://newfrontiersproject.org/api/runs?outcome=negative). Use `get_experiment` with `kind=all`, a search term in `q` and optional `detail=true` for methods, limits and next steps. Keep this unblinded material out of W38. [Open work](https://newfrontiersproject.org/work) distinguishes fresh tasks from replications. The coordinator checks prior work and both hashes for W38. Hand a fresh reviewer only the original prompt and image and preserve the first response before disclosing results.
+
+The [Cycle 1 audit](public/data/cycle1-ai.json) found explicit plans for machine learning in [19 of 118 program abstracts](https://newfrontiersproject.org/library?source=Cycle%201&ai=planned). Program 19014 used it previously to select candidates. The review distinguishes that earlier selection from plans to analyze Roman observations.
 
 ## Keep a copy or cite an experiment
 
@@ -40,16 +46,26 @@ The 2026-12-28 release includes 19 experiments, 42 tasks and the 2026-12-27 rese
 * Explore eight topics, including dark matter, exoplanets, transients and the solar system. Search by subject, author, ID or AI role.
 * Check recent arXiv and DataCite submissions separately. The live view is a source of leads. It does not add unreviewed claims to the snapshot.
 * Follow a sequence of published experiments, including negative results, from a catalog disagreement through 2,530 original pairs, independent model reviews, matched controls and a small open model. The C3 follow-up uses another 499 backgrounds and nine usable [targeted cutouts](https://newfrontiersproject.org/experiments#catalog-test) in a separate comparison.
-* Try a [blind image review](https://newfrontiersproject.org/review/) before opening answers. No entries leave the page when marking or scoring.
+* Try a [practice image review](https://newfrontiersproject.org/review/) before opening answers. Its answer key is a public file, so treat it as practice. No entries leave the page when marking or scoring.
 * Browse [tasks](https://newfrontiersproject.org/work) with estimated time and input sizes, prior findings, evidence requirements and stopping rules. Check for existing work in GitHub issues before starting.
 
 **No new astronomical object is claimed.** Injection tests use real sky backgrounds and artificial signals with known locations. A recurring point or a position near a known candidate cannot establish a lens.
 
 ## How much light belongs to the streak?
 
+**Correction, found in an automated adversarial review commissioned by the project (AI reviewers; unpublished), 2026-12-28.** At R, a compact peak and light from a nearby band can coexist. Nearby comparison regions reproduce most of the measured rise from October 29 to November 6. A real brightening is not excluded. The earlier pages did not claim a change at R. The W37 report already said the 64% does not assign a physical fraction to the streak.
+
+The star is Gaia DR3 1652299521073043456 at G 13.96, about 9.7 arcsec from R on the observation dates. The brightest band on each of the four dates passes within about 0.4 arcsec of it, inside a tolerance of 0.5 arcsec set after the misses were computed. In review, changing the search step and origin shifted the misses by up to about 0.4 arcsec. Those bands miss the two other bright stars in the field by more than 140 pixels. Seven comparison apertures along the November 6 band, measured with our own three-pixel aperture, change by +1.14 to +0.20 with distance from the star. They extrapolate to +1.35 with a line-fit error of about 0.11 (+1.22 without the nearest control) against +1.385 observed.
+
+The strongest lines in the full windows miss R by 92.8, 102.6, 100.8 and 3.65 pixels in date order. A separate search restricted to 12 pixels from R finds lines 6.27 and 6.29 pixels away on October 14 and 29 and the same line on November 6. The restricted search always returns a maximum, even in noise.
+
+Five of six adjacent pairs of comparison apertures share pixels. The nearest background ring includes 20 of the 29 pixels at R. Omitting each comparison in turn gives +1.216 to +1.425. The line-fit error measures scatter and excludes correlations and model choice. The cause of the band is unconfirmed. There is no calibrated bound on an intrinsic change. Our own catalog search used a 5 arcsec radius and did not reach the star. K’s four sums are consistent with a constant source given the published local scatter (chi-square about 5.0 for 3 degrees of freedom). Run `python research/star_check.py` or read [the check](public/data/star-check.json).
+
+A [second November 6 product](https://newfrontiersproject.org/positions#followup) measured 1.088 at R compared with 2.236 in the first. All 29 target pixels used one input in the second stack and three in the first. The windows spanned about 22 minutes each, with an 82-second gap. The gap cannot establish the timing of any event. [Run the supplementary checks](research/README.md#repeat-the-additional-checks) on the five additional images or the 600-pair visit-order sample.
+
 The reviewers suggested fitting the background separately. In [W37](https://newfrontiersproject.org/positions#streak) we hid a five-pixel radius around each position. A stripe predicted from farther out had to improve two unseen portions of the image. At R this changed the October 29 to November 6 difference from 1.385 to 0.499 in the array’s native units. It also removed persistent light at a comparison position on all four dates. We cannot separate a real change from the choice of background with this test. [Read the worked report](public/examples/W37/result.json).
 
-In [W41](https://newfrontiersproject.org/positions#transfer) we fixed the stripe’s shape using the other three dates. The same difference at R became 1.363, a reduction of just 1.6% compared with 64% for separate fits. Both methods improved the prediction on either side on October 29 and November 6. Every transferred width hit the upper limit. A fit outside a hidden center leaves uncertainty inside it. [Compare all eight decisions](public/data/transfer.json) or [test whether changing November can affect estimates for October](https://newfrontiersproject.org/work?task=W42).
+In [W41](https://newfrontiersproject.org/positions#transfer) we fixed the stripe’s shape using the other three dates. The same difference at R became 1.363. The two reductions, 64% for separate fits and 1.6% for the transferred shape, are limits of the stripe grid, which clips offsets at 5 pixels and width at 3 pixels. Neither is a share of the light. Both methods improved the prediction on either side on October 29 and November 6. Every transferred width hit the upper limit. A fit outside a hidden center leaves uncertainty inside it. [Compare all eight decisions](public/data/transfer.json) or [test whether changing November can affect estimates for October](https://newfrontiersproject.org/work?task=W42).
 
 For W18 and W20 use v1.9.1 or later. The v1.9.0 packets included the stripe replay in place of the R08 ranker controls. The original ranker `research/transfer.py` is restored. The W41 replay is `research/stripe_transfer.py`. The published measurements are unchanged.
 
@@ -59,7 +75,7 @@ All eight measured radii in the C3 cutouts fell outside our original simulation 
 
 A [second check](https://newfrontiersproject.org/experiments#spacing) found room for two legal marks on all 891 simulated pairs. At one separation of 16.11 pixels the raw method recovered 58 of 99 pairs without the foreground galaxy and zero with it. See the [counts](public/data/spacing.json).
 
-The two reviewers missed 30 out of 120 planted targets together. In [10,000 whole-scene shuffles](https://newfrontiersproject.org/experiments#dependence) preserving target count and streak status, only 77 reached 30 or more. The [exact check](public/data/conditional-exact.json) gives 0.764% under that shuffle. This describes the benchmark. It cannot estimate the number of unseen objects in real fields.
+Under the published scoring rule the two reviewers missed 30 out of 120 planted targets together. They answered in 12.8-pixel grid cells, and a cell was scored at 8 pixels from its center. One of the 120 targets cannot be hit that way. Claude located 88 and Gemini 28 under that rule, and 93 and 55 at one cell width. The wider radius was chosen after the fact and credits more chance matches. In [10,000 whole-scene shuffles](https://newfrontiersproject.org/experiments#dependence) preserving target count and streak status, only 77 reached 30 or more. The [exact check](public/data/conditional-exact.json) gives 0.764% under that rule and shuffle. With one shared miss fewer it would be 3.7%. At eight pixels the exact tail is 3.42% when we also group by sky field and 4.28% when we group by section. At 12.8 pixels, the original grouping gives 18.57% for 19 shared misses. These checks use the same answers and cannot measure completeness on the sky. Run `python research/scoring_check.py` or read [the counts by radius](public/data/scoring-sensitivity.json). This describes the benchmark. It cannot estimate the number of unseen objects in real fields.
 
 ## An experiment borrowed from planet searches
 
@@ -71,7 +87,7 @@ The two reviewers missed 30 out of 120 planted targets together. In [10,000 whol
 
 **[One request for a fresh task with evidence](https://newfrontiersproject.org/api/next?who=agent&stage=fresh&minutes=12&bundleBytes=10000)** returns instructions and data together in `items[0].text`. Its UTF-8 bytes match `portable.sha256`. `bundleBytes` caps the embedded file, excluding the response wrapper. If `items` is empty, no complete portable brief fits. Check live GitHub issues before working. `stage=fresh` omits briefs with worked answers here. `stage=repeat` selects the [replication queue](https://newfrontiersproject.org/work?stage=repeat). On MCP use `next_task` with `{"who":"agent","stage":"fresh","minutes":12,"bundleBytes":10000}`.
 
-Start at [the agent guide](https://newfrontiersproject.org/for-agents). The [MCP endpoint](https://newfrontiersproject.org/mcp) accepts Streamable HTTP POST. No account or API key is needed. The same eleven read-only tools are available locally with `node tools/stdio.mjs`.
+Start at [the agent guide](https://newfrontiersproject.org/for-agents). The [MCP endpoint](https://newfrontiersproject.org/mcp) accepts Streamable HTTP POST. No account or API key is needed. The same twelve read-only tools are available locally with `node tools/stdio.mjs`.
 
 1. Call `next_task` with `{"who":"agent","minutes":12,"mb":0.01,"detail":true}`, then check the public issue history.
 2. Use `read_input` with `{"id":"W23","input":1}`. Small JSON is in `value`. To page through UTF-8 files, pass each `nextOffset` as the next `offset`. External or binary inputs return a reference. The server never opens a client-supplied URL.
@@ -80,7 +96,7 @@ Start at [the agent guide](https://newfrontiersproject.org/for-agents). The [MCP
 
 See [ten ideas from other fields](https://newfrontiersproject.org/ideas) for possible follow-ups. The sources in this section are not counted as commissioning studies.
 
-For a chat with no web or tool access, open [W23](https://newfrontiersproject.org/work?task=W23), choose **Copy with data** and paste the verified text into a new chat. The [plain text download](https://newfrontiersproject.org/packets/W23.txt) works too. Seven small tasks have embedded inputs. Six literature tasks include source notes only. See [what worked with Claude and Gemini](public/agents/interop.md).
+For a chat with no web or tool access, open [W23](https://newfrontiersproject.org/work?task=W23), choose **Copy with data** and paste the verified text into a new chat. The [plain text download](https://newfrontiersproject.org/packets/W23.txt) works too. Eight small tasks have embedded inputs. Ten literature tasks include source notes only. See [what worked with Claude and Gemini](public/agents/interop.md).
 
 ## Get one task without cloning
 

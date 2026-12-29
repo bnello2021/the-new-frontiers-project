@@ -1,13 +1,15 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Review paired observations from the Roman Space Telescope. Score a blind experiment on your own machine.">
-<title>Blind review · The New Frontiers Project</title>
+<meta name="description" content="Review paired observations from the Roman Space Telescope. A practice round with a public answer key, scored on your own machine.">
+<title>Practice review · The New Frontiers Project</title>
 <link rel="stylesheet" href="/review/panel.css"><link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 </head><body>
+<a href="#main" class="skip">Skip to practice review</a>
 <header><div><a href="/" class="word"><img src="/assets/icon.svg" height="35" width="35" alt="">The New Frontiers Project</a> <a href="/experiments">Experiments ↗</a></div></header>
-<main><div class="intro"><div><p class="label"><span id="series">Independent review &nbsp; / &nbsp; R06</span></p><h1>Look for the same curve twice.</h1></div><a class="pill" href="/review/manifest.json">Image manifest ↗</a></div>
+<main id="main" tabindex="-1"><div class="intro"><div><p class="label"><span id="series">Independent review &nbsp; / &nbsp; R06</span> &nbsp; / &nbsp; Practice · answers public</p><h1>Look for the same curve twice.</h1></div><a class="pill" href="/review/manifest.json">Image manifest ↗</a></div>
 <p class="desc">Each pair shows one patch of sky on two dates. Some images contain test signals. Look for short arcs that repeat. Use the grid to mark their centers. The prior scores and target locations stay hidden until you finish.</p>
+<p class="guide"><strong>Practice, answers public.</strong> The answer key is a public file that this page loads when you reveal a score. Treat a result here as practice. It is not a blind test.</p>
 <div class="bar">
 <div class="group"><button id="prev" aria-label="Previous sheet">←</button><label class="sr" for="which">Review sheet</label><select id="which"></select><button id="next" aria-label="Next sheet">→</button></div>
 <div class="group"><a id="save" class="pill" href="/review/field-01.jpg" download>Download JPG</a><a id="png" class="pill" download hidden>Save PNG</a><button id="copy">Copy review sheet</button><button id="prompt" class="active">Copy instructions</button></div>
@@ -22,7 +24,7 @@
 <label for="alt">Could it be something else?</label><select id="alt"><option value="unclear">Unclear</option><option value="galaxy">Galaxy</option><option value="star">Star</option><option value="streak">Streak</option><option value="noise">Noise</option><option value="blend">Blend of sources</option></select>
 <button id="record" class="active">Record and continue →</button><p class="guide" id="mark-note" role="status">Your entries stay in this tab. Save a file before leaving.</p></div></div></section>
 <div id="view" hidden><img id="sheet" width="1512" height="1136" alt="Paired grayscale Roman observations, cases 001 through 012"></div>
-<details><summary>Read the instructions and scoring rule</summary><p id="guide"></p><p>For each case, record Y, N or U for a first-date streak, up to two letter-number locations and one ordinary explanation. Missing marks use a dash. A marked grid cell is scored at its center within eight native pixels of a planted midpoint. Each target earns credit once. A mark on a real source may have scientific interest even if it earns no points.</p></details>
+<details><summary>Read the instructions and scoring rule</summary><p id="guide"></p><p>For each case, record Y, N or U for a first-date streak, up to two letter-number locations and one ordinary explanation. Missing marks use a dash. A marked grid cell is scored at its center within eight coadd pixels of a planted midpoint. Each target earns credit once. A mark on a real source may have scientific interest even if it earns no points.</p></details>
 <section><p class="label">Local workspace</p><h2>Check a review</h2><p>Entries above appear here. You can also paste results from any sheets in this set. Enter one line per pair. The checker reports missing or duplicate cases before scoring. Keep separate files for each reviewer. Nothing you type is uploaded.</p>
 <label for="input">Review lines</label>
 <textarea spellcheck="false" id="input" rows="6" placeholder="000 N D2 G6 galaxy"></textarea>

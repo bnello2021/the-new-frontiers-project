@@ -23,10 +23,11 @@ export function estimate(cases){
 
 export function audit({start,table,end,readJson}){
  const c=readJson('reviewer-overlap')
+ const [strict,wide]=[0,-1].map(i=>readJson('scoring-sensitivity').radii.at(i)),cell=readJson('scoring-sensitivity').rule.cellPixels
  const labels={claude:'Claude',gemini:'Gemini',detector:'Detector'}
  return start('overlap','13','Can two reviewers tell us what both missed?','An idea from wildlife surveys · R14')+`
  <p>Imagine tagging animals and then looking again. If the second search finds many familiar individuals, it is tempting to think few remain unseen. What happens when two AI reviewers keep noticing the same easy objects?</p>
- <div class="finding warn"><strong>Overlap suggested five unseen targets. There were 30.</strong><span>Claude found 88 planted targets and Gemini found 28. Their 26 shared successes left 90 distinct finds. The simplest <a href="https://cschwarz-stat-sfu-ca.github.io/Petersen/PetersenMonograph-2025-11-01.html">two-list estimate</a> gives 88 × 28 ÷ 26 ≈ 94.8 in total. Subtract 90 and it suggests only 4.8 remained. We had planted 120.</span></div>
+ <div class="finding warn"><strong>Overlap suggested five unseen targets. There were 30.</strong><span>Claude found 88 planted targets and Gemini found 28. Their 26 shared successes left 90 distinct finds. The simplest <a href="https://cschwarz-stat-sfu-ca.github.io/Petersen/PetersenMonograph-2025-11-01.html">two-list estimate</a> gives 88 × 28 ÷ 26 ≈ 94.8 in total. Subtract 90 and it suggests only 4.8 remained. We had planted 120. Counts use the published ${strict.radiusPixels}-pixel rule on ${cell}-pixel cells; at one cell width the two reviewers share ${wide.sharedMisses} misses. The wider radius was chosen after the fact and credits more chance matches.</span></div>
  ${table(['Two searches','Shared','Distinct','Implied unseen','Actually missed'],c.all.map(r=>[labels[r.first]+' + '+labels[r.second],r.shared,r.seen,r.impliedUnseen.toFixed(1),r.actualUnseen]),0)}
  <p>All three rows use the same 120 targets. The two models together missed three of the 40 brighter targets and 27 of the 80 fainter ones. A separate image detector recovered 16 of those 30, leaving 14 missed by all three.</p>
  <p class="small">This is a retrospective check with the correct matches already identified. Separate sessions do not ensure independent errors or equal visibility. <a href="https://pubmed.ncbi.nlm.nih.gov/37975066/">Dependence between samples</a> can distort estimates. Do not extrapolate these numbers to the Roman sky.</p>`+

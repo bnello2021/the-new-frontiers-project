@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto'
 import {site,projectName,version,previousSite,projectSite} from '../public/settings.mjs'
 const base=process.argv[2]||'http://127.0.0.1:4173'
 const origin=new URL(base).origin
-const get=(path,opts={})=>fetch(origin+path,{signal:AbortSignal.timeout(path.startsWith('/api/today')?74000:30000),...opts})
+const get=(path,opts={})=>fetch(origin+path,{signal:AbortSignal.timeout(/^\/api\/(?:today|latest)\b/.test(path)?74000:30000),...opts})
 const checks=[]
 async function check(path,fn){
  try{await fn();checks.push(path);console.log('OK',path)}
@@ -23,7 +23,7 @@ const req=(method,params={})=>({jsonrpc:'2.0',id:61,method,params})
 async function post(message,headers={}){
  return json('/mcp',200,{method:'POST',body:JSON.stringify(message),headers:{accept:'application/json, text/event-stream','content-type':'application/json',...headers}})
 }
-const pages={'/':'Explore','/today':'Research brief · 8 AM &amp; 8 PM ET','/positions':'A peak or a streak','/review/revisit':'Blind review sheet','/observatories':'Research by telescope','/ideas':'Methods worth borrowing','/library':'Research library','/projects':'Projects in view','/experiments':'Look twice','/work':'Open work','/for-agents':'Start with one request','/review/':'Look for the same curve twice','/updates':'Recent submissions','/about':'What the index counts','/llms.txt':'/mcp','/robots.txt':'Allow: /','/feed.xml':'<feed','/sitemap.xml':'<urlset'}
+const pages={'/':'Explore','/today':'Research brief · Closes 8 a.m. and 8 p.m. ET','/positions':'A peak or a streak','/review/revisit':'Blind review sheet','/observatories':'Research by telescope','/ideas':'Methods worth borrowing','/library':'Research library','/projects':'Projects in view','/experiments':'Look twice','/work':'Open work','/results':'What we’ve tried','/for-agents':'Start with one request','/review/':'Look for the same curve twice','/updates':'Recent submissions','/about':'What the index counts','/llms.txt':'/mcp','/robots.txt':'Allow: /','/feed.xml':'<feed','/sitemap.xml':'<urlset'}
 for(const [path,label]of Object.entries(pages)){
  await check(path,async()=>{
    const r=await get(path)
@@ -259,6 +259,15 @@ await check('Daily brief, watch routing, paginated history and MCP agreement',as
  assert.deepEqual(q.result.structuredContent,work)
  const history=await json('/api/today?view=history')
  assert(history.items.find(i=>i.editionId===t.editionId))
+ // Retries cannot redefine when the first attempt began.
+ assert.equal(t.lastSavedAt,t.readAt)
+ if(t.firstAttemptAt){
+  assert(['reader','scheduled'].includes(t.firstTrigger))
+  assert.equal(t.lateMinutes,Math.floor((Date.parse(t.firstAttemptAt)-Date.parse(t.scheduledAt))/60000))
+ }
+ assert.equal(t.archiveCheckedAt,t.checks.find(c=>c.id==='census').lastGood)
+ assert(t.lateMinutes===null||Number.isInteger(t.lateMinutes)&&t.lateMinutes>=0)
+ assert(history.items.every(i=>i.lateMinutes===null||Number.isInteger(i.lateMinutes)&&i.lateMinutes>=0))
  const archive=await json('/api/today?date='+t.editionId+'&view=sources')
  assert.equal(archive.total,6)
  assert.equal(archive.editionId,t.editionId)
@@ -324,6 +333,10 @@ await check('Other-date stripe predictions, failures and paired control',async()
  assert.equal((await json('/api/ask?q=What+is+W42')).id,'later-streak')
  const page=await (await get('/positions')).text()
  assert(page.includes('id="transfer"'))
+ assert(page.includes('id="correction"')&&!page.includes('remain unresolved'))
+ const star=await json('/data/star-check.json')
+ assert.equal(star.star.sourceId,'1652299521073043456')
+ assert.equal((await json('/data/scoring-sensitivity.json')).radii.length,4)
  assert((await get('/transfer.mjs')).ok)
 })
 await check('Citations, tagged releases and published reference links',async()=>{
@@ -393,5 +406,38 @@ await check('Unreviewed metadata or labeled fallback',async()=>{
  assert(['live','partial','snapshot'].includes(feed.mode))
  assert(feed.items.length)
  console.log('Metadata',feed.mode,feed.unavailable,feed.items.filter(t=>t.relation==='version').length,'linked versions')
+})
+await check('Result search, negative work and empty task filters',async()=>{
+ const entries=await json('/api/runs?kind=all')
+ assert.equal(entries.total,26)
+ const page=await json('/api/runs?kind=all&limit=1&offset=1')
+ assert.equal(page.nextOffset,2)
+ assert.equal(page.items[0].id,entries.items[1].id)
+ await json('/api/runs?id=R18&limit=1',400)
+ assert.equal((await json('/api/runs?id=W25')).outcome,'negative')
+ assert((await json('/api/runs?outcome=negative')).items.some(r=>r.id==='R02'))
+ assert((await json('/api/next?who=agent&stage=fresh&minutes=12&bundleBytes=10000&exclude=W28')).reason)
+ assert((await json('/examples/W28/result.json',404)).results.endsWith('/results'))
+})
+await check('Cycle 1 evidence, supplemental images and chronological controls',async()=>{
+ const planned=await json('/api/search?source=Cycle%201&ai=planned&limit=25')
+ assert.equal(planned.total,19)
+ const proof=await json('/data/r18-followup.json')
+ assert.equal(proof.visits.length,9)
+ const bytes=Buffer.from(await (await get(proof.input)).arrayBuffer())
+ assert.equal(hash(bytes),proof.inputSha256)
+ const chosen=JSON.parse(bytes)
+ for(const file of [chosen.additional,chosen.context]){
+  const r=await get(file.slice('public'.length))
+  assert.equal(hash(Buffer.from(await r.arrayBuffer())),chosen.files[file].sha256)
+ }
+ const counts=await json('/data/visit-order.json')
+ assert.equal(counts.results.all.peaks.reverse.test,689)
+})
+await check('Protected edition refresh refuses anonymous requests',async()=>{
+ const unauth=await json('/api/refresh',401)
+ assert.equal(unauth.error,'Unauthorized')
+ const page=await get('/results')
+ assert.match(page.headers.get('content-security-policy')||'',/script-src 'self'/)
 })
 console.log(checks.length,'passed on',base===site?'production':origin)

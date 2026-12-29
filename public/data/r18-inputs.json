@@ -1,0 +1,303 @@
+{
+  "source": "Roman WFI F158 program 1084. Level 3 P1 coadds, 0.055 arcsec per output pixel. Additional products inspected before this check.",
+  "positions": {
+    "K": {
+      "id": "P1-2020-1746",
+      "x": 94,
+      "y": 37
+    },
+    "R": {
+      "id": "P1-4580-1874",
+      "x": 14,
+      "y": 84
+    }
+  },
+  "order": "Positions K then R. Additional image arrays are 128 by 128 in native row order. Flip vertically to display. Context arrays are 65 by 65 in display order, centered on the target at [32,32]. Input 0 corresponds to bit 0. contextIndex starts a sequence of ceil(number of inputs / 32) planes. Each ID gives the native coadd column and row of the lower corner of the 128-pixel window. All indices start at zero.",
+  "references": [
+    "https://roman-docs.stsci.edu/data-handbook/wfi-data-levels-and-products",
+    "https://roman-pipeline.readthedocs.io/en/latest/roman/resample/main.html",
+    "https://roman-docs.stsci.edu/data-handbook/wfi-data-levels-and-products/data-quality-information"
+  ],
+  "files": {
+    "public/cutouts/P1-2020-1746.npy": {
+      "bytes": 131200,
+      "sha256": "a635becfcd813f6fd3d4d9a07e0e7806ca0969912332da1938e5b979984f899d"
+    },
+    "public/cutouts/P1-4580-1874.npy": {
+      "bytes": 131200,
+      "sha256": "88b0fbb52f987d91b64d3556f4af51904057f1f529ffc4e3e8a7d883ad3da2e5"
+    },
+    "public/review/revisit/P1-2020-1746.npy": {
+      "bytes": 131200,
+      "sha256": "7c96f34f943e8c56a3dbc8ffde50ebd1659caa741d49f444a695c248f2b2aa97"
+    },
+    "public/review/revisit/P1-4580-1874.npy": {
+      "bytes": 131200,
+      "sha256": "a0720673cbe96004142b44ad298e305e195c42c18eba044f1f871b56e59d73e3"
+    },
+    "public/cutouts/r18-additional.npy": {
+      "bytes": 655488,
+      "sha256": "07e96c2a7c6bcf9c1e4f1fffce4b69944959ce86648bb45c1b33d0c096f281c5"
+    },
+    "public/cutouts/r18-context.npy": {
+      "bytes": 202928,
+      "sha256": "a938f2c748087bd744ba0b64cc7cadb6a29ea8515d572e83108b32d5b74d1ad6"
+    },
+    "public/data/star-check.json": {
+      "bytes": 8431,
+      "sha256": "c3fc84d6fa6bf3063d014575c19cfcdb126b4e6b0e5a10430ff4c309a81c5ce2"
+    },
+    "public/data/revisit.json": {
+      "bytes": 26903,
+      "sha256": "97e485b7a5fbf03b695abbbe9f0786f14a6bcda47dc4c512eb70284243b58023"
+    }
+  },
+  "additional": "public/cutouts/r18-additional.npy",
+  "context": "public/cutouts/r18-context.npy",
+  "observations": [
+    {
+      "product": "r01084_p_v02002001001001_261p72x35y65_f158_coadd.asdf",
+      "archive": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01084_p_v02002001001001_261p72x35y65_f158_coadd.asdf",
+      "startUTC": "2026-10-01T08:53:04.585Z",
+      "endUTC": "2026-10-01T10:57:20.232Z",
+      "sample": "additional",
+      "compressedBlock": {
+        "start": 34754014,
+        "bytes": 8421524,
+        "sha256": "15418634e7d4634aa37b991fbea0bdd71dd8b11562944e8d6339993092bd4be4"
+      },
+      "additionalIndex": 0
+    },
+    {
+      "product": "r01084_p_v02003001001001_261p72x35y65_f158_coadd.asdf",
+      "archive": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01084_p_v02003001001001_261p72x35y65_f158_coadd.asdf",
+      "startUTC": "2026-10-01T10:58:01.214Z",
+      "endUTC": "2026-10-01T11:19:34.509Z",
+      "sample": "repeat",
+      "compressedBlock": {
+        "start": 33924828,
+        "bytes": 8421429,
+        "sha256": "3081341e37ca5f239b684528ee7003ba754e45dc9823ada6d9877a896fbd6b83"
+      },
+      "additionalIndex": 1
+    },
+    {
+      "product": "r01084_p_v04003001008001_261p72x35y65_f158_coadd.asdf",
+      "archive": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01084_p_v04003001008001_261p72x35y65_f158_coadd.asdf",
+      "startUTC": "2026-10-05T16:52:00.438Z",
+      "endUTC": "2026-10-05T17:24:05.014Z",
+      "sample": "additional",
+      "compressedBlock": {
+        "start": 34016169,
+        "bytes": 8421524,
+        "sha256": "92ffc06fbf2f7b447392ac67aef62ab71782c6aaa4835e60702d889b828d5277"
+      },
+      "additionalIndex": 2
+    },
+    {
+      "product": "r01084_p_v05002001001001_261p72x35y65_f158_coadd.asdf",
+      "archive": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01084_p_v05002001001001_261p72x35y65_f158_coadd.asdf",
+      "startUTC": "2026-10-07T02:40:22.895Z",
+      "endUTC": "2026-10-07T04:44:35.418Z",
+      "sample": "R18",
+      "arrays": {
+        "K": {
+          "path": "public/cutouts/P1-2020-1746.npy",
+          "plane": 0
+        },
+        "R": {
+          "path": "public/cutouts/P1-4580-1874.npy",
+          "plane": 0
+        }
+      },
+      "contextIndex": 0,
+      "contributingFiles": [
+        "r0108405002001001001_0001_wfi05_f158_cal.asdf",
+        "r0108405002001001001_0001_wfi08_f158_cal.asdf",
+        "r0108405002001001001_0001_wfi09_f158_cal.asdf",
+        "r0108405002001001001_0002_wfi05_f158_cal.asdf",
+        "r0108405002001001001_0002_wfi08_f158_cal.asdf",
+        "r0108405002001001001_0002_wfi09_f158_cal.asdf",
+        "r0108405002001001001_0003_wfi05_f158_cal.asdf",
+        "r0108405002001001001_0003_wfi08_f158_cal.asdf",
+        "r0108405002001001001_0003_wfi09_f158_cal.asdf",
+        "r0108405002001001001_0004_wfi05_f158_cal.asdf",
+        "r0108405002001001001_0004_wfi08_f158_cal.asdf",
+        "r0108405002001001001_0004_wfi09_f158_cal.asdf",
+        "r0108405002001001001_0005_wfi05_f158_cal.asdf",
+        "r0108405002001001001_0005_wfi08_f158_cal.asdf",
+        "r0108405002001001001_0005_wfi09_f158_cal.asdf",
+        "r0108405002001001001_0006_wfi05_f158_cal.asdf",
+        "r0108405002001001001_0006_wfi08_f158_cal.asdf",
+        "r0108405002001001001_0006_wfi09_f158_cal.asdf",
+        "r0108405002001001001_0007_wfi05_f158_cal.asdf",
+        "r0108405002001001001_0007_wfi08_f158_cal.asdf",
+        "r0108405002001001001_0007_wfi09_f158_cal.asdf",
+        "r0108405002001001001_0008_wfi05_f158_cal.asdf",
+        "r0108405002001001001_0008_wfi08_f158_cal.asdf",
+        "r0108405002001001001_0008_wfi09_f158_cal.asdf",
+        "r0108405002001001001_0009_wfi05_f158_cal.asdf",
+        "r0108405002001001001_0009_wfi08_f158_cal.asdf",
+        "r0108405002001001001_0009_wfi09_f158_cal.asdf",
+        "r0108405002001001001_0010_wfi05_f158_cal.asdf",
+        "r0108405002001001001_0010_wfi06_f158_cal.asdf",
+        "r0108405002001001001_0010_wfi09_f158_cal.asdf",
+        "r0108405002001001001_0011_wfi05_f158_cal.asdf",
+        "r0108405002001001001_0011_wfi06_f158_cal.asdf",
+        "r0108405002001001001_0011_wfi09_f158_cal.asdf",
+        "r0108405002001001001_0012_wfi05_f158_cal.asdf",
+        "r0108405002001001001_0012_wfi06_f158_cal.asdf",
+        "r0108405002001001001_0012_wfi09_f158_cal.asdf"
+      ],
+      "coaddPrefix": {
+        "bytes": 262144,
+        "sha256": "4a96471191b755cee92aebe521a1c92a8843d38d1d53a5c024f437b14aa71aec"
+      },
+      "contextBlockOffset": 202446050
+    },
+    {
+      "product": "r01084_p_v06002001001001_261p72x35y65_f158_coadd.asdf",
+      "archive": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01084_p_v06002001001001_261p72x35y65_f158_coadd.asdf",
+      "startUTC": "2026-10-10T14:29:44.195Z",
+      "endUTC": "2026-10-10T15:32:41.833Z",
+      "sample": "additional",
+      "compressedBlock": {
+        "start": 34736802,
+        "bytes": 8421521,
+        "sha256": "dbd446e833e3d9c697b5e43986df777f15090466c11ff15ca595540f547e4968"
+      },
+      "additionalIndex": 3
+    },
+    {
+      "product": "r01084_p_v08003001001001_261p72x35y65_f158_coadd.asdf",
+      "archive": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01084_p_v08003001001001_261p72x35y65_f158_coadd.asdf",
+      "startUTC": "2026-10-14T07:53:48.719Z",
+      "endUTC": "2026-10-14T08:15:25.136Z",
+      "sample": "R18",
+      "arrays": {
+        "K": {
+          "path": "public/cutouts/P1-2020-1746.npy",
+          "plane": 1
+        },
+        "R": {
+          "path": "public/cutouts/P1-4580-1874.npy",
+          "plane": 1
+        }
+      },
+      "contextIndex": 2,
+      "contributingFiles": [
+        "r0108408003001001001_0001_wfi01_f158_cal.asdf",
+        "r0108408003001001001_0001_wfi04_f158_cal.asdf",
+        "r0108408003001001001_0002_wfi04_f158_cal.asdf",
+        "r0108408003001001001_0003_wfi04_f158_cal.asdf",
+        "r0108408003001001001_0004_wfi01_f158_cal.asdf",
+        "r0108408003001001001_0004_wfi04_f158_cal.asdf"
+      ],
+      "coaddPrefix": {
+        "bytes": 262144,
+        "sha256": "5829e10273409425b839d8757c882d78ff3a4b1409185036525d79ec684c0e7c"
+      },
+      "contextBlockOffset": 200888724
+    },
+    {
+      "product": "r01084_p_v09001001001001_261p72x35y65_f158_coadd.asdf",
+      "archive": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01084_p_v09001001001001_261p72x35y65_f158_coadd.asdf",
+      "startUTC": "2026-10-29T12:51:50.151Z",
+      "endUTC": "2026-10-29T12:56:47.423Z",
+      "sample": "R18",
+      "arrays": {
+        "K": {
+          "path": "public/review/revisit/P1-2020-1746.npy",
+          "plane": 0
+        },
+        "R": {
+          "path": "public/review/revisit/P1-4580-1874.npy",
+          "plane": 0
+        }
+      },
+      "contextIndex": 3,
+      "contributingFiles": [
+        "r0108409001001001001_0001_wfi01_f158_cal.asdf",
+        "r0108409001001001001_0001_wfi04_f158_cal.asdf",
+        "r0108409001001001001_0002_wfi01_f158_cal.asdf",
+        "r0108409001001001001_0002_wfi04_f158_cal.asdf",
+        "r0108409001001001001_0003_wfi01_f158_cal.asdf",
+        "r0108409001001001001_0003_wfi04_f158_cal.asdf",
+        "r0108409001001001001_0004_wfi04_f158_cal.asdf",
+        "r0108409001001001001_0005_wfi04_f158_cal.asdf",
+        "r0108409001001001001_0006_wfi04_f158_cal.asdf",
+        "r0108409001001001001_0007_wfi04_f158_cal.asdf",
+        "r0108409001001001001_0008_wfi04_f158_cal.asdf",
+        "r0108409001001001001_0009_wfi04_f158_cal.asdf",
+        "r0108409001001001001_0010_wfi01_f158_cal.asdf",
+        "r0108409001001001001_0010_wfi04_f158_cal.asdf",
+        "r0108409001001001001_0011_wfi01_f158_cal.asdf",
+        "r0108409001001001001_0011_wfi04_f158_cal.asdf",
+        "r0108409001001001001_0012_wfi01_f158_cal.asdf",
+        "r0108409001001001001_0012_wfi04_f158_cal.asdf"
+      ],
+      "coaddPrefix": {
+        "bytes": 262144,
+        "sha256": "64984fef0ac3adb71bcc810cb12ab353dafa6c4a103e59ef1c582665b23c345f"
+      },
+      "contextBlockOffset": 201355563
+    },
+    {
+      "product": "r01084_p_v10002001001002_261p72x35y65_f158_coadd.asdf",
+      "archive": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01084_p_v10002001001002_261p72x35y65_f158_coadd.asdf",
+      "startUTC": "2026-11-06T05:28:15.810Z",
+      "endUTC": "2026-11-06T05:50:17.205Z",
+      "sample": "R18",
+      "arrays": {
+        "K": {
+          "path": "public/review/revisit/P1-2020-1746.npy",
+          "plane": 1
+        },
+        "R": {
+          "path": "public/review/revisit/P1-4580-1874.npy",
+          "plane": 1
+        }
+      },
+      "contextIndex": 4,
+      "contributingFiles": [
+        "r0108410002001001002_0001_wfi13_f158_cal.asdf",
+        "r0108410002001001002_0001_wfi16_f158_cal.asdf",
+        "r0108410002001001002_0002_wfi13_f158_cal.asdf",
+        "r0108410002001001002_0003_wfi13_f158_cal.asdf",
+        "r0108410002001001002_0004_wfi13_f158_cal.asdf",
+        "r0108410002001001002_0004_wfi16_f158_cal.asdf",
+        "r0108410002001001002_0004_wfi17_f158_cal.asdf"
+      ],
+      "coaddPrefix": {
+        "bytes": 262144,
+        "sha256": "099af5a5256a762763ea483e6a882f3aaecbe1956a259b81b89bb70db41591d4"
+      },
+      "contextBlockOffset": 200952383
+    },
+    {
+      "product": "r01084_p_v10002001001003_261p72x35y65_f158_coadd.asdf",
+      "archive": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01084_p_v10002001001003_261p72x35y65_f158_coadd.asdf",
+      "startUTC": "2026-11-06T05:51:39.241Z",
+      "endUTC": "2026-11-06T06:13:50.003Z",
+      "sample": "repeat",
+      "compressedBlock": {
+        "start": 33784297,
+        "bytes": 8421276,
+        "sha256": "63e48bf7fcf261403433176498b23273825655ac48d2200df93bc4b19fb83d40"
+      },
+      "additionalIndex": 4,
+      "contextIndex": 5,
+      "contributingFiles": [
+        "r0108410002001001003_0001_wfi15_f158_cal.asdf",
+        "r0108410002001001003_0002_wfi15_f158_cal.asdf",
+        "r0108410002001001003_0003_wfi15_f158_cal.asdf",
+        "r0108410002001001003_0004_wfi15_f158_cal.asdf"
+      ],
+      "coaddPrefix": {
+        "bytes": 196608,
+        "sha256": "85950c31eb60654fb57b0b8e45ed89d01a4ffdc53e9c16bb857c4ac2b7adaa4e"
+      },
+      "contextBlockOffset": 144448891
+    }
+  ]
+}

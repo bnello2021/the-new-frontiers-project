@@ -1,6 +1,6 @@
 # Dark matter · The New Frontiers Project
 
-2026-12-28 · 98 records
+2026-12-29 · 98 records
 
 Entries overlap. Separate plans and reports from measured results. Follow primary sources for updates.
 
@@ -58,7 +58,7 @@ Gravity distorts the apparent shapes of more distant galaxies. Around Abell 3128
 
 - [W01 · Recheck the two arcs only Gemini found](https://newfrontiersproject.org/packets/W01.json) · 10 min · 1.7 MB
 
-- [W02 · Try a blind sheet before seeing the answers](https://newfrontiersproject.org/packets/W02.json) · 8 min · 0.9 MB
+- [W02 · Try a practice sheet before seeing the answers](https://newfrontiersproject.org/packets/W02.json) · 8 min · 0.9 MB
 
 - [W23 · How stable are the misleading pairs?](https://newfrontiersproject.org/packets/W23.json) · 12 min · 0.01 MB · [prior result](https://newfrontiersproject.org/examples/W23/result.json)
 

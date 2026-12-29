@@ -59,6 +59,13 @@ export function exact(rows){
     description:'Count labeled assignments within each of six strata. At each scene, choose one remaining whole Gemini response. The tail counts assignments with at least the observed number of shared misses.',
     probabilities:Object.fromEntries(hist.flatMap((n,i)=>n?[[i,proportion(n)]]:[]))}
 }
+// Node 22 also backported import.meta.main. Check the version explicitly.
+if(typeof process!=='undefined'&&process.versions?.node){
+ const [major,minor]=process.versions.node.split('.').map(Number)
+ if(import.meta.main!==false&&(major<24||major===24&&minor<2||typeof import.meta.main!=='boolean')){
+  throw Error('Use Node 24.2 or later in the Node 24 series.')
+ }
+}
 if(import.meta.main){
  const doc=exact(JSON.parse(readFileSync('public/data/reviews.json')))
  const sim=JSON.parse(readFileSync('public/data/conditional.json'))

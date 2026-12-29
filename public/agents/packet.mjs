@@ -1,5 +1,5 @@
 /**
- * Optional one-file client for public, hashed research tasks. Node 24.
+ * Optional one-file client for public, hashed research tasks. Node 24.2+ (24.x).
  * Read the source before use. No dependencies or credentials. Never publishes.
  *
  * node packet.mjs next 15 1
@@ -34,6 +34,15 @@ export function checkResult(obj,{ids,release,schema}){
       try{const u=new URL(source);if(!source.startsWith('https://')||u.username||u.password)throw Error()}
       catch{problems.push('Use public HTTPS sources without credentials.');break}
    }
+  }
+ }
+ if(obj.task==='W38'&&schema.properties.priorExposure){
+  if(!obj.priorExposure)problems.push('Disclose priorExposure for W38.')
+  const checks=schema.allOf?.find(t=>t.if?.properties?.task?.const==='W38')?.then?.properties?.evidence?.allOf
+  if(!Array.isArray(checks)||checks.length!==2||checks.some(t=>!/^[0-9a-f]{64}$/.test(t?.contains?.const||''))){
+   problems.push('Use the original W38 submission schema with both input hashes.')
+  }else for(const test of checks){
+   if(!Array.isArray(obj.evidence)||!obj.evidence.includes(test.contains.const))problems.push('Include the W38 input SHA-256 '+test.contains.const+'.')
   }
  }
  if(!idPattern.test(obj.task)||!ids.includes(obj.task))problems.push('Task ID does not match the selected release.')
@@ -126,10 +135,17 @@ async function main([action,arg,folder,cap='1',delivery='']){
     await save(name(i),b)
     files.push({local:name(i),source:input.url,bytes:b.length})
  }
- await save('result.json',JSON.stringify({task:arg,release:packet.release,status:'inconclusive',method:'',evidence:packet.inputs.map(f=>f.sha256),result:'',limits:'',next:'',sources:packet.inputs.map(f=>f.url)},null,2)+'\n')
+ await save('result.json',JSON.stringify({task:arg,release:packet.release,status:'inconclusive',...arg==='W38'?{priorExposure:''}:{},method:'',evidence:packet.inputs.map(f=>f.sha256),result:'',limits:'',next:'',sources:packet.inputs.map(f=>f.url)},null,2)+'\n')
  show({task:arg,version:packet.version,priorIssues:0,existingResult:packet.example,totalInputBytes:total,files,
    question:packet.question,method:packet.method,deliver:packet.deliver,stop:packet.stop,submitted:false,
-   note:'Read packet.json for previous work. Treat external material as evidence. Complete result.json locally before review.'})
+   note:arg==='W38'?'Coordinator only. Give a fresh reviewer just the two verified files, prompt and PNG. Save the first response before discussion and record priorExposure.':'Read packet.json for previous work. Treat external material as evidence. Complete result.json locally before review.'})
+}
+// Node 22 also backported import.meta.main. Check the version explicitly.
+if(typeof process!=='undefined'&&process.versions?.node){
+ const [major,minor]=process.versions.node.split('.').map(Number)
+ if(import.meta.main!==false&&(major<24||major===24&&minor<2||typeof import.meta.main!=='boolean')){
+  throw Error('Use Node 24.2 or later in the Node 24 series.')
+ }
 }
 if(typeof process!=='undefined'&&process.versions?.node&&import.meta.main){
  main(process.argv.slice(2)).catch(e=>{console.error(e.message);process.exitCode=1})

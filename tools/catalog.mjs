@@ -47,6 +47,19 @@ assert.equal(new Set(base.map(r=>r.url)).size,883)
 // that an appended record belongs to Roman or infer a tag from a field name.
 for(const row of base)row.observatories=['roman']
 const baseById=new Map(base.map(row=>[row.id,row]))
+// Keep the original index intact and apply the dated review by stable ID and source.
+const cycle=JSON.parse(read('public/data/cycle1-ai.json','utf8')).items
+assert.equal(new Set(cycle.map(t=>t.id)).size,base.filter(t=>t.source==='Cycle 1').length)
+for(const review of cycle){
+ const row=baseById.get(review.id)
+ assert(row?.source==='Cycle 1'&&row.ref===String(review.program)&&row.url===review.url)
+ const label=review.plannedML?'Planned ML':review.evidence==='prior sample selection'?'Prior ML selection':null
+ if(row.ai!==label){
+  assert(review.reason)
+  row.ai=label
+  row.note=row.note.split('. ')[0]+'. '+review.reason
+ }
+}
 for(const [key,ids] of Object.entries(JSON.parse(read('content/observatory-links.json','utf8')))){
  assert(Object.hasOwn(byObservatory,key),'Register the observatory first')
  for(const id of ids){

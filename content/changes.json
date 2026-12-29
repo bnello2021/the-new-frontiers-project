@@ -291,5 +291,45 @@
     "summary": "Each day has two cutoffs, 8 a.m. and 8 p.m. Eastern. The first read after either cutoff checks six sources. Each saved edition has a distinct link, exact coverage window and downloadable file. Late arrivals appear separately from the current release count.",
     "path": "/today",
     "inventory": "https://newfrontiersproject.org/data/manifest.json"
+  },
+  {
+    "release": "2026-12-29",
+    "version": "1.11.0",
+    "published": "2026-12-29T17:33:52Z",
+    "action": "correct",
+    "records": 891,
+    "runs": [],
+    "tasks": [],
+    "title": "Corrections after an automated adversarial review",
+    "summary": "Six corrections found in an automated adversarial review commissioned by the project (AI reviewers; unpublished), 2026-12-28. At R, a compact peak and light from a nearby band can coexist. Nearby comparison regions reproduce most of the measured rise from October 29 to November 6. A real brightening is not excluded. The 64% and 1.6% reductions depend on the stripe grid. The scoring rule accompanies reviewer counts and the 0.764% result. W38 separates preparation from blind review. The practice answer key is public. We clarified the direction of the recurrence test, contributor status, twelve tools and the use of Roman images with other observatories as references. No published measurement changed. The server checks six sources at 8 a.m. and 8 p.m. Eastern. Totals count provisional archive product rows. A Roman zero may not mean no new Roman data. We added overlapping image queries, dated page links, separate start and save times, checksums on rotation and searchable results. Three Cycle 1 classifications changed.",
+    "path": "/about#corrections",
+    "inventory": "https://newfrontiersproject.org/data/manifest.json",
+    "updatedTasks": [
+      "W01",
+      "W02",
+      "W03",
+      "W04",
+      "W06",
+      "W27",
+      "W28",
+      "W30",
+      "W37",
+      "W38",
+      "W40",
+      "W41",
+      "W42"
+    ],
+    "updatedRuns": [
+      "R01",
+      "R06",
+      "R14",
+      "R16",
+      "R18"
+    ],
+    "updatedRecords": [
+      "RF0073",
+      "RF0074",
+      "RF0109"
+    ]
   }
 ]

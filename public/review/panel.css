@@ -18,3 +18,9 @@ button,.pill,select{font-family:DM,system-ui,sans-serif;font-weight:550;backgrou
 [hidden]{display:none!important}
 @media(max-width:840px){.mark-grid{display:block}#choice{border-top:1px solid #354153;margin-top:20px;padding-top:18px}#progress{margin:0}.bar .group{gap:6px}}
 @media(max-width:570px){main,header>div{width:calc(100% - 34px)}.word{font-size:16px;gap:6px}.word img{width:28px;height:28px}#marking{padding:14px;margin-inline:-7px}.mark-grid canvas{width:calc(100% + 24px);margin-inline:-12px}.group button,.group select,.group a{font-size:13px;padding:8px 10px}.label{font-size:11px}.intro .pill{display:none}}
+.skip{position:fixed;z-index:99;top:-100px;left:12px;padding:12px;background:#ffa47f;color:#0b121b}
+.skip:focus{top:12px}
+:where(a,button,select,input,textarea,summary):focus-visible{outline:3px solid #fdc596;outline-offset:3px}
+button,select,.pill{min-width:30px;min-height:34px}
+button,a,select,summary{touch-action:manipulation}
+footer a,header a{display:inline-flex;align-items:center;min-height:32px}
