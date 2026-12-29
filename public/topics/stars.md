@@ -1,6 +1,6 @@
 # Stars · The New Frontiers Project
 
-2026-12-28 · 408 records
+2026-12-29 · 408 records
 
 Entries overlap. Separate plans and reports from measured results. Follow primary sources for updates.
 
@@ -20,7 +20,7 @@ A study of Orion combined Roman images with Gaia motions and colors to model 811
 
 - [R01 · What survives a streak flag? (observations)](https://newfrontiersproject.org/experiments#sky)
 
-- [R18 · Did the peak vanish or did the detector miss it? (in one control design a star-anchored band reproduces most or all of the rise at R)](https://newfrontiersproject.org/positions)
+- [R18 · Did the peak vanish or did the detector miss it? (nearby light can explain most of the rise at R)](https://newfrontiersproject.org/positions)
 
 ## Related methods outside the catalog
 

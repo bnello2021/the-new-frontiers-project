@@ -72,6 +72,46 @@
         "pattern": "^https://",
         "maxLength": 512
       }
+    },
+    "priorExposure": {
+      "enum": [
+        "none",
+        "exposed",
+        "unsure"
+      ],
+      "description": "For W38, disclose any prior view of the dates, interpretations or answers. Choose unsure if unknown."
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "task": {
+            "const": "W38"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "priorExposure"
+        ],
+        "properties": {
+          "evidence": {
+            "allOf": [
+              {
+                "contains": {
+                  "const": "16551e0ea8e6275a542134eae8a857cb046300fb2f6372a5631e4e4d9fd525c6"
+                }
+              },
+              {
+                "contains": {
+                  "const": "2d2f77b3211514bf92102c0144e58755563e2556820d46b681368d5df5a95a1c"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
 }

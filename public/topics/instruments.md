@@ -1,6 +1,6 @@
 # Instruments · The New Frontiers Project
 
-2026-12-28 · 176 records
+2026-12-29 · 176 records
 
 Entries overlap. Separate plans and reports from measured results. Follow primary sources for updates.
 
@@ -36,7 +36,7 @@ Some commissioning exposures were taken before final focus or without guiding. A
 
 - [R17 · How much of a faint image survives subtraction? (shape partly preserved)](https://newfrontiersproject.org/experiments#response)
 
-- [R18 · Did the peak vanish or did the detector miss it? (in one control design a star-anchored band reproduces most or all of the rise at R)](https://newfrontiersproject.org/positions)
+- [R18 · Did the peak vanish or did the detector miss it? (nearby light can explain most of the rise at R)](https://newfrontiersproject.org/positions)
 
 ## Related methods outside the catalog
 
@@ -70,7 +70,7 @@ Some commissioning exposures were taken before final focus or without guiding. A
 
 - [W37 · Can a diagonal streak move a peak?](https://newfrontiersproject.org/packets/W37.json) · 40 min · 1.45 MB · [prior result](https://newfrontiersproject.org/examples/W37/result.json)
 
-- [W40 · Test whether a new image can answer an old question](https://newfrontiersproject.org/packets/W40.json) · 20 min · 0.15 MB
+- [W40 · Test whether a new image can answer an old question](https://newfrontiersproject.org/packets/W40.json) · 25 min · 0.18 MB
 
 - [W41 · Does a stripe keep its shape on another date?](https://newfrontiersproject.org/packets/W41.json) · 55 min · 1.5 MB · [prior result](https://newfrontiersproject.org/examples/W41/result.json)
 

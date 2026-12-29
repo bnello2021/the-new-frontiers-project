@@ -17,9 +17,9 @@ const count=(words,phrase)=>words.split(phrase).length-1
 const visible=html=>html.replace(/<head>[\s\S]*?<\/head>|<script[\s\S]*?<\/script>|<svg[\s\S]*?<\/svg>/g,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ')
 const star=data('star-check'),scoring=data('scoring-sensitivity')
 const attribution='an automated adversarial review commissioned by the project (AI reviewers; unpublished), 2026-12-28'
-const withdrawn='The “unresolved” status is withdrawn for R: in one control design a band anchored on a catalogued star reproduces most or all of the rise. A real brightening is not excluded.'
+const withdrawn='At R, a compact peak and light from a nearby band can coexist. Nearby comparison regions reproduce most of the measured rise from October 29 to November 6. A real brightening is not excluded.'
 const earlier='The earlier pages did not claim a change at R. The W37 report already said the 64% does not assign a physical fraction to the streak.'
-const bound='A review reported that a real brightening of up to about 45% to 70% of R’s 7 October level (about 1.0 in native units) is not excluded. The shipped check does not reproduce that bound.'
+const bound='There is no calibrated bound on an intrinsic change.'
 const constantK='K’s four sums are consistent with a constant source given the published local scatter (chi-square about 5.0 for 3 degrees of freedom).'
 const extrapolated='+1.35 with a line-fit error of about 0.11 (+1.22 without the nearest control) against +1.385 observed'
 const tolerated='inside a tolerance of 0.5 arcsec set after the misses were computed'
@@ -93,14 +93,14 @@ test('the band passes the catalogued star on every fitted date and misses the tw
  // Every fitted date is inside the stated tolerance. No band points at either of the other bright stars.
  assert.deepEqual([star.tolerance.arcsec,star.tolerance.pixels],[0.5,+(0.5/star.fit.arcsecPerPixel).toFixed(2)])
  assert(star.tolerance.note.includes('The tolerance was set after the misses were computed.'))
- assert(star.limits.includes('The miss distances move by up to about 0.4 arcsec with the step and origin of the line search; every variant tried in review stayed inside the tolerance.'))
+ assert(star.limits.includes('In review, changing the search step and origin shifted the misses by up to about 0.4 arcsec.'))
  // Prose gives only the widest miss, to one decimal: the misses move with the step and origin of the line search.
  const widest=Math.max(...star.bands.map(b=>Math.abs(b.missAtStarPixels*star.fit.arcsecPerPixel)))
  assert.equal(widest.toFixed(1),'0.4')
  for(const path of ['README.md','research/README.md']){
   assert(text(path).includes('within about 0.4 arcsec of '),path)
   assert(text(path).includes(tolerated),path)
-  assert(text(path).includes('The distances move by up to about 0.4 arcsec with the step and origin of the line search.'),path)
+  assert(text(path).includes('In review, changing the search step and origin shifted the misses by up to about 0.4 arcsec.'),path)
  }
  assert.deepEqual(star.bands.map(b=>b.date),visit.dates)
  for(const band of star.bands){
@@ -120,13 +120,13 @@ test('the band passes the catalogued star on every fitted date and misses the tw
  assert.deepEqual(others.map(o=>[o.gMag,o.ra,o.dec]),[[13.814145,264.60111891372765,72.99810250848154],[14.7286625,264.6749575094306,72.99164741331882]])
  for(const other of others){
   assert.equal(other.missPixels.length,star.bands.length)
-  assert(other.missPixels.every(v=>Math.abs(v)>100))
+  assert(other.missPixels.every(v=>Math.abs(v)>140))
   near(other.separationArcsec,apart(r,moved(other,star.controls.band)),1e-3)
   assert(other.separationArcsec>2*s.separationArcsec)
  }
 })
 
-test('seven empty-sky apertures along the band extrapolate to the rise observed at R, with a stated error',()=>{
+test('seven comparison apertures along the band extrapolate to the rise observed at R, with a stated error',()=>{
  const visit=data('revisit'),r=visit.records.find(p=>p.label==='R')
  const published=r.epochs.map(e=>e.apertures['3'].sum)
  assert.deepEqual(star.target.dates,visit.dates)
@@ -171,7 +171,23 @@ test('seven empty-sky apertures along the band extrapolate to the rise observed 
  near(star.positionK.chiSquare,sums.reduce((t,v,i)=>t+weights[i]*(v-mean)**2,0),1e-3)
  assert.deepEqual([star.positionK.chiSquare.toFixed(1),star.positionK.degreesOfFreedom],['5.0',3])
  assert(star.positionK.limit.includes('descriptive local scatter')&&star.positionK.limit.includes('not a calibrated uncertainty'))
- for(const phrase of ['One control design','unconfirmed','48% to 223%','median 102%','not reproduced by this script',bound])assert(star.limits.includes(phrase),phrase)
+ for(const phrase of ['chosen after inspection','share pixels','physical cause',bound])assert(star.limits.includes(phrase),phrase)
+ assert(!/45%|70%|223%/.test(star.limits))
+ assert.deepEqual(star.controls.overlap,{rPixels:29,adjacentSharedPixels:[7,6,5,8,8,0],rPixelsInBackground:[20,0,0,0,0,0,0]})
+ assert.equal(star.localSearch.withinPixels,12)
+ assert.match(star.localSearch.limit,/even in noise/)
+ assert.deepEqual(star.localSearch.bands.map(b=>Math.abs(b.fromR)),[11.899,6.274,6.293,3.653])
+ assert.deepEqual(star.bands.map(b=>Math.abs(b.fromR)),[92.797,102.582,100.808,3.653])
+ assert.equal(e.leaveOneOut.length,7)
+ for(const omitted of e.leaveOneOut){
+  const retained=star.controls.rows.filter(row=>row.step!==omitted.droppedStep)
+  assert.equal(retained.length,6)
+  const mean=key=>retained.reduce((s,t)=>s+t[key],0)/retained.length
+  const x=mean('step'),y=mean('change')
+  const slope=retained.reduce((s,r)=>s+(r.step-x)*(r.change-y),0)/retained.reduce((s,r)=>s+(r.step-x)**2,0)
+  near(omitted.predictedAtR,y-slope*x,1e-6)
+ }
+ assert.match(e.note,/correlations/)
 })
 
 test('reviewer counts depend on the match radius and the published rule leaves one target out of reach',()=>{
@@ -205,20 +221,21 @@ test('reviewer counts depend on the match radius and the published rule leaves o
  near(scoring.exactTail.ifOneSharedMissFewer.atLeast,tail(exact.observed-1),1e-9)
  assert.equal((100*exact.upperFraction).toFixed(3),'0.764')
  assert.equal((100*scoring.exactTail.ifOneSharedMissFewer.atLeast).toFixed(1),'3.7')
- for(const phrase of ['chosen after seeing the results','credits more chance matches','3% to 8%','sky section or planted brightness','not reproduced by this script'])assert(scoring.limits.includes(phrase),phrase)
+ for(const phrase of ['chosen after seeing the results','credits more chance matches','retrospective checks','sky field and section','without stratification by planted brightness'])assert(scoring.limits.includes(phrase),phrase)
 })
 
 test('the unresolved status is withdrawn for R without calling the question settled',()=>{
  const runs=data('runs'),run=runs.find(r=>r.id==='R18'),page=text('public/positions/index.html'),shown=visible(page)
  const readme=text('README.md'),research=text('research/README.md'),about=visible(text('public/about/index.html'))
  const entry=json('content/changes.json').at(-1),index=text('public/llms.txt'),briefs=data('briefs')
- assert.equal(run.status,'in one control design a star-anchored band reproduces most or all of the rise at R')
+ assert.equal(run.status,'nearby light can explain most of the rise at R')
  for(const words of [JSON.stringify(runs),JSON.stringify(entry),readme,research,page,about,index,text('public/brief-ui.mjs'),text('public/today/index.html'),JSON.stringify(briefs)]){
   assert(!/remain unresolved|no longer an open|no longer open|is answered|is settled|is resolved/.test(words))
  }
  for(const words of [run.summary,run.correction.summary,readme,shown,about,entry.summary])assert(words.includes(withdrawn),words.slice(0,60))
- for(const words of [index,briefs.find(b=>b.id==='revisit').answer]){
-  assert(/in one control design a band anchored on a catalogued star reproduces most or all of the rise/.test(words))
+ assert(!/star.anchored|Gaia DR3|band anchored|brightening|clear peak/i.test(index))
+ for(const words of [briefs.find(b=>b.id==='revisit').answer]){
+  assert(words.includes(withdrawn))
   assert(/real brightening is not excluded/.test(words))
  }
  assert.deepEqual([count(shown,earlier),count(readme,earlier)],[1,1])
@@ -228,7 +245,7 @@ test('the unresolved status is withdrawn for R without calling the question sett
   assert(words.includes(extrapolated),words.slice(0,60))
  }
  for(const words of [JSON.stringify(runs),readme,page,research,JSON.stringify(briefs)]){
-  assert(!/below about 45% to 70%|Position K is consistent|9\.63 arcsec|at R against \+1\.385/.test(words))
+  assert(!/45% to 70%|48% to 223%|Position K is consistent|9\.63 arcsec|at R against \+1\.385/.test(words))
   assert(/about 9\.7 arcsec/.test(words))
  }
  for(const phrase of ['unconfirmed','5 arcsec radius','Gaia DR3 1652299521073043456','chosen after seeing the images','not a calibrated uncertainty'])assert(run.limits.includes(phrase),phrase)
@@ -236,7 +253,7 @@ test('the unresolved status is withdrawn for R without calling the question sett
  assert.match(run.crossDate.summary,/1\.6%, like the 64% from the same-date fit, is a limit of the stripe grid/)
  assert.equal(run.correction.evidence,'https://newfrontiersproject.org/data/star-check.json')
  assert.equal(run.data,'https://newfrontiersproject.org/data/revisit.json')
- for(const phrase of ['id="correction"','In one control design, a band anchored on a catalogued star reproduces most or all of the rise at R</h2>','Gaia DR3 1652299521073043456','unconfirmed','/data/star-check.json','limit of the stripe grid','Both figures are limits of the stripe grid','passes within about 0.4 arcsec of it, '+tolerated,'by 140 pixels or more','Star positions and proper motions from ESA Gaia DR3, processed by DPAC.'])assert(page.includes(phrase),phrase)
+ for(const phrase of ['id="correction"','How much of the rise at R comes from nearby light?</h2>','Gaia DR3 1652299521073043456','unconfirmed','/data/star-check.json','limit of the stripe grid','Both figures are limits of the stripe grid','passes within about 0.4 arcsec of it, '+tolerated,'by 140 pixels or more','Star positions and proper motions from ESA Gaia DR3, processed by DPAC.'])assert(page.includes(phrase),phrase)
  for(const old of ['64% smaller','by only 1.6%'])assert(!page.includes(old),old)
  assert(!readme.includes('just 1.6%'))
  assert(readme.includes('by more than 140 pixels')&&research.includes('by more than 140 pixels')&&!readme.includes('more than 100 pixels'))
@@ -249,7 +266,10 @@ test('the unresolved status is withdrawn for R without calling the question sett
 
 test('the brief says when it closes, how late it was collected and what its release count measures',()=>{
  const module=text('public/brief-ui.mjs'),today=text('public/today/index.html')
- for(const page of [module,today])assert(page.includes('Research brief · Closes 8 a.m. and 8 p.m. ET; collected on first read'))
+ for(const page of [module,today]){
+  assert(page.includes('Research brief · Closes 8 a.m. and 8 p.m. ET'))
+  assert(page.includes('even when nobody visits'))
+ }
  for(const source of [module,today,text('public/daily.mjs'),text('api/digest.js'),text('public/brief-answer.mjs'),text('README.md'),text('content/changes.json'),text('public/about/index.html'),text('DAILY.md'),text('lib/daily-sources.mjs')]){
   assert(!/8 AM &amp; 8 PM|Image releases|image releases|image product|not measured by release date|checked so far/.test(source))
  }
@@ -262,16 +282,16 @@ test('the brief says when it closes, how late it was collected and what its rele
  const checked='The two Roman products checked in review carried their observation date as release date'
  for(const source of [text('DAILY.md'),text('lib/daily-sources.mjs')])assert(source.includes(checked))
  assert(today.includes('Archive product rows · provisional'))
- assert(text('public/daily.mjs').includes('archive product rows at first read (provisional)'))
+ assert(text('public/daily.mjs').includes('archive product rows at last check (provisional)'))
  const seed=data('daily-seed'),summary=describe(seed)
  assert.deepEqual(Object.keys(summary.releases),['roman','hst','jwst','total'])
  assert(Number.isInteger(summary.lateMinutes))
  assert(describe(seed,{view:'history'}).items.every(row=>Object.hasOwn(row,'lateMinutes')))
  assert(!JSON.stringify(describe(seed,{view:'edition'})).includes('lateMinutes'))
- assert.match(describe(seed,{view:'sources'}).items.find(c=>c.id==='census').scope,/Archive product rows visible at first read.*provisional.*Roman zero may not mean/)
- assert(text('DAILY.md').includes('Archive product rows visible at first read'))
+ assert.match(describe(seed,{view:'sources'}).items.find(c=>c.id==='census').scope,/Archive product rows visible at the last successful archive check.*provisional.*Roman zero may not mean/)
+ assert(text('DAILY.md').includes('Archive product rows visible at the last successful archive check'))
  // The dated example names its delay. No rendered page says a time is unrecorded when it has one.
- assert(today.includes('Dated example · collected 51 min after the cutoff'))
+ assert(/Dated example · (?:collected|saved) 51 min after the cutoff/.test(today))
  assert(!today.includes('unrecorded'))
 })
 
@@ -279,7 +299,7 @@ test('nothing offered beside the unlabeled sheet shows a dated view or primes a 
  const module=text('public/brief-ui.mjs'),today=text('public/today/index.html')
  const box=today.slice(today.indexOf('nf-feature'),today.indexOf('id="nf-watches"'))
  assert(box.includes('Experiment R18')&&box.includes('Open the unlabeled sheet before the results'))
- assert(visible('<i '+box).includes('Two positions in four Roman visits. A correction was published in v1.10.1; read it after the unlabeled sheet.'))
+ assert(visible('<i '+box).includes('Two positions in four Roman visits. A correction was published in v1.11.0. Read it after the unlabeled sheet.'))
  for(const page of [module,today,box]){
   assert(!page.includes('field.png'))
   assert(!/Oct 29|Nov 6|anonymous/.test(page))
@@ -291,7 +311,7 @@ test('nothing offered beside the unlabeled sheet shows a dated view or primes a 
  assert(!/\bframe\(/.test(module))
  const sheet=text('public/review/revisit/index.html')
  const notice=visible(sheet.slice(sheet.indexOf('id="nf-exposure"')-30,sheet.indexOf('</div>',sheet.indexOf('id="nf-exposure"'))))
- assert(notice.includes('Until version 1.10.1 the Today page showed two of these eight views with their observation dates. If you saw Today before then, record your answers as exposed.'))
+ assert(notice.includes('Until version 1.11.0 the Today page showed two of these eight views with their observation dates. If you saw Today before then, record your answers as exposed.'))
  assert(notice.includes('given only this image and its prompt')&&notice.includes(attribution))
  // The notice does not say which views or which position, and the sheet names no date or result.
  assert(!/views? [1-4]|views? (?:one|two|three|four)\b(?! of these)|position [KR]|[KR] row|second position/i.test(notice))
@@ -329,13 +349,13 @@ test('counts name their scoring rule and the four smaller statements are correct
   assert.match(by(id).summary,/12\.8-pixel grid cells?,? scored at 8 pixels from (?:the cell|its) center/,id)
   assert.equal(by(id).correction.evidence,'https://newfrontiersproject.org/data/scoring-sensitivity.json')
  }
- assert(by('R06').summary.includes('93 and 55')&&by('R16').summary.includes('3.7%')&&by('R16').limits.includes('3% to 8%'))
+ assert(by('R06').summary.includes('93 and 55')&&by('R16').summary.includes('3.7%')&&by('R16').limits.includes('18.57%'))
  for(const phrase of ['is 8.66 pixels from the nearest cell center','The wider radius was chosen after the fact and credits more chance matches.'])assert(by('R06').limits.includes(phrase),phrase)
  const lab=text('public/experiments/index.html')
  const section=id=>visible(lab.slice(lab.indexOf('id="'+id+'"')-20,lab.indexOf('</section>',lab.indexOf('id="'+id+'"'))))
  assert(section('dependence').includes('The reviewers missed 30 planted targets together.'))
  assert(!lab.includes('The reviewers missed 30 targets together.'))
- for(const phrase of ['specific to the 8-pixel rule','the exact tail would be 3.7%','3% to 8%'])assert(section('dependence').includes(phrase),phrase)
+ for(const phrase of ['specific to the 8-pixel rule','the exact tail would be 3.7%','3.42%','4.28%','18.57%'])assert(section('dependence').includes(phrase),phrase)
  for(const phrase of ['These counts depend on the scoring rule.','12.8 pixels wide','is 8.66 pixels from the nearest cell center','score 93 for Claude and 55 for Gemini','The wider radii were chosen after the fact and credit more chance matches.'])assert(section('models').includes(phrase),phrase)
  const rule='Counts use the published 8-pixel rule on 12.8-pixel cells; at one cell width the two reviewers share 19 misses.'
  assert(section('overlap').includes(rule)&&data('briefs').find(b=>b.id==='overlap').answer.includes(rule))
@@ -348,9 +368,9 @@ test('counts name their scoring rule and the four smaller statements are correct
   assert(words.includes(caveat),words.slice(0,60))
  }
  for(const words of [JSON.stringify(runs),lab,text('research/README.md')])assert(!/lies 8\.66|at least 8\.66/.test(words))
- assert(section('sky').includes('coadd pixels (0.055 arcsec; the detector pixel is 0.11)')&&section('sky').includes('the reverse direction is not yet reported'))
+ assert(section('sky').includes('coadd pixels (0.055 arcsec; the detector pixel is 0.11)')&&section('sky').includes('563 of 689 matched in reverse'))
  assert.match(by('R01').summary,/first-visit location was found again within three coadd pixels in the second visit/)
- assert(by('R01').limits.includes('the reverse direction is not yet reported'))
+ assert(by('R01').limits.includes('563 of 689 matched in reverse'))
  assert(text('research/README.md').includes('eight coadd pixels'))
  assert(lookup('case',{id:'019'}).frame.includes('Match within eight coadd pixels.'))
  assert.equal(tools.length,12)
@@ -376,7 +396,7 @@ test('the release records the corrections once and lists both checks in the inve
  assert.deepEqual(changes,json('content/changes.json'))
  const entry=changes.at(-1),runs=data('runs'),tasks=data('tasks')
  assert.equal(entry.version,version)
- assert.equal(version,'1.10.1')
+ assert.equal(version,'1.11.0')
  assert.equal(json('package.json').version,version)
  assert.equal(json('package-lock.json').version,version)
  assert.equal(json('package-lock.json').packages[''].version,version)
@@ -384,9 +404,9 @@ test('the release records the corrections once and lists both checks in the inve
  assert(changes.slice(0,-1).every(c=>['initial','extend'].includes(c.action)))
  assert.deepEqual([entry.runs,entry.tasks],[[],[]])
  assert.deepEqual(entry.updatedRuns,runs.filter(r=>r.correction).map(r=>r.id))
- assert(entry.updatedRuns.length===5&&entry.updatedTasks.every(id=>tasks.some(t=>t.id===id))&&entry.updatedTasks.includes('W02')&&!entry.updatedTasks.includes('W38'))
+ assert(entry.updatedRuns.length===5&&entry.updatedTasks.every(id=>tasks.some(t=>t.id===id))&&entry.updatedTasks.includes('W02')&&entry.updatedTasks.includes('W38'))
  for(const run of runs.filter(r=>r.correction))assert.deepEqual([run.correction.date,run.correction.found],['2026-12-28','Found in '+attribution+'.'])
- for(const phrase of ['Six corrections found in '+attribution+'.','A real brightening is not excluded.','collected on first read','provisional archive product rows','scoring rule','W38','twelve tools'])assert(entry.summary.includes(phrase),phrase)
+ for(const phrase of ['Six corrections found in '+attribution+'.','A real brightening is not excluded.','server checks six sources','provisional archive product rows','scoring rule','W38','twelve tools'])assert(entry.summary.includes(phrase),phrase)
  assert(Date.parse(entry.published)>Date.parse(changes.at(-2).published))
  assert(text('public/about/index.html').includes('id="corrections"'))
  assert(text('public/feed.xml').includes('<title>Corrections after an automated adversarial review</title>'))

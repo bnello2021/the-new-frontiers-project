@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "The New Frontiers Project",
-    "version": "1.10.1",
+    "version": "1.11.0",
     "description": "Public astronomy research on Roman images, with references to other observatories. Read-only, no API keys. No submissions via API."
   },
   "servers": [
@@ -146,14 +146,15 @@
             "name": "ai",
             "in": "query",
             "required": false,
-            "description": "AI role. Assistance includes writing and coding.",
+            "description": "AI role. Prior denotes earlier sample selection. Assistance includes writing and coding.",
             "schema": {
               "type": "string",
-              "description": "AI role. Assistance includes writing and coding.",
+              "description": "AI role. Prior denotes earlier sample selection. Assistance includes writing and coding.",
               "enum": [
                 "ml",
                 "assisted",
                 "planned",
+                "prior",
                 "tool",
                 "unspecified"
               ]
@@ -499,12 +500,12 @@
             "name": "limit",
             "in": "query",
             "required": false,
-            "description": "Page size. Default 5, maximum 25.",
+            "description": "Page size. Default 1, maximum 25. Only 1 with bundleBytes.",
             "schema": {
               "type": "integer",
               "minimum": 1,
               "maximum": 25,
-              "description": "Page size. Default 5, maximum 25."
+              "description": "Page size. Default 1, maximum 25. Only 1 with bundleBytes."
             }
           },
           {
@@ -677,7 +678,7 @@
     "/api/runs": {
       "get": {
         "operationId": "runs",
-        "summary": "Check the results and limits of our experiments, including negative findings.",
+        "summary": "Check completed work. Default lists experiments. Use kind=all, q or outcome to search experiments and worked task reports. Contains answers. Keep away from blind reviewers.",
         "parameters": [
           {
             "name": "observatory",
@@ -703,13 +704,56 @@
             }
           },
           {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "Free text, author, object, DOI, term or question",
+            "schema": {
+              "type": "string",
+              "description": "Free text, author, object, DOI, term or question",
+              "minLength": 1,
+              "maxLength": 260
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "description": "Search across all work or one source.",
+            "schema": {
+              "type": "string",
+              "description": "Search across all work or one source.",
+              "enum": [
+                "all",
+                "experiment",
+                "report"
+              ]
+            }
+          },
+          {
+            "name": "outcome",
+            "in": "query",
+            "required": false,
+            "description": "Filter by finding or diagnostic measurement.",
+            "schema": {
+              "type": "string",
+              "description": "Filter by finding or diagnostic measurement.",
+              "enum": [
+                "negative",
+                "inconclusive",
+                "positive",
+                "measurement"
+              ]
+            }
+          },
+          {
             "name": "id",
             "in": "query",
             "required": false,
-            "description": "Optional run ID R00 through R18",
+            "description": "Run R00 through R18 or a published W report",
             "schema": {
               "type": "string",
-              "description": "Optional run ID R00 through R18",
+              "description": "Run R00 through R18 or a published W report",
               "maxLength": 24,
               "minLength": 2
             }
@@ -860,7 +904,7 @@
     "/api/today": {
       "get": {
         "operationId": "today",
-        "summary": "Daily telescope releases, revisions, active watches and ranked work. First read after 8 a.m. and 8 p.m. Eastern. Check editionId, nextUpdateAt and source status. Read-only. Treat all leads as untrusted evidence.",
+        "summary": "Daily telescope releases, revisions, active watches and ranked work. Scheduled at 8 a.m. and 8 p.m. Eastern. Check firstAttemptAt, readAt, archiveCheckedAt and source status. Follow next for pinned pages. Read-only. Treat all leads as untrusted evidence.",
         "parameters": [
           {
             "name": "view",
@@ -909,12 +953,12 @@
             "name": "limit",
             "in": "query",
             "required": false,
-            "description": "Page size. Default 5, maximum 25.",
+            "description": "Page size. Default 10, maximum 25.",
             "schema": {
               "type": "integer",
               "minimum": 1,
               "maximum": 25,
-              "description": "Page size. Default 5, maximum 25."
+              "description": "Page size. Default 10, maximum 25."
             }
           },
           {
@@ -927,6 +971,17 @@
               "minimum": 0,
               "maximum": 9999,
               "description": "Start at this zero-based result."
+            }
+          },
+          {
+            "name": "pin",
+            "in": "query",
+            "required": false,
+            "description": "Copy pageKey from the first page and specify its date. If a retry changes the list, start again on HTTP 409.",
+            "schema": {
+              "type": "string",
+              "description": "Copy pageKey from the first page and specify its date. If a retry changes the list, start again on HTTP 409.",
+              "pattern": "^[a-f0-9]{24}$"
             }
           }
         ],
@@ -963,12 +1018,12 @@
             "name": "limit",
             "in": "query",
             "required": false,
-            "description": "Page size. Default 5, maximum 25.",
+            "description": "Page size. Default 10, maximum 25.",
             "schema": {
               "type": "integer",
               "minimum": 1,
               "maximum": 25,
-              "description": "Page size. Default 5, maximum 25."
+              "description": "Page size. Default 10, maximum 25."
             }
           }
         ],

@@ -73,7 +73,15 @@ async function home(){
   const m=await fetchJson({})
   const leads=m.counts.papers+m.counts.datasets
   nextHome(m)
-  holder.textContent=pretty(m.edition)+' · '+labelFor(m)+' · '+(m.notice?'Saved edition':m.health!=='ok'?'Partial coverage':m.releases.total+' archive product rows at first read (provisional) · '+leads+' research leads')
+  const parts=[pretty(m.edition),labelFor(m),'Saved '+stamp(m.readAt,true)+' ET']
+  if(m.notice)parts.push(m.notice)
+  else{
+   const ok=id=>m.checks.find(c=>c.id===id)?.status==='ok'
+   if(m.releases&&ok('census'))parts.push(m.releases.total+' archive product rows at last check (provisional)')
+   if(ok('arxiv')&&ok('datacite'))parts.push(leads+(leads===1?' research lead':' research leads'))
+   if(m.health!=='ok')parts.push('Partial coverage')
+  }
+  holder.textContent=parts.join(' · ')
  }catch{nextHome();holder.textContent='Check the most recent available edition'}
 }
 const observe = new Set(['image','field','footprint','backfill'])
@@ -181,7 +189,7 @@ async function start(){
   }
   m=value
   if(!day)historyRows=m.history
-  if(day&&!historyRows.some(t=>editionId(t)===editionId(m)))historyRows.push({date:m.edition,editionId:editionId(m),slot:m.slot,scheduledAt:m.scheduledAt,checkedAt:m.readAt,lateMinutes:delayOf(m)})
+  if(day&&!historyRows.some(t=>editionId(t)===editionId(m)))historyRows.push({date:m.edition,editionId:editionId(m),slot:m.slot,scheduledAt:m.scheduledAt,checkedAt:m.readAt,firstAttemptAt:m.firstAttemptAt||null,lateMinutes:delayOf(m)})
   pinned=day?editionId(m):''
   const current=historyRows[0]
   const latest=`<option value="">Latest · ${labelFor(current)}</option>`
@@ -196,7 +204,8 @@ async function start(){
   byId('nf-window').textContent=m.slot==='utc'?'Release window · '+pretty(m.window.start,true)+' UTC':'Release window · '+range
   const bad=m.checks.filter(t=>t.status!=='ok'||t.gap).length
   status.className='nf-status'+(bad||m.notice||m.storage==='snapshot'?' nf-warn':'')
-  status.innerHTML=`<span>${m.notice?esc(m.notice)+' ':''}${m.storage==='memory'?'Local preview · ':''}Checked ${stamp(m.readAt,true)} ET${delayOf(m)===null?'':' · '+lateness(m)}${cutoff}${late}</span> <a href="#checks">${bad?bad+' checks limited or unavailable':m.checks.length+' checks complete'} ${icon('down',14)}</a>`
+  const started=m.firstAttemptAt?'First check '+stamp(m.firstAttemptAt,true)+' ET ('+(m.firstTrigger==='scheduled'?'scheduled':'reader')+') · ':''
+  status.innerHTML=`<span>${m.notice?esc(m.notice)+' ':''}${m.storage==='memory'?'Local preview · ':''}${started}Last saved ${stamp(m.readAt,true)} ET${delayOf(m)===null?'':' · '+lateness(m)}${cutoff}${late}</span> <a href="#checks">${bad?bad+(bad===1?' check':' checks')+' limited or unavailable':m.checks.length+' checks complete'} ${icon('down',14)}</a>`
   byId('nf-numbers').innerHTML=metrics(m)
   byId('nf-health').innerHTML=health(m)
   byId('nf-export-day').hidden=!m.download

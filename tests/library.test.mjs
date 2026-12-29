@@ -74,7 +74,10 @@ test('feeds filter unrelated records, distinguish parents and sanitize titles',(
  assert.equal(readFeed('arxiv',feed.replace('Roman ','Other ')).length,0)
  const c={id:'10.5281/zenodo.25672820',attributes:{created:'2026-12-27T01:02:03Z',titles:[{title:'Roman'}],relatedIdentifiers:[{relationType:'IsVersionOf',relatedIdentifier:'10.5281/zenodo.25672819'}]}}
  const [r]=readFeed('datacite',JSON.stringify({data:[c,{...c,id:'not a DOI'}]}))
- assert.equal(r.relation,'version');assert.equal(r.record,'RF0243');assert(!r.indexed)
+ assert.equal(r.relation,'unchecked');assert.equal(r.record,null);assert(!r.indexed)
+ const parent={id:'10.5281/zenodo.25672819',attributes:{relatedIdentifiers:[{relationType:'HasVersion',relatedIdentifier:c.id}]}}
+ const [confirmed]=readFeed('datacite',JSON.stringify({data:[c,parent]}))
+ assert.equal(confirmed.relation,'version');assert.equal(confirmed.record,'RF0243');assert(!confirmed.indexed)
 })
 test('local text drafting is opt-in and rejects unknown citations',async()=>{
  const evidence=contextFor('Who uses AI?',lookup('ask',{q:'Who uses AI?'}),{})

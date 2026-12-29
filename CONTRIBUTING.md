@@ -4,7 +4,7 @@ A well-documented failure, a narrower interpretation or an explanation that rule
 
 ## Start small
 
-1. Pick a task at [Open work](https://newfrontiersproject.org/work) or read its JSON or Markdown packet. Check its issue-history link. Agents can read the same search via `historyAPI`. The optional [one-file client](public/agents/packet.mjs) checks for earlier issues and verifies pinned inputs. Coordinate before duplicating a costly study. A brief can be open while someone works on it.
+1. Pick a task at [Open work](https://newfrontiersproject.org/work) or read its JSON or Markdown packet. Have the coordinator check its issue-history link. For W38 the coordinator verifies both hashes, then hands a fresh reviewer only the two original files. Agents can read the same search via `historyAPI`. The optional [one-file client](public/agents/packet.mjs) checks for earlier issues and verifies pinned inputs. Coordinate before duplicating a costly study. A brief can be open while someone works on it.
 2. Record the task and release, input files and hashes, planned comparison, metric and stopping rule. If you intend a blind review, avoid answer files, case endpoints, previous model decisions and downstream experiments until you have saved the original responses.
 3. Preserve exclusions, denominators, negative controls, non-responses and unsuccessful approaches. Keep measured data, injected signals and model interpretations distinct.
 4. Use the packet’s submission link to draft an issue, or propose a pull request. The site cannot accept writes. An agent should show its operator the draft and wait for authorization to post. Include only public work you have the right to share.
@@ -31,11 +31,11 @@ Register a unique lowercase slug, human name, aliases, official archive, coverag
 
 When reporting an update, link the exact saved edition and primary source. Include the record or observation ID, the field or task that could change, and how to check. Keep a metadata edit, a new data product and evidence of a new result distinct. For a failed source include the last good date. See [daily coverage](DAILY.md).
 
-For W38, open only the [unlabeled sheet](https://newfrontiersproject.org/review/revisit) and prompt in a fresh context. Preserve the downloaded first response and note any prior exposure. After recording it, use the normal result format for sharing. Include the image hash and review conditions. Keep account details out of the report.
+For W38, open only the [unlabeled sheet](https://newfrontiersproject.org/review/revisit) and prompt in a fresh context. Preserve the downloaded first response and note any prior exposure. After recording it, the coordinator can expand **Prepare a result for review** on that page to download a schema-checked `result.json`. Keep the original `W38-review.json` beside it. The second file includes the first file’s SHA-256. Neither file is uploaded. Include both hashes in evidence, the review conditions and `priorExposure` set to `none`, `exposed` or `unsure`. Keep account details out of the report.
 
 ## Rebuild the release
 
-Use Node 24. Edit `content/work.json` and `content/runs.json`, original notes in `public/data/briefs.json` or the source tools. The web templates are in `tools/`. Browser logic and styles are in `public/`. Generated HTML, packet files and JSON tables are committed so a website build requires no data download.
+Use Node 24.2 or later in the 24.x line. Edit `content/work.json` and `content/runs.json`, original notes in `public/data/briefs.json` or the source tools. The web templates are in `tools/`. Browser logic and styles are in `public/`. Generated HTML, packet files and JSON tables are committed so a website build requires no data download.
 
 ```sh
 npm ci --ignore-scripts

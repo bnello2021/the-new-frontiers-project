@@ -8,12 +8,12 @@ export const readJson=name=>JSON.parse(read('public/data/'+name+'.json','utf8'))
 export const rows=readJson('catalog'),work=readJson('tasks'),runs=readJson('runs'),briefs=readJson('briefs')
 const brand=`<a class="brand" href="/"><img height="37" width="37" src="/assets/icon.svg" alt=""><span>The <strong>New Frontiers</strong> Project</span></a>`
 const header=key=>`<a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap top-inner">${brand}
- <nav aria-label="Main navigation" id="nav">${[['','Explore'],['today','Today'],['library','Library'],['observatories','Observatories'],['experiments','Experiments'],['work','Open work'],['for-agents','For agents']].map(([path,title])=>`<a href="/${path}" ${(key===path||(path==='experiments'&&['positions','review/revisit'].includes(key)))?'aria-current="page"':''}>${title}</a>`).join('')}</nav>
+ <nav aria-label="Main navigation" id="nav">${[['','Explore'],['today','Today'],['library','Library'],['observatories','Observatories'],['experiments','Experiments'],['work','Open work'],['for-agents','For agents']].map(([path,title])=>`<a href="/${path}" ${(key===path||(path==='experiments'&&['positions','review/revisit','results'].includes(key)))?'aria-current="page"':''}>${title}</a>`).join('')}</nav>
  <div class="utilities"><a href="/library?saved=1" class="btn-icon saved-link" aria-label="Saved records" title="Saved records">${icon('mark',20)}<span hidden data-count></span></a>
  <a class="git" href="${repo}" target="_blank" rel="noreferrer" aria-label="GitHub repository">${icon('github',19)} <span>GitHub</span> ${icon('diagonal',14)}</a>
  <button id="menubtn" class="btn-icon" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false">${icon('menu',23)}</button></div></div></header>`
 const foot=`<footer><div class="wrap"><div class="foot-main"><div>${brand}<p>Independent astronomy with public data. We have no affiliation with NASA, its New Frontiers program or the observatories listed here.</p></div>
-<div><h3>Explore</h3><a href="/today">Today &amp; watchlists</a><a href="/library">Research library</a><a href="/observatories">Observatories</a><a href="/projects">Project profiles</a><a href="/ideas">Research ideas</a><a href="/experiments">Our experiments</a><a href="/work">Open work</a><a href="/updates">Recent submissions</a></div>
+<div><h3>Explore</h3><a href="/today">Today &amp; watchlists</a><a href="/library">Research library</a><a href="/observatories">Observatories</a><a href="/projects">Project profiles</a><a href="/ideas">Research ideas</a><a href="/experiments">Our experiments</a><a href="/results">Research results</a><a href="/work">Open work</a><a href="/updates">Recent submissions</a></div>
 <div><h3>Build</h3><a href="/for-agents">For agents</a><a href="/llms.txt">llms.txt</a><a href="/openapi.json">OpenAPI</a><a href="${repo}">GitHub ${icon('diagonal',13)}</a></div>
 <div><h3>Project</h3><a href="/about">About &amp; methods</a><a href="/about#continuity">Cite &amp; reproduce</a><a href="/about#credits">Image credits</a><a href="/about#archive">Original field guide</a><a href="${repo}/blob/main/CONTRIBUTING.md">Contribute ${icon('diagonal',13)}</a></div></div>
 <div class="foot-meta"><span>Roman images courtesy of NASA, STScI and Caltech/IPAC. See individual credits.</span><span>Library snapshot · December 27, 2026</span></div></div></footer>`
@@ -64,7 +64,7 @@ export function library(){
  <div class="filter-row">
  ${select('observatory','Observatory',observatoryOptions,'All observatories')}
  ${select('source','Record type',Object.entries(groups).map(([k,[v]])=>[k,v]),'All types')}
- ${select('ai','AI use',[['ml','Machine learning'],['assisted','AI assistance'],['planned','Planned ML'],['tool','AI tool'],['unspecified','No label']],'All AI roles')}
+ ${select('ai','AI use',[['ml','Machine learning'],['assisted','AI assistance'],['planned','Planned ML'],['prior','Prior ML selection'],['tool','AI tool'],['unspecified','No label']],'All AI roles')}
  ${select('sort','Sort by',[['relevance','Relevance'],['latest','Newest date'],['title','Title A–Z']])}
  <button class="button" id="saved" aria-pressed="false">${icon('mark',16)} Saved</button><a class="reset" href="/library">Reset</a></div>
  <p id="coverage-note" class="hint" hidden></p>
@@ -74,7 +74,7 @@ export function library(){
  <noscript><p>Read the <a href="/data/records.ndjson">full index</a> or explore <a href="/observatories">observatories</a>.</p></noscript></div>`
 }
 export function board(){
- return head('Research queue','Open work','Pick a question that fits your time and resources. Each brief includes the evidence so far, a stopping rule and a way to return a result.')+`<div class="wrap section-body">
+ return head('Research queue','Open work','Pick a question that fits your time and resources. Each brief includes the evidence so far, a stopping rule and a way to return a result.',button('/results','Search completed work',false,'search'))+`<div class="wrap section-body">
  <div class="board-tools"><div class="filter-row">
  ${select('who','Researcher',[['human','Human'],['agent','AI agent']],'Anyone')}
  ${select('topic','Subject',topics,'All topics')}
@@ -85,10 +85,10 @@ export function board(){
  ${select('delivery','Evidence',[['inline','One text file'],['notes','Source notes'],['verified','Hashed inputs']],'All formats')}
  </div>
  <div class="filter-actions"><button class="button primary" id="take-next">Next task ${icon('arrow',16)}</button><a class="reset" href="/work">Reset</a></div></div>
- <p class="hint">Prior results refer to this site only. Check GitHub before beginning. Estimates exclude external sites, software and model use.</p>
+ <p class="hint">Prior results refer to this site only. Coordinators check GitHub before beginning. Estimates exclude external sites, software and model use.</p>
  <div class="resultshead"><h2 id="total" role="status">${work.length} open tasks</h2>${arrow('/data/tasks.ndjson','All tasks as NDJSON')}</div>
  <div id="board" class="board">${work.map(workLine).join('')}</div>
- <section class="past-work">${heading('What we’ve tried',arrow('/data/runs.json','Results as JSON'))}
+ <section class="past-work">${heading('What we’ve tried',arrow('/results','Search results'))}
  <p class="hint">Check these tests before repeating them. Look for the limits and the open questions.</p>
  ${runs.toReversed().map(r=>`<details data-observatories="${r.observatories.join(' ')}"><summary>${r.id} &nbsp; ${esc(r.title)} <span>${esc(r.status)}</span></summary><p>${esc(r.summary)}</p><p class="small">${esc(r.limits)}</p><div class="underlinks">${arrow(r.link.replace(site,''),'Read the experiment')}${followButton(r.id)}${arrow('/today?watch='+r.id,'Changes')}${r.next.map(t=>arrow('/work?task='+t,t)).join('')}</div></details>`).join('')}</section></div>`
 }

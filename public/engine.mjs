@@ -55,7 +55,7 @@ function dictionary(text){
  for(const term of words(text))counts.set(term,(counts.get(term)||0)+1)
  return counts
 }
-export const aiGroup=r=>!r.ai?'unspecified':r.ai.includes('Planned')?'planned':r.ai.includes('ML')?'ml':r.ai==='AI assistance'?'assisted':'tool'
+export const aiGroup=r=>!r.ai?'unspecified':r.ai.includes('Planned')?'planned':r.ai==='Prior ML selection'?'prior':r.ai.includes('ML')?'ml':r.ai==='AI assistance'?'assisted':'tool'
 export const compact=r=>({id:r.id,title:r.title,observatories:r.observatories,type:groups[r.source][0],date:r.date,source:r.url,...r.ai?{ai:r.ai}:{}})
 const briefCard=b=>({id:b.id,question:b.question,answer:b.answer})
 export function makeIndex(rows,briefs=[],model=null){
@@ -150,6 +150,7 @@ export function makeIndex(rows,briefs=[],model=null){
      [/worked example|(?:already|previously) (?:posted|done|completed)|(?:replicat|reproduc).*(?:result|work|task|example)|completed (?:job|task|brief)/,'replications'],
      [/(?:latest|newest|recent|today s|up to date).*(?:discover|news|findings|research|submissions|results|reports|papers|preprint)|what s new|what is new|new submissions|recent updates/,'latest'],
      [/outside the box|(?:different|other) (?:fields|disciplines)|novel (?:method|idea|approach)|research ideas|unusual (?:idea|approach)|brainstorm/,'ideas'],
+     [/\bcycle (?:1|one)\b.*\b(?:ai|ml|machine learning|neural networks?)\b|\b(?:ai|ml|machine learning|neural networks?)\b.*\bcycle (?:1|one)\b/,'cycle-ai'],
      [/\b(?:ai|machine learning|deep learning|assistant)\b.*(?:exoplanet|\bplanet|\btransit)|(?:exoplanet|\bplanet|\btransit).*\b(?:ai|machine learning|deep learning|assistant)\b/,'planet-ai'],
      [/^(?:(?:what |which |all |active |current |research |the |roman |list |of |tell me |about |data |ongoing |using |show |me )*(?:projects|use cases|research groups|teams))$|^(?:how do i|how can i|where (?:can|do) i) find (?:research )?projects|^(?!.*\b(?:ai|ml|agent|machine learning|bot)\b)(?:who.*(?:working on|looking at|using|uses|studying)|.*(?:projects?|teams).*(?:using|analyzing|data)|what are people doing|.*use cases)/,'projects'],
      [/^(?:(?:how|where) (?:do|can|should|could) (?:i|we) (?:get )?(?:started|start|begin|get involved)(?: with (?:the )?(?:data|roman|roman data|this site))?|getting started|i m new here|what can (?:i|we) do|first steps?)$/,'join'],

@@ -26,7 +26,7 @@ test('all watches are addressable, paginated, and point to real studies or libra
  const b=describe(seed,{view:'watch',offset:a.nextOffset,limit:25})
  assert.deepEqual([...a.items,...b.items].map(t=>t.id),watches.map(w=>w.id))
  assert.equal(b.nextOffset,null)
- assert.equal(describe(seed,{watch:'R18'}).topWork[0].id,'W42')
+ assert.deepEqual(describe(seed,{watch:'R18'}).topWork.slice(0,2).map(t=>t.id),['W40','W42'])
  assert(!describe(seed,{watch:'RF0242',view:'work'}).items.some(t=>t.id==='W39'))
  assert.equal(describe(seed,{view:'history'}).items[0].date,seed.edition)
 })
@@ -269,7 +269,7 @@ test('plain questions route to the right experiment and a scoped daily answer ne
  assert(!reply.answer.includes('0 DataCite records'))
 })
 
-test('an edition is collected on first read and states its delay, while the edition file keeps its bytes',async()=>{
+test('a reader can start an overdue edition and states its delay, while the edition file keeps its bytes',async()=>{
  const {atom}=await import('../api/digest.js')
  const {withBrief,lateness,delayOf,minutesLate}=await import('../public/brief-answer.mjs')
  const cutoff=Date.parse(editionAt(base).scheduledAt)
@@ -280,7 +280,7 @@ test('an edition is collected on first read and states its delay, while the edit
  assert.equal(first.slot,'am')
  assert.equal(first.scheduledAt,iso(cutoff))
  assert.equal(first.lateMinutes,242)
- assert.equal(lateness(first),'collected 4 hours after the cutoff')
+ assert.equal(lateness(first),'first checked 4 hours after the cutoff')
  const history=await reader({view:'history'})
  assert.deepEqual(history.items.map(r=>r.lateMinutes),[242,minutesLate(seed.edition+'T00:00:00Z',seed.at)])
  assert.equal(history.items[1].lateMinutes,51)
@@ -293,15 +293,15 @@ test('an edition is collected on first read and states its delay, while the edit
  assert(!JSON.stringify(await store.read('frontiers/editions-v1/current.json.gz')).includes('lateMinutes'))
  const feed=atom(await reader({view:'digest'}))
  assert.match(feed,/<title>2026-12-28 · closed 8 a\.m\. ET · /)
- assert.match(feed,/Collected 4 hours after the cutoff\./)
- assert.match(feed,/35 archive product rows visible at first read \(provisional\)\. A Roman zero may not mean no new Roman data\./)
+ assert.match(feed,/First checked 4 hours after the cutoff\./)
+ assert.match(feed,/35 archive product rows at the last successful archive check on [\dT:.\-Z]+ \(provisional\)\. A Roman zero may not mean no new Roman data\./)
  assert(!/not measured by release date|unrecorded/.test(feed+withBrief({},first).answer))
  assert(!/public image releases|· 8 [ap]\.m\. ET/.test(feed))
  const reply=withBrief({},first)
- assert.match(reply.answer,/edition closed at 8 a\.m\. ET and was collected 4 hours after the cutoff\./)
- assert.match(reply.answer,/35 archive product rows visible at first read, provisional \(Roman 1, Webb 0, Hubble 34\)/)
+ assert.match(reply.answer,/edition closed at 8 a\.m\. ET and was first checked 4 hours after the cutoff\./)
+ assert.match(reply.answer,/35 archive product rows at the last successful archive check on [\dT:.\-Z]+, provisional \(Roman 1, Webb 0, Hubble 34\)/)
  assert.deepEqual(first.releases,{roman:1,hst:34,jwst:0,total:35})
- // A retry moves the collection time. An unknown or impossible time gives null, never zero.
+ // A retry moves only the last save. An unknown or impossible time gives null, never zero.
  assert.equal(minutesLate(iso(cutoff),iso(cutoff+59999)),0)
  assert.equal(lateness({lateMinutes:0}),'collected within a minute of the cutoff')
  for(const bad of [[undefined,iso(now)],[iso(cutoff),undefined],[iso(cutoff),iso(cutoff-1)],['never',iso(now)]])assert.equal(minutesLate(...bad),null)
@@ -311,7 +311,7 @@ test('an edition is collected on first read and states its delay, while the edit
  const legacy=describe({...seed,history:[old,{...old,date:'2026-12-19',checkedAt:undefined}]},{view:'history'}).items
  assert.deepEqual(legacy.map(r=>[r.editionId,r.slot,r.lateMinutes]),[[seed.edition,'utc',51],['2026-12-20','utc',190],['2026-12-19','utc',null]])
  const legacyFeed=atom(describe({...seed,history:[old,{...old,date:'2026-12-19',checkedAt:undefined}]},{view:'digest'}))
- assert.match(legacyFeed,/Collected 3\.1 hours after the cutoff\./)
+ assert.match(legacyFeed,/Saved 3\.1 hours after the cutoff\./)
  assert.equal((legacyFeed.match(/Collected at an unrecorded time\./g)||[]).length,1)
  // Words follow what is known: the delay, else the collection time, and unrecorded only with neither.
  // A response cached from an earlier version has the two times but no lateMinutes.
@@ -325,7 +325,7 @@ test('an edition is collected on first read and states its delay, while the edit
  }
  const catchUp=describe({...seed,at:iso(Date.parse(seed.edition)+20160*60000+30000)})
  assert.equal(catchUp.lateMinutes,20160)
- assert.equal(lateness(catchUp),'collected 14 days after the cutoff')
+ assert.equal(lateness(catchUp),'saved 14 days after the cutoff')
  assert.equal(lateness({checkedAt:iso(now)}),'collected 2026-12-28 17:02 UTC')
  assert.equal(lateness({lateMinutes:null,scheduledAt:'never',readAt:iso(now)}),'collected 2026-12-28 17:02 UTC')
  for(const none of [{},undefined,null,{lateMinutes:null},{scheduledAt:iso(cutoff)},{readAt:'never'}])assert.equal(lateness(none),'collected at an unrecorded time')

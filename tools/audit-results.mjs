@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto'
 import {existsSync,mkdirSync,readFileSync as read,writeFileSync as write} from 'node:fs'
-import {site,release} from '../public/settings.mjs'
+import {site,release,raw,version} from '../public/settings.mjs'
 import {checkResult} from '../public/agents/packet.mjs'
 
 const items={
@@ -68,9 +68,37 @@ export function publishExamples(tasks){
  }
  return examples
 }
+// Editorial categories describe the test result, never the status of a sky object.
+// A completed report can still have an open task for replication.
+function publishOutcomes(tasks,examples){
+ const runs=JSON.parse(read('public/data/runs.json'))
+ const negative=new Set(['R02','R10','R11','R12','R13'])
+ const records=runs.toReversed().map(r=>{
+  const result=r.data.startsWith(raw)?r.data.slice(raw.length):'public'+new URL(r.data).pathname
+  const bytes=read(result)
+  return {id:r.id,title:r.title,kind:'experiment',status:r.status,observatories:r.observatories,
+   outcome:negative.has(r.id)?'negative':r.id==='R18'?'inconclusive':'measurement',
+   summary:r.summary,limits:r.limits,next:r.next,link:r.link,
+   evidence:{url:r.data.replace(raw,raw.replace('/main/','/v'+version+'/')),bytes:bytes.length,sha256:digest(bytes)},
+   ...r.correction?{correction:r.correction}:{},...r.supplement?{supplement:r.supplement}:{}}
+ })
+ for(const e of examples.toReversed()){
+  const task=tasks.find(t=>t.id===e.task)
+  const log=JSON.parse(read('public/examples/'+task.id+'/result.json'))
+  records.push({id:task.id,title:task.title,kind:'report',status:log.status,outcome:log.status,observatories:task.observatories,
+   summary:log.result,limits:log.limits,followUp:log.next,next:[task.id],link:site+'/work?task='+task.id,evidence:e.result})
+ }
+ const description='Completed experiments and worked task reports, including failed controls. Unblinded.'
+ const data={release,version,description,items:records}
+ write('public/data/outcomes.json',JSON.stringify(data)+'\n')
+ return {name:'outcomes.json',description,...file('/data/outcomes.json')}
+}
 if(import.meta.main){
  const path='public/data/manifest.json'
  const inventory=JSON.parse(read(path))
- inventory.examples=publishExamples(JSON.parse(read('public/data/tasks.json')))
+ const tasks=JSON.parse(read('public/data/tasks.json'))
+ inventory.examples=publishExamples(tasks)
+ inventory.resources=inventory.resources.filter(r=>r.name!=='outcomes.json')
+ inventory.resources.push(publishOutcomes(tasks,inventory.examples))
  write(path,JSON.stringify(inventory)+'\n')
 }

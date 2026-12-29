@@ -68,8 +68,8 @@ button,a,input,select{touch-action:manipulation}
 .intro>p{max-width:565px;width:92%;font-size:clamp(17px,1.42vw,20px);line-height:1.55;color:#c1c9d6;letter-spacing:-.014em;text-wrap:pretty}
 .searchbox{padding:7px 8px 7px 20px;background:#151c27f5;border:1px solid #414d5e;gap:13px;border-radius:13px;box-shadow:0 5px 18px #0002;color:#b9c3d0;transition:border-color .2s,box-shadow .2s}
 .searchbox:focus-within{border-color:var(--peach);box-shadow:0 0 0 3px #ff9f7817}
-.searchbox input{border:0;color:#fff;background:none;width:100%;min-width:0;outline:none;line-height:28px;padding:3px 0;font-size:16px}
-.searchbox input:focus-visible{outline:none}
+.searchbox input{border:0;color:#fff;background:none;width:100%;min-width:0;line-height:28px;padding:3px 0;font-size:16px}
+.searchbox input:focus-visible{outline:2px solid #fdc596;outline-offset:3px;border-radius:4px}
 .searchbox button{display:flex;align-items:center;min-height:44px;font-size:15px;padding:11px 20px;border-radius:8px}
 .intro .searchbox{max-width:626px;width:96%;margin-top:28px}
 .try{margin-top:17px;color:#a3adbf;gap:10px;line-height:1.25;font-size:13px;flex-wrap:wrap}
@@ -107,7 +107,9 @@ button,a,input,select{touch-action:manipulation}
 .art .bookmark{position:absolute;top:14px;right:14px;z-index:2;background:#0a0f18b8;border:1px solid #ffffff3d;color:white;border-radius:50%;width:35px;height:35px}
 .bookmark[aria-pressed=true]{color:var(--peach)}
 .bookmark[aria-pressed=true] .icon{fill:currentColor}
-.credit{position:absolute;bottom:12px;left:18px;font-size:10px;letter-spacing:.06em;color:#d0d6e1;text-shadow:0 2px 3px #121212;z-index:1}
+.credit{position:absolute;bottom:12px;left:14px;max-width:calc(100% - 28px);font-size:11px;letter-spacing:.04em;padding:3px 7px;background:#080e1bd9;border-radius:4px;color:#f3f7ff;z-index:1}
+#topic-note .tag{min-height:32px;text-align:left;white-space:normal;overflow-wrap:anywhere;max-width:100%}
+#topic-note .tag svg{flex-shrink:0}
 .storytext{padding:20px 21px 25px}
 .meta{flex-wrap:wrap;column-gap:10px;row-gap:5px;color:var(--dim);font-size:13px}
 .meta .tone{font-size:11.5px;color:var(--peach);letter-spacing:.07em}

@@ -1,6 +1,6 @@
 {
   "task": "W41",
-  "release": "2026-12-28",
+  "release": "2026-12-29",
   "status": "inconclusive",
   "method": "Hold out one visit at a time for R and C3. Pick an axial medoid angle and median aligned offset and width on the other three dates. Estimate the held-out background and height outside nine pixels. Test each model on the same two halves outside the hidden five-pixel center. Require lower median absolute error on both halves than a constant before adjusting the aperture.",
   "evidence": [
