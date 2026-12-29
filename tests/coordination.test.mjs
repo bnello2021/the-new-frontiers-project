@@ -114,3 +114,27 @@ test('packet and exact-check commands refuse older Node versions even with a bac
   }
  }
 })
+
+test('optional result pages preserve every unpaged match, including in the MCP schema',()=>{
+ const schema=actions.runs.inputSchema.properties
+ assert.equal(schema.limit.maximum,25)
+ assert.equal(schema.offset.minimum,0)
+ for(const filter of [{},{kind:'all'},{q:'background'},{kind:'report',detail:true},{outcome:'negative'}]){
+  const all=lookup('runs',filter).items
+  const collected=[]
+  let offset=0
+  do{
+   const result=lookup('runs',{...filter,offset,limit:2})
+   assert.equal(result.total,all.length)
+   assert.equal(result.offset,offset)
+   assert(result.items.length<=2)
+   collected.push(...result.items)
+   assert(result.nextOffset===null||result.nextOffset===offset+2)
+   offset=result.nextOffset
+  }while(offset!==null)
+  assert.deepEqual(collected,all)
+ }
+ assert.equal(lookup('runs',{offset:1}).items.length,5)
+ assert.throws(()=>lookup('runs',{id:'W25',limit:2}),/without id/)
+ assert.throws(()=>lookup('runs',{kind:'all',limit:26}))
+})

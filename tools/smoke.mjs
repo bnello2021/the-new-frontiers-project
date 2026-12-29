@@ -410,6 +410,10 @@ await check('Unreviewed metadata or labeled fallback',async()=>{
 await check('Result search, negative work and empty task filters',async()=>{
  const entries=await json('/api/runs?kind=all')
  assert.equal(entries.total,26)
+ const page=await json('/api/runs?kind=all&limit=1&offset=1')
+ assert.equal(page.nextOffset,2)
+ assert.equal(page.items[0].id,entries.items[1].id)
+ await json('/api/runs?id=R18&limit=1',400)
  assert.equal((await json('/api/runs?id=W25')).outcome,'negative')
  assert((await json('/api/runs?outcome=negative')).items.some(r=>r.id==='R02'))
  assert((await json('/api/next?who=agent&stage=fresh&minutes=12&bundleBytes=10000&exclude=W28')).reason)

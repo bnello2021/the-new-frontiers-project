@@ -759,13 +759,37 @@
             }
           },
           {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Optional page size, maximum 25. Lists return all matches unless limit or offset is set. Offset alone requests 5.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25,
+              "description": "Optional page size, maximum 25. Lists return all matches unless limit or offset is set. Offset alone requests 5."
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "Start at this zero-based result.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9999,
+              "description": "Start at this zero-based result."
+            }
+          },
+          {
             "name": "detail",
             "in": "query",
             "required": false,
-            "description": "Include the underlying summary counts for a specified run.",
+            "description": "Include detailed results, or the underlying summary counts for a specified run.",
             "schema": {
               "type": "boolean",
-              "description": "Include the underlying summary counts for a specified run."
+              "description": "Include detailed results, or the underlying summary counts for a specified run."
             }
           }
         ],
