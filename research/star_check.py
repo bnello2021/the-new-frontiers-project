@@ -1,4 +1,4 @@
-"""R18 correction check. Does a band anchored on a catalogued star reproduce the rise at position R?
+"""R18 correction check. Does light along a band near a catalogued star account for the measured rise at R?
 
 Offline NumPy replay. Found in an automated adversarial review commissioned by the project (AI reviewers; unpublished), 2026-12-28.
 No network and no catalog query: three Gaia DR3 entries are recorded below as they were returned on that date.
@@ -94,13 +94,13 @@ def display(ra,dec,tangent,coef,origin):
     px,py=np.r_[gnomonic(ra,dec,*tangent),1.0]@coef
     return float(px-origin[0]),float(127-(py-origin[1]))
 
-def ridge(img,cx,cy):
+def ridge(img,cx,cy,both=False):
     # Brightest two-pixel-wide straight band, ignoring the compact source at the study position.
     # Angles step by 0.5 degrees and offsets by 0.5 pixels. Ties keep the first candidate.
     z=img-np.median(img)
     keep=np.hypot(X-cx,Y-cy)>6
     z=np.clip(z,None,np.percentile(z[keep],99.5))
-    best=(-1.0,None,None)
+    best=near=(-math.inf,None,None)
     for angle in np.arange(0,180,0.5):
         t=np.radians(angle)
         proj=X*-np.sin(t)+Y*np.cos(t)
@@ -111,7 +111,9 @@ def ridge(img,cx,cy):
             v=z[m].mean()
             if v>best[0]:
                 best=(float(v),float(angle),float(rho))
-    return best
+            if v>near[0] and abs(cx*-np.sin(t)+cy*np.cos(t)-rho)<=12:
+                near=(float(v),float(angle),float(rho))
+    return (best,near) if both else best
 
 def normal(angle):
     t=math.radians(angle)
@@ -223,7 +225,9 @@ def build():
         ra,dec=propagate(star,years(day))
         return dict(date=day,yearsSinceReferenceEpoch=f(years(day),4),ra=f(ra,9),dec=f(dec,9),separationArcsec=f(separation(target['ra'],target['dec'],ra,dec),4),
                     displayPixel=[f(v,3) for v in display(ra,dec,tangent,coef,origin)]),display(ra,dec,tangent,coef,origin)
-    lines=[ridge(img,rx,ry) for img in images]
+    lines,local=zip(*(ridge(img,rx,ry,both=True) for img in images))
+    near=[dict(date=day,angleDegrees=angle,height=f(height),fromR=f(miss((rx,ry),angle,rho),3))
+          for day,(height,angle,rho) in zip(dates,local)]
     bands,observed_star=[],[]
     for day,(height,angle,rho) in zip(dates,lines):
         row,pixel=seen(STAR,day)
@@ -248,6 +252,13 @@ def build():
     steps,changes=[float(r['step']) for r in rows],[r['change'] for r in rows]
     slope,intercept,error=line(steps,changes)
     without=line(steps[1:],changes[1:])
+    leave_out=[dict(droppedStep=row['step'],predictedAtR=f(line(steps[:i]+steps[i+1:],changes[:i]+changes[i+1:])[1]))
+               for i,row in enumerate(rows)]
+    # Construct masks using full-precision coordinates, before display rounding.
+    distances=[np.hypot(X-cx,Y-cy) for _,cx,cy in placements((rx,ry),angle,star_pixel)]
+    target_pixels=np.hypot(X-rx,Y-ry)<=RADIUS
+    shared=[int(np.count_nonzero((a<=RADIUS)&(b<=RADIUS))) for a,b in zip(distances,distances[1:])]
+    annulus=[int(np.count_nonzero(target_pixels&(d>=RING[0])&(d<=RING[1]))) for d in distances]
     observed=sums[3]-sums[2]
     here=math.radians(target['dec'])
     k=next(r for r in records if r['label']=='K')
@@ -255,7 +266,7 @@ def build():
     k_scatter=[e['apertures']['3']['scatter'] for e in k['epochs']]
     mean,chi,freedom=constancy(k_sums,k_scatter)
     return dict(check='star-check',context='R18',found=FOUND,
-        question='Does a band anchored on a catalogued star reproduce the '+first+' to '+last+' rise at position R?',
+        question='How much of the measured rise from '+first+' to '+last+' at R is also present in nearby comparison regions?',
         inputs=pinned,units='Native array sums. Pixels in the displayed 128 × 128 window, x right and y down, zero based.',
         star=dict(**STAR,separationArcsec=at_band['separationArcsec'],separationAtReferenceEpochArcsec=f(separation(target['ra'],target['dec'],STAR['ra'],STAR['dec']),4),
             eastArcsec=f((at_band['ra']-target['ra'])*math.cos(here)*3600,2),northArcsec=f((at_band['dec']-target['dec'])*3600,2),displayPixel=at_band['displayPixel'],atObservation=observed_star,
@@ -269,24 +280,26 @@ def build():
         tolerance=dict(arcsec=TOLERANCE,pixels=f(TOLERANCE/scale,2),
             note='A band counts as anchored on the star on a date when its center line passes within this distance of the star’s position on that date. The tolerance was set after the misses were computed.'),
         bands=bands,
+        localSearch=dict(withinPixels=12,bands=near,
+            limit='A restricted search returns a maximum even in noise. It cannot establish a band detection or its origin.'),
         otherStars=dict(coneRadiusArcsec=CONE,note='The three stars listed are the only ones brighter than G 15 within '+str(CONE)+' arcsec of R in the cone query of '+STAR['queried']+'. These two are moved by their own proper motions. No fitted band points at either.',stars=others),
         controls=dict(band=last,compare=[first,last],apertureRadius=RADIUS,annulus=list(RING),perpendicularOffset=f(miss((rx,ry),angle,rho),3),
             direction='Stepped along the '+last+' band away from the star, at R’s own distance from the band.',dates=dates,rows=rows,
+            overlap=dict(rPixels=int(target_pixels.sum()),adjacentSharedPixels=shared,rPixelsInBackground=annulus),
             quietDate=dates[0],largestOnQuietDate=f(max(abs(r['sums'][0]) for r in rows))),
         extrapolation=dict(model='Ordinary least squares line through change against step, read at step 0.',
             slopePerPixel=f(slope),predictedAtR=f(intercept),standardErrorAtR=f(error),observedAtR=f(observed),ratio=f(intercept/observed,3),
+            leaveOneOut=leave_out,
             withoutNearestControl=dict(droppedStep=rows[0]['step'],slopePerPixel=f(without[0]),predictedAtR=f(without[1]),standardErrorAtR=f(without[2])),
-            note='The standard error is the line-fit error at step 0 from the scatter of the controls about the line. It does not cover the choice of control design.'),
+            note='The standard error is the line-fit error at step 0 from the scatter of the controls about the line. It excludes correlations between overlapping regions, model choice and calibration errors.'),
         positionK=dict(label='K',dates=dates,sums=k_sums,scatter=k_scatter,weightedMean=f(mean),chiSquare=f(chi,3),degreesOfFreedom=freedom,
             method='Chi-square of the four published radius-3 sums about their weighted mean, with weights from the published local scatter.',
             limit='The scatter is the project’s descriptive local scatter, 1.4826 times the MAD of nearby apertures. It is not a calibrated uncertainty, so no probability is attached.'),
-        search='One straight band per date. Angles step by 0.5 degrees and offsets by 0.5 pixels. The six pixels around R are ignored.',
-        limits='One control design, chosen after seeing the images. In that design the band is anchored on the star and reproduces most or all of the rise. '
-            'Its cause is unconfirmed: no roll angle, exposure mask or point spread function was read, so a diffraction spike is one candidate among star-anchored structures. '
-            'The line-fit error counts only the scatter of seven controls about a straight line. '
-            'The miss distances move by up to about 0.4 arcsec with the step and origin of the line search; every variant tried in review stayed inside the tolerance. '
-            'Reported in review, not reproduced by this script: across 648 alternative control designs the band supplied 48% to 223% of the change, median 102%. '
-            'A review reported that a real brightening of up to about 45% to 70% of R’s 7 October level (about 1.0 in native units) is not excluded. The shipped check does not reproduce that bound. '
+        search='Strongest straight band per date, plus a separate search restricted to lines passing within 12 pixels of R. Angles step by 0.5 degrees and offsets by 0.5 pixels. Pixels within a radius of six pixels around R are ignored.',
+        limits='A single design chosen after inspection reproduces most of the October 29 to November 6 increase. '
+            'This supports contamination, but the physical cause and any change in intrinsic brightness remain uncertain. '
+            'The comparison regions share pixels. There is no calibrated bound on an intrinsic change. '
+            'In review, changing the search step and origin shifted the misses by up to about 0.4 arcsec. This script runs one grid. '
             'The sky-to-pixel fit uses five positions and the coadd reference point, not the full archive WCS. Proper motion is linear, with no parallax. Control apertures can contain faint sources.')
 
 if __name__=='__main__':
