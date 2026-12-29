@@ -1,0 +1,855 @@
+{
+  "reviewed": "2026-12-29",
+  "source": "https://roman.ipac.caltech.edu/cycle1-approved-programs",
+  "criterion": "The program abstract describes planned machine learning by the award team. Earlier selection, supplying training examples and unspecified automation are classified separately. Silence in an abstract cannot rule out other uses. These are plans, not measured results.",
+  "items": [
+    {
+      "id": "RF0055",
+      "program": 2000,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/2000",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0056",
+      "program": 2001,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/2001",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0057",
+      "program": 2002,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/2002",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0058",
+      "program": 2003,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/2003",
+      "plannedML": false,
+      "evidence": "training data",
+      "reason": "Provides training redshifts. The abstract does not name a specific machine learning method used by this program."
+    },
+    {
+      "id": "RF0059",
+      "program": 2004,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/2004",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0060",
+      "program": 19000,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19000",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0061",
+      "program": 19001,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19001",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0062",
+      "program": 19002,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19002",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0063",
+      "program": 19003,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19003",
+      "plannedML": true,
+      "evidence": "planned",
+      "reason": "Train on simulated galaxies to identify mergers in Roman data."
+    },
+    {
+      "id": "RF0064",
+      "program": 19004,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19004",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0065",
+      "program": 19005,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19005",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0066",
+      "program": 19006,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19006",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0067",
+      "program": 19007,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19007",
+      "plannedML": true,
+      "evidence": "planned",
+      "reason": "Apply a learned point-cloud method to identify candidate galaxy overdensities."
+    },
+    {
+      "id": "RF0068",
+      "program": 19008,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19008",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0069",
+      "program": 19009,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19009",
+      "plannedML": true,
+      "evidence": "planned",
+      "reason": "Use AI to screen candidates for lensed quasars."
+    },
+    {
+      "id": "RF0070",
+      "program": 19010,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19010",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0071",
+      "program": 19011,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19011",
+      "plannedML": true,
+      "evidence": "planned",
+      "reason": "Use a foundation model to rerank candidate lenses before human checks."
+    },
+    {
+      "id": "RF0072",
+      "program": 19012,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19012",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0073",
+      "program": 19013,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19013",
+      "plannedML": true,
+      "evidence": "planned",
+      "reason": "Train a diffusion model on simulations to infer dark matter maps and cosmological parameters."
+    },
+    {
+      "id": "RF0074",
+      "program": 19014,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19014",
+      "plannedML": false,
+      "evidence": "prior sample selection",
+      "reason": "Machine learning selected the input sample in older ground-based images. The abstract describes Roman follow-up on that sample."
+    },
+    {
+      "id": "RF0075",
+      "program": 19015,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19015",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0076",
+      "program": 19016,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19016",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0077",
+      "program": 19017,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19017",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0078",
+      "program": 19018,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19018",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0079",
+      "program": 19019,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19019",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0080",
+      "program": 19020,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19020",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0081",
+      "program": 19021,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19021",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0082",
+      "program": 19022,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19022",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0083",
+      "program": 19023,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19023",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0084",
+      "program": 19024,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19024",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0085",
+      "program": 19025,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19025",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0086",
+      "program": 19026,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19026",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0087",
+      "program": 19027,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19027",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0088",
+      "program": 19028,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19028",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0089",
+      "program": 19029,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19029",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0090",
+      "program": 19030,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19030",
+      "plannedML": true,
+      "evidence": "planned",
+      "reason": "Use a neural estimator to interpret complex microlensing signals."
+    },
+    {
+      "id": "RF0091",
+      "program": 19031,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19031",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0092",
+      "program": 19032,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19032",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0093",
+      "program": 19033,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19033",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0094",
+      "program": 19034,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19034",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0095",
+      "program": 19035,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19035",
+      "plannedML": true,
+      "evidence": "planned",
+      "reason": "Develop a learned detector for near-Earth-object trails."
+    },
+    {
+      "id": "RF0096",
+      "program": 19036,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19036",
+      "plannedML": true,
+      "evidence": "planned",
+      "reason": "Use deep learning to find lenses before estimating galaxy and halo properties."
+    },
+    {
+      "id": "RF0097",
+      "program": 19037,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19037",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0098",
+      "program": 19038,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19038",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0099",
+      "program": 19039,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19039",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0100",
+      "program": 19040,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19040",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0101",
+      "program": 19041,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19041",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0102",
+      "program": 19042,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19042",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0103",
+      "program": 19043,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19043",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0104",
+      "program": 19044,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19044",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0105",
+      "program": 19045,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19045",
+      "plannedML": false,
+      "evidence": "unspecified training",
+      "reason": "Training is mentioned, with no explicit learning method or AI task specified."
+    },
+    {
+      "id": "RF0106",
+      "program": 19046,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19046",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0107",
+      "program": 19047,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19047",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0108",
+      "program": 19048,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19048",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0109",
+      "program": 19049,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19049",
+      "plannedML": true,
+      "evidence": "planned",
+      "reason": "Use a neural-network emulator for faster spatially resolved fits of star formation histories, with Webb overlap for calibration."
+    },
+    {
+      "id": "RF0110",
+      "program": 19050,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19050",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0111",
+      "program": 19051,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19051",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0112",
+      "program": 19052,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19052",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0113",
+      "program": 19053,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19053",
+      "plannedML": true,
+      "evidence": "planned",
+      "reason": "Reconstruct the structure of reionization with deep learning."
+    },
+    {
+      "id": "RF0114",
+      "program": 19054,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19054",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0115",
+      "program": 19055,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19055",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0116",
+      "program": 19056,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19056",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0117",
+      "program": 19057,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19057",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0118",
+      "program": 19058,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19058",
+      "plannedML": true,
+      "evidence": "planned",
+      "reason": "Recognize microlensing events while they are still brightening."
+    },
+    {
+      "id": "RF0119",
+      "program": 19059,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19059",
+      "plannedML": true,
+      "evidence": "planned",
+      "reason": "Classify microlensing candidates and distinguish short events from flares."
+    },
+    {
+      "id": "RF0120",
+      "program": 19060,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19060",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0121",
+      "program": 19061,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19061",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0122",
+      "program": 19062,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19062",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0123",
+      "program": 19063,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19063",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0124",
+      "program": 19064,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19064",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0125",
+      "program": 19065,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19065",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0126",
+      "program": 19066,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19066",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0127",
+      "program": 19067,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19067",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0128",
+      "program": 19068,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19068",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0129",
+      "program": 19069,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19069",
+      "plannedML": true,
+      "evidence": "planned",
+      "reason": "Select spiral galaxies seen face-on for a stacking analysis."
+    },
+    {
+      "id": "RF0130",
+      "program": 19070,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19070",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0131",
+      "program": 19071,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19071",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0132",
+      "program": 19072,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19072",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0133",
+      "program": 19073,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19073",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0134",
+      "program": 19074,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19074",
+      "plannedML": true,
+      "evidence": "planned",
+      "reason": "Find lenses and characterize their properties with machine learning."
+    },
+    {
+      "id": "RF0135",
+      "program": 19075,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19075",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0136",
+      "program": 19076,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19076",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0137",
+      "program": 19077,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19077",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0138",
+      "program": 19078,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19078",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0139",
+      "program": 19079,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19079",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0140",
+      "program": 19080,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19080",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0141",
+      "program": 19081,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19081",
+      "plannedML": true,
+      "evidence": "planned",
+      "reason": "Classify transients from time-series observations."
+    },
+    {
+      "id": "RF0142",
+      "program": 19082,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19082",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0143",
+      "program": 19083,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19083",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0144",
+      "program": 19084,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19084",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0145",
+      "program": 19085,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19085",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0146",
+      "program": 19086,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19086",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0147",
+      "program": 19087,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19087",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0148",
+      "program": 19088,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19088",
+      "plannedML": true,
+      "evidence": "planned",
+      "reason": "Infer photometric redshifts from Roman data with machine learning."
+    },
+    {
+      "id": "RF0149",
+      "program": 19089,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19089",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0150",
+      "program": 19090,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19090",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0151",
+      "program": 19091,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19091",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0152",
+      "program": 19092,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19092",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0153",
+      "program": 19093,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19093",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0154",
+      "program": 19094,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19094",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0155",
+      "program": 19095,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19095",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0156",
+      "program": 19096,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19096",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0157",
+      "program": 19097,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19097",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0158",
+      "program": 19098,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19098",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0159",
+      "program": 19099,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19099",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0160",
+      "program": 19100,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19100",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0161",
+      "program": 19101,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19101",
+      "plannedML": true,
+      "evidence": "planned",
+      "reason": "Identify and characterize very cool dwarfs using learned models."
+    },
+    {
+      "id": "RF0162",
+      "program": 19102,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19102",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0163",
+      "program": 19103,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19103",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0164",
+      "program": 19104,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19104",
+      "plannedML": true,
+      "evidence": "planned",
+      "reason": "Detect stellar flares with deep learning."
+    },
+    {
+      "id": "RF0165",
+      "program": 19105,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19105",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0166",
+      "program": 19106,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19106",
+      "plannedML": true,
+      "evidence": "planned",
+      "reason": "Use a learned classifier in a search for nearby substellar objects."
+    },
+    {
+      "id": "RF0167",
+      "program": 19107,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19107",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0168",
+      "program": 19108,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19108",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0169",
+      "program": 19109,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19109",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0170",
+      "program": 19110,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19110",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0171",
+      "program": 19111,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19111",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    },
+    {
+      "id": "RF0172",
+      "program": 19112,
+      "url": "https://roman.ipac.caltech.edu/cycle1-approved-programs/19112",
+      "plannedML": false,
+      "evidence": "no explicit plan identified"
+    }
+  ]
+}
