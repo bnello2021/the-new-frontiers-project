@@ -30,7 +30,7 @@ export function atom(source,watch){
    day.health==='ok'?'':'Coverage is incomplete. See source checks.',match?'First match (unreviewed title) “'+match.first+'”':'','Check the evidence before treating a lead as a finding.'].filter(Boolean).join(' ')
   return '<entry><id>'+xml(identifier(page))+'</id><title>'+xml(label+' · '+plural(n)+(watch?' for '+watch.id:''))+'</title><updated>'+xml(day.checkedAt)+'</updated>'+link(page)+'<summary type="text">'+xml(text)+'</summary></entry>'
  }).join('\n')
- return '<?xml version="1.0" encoding="UTF-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>'+xml(title)+'</title><id>'+xml(identifier(self))+'</id><link rel="self" type="application/atom+xml" href="'+xml(self)+'"/>'+link(home)+'<updated>'+xml(source.readAt)+'</updated><author><name>'+xml(projectName)+'</name></author><subtitle>'+xml((source.notice?source.notice+' ':'')+(watch?'Matching editions among the last 31 saved briefs. ':'The last 31 saved briefs. ')+'Public metadata, refreshed on the first read after 8 a.m. and 8 p.m. Eastern.')+'</subtitle>\n'+entries+'\n</feed>\n'
+ return '<?xml version="1.0" encoding="UTF-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>'+xml(title)+'</title><id>'+xml(identifier(self))+'</id><link rel="self" type="application/atom+xml" href="'+xml(self)+'"/>'+link(home)+'<updated>'+xml(source.readAt)+'</updated><author><name>'+xml(projectName)+'</name></author><subtitle>'+xml((source.notice?source.notice+' ':'')+(watch?'Matching editions among the last 31 saved briefs. ':'The last 31 saved briefs. ')+'Public metadata. Checks start at 8 a.m. and 8 p.m. Eastern, even without a visit.')+'</subtitle>\n'+entries+'\n</feed>\n'
 }
 
 export default async function digest(req,res){

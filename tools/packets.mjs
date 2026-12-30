@@ -99,7 +99,7 @@ out('data/continuity.json',{
   accept:'application/vnd.github.raw+json',use:'For a 502, 503 or 504 from the raw file server, try the exact repository path with this Accept header. Verify byte size and SHA-256. Respect access restrictions and rate limits.'},
  identifiers:{record:site+'/library?record={RFid}',experiment:site+'/api/runs?id={Rid}',task:site+'/packets/{Wid}.json',stripeComparison:site+'/positions?position={R-or-C3}&visit={YYYY-MM-DD}#compare'},
  history:site+'/api/today?view=history',edition:site+'/api/today?date={editionId}',
- schedule:{timeZone:'America/New_York',times:['08:00','20:00'],refresh:'scheduled with reader fallback',start:'firstAttemptAt',trigger:'firstTrigger',lastSave:'readAt',archiveTotals:'archiveCheckedAt',id:'YYYY-MM-DD-am or YYYY-MM-DD-pm. Always use an editionId from history.'},
+ schedule:{timeZone:'America/New_York',times:['08:00','20:00'],refresh:'scheduled with reader fallback',readerFallbackSeconds:120,checkAgain:'checkAgainAt',recoveryMinutes:[5,47,107,167],start:'firstAttemptAt',trigger:'firstTrigger',lastSave:'readAt',archiveTotals:'archiveCheckedAt',id:'YYYY-MM-DD-am or YYYY-MM-DD-pm. Always use an editionId from history.'},
  instructions:[
   'To reproduce a release, record its tag and commit, follow taggedInventory and compare SHA-256 values with the raw files in taggedData. The main branch changes.',
   'Pass a listed editionId as date and check readAt, nextUpdateAt, storage, health, gaps and source limits. A retry can revise the current edition. A missed interval rolls into the next read for up to 14 days.',

@@ -12,7 +12,7 @@
   "crons": [
     {
       "path": "/api/refresh",
-      "schedule": "0,5,47 0,1,12,13 * * *"
+      "schedule": "0,5,47 0,1,2,3,12,13,14,15 * * *"
     }
   ],
   "rewrites": [
