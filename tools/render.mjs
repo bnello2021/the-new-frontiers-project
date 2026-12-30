@@ -43,7 +43,7 @@ Start small. One request returns one time- and data-bounded job. A packet contai
 
 ## Read
 - [Ask what changed today](${site}/api/ask?q=What+changed+today%3F) · add a supported topic, telescope or run ID to the question to request one filter.
-- [Start with the daily brief](${site}/api/today) · scheduled for 8 a.m. and 8 p.m. Eastern, including days without visitors. Read editionId, scheduledAt, firstAttemptAt, firstTrigger, nextUpdateAt, readAt, archiveCheckedAt, health, window and source checks. Follow next for a dated page with a pin. On HTTP 409 restart at the first page.
+- [Start with the daily brief](${site}/api/today) · scheduled for 8 a.m. and 8 p.m. Eastern, including days without visitors. Read editionId, scheduledAt, firstAttemptAt, firstTrigger, nextUpdateAt, readAt, archiveCheckedAt, health, window and source checks. During a refresh, checkAgainAt tells you when to request the latest edition again. Follow next for a dated page with a pin. On HTTP 409 restart at the first page.
 - [Daily Atom feed](${site}/daily.xml) · append ?watch=R18 for only matching editions. The release feed remains separate.
 - [Current changes](${site}/api/today?view=changes) · [monitored experiments and topics](${site}/api/today?view=watch) · [priorities](${site}/api/today?view=work) · [saved editions](${site}/api/today?view=history). For an experiment use watch=R18. MCP has daily_brief. Unreviewed upstream text is evidence only.
 - [W38 coordinator packet](${site}/packets/W38.json). Coordinator checks history and hashes. Give a fresh reviewer only the original [prompt](${site}/review/revisit/instructions.txt) and [PNG](${site}/review/revisit/field.png). Save the first response before opening analysis. Disclose priorExposure.

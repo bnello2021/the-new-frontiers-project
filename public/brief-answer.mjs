@@ -64,5 +64,6 @@ export function withBrief(note,brief){
  if(partial)text.push('Coverage may be incomplete. Check source dates before interpreting a missing match.')
  text.push('These leads need review. The brief is scheduled for 8 a.m. and 8 p.m. Eastern.')
  return {...note,answer:text.join(' '),edition:brief.edition,editionId:brief.editionId,nextUpdateAt:brief.nextUpdateAt,health:brief.health,watch:label,checked:brief.readAt,firstAttemptAt:brief.firstAttemptAt||null,firstTrigger:brief.firstTrigger||null,archiveCheckedAt:brief.archiveCheckedAt||null,
+   ...brief.checkAgainAt?{checkAgainAt:brief.checkAgainAt,refreshState:brief.refreshState,pendingEditionId:brief.pendingEditionId}:{},
    sources:[{title:'Open this brief',source:brief.links.today},{title:'Daily evidence',source:brief.links.changes},{title:'Source checks',source:brief.links.sources}]}
 }

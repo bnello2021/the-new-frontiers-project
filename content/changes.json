@@ -331,5 +331,18 @@
       "RF0074",
       "RF0109"
     ]
+  },
+  {
+    "release": "2026-12-30",
+    "version": "1.11.1",
+    "published": "2026-12-30T01:10:40Z",
+    "action": "correct",
+    "records": 891,
+    "runs": [],
+    "tasks": [],
+    "title": "Give scheduled updates priority and recover delayed sources",
+    "summary": "During the December 29 evening update, a reader started collection just ahead of the scheduled request. The server now reserves the first two minutes for the scheduler. Until the edition is saved, readers see the previous issue and a time to check again. Recovery calls give delayed sources and interrupted image lists up to three retries without a visitor. Existing downloads keep their original bytes.",
+    "path": "/today#checks",
+    "inventory": "https://newfrontiersproject.org/data/manifest.json"
   }
 ]

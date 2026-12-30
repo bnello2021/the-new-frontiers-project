@@ -55,7 +55,7 @@ function liveView(refresh){
  document.addEventListener('visibilitychange',check)
  return data=>{
   expiry=Infinity
-  const until=Date.parse(data?.retryAt||data?.nextUpdateAt)
+  const until=Date.parse(data?.checkAgainAt||data?.retryAt||data?.nextUpdateAt)
   if(Number.isFinite(until)&&until>Date.now()){
    retries=0
    expiry=until+500
