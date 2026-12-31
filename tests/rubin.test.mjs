@@ -465,10 +465,15 @@ test('the time plot shows only measured flux, uncertainty and actual timestamps'
 test('a scheduled retry reuses only complete, identical groups for the same cutoff and rechecks measurements',async()=>{
  const jobs=objectQueries().map(q=>q.url)
  const saved={objectIds:[alID],checked:iso(start),source:'prior complete sweep'}
- let skip=jobs[3]
+ let skip=jobs[3],active=0,parallel=0
  const calls=[]
  const readOne=async url=>{
   calls.push(url)
+  if(jobs.includes(url)){
+   parallel=Math.max(parallel,++active)
+   await new Promise(resolve=>setImmediate(resolve))
+   active--
+  }
   if(skip===url)throw Error('timed out')
   if(jobs.includes(url))return objects
   if(url.includes('object_api'))return classes
@@ -477,6 +482,7 @@ test('a scheduled retry reuses only complete, identical groups for the same cuto
  }
  const result=await sweepAlerce(start,am,readOne,saved)
  assert.equal(result.partial,true)
+ assert.equal(parallel,3)
  assert.equal(result.completedGroups.length,4)
  assert.equal(result.details.searched,158)
  assert.deepEqual(result.details.failed,['target group 4'])
