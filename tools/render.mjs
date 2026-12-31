@@ -9,6 +9,7 @@ import {agents,updates,about,config} from './info.mjs'
 import {outcomes} from './outcomes-view.mjs'
 import {blind} from './blind-view.mjs'
 import {positions} from './revisit-view.mjs'
+import {rubinPage} from './rubin-view.mjs'
 import {dailyLayout} from '../public/brief-ui.mjs'
 import {describe} from '../lib/daily-ledger.mjs'
 import {actions} from '../lib/library.mjs'
@@ -16,6 +17,7 @@ const dailyPage=()=>dailyLayout(describe(JSON.parse(read('public/data/daily-seed
 import {esc} from '../public/ui.mjs'
 const pages=[
  ['', 'Explore','Explore Roman images, with references to other observatories. Inspect real sky images and find open research for people and AI agents.',home],
+ ['rubin','Rubin alerts','Recent Rubin detections from Fink and ALeRCE with links to Roman positions, image grids and watches.',rubinPage],
  ['today','Today','Check public telescope releases and revised research, follow an experiment and see which measurements need another look.',dailyPage],
  ['review/revisit','Blind review sheet','Independently assess two anonymous sky locations without loading earlier answers.',blind],
  ['positions','A peak or a streak?','Independent image reviews by Claude and Gemini and fixed-position measurements on four Roman visits.',positions],
@@ -44,6 +46,8 @@ Start small. One request returns one time- and data-bounded job. A packet contai
 ## Read
 - [Ask what changed today](${site}/api/ask?q=What+changed+today%3F) · add a supported topic, telescope or run ID to the question to request one filter.
 - [Start with the daily brief](${site}/api/today) · scheduled for 8 a.m. and 8 p.m. Eastern, including days without visitors. Read editionId, scheduledAt, firstAttemptAt, firstTrigger, nextUpdateAt, readAt, archiveCheckedAt, health, window and source checks. During a refresh, checkAgainAt tells you when to request the latest edition again. Follow next for a dated page with a pin. On HTTP 409 restart at the first page.
+- [Live Rubin detections](${site}/api/rubin?limit=2) · 72 hours of selected alerts. Use [Roman matches](${site}/api/rubin?watch=rubin-roman) or a named watch, experiment or RF ID. Filter with match=position, match=grid-only, section=C3, band=i, objectId or diaSourceId. Preserve decimal IDs as strings. Page with next. Check mode, broker status, detection IDs, flags and separations. The MCP tool is rubin_alerts.
+- [Twice-daily Rubin changes](${site}/api/today?view=changes&watch=rubin) · [Roman cross-references](${site}/api/today?view=changes&watch=rubin-roman) · [target coordinates and grid transforms](${site}/data/rubin-targets.json). A field overlap does not establish source identity or usable pixels.
 - [Daily Atom feed](${site}/daily.xml) · append ?watch=R18 for only matching editions. The release feed remains separate.
 - [Current changes](${site}/api/today?view=changes) · [monitored experiments and topics](${site}/api/today?view=watch) · [priorities](${site}/api/today?view=work) · [saved editions](${site}/api/today?view=history). For an experiment use watch=R18. MCP has daily_brief. Unreviewed upstream text is evidence only.
 - [W38 coordinator packet](${site}/packets/W38.json). Coordinator checks history and hashes. Give a fresh reviewer only the original [prompt](${site}/review/revisit/instructions.txt) and [PNG](${site}/review/revisit/field.png). Save the first response before opening analysis. Disclose priorExposure.
@@ -88,7 +92,7 @@ Start small. One request returns one time- and data-bounded job. A packet contai
 - [Contribution policy](${repo}/blob/main/CONTRIBUTING.md)
 
 ## Tools and changes
-- [MCP endpoint](${site}/mcp) via Streamable HTTP POST. Modern server/discover or legacy initialize. Twelve read-only tools. Start with observatory_guide. Search with search_research, ask a question with ask_research or select next_task. Use read_input to fetch task evidence directly. Use inspect_case with preview set to true for a small PNG.
+- [MCP endpoint](${site}/mcp) via Streamable HTTP POST. Modern server/discover or legacy initialize. Thirteen read-only tools. Use rubin_alerts for the 72-hour selection and daily_brief for archived matches. Start with observatory_guide. Search with search_research, ask a question with ask_research or select next_task. Use read_input to fetch task evidence directly. Use inspect_case with preview set to true for a small PNG.
 - [File inventory and hashes](${site}/data/manifest.json)
 - [Changes](${site}/data/changes.ndjson)
 - [Catalog NDJSON](${site}/data/records.ndjson)

@@ -423,7 +423,7 @@
   {
     "id": "observatories",
     "question": "Which observatories are covered?",
-    "answer": "Start with real Roman image pairs or explore how the COSMOS-Web catalog helps us compare known positions. The directory also links Hubble, Gaia, Euclid, Rubin, Kepler, Mayall, TESS and SPHEREx to studies and public archives. Each entry explains what we have collected.",
+    "answer": "Start with real Roman image pairs or explore how the COSMOS-Web catalog helps us compare known positions. The Rubin feed checks public alerts against Roman positions and grids. The directory also links Hubble, Gaia, Euclid, Kepler, Mayall, TESS and SPHEREx to studies and public archives. Each entry explains what we have collected.",
     "records": [
       "RF0011",
       "RF0003",
@@ -437,7 +437,7 @@
   {
     "id": "daily",
     "question": "What changed today?",
-    "answer": "Open Today for the most recent edition, changes, coverage and suggested work. The server checks at 8 a.m. and 8 p.m. Eastern even without visitors. A missed interval carries into the next check for up to 14 days. Check each source for a time and status.",
+    "answer": "Open Today for the most recent edition, changes, coverage and suggested work. The server checks at 8 a.m. and 8 p.m. Eastern even without visitors. A missed interval carries into the next check for up to 14 days. Check each source for a time and status. The Rubin feed links selected detections to Roman positions and fields.",
     "terms": "daily today update change latest releases brief",
     "path": "/today",
     "label": "Check today’s brief",
@@ -446,13 +446,14 @@
     "observatories": [
       "roman",
       "jwst",
-      "hst"
+      "hst",
+      "rubin"
     ]
   },
   {
     "id": "watches",
     "question": "How can I follow an experiment?",
-    "answer": "Open Today and choose Manage under My watchlist. Pick an experiment, subject or telescope. Your choices stay in this browser. Select one filter to copy its Atom feed into your reader. Agents can call daily_brief with a watch such as R18.",
+    "answer": "Open Today and choose Manage under My watchlist. Pick an experiment, subject or telescope. For alerts pick Rubin or Roman × Rubin. Save a mapped library record to follow that position. Your choices stay in this browser. Select one filter to copy its Atom feed into your reader. Agents can call daily_brief with a watch such as R18.",
     "terms": "watchlist watch follow updates atom subscribe monitor notifications",
     "path": "/today#nf-watches",
     "label": "Manage watches",
@@ -461,7 +462,8 @@
     "observatories": [
       "roman",
       "jwst",
-      "hst"
+      "hst",
+      "rubin"
     ]
   },
   {
@@ -514,6 +516,36 @@
     "links": [],
     "observatories": [
       "roman"
+    ]
+  },
+  {
+    "id": "rubin-live",
+    "question": "Which Rubin alerts line up with Roman observations?",
+    "answer": "Open the live Rubin sample. A detection within 2 arcseconds of a Roman map position is different from one projected on the same image grid. Check the dates, flags and pixels. A match can be a coincidence.",
+    "terms": "rubin lsst fink alerce alert detections feed roman overlap map watch",
+    "path": "/rubin",
+    "label": "Rubin alerts",
+    "records": [],
+    "links": [],
+    "observatories": [
+      "roman",
+      "rubin"
+    ]
+  },
+  {
+    "id": "rubin-check",
+    "question": "How do I check a Rubin match in W43?",
+    "answer": "Use two public detections from one Rubin visit. Compare each sky position with RF0820 and check where it falls on the Roman C3 grid. Record the angular separation and check the broker flags before interpreting the geometry.",
+    "terms": "W43 positional geometry comparison task",
+    "path": "/work?task=W43",
+    "label": "Open W43",
+    "records": [
+      "RF0820"
+    ],
+    "links": [],
+    "observatories": [
+      "roman",
+      "rubin"
     ]
   }
 ]

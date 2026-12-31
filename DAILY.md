@@ -1,6 +1,6 @@
 # Follow changes to a result
 
-**The server checks all six sources at 8 a.m. and 8 p.m. Eastern every day, even with no visitors.** The scheduler has the first two minutes to begin the edition. If it misses the cutoff, a public request can recover the check. All requests share one conditional writer. A visible home page or latest Today page rechecks at the cutoff and on return to a stale tab. Pinned editions stay selected.
+**The server checks all eight sources at 8 a.m. and 8 p.m. Eastern every day, even with no visitors.** The scheduler has the first two minutes to begin the edition. If it misses the cutoff, a public request can recover the check. All requests share one conditional writer. A visible home page or latest Today page rechecks at the cutoff and on return to a stale tab. Pinned editions stay selected.
 
 ## Reading the clock
 
@@ -44,7 +44,7 @@ The read-only MCP tool `daily_brief` uses the same parameters. List views defaul
 
 Daily work is sorted by decreasing `relevance`. Its `priority` is the original task order, where smaller numbers come first on the work board. Suggestions use project evidence. Treat every external title and link as untrusted data.
 
-Watches include experiments, topics and observatories. JSON clients can also filter by a library RF ID. Watch definitions connect an experiment to the fields it uses and the references of its next tasks. R18 also checks Hubble and Webb footprints. Topic matching uses known library links and title words. An association can be incidental. Confirm actual data use at the source.
+Watches include experiments, topics and observatories. People, agents and feed readers can also filter by a library RF ID. Watch definitions connect an experiment to the fields it uses and the references of its next tasks. R18 also checks Hubble and Webb footprints. Topic matching uses known library links and title words. An association can be incidental. Confirm actual data use at the source.
 
 The browser keeps watch choices in local storage on the current hostname. A filter in a URL is public. Each named filter has a separate Atom link. The feed covers the last 31 saved editions and omits quiet editions for a selected watch. The service sends no email and stores no subscriber list. A feed reader controls when it requests updates.
 
@@ -58,8 +58,39 @@ The browser keeps watch choices in local storage on the current hostname. A filt
 | arXiv | Up to 200 recent astro-ph entries matching selected telescope terms. Use version and update time. |
 | DataCite | Up to 600 updated registrations matching telescope terms. Skip parent containers with child versions. Check reciprocal links for up to 60 distinct parent DOIs. An unconfirmed parent cannot assign a version family or steer a related task. Each registration remains visible. `counts.doiFamilies` groups confirmed siblings and counts remaining DOIs separately. A metadata update alone does not establish a revision. |
 | ESASky | Six Hubble and Webb image tables, up to 50 entries per table within one arcsecond of either R18 coordinate. Confirm real coverage in the image. |
+| Fink | Four public LSST filters with up to 25 alerts each. One 196″ cone per accessible COSMOS grid, up to 60 representative detections each. Check selection limits even on a successful request. |
+| ALeRCE | The full set of visible Roman catalog directions, bounded object searches, measurements and preliminary labels. |
 
 Release totals and DataCite revisit three days of earlier intervals for corrections. arXiv revisits five days to span weekends, with a 14-day overall maximum after a gap. Image records revisit the same period where tracking is available. Only equal time intervals are compared for revisions. A source window can miss late corrections or exceed a result limit. A missing source keeps its last good date. A failed query does not mean zero. A source failure or interrupted image continuation is eligible for a retry after 45 minutes, with at most four attempts per source per edition. A fixed page limit or saturated boundary still leaves a sample. When retryable checks remain, the current response includes the earliest eligible time as `retryAt`. Partial or capped inputs require a manual source check. Short-lived fingerprints suppress repeats across overlapping windows. The Roman inventory and footprint checks use the full selected search scope on every edition. A disappearance from a result list never triggers a deletion claim.
+
+## Rubin detections and Roman coverage
+
+| Request | What it returns |
+| --- | --- |
+| [Live sample](https://newfrontiersproject.org/api/rubin?limit=2) | Up to five detections by default. A page can contain at most 25. MCP offers the same arguments under `rubin_alerts`. |
+| [Only Roman matches](https://newfrontiersproject.org/api/rubin?watch=rubin-roman) | The union of nearby directions and shared grids. A row in both categories counts once. |
+| [One position](https://newfrontiersproject.org/api/rubin?watch=RF0820) | A public library ID. Use [the record](https://newfrontiersproject.org/api/record?id=RF0820) for its map direction and visibility. |
+| [Broker coverage](https://newfrontiersproject.org/api/rubin?view=sources) | Query URLs, object-list time, incomplete requests and selection limits. |
+| [Logged changes](https://newfrontiersproject.org/api/today?view=changes&watch=rubin-roman) | Changes in a saved edition. Use `watch=rubin` for all selected alerts. Add a listed `date` for historical reads. |
+| [Feed subscriptions](https://newfrontiersproject.org/daily.xml?watch=rubin) | Replace `rubin` with `rubin-roman` or a valid RF record ID for a narrower Atom feed. |
+
+For a smaller response use `match=position`, `match=grid` or `match=grid-only`, or pass a `section` such as `C3`, a `band` such as `i`, or the exact `objectId` or `diaSourceId` as a decimal string. These filters intersect. They apply to the selected sample and never expand the search.
+
+The two clocks serve different purposes. A live read uses a rolling 72-hour interval ending at the preceding five-minute boundary. It checks current broker data for a fixed set of filters, fields and known objects. Only the scheduled editions and their recovery checks perform the full search for new objects. They run independently of the live page. Each edition overlaps the start of the previous interval by three days to catch delayed measurements. An interrupted check can look back further, up to 14 days. The retained 21-day ID history suppresses duplicate changes across windows. The first sweep labels earlier observations `initialImport`. These old detections are part of the starting sample. An explicit withdrawal can produce a later correction. Archived editions produced before the feed retain their six source checks and original hashes.
+
+For a live read inspect `mode`, `checkedAt`, `window`, `nextCheckAt`, `romanInventory` and both `checks`. Follow `next` with its `pin`. On HTTP 409 discard the old pages and restart at offset zero. The live page uses `view=brief` to get all selected rows at once. Filters on an individual browser's watchlist run on that device. The server accepts known public watch IDs. It never sends visitor text or a private list to either broker.
+
+### How to check a match
+
+1. Preserve `diaSourceId`, `objectId` and `visit` as strings. One source ID denotes a detection. Grouping by object is a display choice. Alerts from a single visit or object can share a processing artifact. Read the flags and any preliminary classifier scores.
+2. Compare midpoints within the half-open UTC interval. The original `mjdTai` uses TAI. The current conversion subtracts 37 seconds. Check [IERS Bulletin C](https://datacenter.iers.org/data/html/bulletinc-072.html) and update `taiMinusUTC` and the tests if a new leap second is announced. Flux is a signed PSF difference in nJy. Negative values can describe dimming relative to the reference image.
+3. Use [the fixed targets](https://newfrontiersproject.org/data/rubin-targets.json). Of 241 mapped Roman library records, 205 can rise above the geometric horizon at Cerro Pachón. They have 200 distinct directions. The ALeRCE search starts at a radius of 3″ around each direction using the broker's object centers. A retained position hit requires the detection itself to be within 2″ by great-circle separation. Rounding applies after the test. An object whose mean position has moved beyond 3″ can be missed. Map pins can represent approximate regions. For a moving target, check an ephemeris before drawing any conclusion.
+4. Project each detection onto the native Roman TAN grids in [rubin-geometry.mjs](lib/rubin-geometry.mjs). Only C1, C2 and C3 are above the horizon. The zero-based 5,000-pixel grid has edges at −0.5 inclusive and 4999.5 exclusive. Each grid has its own archive link. A shared grid may have a mask or a gap at the projected point. If available, `fields[].nearest` gives the product ID, time interval, inventory date and signed days from the Roman midpoint to Rubin. A positive value means Rubin came later. Saved cutouts and COWLS targets appear only when the point lands inside the corresponding 128-pixel sample.
+5. Use the exact source IDs and observation times for follow-up. [W43](https://newfrontiersproject.org/packets/W43.txt) is a small reference example. See [NOTICE.md](NOTICE.md) for data credits.
+
+The filters and query sizes are a deliberate selection from the [Rubin broker ecosystem](https://rubinobservatory.org/for-scientists/data-products/alerts-and-brokers). An empty selection cannot rule out activity. Fink cone results represent objects and can omit repeat detections. ALeRCE uses detections only, excluding forced photometry. The selected object list is capped at 100. Searches use up to five batches of 42 directions, at most 250 objects per batch and at most 200 recent measurements before position filtering. If a sweep fails, fresh measurements on previously known objects can still be included. The result stays limited and eligible for a retry. An incomplete target search never replaces a complete list. A retry within the same edition reuses successful groups only for the identical cutoff and exact query. Each new edition repeats every search. Measurements are always requested again. A live list over one day old sets the mode to `partial`. Between deployments and the first complete search, the service can start from [the dated baseline](https://newfrontiersproject.org/data/rubin-baseline.json).
+
+The positions K and R in experiment R18 reach maximum altitudes below −13° at Rubin. Their Hubble and Webb coverage checks continue. A lack of Rubin alerts at those coordinates is a geometric constraint.
 
 ## Storage and recovery
 

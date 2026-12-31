@@ -344,5 +344,20 @@
     "summary": "During the December 29 evening update, a reader started collection just ahead of the scheduled request. The server now reserves the first two minutes for the scheduler. Until the edition is saved, readers see the previous issue and a time to check again. Recovery calls give delayed sources and interrupted image lists up to three retries without a visitor. Existing downloads keep their original bytes.",
     "path": "/today#checks",
     "inventory": "https://newfrontiersproject.org/data/manifest.json"
+  },
+  {
+    "release": "2026-12-31",
+    "version": "1.12.0",
+    "published": "2026-12-31T19:08:22Z",
+    "action": "add",
+    "records": 891,
+    "runs": [],
+    "tasks": [
+      "W43"
+    ],
+    "title": "Follow Rubin alerts alongside Roman observations",
+    "summary": "The live feed shows selected Rubin detections from Fink and ALeRCE. Each scheduled edition checks the catalog and Roman F158 grids, filters repeated alerts by their exact source IDs, and links the evidence to watches. W43 tests the difference between a nearby position and a shared field.",
+    "path": "/rubin",
+    "inventory": "https://newfrontiersproject.org/data/manifest.json"
   }
 ]

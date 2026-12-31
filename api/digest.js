@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto'
 import {digestSource} from '../lib/today.mjs'
 import {cacheSeconds,editionKey} from '../lib/edition-time.mjs'
-import {watches} from '../lib/daily-ledger.mjs'
+import {watchDefinition} from '../lib/daily-ledger.mjs'
 import {lateness} from '../public/brief-answer.mjs'
 import {site,projectName,projectSite} from '../public/settings.mjs'
 
@@ -45,8 +45,8 @@ export default async function digest(req,res){
  if(!['GET','HEAD'].includes(req.method))return end(405)
  try{
   const q=new URL(req.url,site).searchParams
-  const watch=watches.find(w=>w.id===q.get('watch'))
-  if(q.size&&(q.size!==1||!watch))return end(400,'Use a single named watch from /api/today?view=watch.')
+  const watch=watchDefinition(q.get('watch'))
+  if(q.size&&(q.size!==1||!watch))return end(400,'Use a single named watch or library record ID.')
   const source=await digestSource()
   const body=atom(source,watch)
   const etag='"'+createHash('sha256').update(body).digest('hex').slice(0,24)+'"'

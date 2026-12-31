@@ -1163,5 +1163,31 @@
     "observatories": [
       "roman"
     ]
+  },
+  {
+    "id": "W43",
+    "title": "Does a Rubin alert match a Roman position or just its field?",
+    "topic": "transients",
+    "type": "review",
+    "who": "human+agent",
+    "minutes": 18,
+    "mb": 0.01,
+    "question": "For two Rubin detections, what does a nearby catalog position tell us that a shared image grid cannot?",
+    "inputs": [
+      "/data/rubin-example.json"
+    ],
+    "records": [
+      "RF0820"
+    ],
+    "method": "Use the two detections and the map position in the file. Compute great-circle distances in arcseconds and apply the two-arcsecond threshold to each detection. Project both onto the Roman C3 grid with the tangent-plane coordinates u and v in degrees. Use x = x_ref − u / pixel_scale_ref and y = y_ref + v / pixel_scale_ref. Check the grid edges before rounding. Read the classifier warning separately. Name one mask or subtraction check that would change your interpretation.",
+    "deliver": "For each diaSourceId, give the separation, x and y, the two yes or no answers and one reason the alignment could mislead. Keep all digits of the identifiers.",
+    "stop": "Use only the two detections and one map position. Stop after the geometry and quality assessment. A shared field cannot establish flux at a target. A small offset cannot identify an object or confirm variability.",
+    "experiment": "",
+    "status": "open",
+    "priority": 43,
+    "observatories": [
+      "roman",
+      "rubin"
+    ]
   }
 ]

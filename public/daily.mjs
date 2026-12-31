@@ -1,6 +1,6 @@
 import {renderItems,pretty,metrics,health,workItems,localHref} from './brief-ui.mjs'
 import {lateness,delayOf} from './brief-answer.mjs'
-import {watchKey as storageKey} from './collection.mjs'
+import {recordKey,watchKey as storageKey} from './collection.mjs'
 import {esc,icon} from './ui.mjs'
 
 const byId=id=>document.getElementById(id)
@@ -11,6 +11,15 @@ const getStored=key=>{
  }catch{return []}
 }
 const saved=new Set(getStored(storageKey))
+let records=new Set(getStored(recordKey))
+export const follows=row=>row.watches.some(id=>saved.has(id)||records.has(id))
+export const savedRecord=id=>records.has(id)
+export const anyFollowed=()=>!!(saved.size||records.size)
+function includeAlerts(rows,tail){
+ if(!tail?.length)return rows
+ const known=new Set(rows.filter(t=>t.kind==='alert').map(t=>t.id))
+ return rows.concat(tail.filter(t=>!known.has(t.id)))
+}
 let persistent=true
 function updateButtons(){
  for(const btn of document.querySelectorAll('[data-follow]')){
@@ -79,6 +88,7 @@ async function home(){
    const ok=id=>m.checks.find(c=>c.id===id)?.status==='ok'
    if(m.releases&&ok('census'))parts.push(m.releases.total+' archive product rows at last check (provisional)')
    if(ok('arxiv')&&ok('datacite'))parts.push(leads+(leads===1?' research lead':' research leads'))
+   if(m.counts.alerts)parts.push(m.counts.alerts+' Rubin detections')
    if(m.health!=='ok')parts.push('Partial coverage')
   }
   holder.textContent=parts.join(' · ')
@@ -100,13 +110,23 @@ async function start(){
   if(mode!=='all')q.set('show',mode)
   window.history.replaceState({},'',location.pathname+(q.size?'?'+q:'')+location.hash)
  }
+ function recordOptions(){
+  const requested=new URLSearchParams(location.search).get('watch')
+  const active=new Map((m.matchedRecords||[]).map(t=>[t.id,t]))
+  const allowed=new Set(byId('nf-backup').dataset.records.split(' '))
+  for(const id of [...records,requested])if(allowed.has(id)&&!active.has(id)){
+   active.set(id,{id,kind:'record',label:id,hits:0,link:'/library?record='+id,monitors:'Matches to this library record, including Rubin detections for mapped positions.'})
+  }
+  return [...active.values()]
+ }
  function following(){
   const ids=[...saved].filter(id=>m.watches.some(x=>x.id===id))
-  const hits=m.items.filter(e=>e.watches.some(w=>ids.includes(w))).length
-  byId('nf-mine').textContent=ids.length?ids.length+' followed · '+(m.truncated?'At least ':'')+hits+' updates in this edition. '+(persistent?'Saved on this device.':'Only saved until you reload.'):'Follow a study, topic or observatory. Choices stay on this device.'
-  byId('nf-pins').innerHTML=ids.map(id=>{
-   const w=m.watches.find(x=>x.id===id)
-   return `<button data-filter="${esc(id)}" title="${esc(w.label)}" aria-label="Filter by ${esc(w.label)}">${w.kind==='experiment'?w.id:esc(w.label)} · ${w.hits}</button>`
+  const hits=includeAlerts(m.items,m.alertTail).filter(follows).length
+  const savedMatches=recordOptions().filter(t=>records.has(t.id)&&t.hits)
+  byId('nf-mine').textContent=anyFollowed()?ids.length+' watches · '+records.size+' saved records · '+(m.truncated?'At least ':'')+hits+' updates in this edition. '+(persistent?'Saved on this device.':'Only saved until you reload.'):'Follow a study, topic or observatory. Choices stay on this device.'
+  byId('nf-pins').innerHTML=[...ids.map(id=>m.watches.find(x=>x.id===id)),...savedMatches].map(w=>{
+   const id=w.id
+   return `<button data-filter="${esc(id)}" title="${esc(w.label)}" aria-label="Filter by ${esc(w.label)}">${w.kind==='experiment'||w.kind==='record'?w.id:esc(w.label)} · ${w.hits}</button>`
   }).join('')
   updateButtons()
  }
@@ -114,6 +134,8 @@ async function start(){
   const grouped=[['experiment','Experiments'],['topic','Topics'],['observatory','Observatories']]
   const title=w=>(w.kind==='experiment'?w.id+' · ':'')+w.label
   filter.innerHTML='<option value="">All watches</option>'+grouped.map(([k,l])=>`<optgroup label="${l}">${m.watches.filter(w=>w.kind===k).map(w=>`<option value="${w.id}">${esc(title(w))} (${w.hits})</option>`).join('')}</optgroup>`).join('')
+  const opt=recordOptions()
+  if(opt.length)filter.insertAdjacentHTML('beforeend','<optgroup label="Library records">'+opt.map(w=>`<option value="${esc(w.id)}">${esc(w.id)} (${w.hits})</option>`).join('')+'</optgroup>')
   byId('nf-choices').innerHTML=grouped.map(([k,l])=>`<fieldset><legend>${l}</legend>${m.watches.filter(w=>w.kind===k).map(w=>`<label><input type="checkbox" data-subscribe="${w.id}"><span>${esc(title(w))}</span></label>`).join('')}</fieldset>`).join('')
   following()
  }
@@ -121,20 +143,21 @@ async function start(){
   if(!m)return
   const watch=filter.value
   for(const b of document.querySelectorAll('[data-show]'))b.setAttribute('aria-pressed',String(b.dataset.show===mode))
-  const keep=t=>(!watch||t.watches.includes(watch))&&(mode==='all'||(mode==='saved'?t.watches.some(w=>saved.has(w)):observe.has(t.kind)===(mode==='images')))
-  const filtered=rows.filter(keep)
+  const keep=t=>(!watch||t.watches.includes(watch))&&(mode==='all'||(mode==='saved'?follows(t):mode==='alerts'?t.kind==='alert':t.kind!=='alert'&&observe.has(t.kind)===(mode==='images')))
+  const alertView=mode==='alerts'||['rubin','rubin-roman'].includes(watch)
+  const filtered=(alertView||watch||mode==='saved'?includeAlerts(rows,m.alertTail):rows).filter(keep)
   if(index>=filtered.length)index=0
   const show=filtered.slice(index,index+size)
-  const limited=rows.length<m.counts.matched
-  const selected=m.watches.find(w=>w.id===watch)
+  const selected=m.watches.find(w=>w.id===watch)||recordOptions().find(w=>w.id===watch)
+  const limited=!alertView&&rows.length<m.counts.matched&&(!selected||selected.hits>includeAlerts(rows,m.alertTail).filter(t=>t.watches.includes(watch)).length)
   const feed=byId('nf-atom')
   feed.href='/daily.xml'+(watch?'?watch='+encodeURIComponent(watch):'')
   feed.textContent=(selected?(selected.kind==='experiment'?selected.id:selected.label):'Daily')+' Atom feed ↗'
   byId('nf-atom-msg').textContent=selected?'Use this feed in a reader. Only editions with matches for this filter appear.':'Select a filter for its feed. Use the link in your feed reader.'
-  const prompt=mode==='saved'&&!saved.size?'Your watchlist is empty. Choose Manage to follow your first result.':
+  const prompt=alertView&&m.counts.alerts==null?'This edition predates the Rubin alert feed.':mode==='saved'&&!anyFollowed()?'Your watchlist is empty. Choose Manage to follow your first result.':
     limited?'No matches in the loaded records. Load the remaining records to check the rest.':
     m.health==='ok'?'No matching changes in this edition.':'No matching changes in the available checks. Some checks are incomplete.'
-  dayRows.innerHTML=(selected?`<div class="nf-monitor"><a class="link" href="${esc(localHref(selected.link))}">${esc(selected.label)}</a><p>${esc(selected.monitors)}</p><button class="nf-follow" data-follow="${selected.id}"><span>Watch</span></button></div>`:'')+
+  dayRows.innerHTML=(selected?`<div class="nf-monitor"><a class="link" href="${esc(localHref(selected.link))}">${esc(selected.label)}</a><p>${esc(selected.monitors)}</p>${selected.kind==='record'?`<a class="nf-control" href="/library?record=${esc(selected.id)}">Open in library</a>`:`<button class="nf-follow" data-follow="${esc(selected.id)}"><span>Watch</span></button>`}</div>`:'')+
    (show.length?renderItems(show):`<div class="nf-empty">${prompt} <button id="nf-reset">Show everything</button></div>`)+
    (limited?`<button class="nf-control nf-extend" id="nf-more-items" ${loading?'disabled':''}>${loading?'Loading…':'Load more records'}</button>`:'')
   byId('nf-total').textContent=limited?filtered.length+' loaded matches':filtered.length+' '+(filtered.length===1?'match':'matches')
@@ -207,6 +230,10 @@ async function start(){
   const started=m.firstAttemptAt?'First check '+stamp(m.firstAttemptAt,true)+' ET ('+(m.firstTrigger==='scheduled'?'scheduled':'reader')+') · ':''
   status.innerHTML=`<span>${m.notice?esc(m.notice)+' ':''}${m.storage==='memory'?'Local preview · ':''}${started}Last saved ${stamp(m.readAt,true)} ET${delayOf(m)===null?'':' · '+lateness(m)}${cutoff}${late}</span> <a href="#checks">${bad?bad+(bad===1?' check':' checks')+' limited or unavailable':m.checks.length+' checks complete'} ${icon('down',14)}</a>`
   byId('nf-numbers').innerHTML=metrics(m)
+  const rubric=byId('nf-alert-count')
+  const brokers=m.checks.filter(c=>['alerce','fink'].includes(c.id))
+  if(rubric)rubric.textContent=m.counts.alerts==null?'Live feed · This edition predates Rubin checks':
+   brokers.every(c=>c.status==='unavailable')?'Both alert checks unavailable':m.counts.alerts+' detections · '+m.counts.alertObjects+' object IDs · '+m.counts.romanRubin+' Roman matches'+(brokers.some(c=>c.status!=='ok')?' · Incomplete':'')
   byId('nf-health').innerHTML=health(m)
   byId('nf-export-day').hidden=!m.download
   if(m.download){
@@ -220,7 +247,7 @@ async function start(){
   controls()
   filter.disabled=false
   const tab=requested.get('show')
-  choose(m.watches.some(w=>w.id===id)?id:'',['all','research','images','saved'].includes(tab)?tab:'all')
+  choose([...filter.options].some(w=>w.value===id)?id:'',['all','research','images','alerts','saved'].includes(tab)?tab:'all')
  }
  async function extend(){
   if(loading)return
@@ -286,6 +313,7 @@ document.addEventListener('click',e=>{
 if(byId('nf-home-text'))home()
 function reloadWatches(){
  const ids=getStored(storageKey)
+ records=new Set(getStored(recordKey))
  saved.clear()
  for(const id of ids)saved.add(id)
  persistent=true
@@ -293,7 +321,11 @@ function reloadWatches(){
  document.dispatchEvent(new Event('watchchange'))
 }
 document.addEventListener('collectionchange',reloadWatches)
-window.addEventListener('storage',event=>{if(!event.key||event.key===storageKey)reloadWatches()})
+document.addEventListener('recordchange',ev=>{
+ records=new Set(ev.detail)
+ document.dispatchEvent(new Event('watchchange'))
+})
+window.addEventListener('storage',event=>{if(!event.key||event.key===storageKey||event.key===recordKey)reloadWatches()})
 window.addEventListener('pageshow',event=>{if(event.persisted)reloadWatches()})
 if(byId('day-top')){
  start()

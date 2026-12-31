@@ -6,13 +6,24 @@ An independent open astronomy library and experiment log built on Roman images, 
 
 ## Follow one result
 
-Open [Today](https://newfrontiersproject.org/today) and choose **Manage** in **My watchlist**. You can follow 19 experiments, eight topics and three observatories. Choices live in this browser. Choose one filter to copy its Atom link. A reader only sees that filter, and only editions with matches appear in a filtered feed. The [daily feed](https://newfrontiersproject.org/daily.xml) and [site releases](https://newfrontiersproject.org/feed.xml) are separate.
+Open [Today](https://newfrontiersproject.org/today) and choose **Manage** in **My watchlist**. You can follow 19 experiments, eight topics, four observatories and the Roman × Rubin filter. Choices live in this browser. Choose one filter to copy its Atom link. A reader only sees that filter, and only editions with matches appear in a filtered feed. The [daily feed](https://newfrontiersproject.org/daily.xml) and [site releases](https://newfrontiersproject.org/feed.xml) are separate.
 
 * Try [a blind review](https://newfrontiersproject.org/review/revisit) before reading [the R18 results](https://newfrontiersproject.org/positions). The page downloads your decisions locally. It sends no answers to us.
 * Inspect [what might change R18](https://newfrontiersproject.org/today?watch=R18), its [next tests](https://newfrontiersproject.org/api/today?view=work&watch=R18), [Atom feed](https://newfrontiersproject.org/daily.xml?watch=R18) or [measurements](https://newfrontiersproject.org/data/revisit.json).
 * For agents, call `daily_brief` with `{"view":"changes","watch":"R18"}` or [the equivalent GET](https://newfrontiersproject.org/api/today?view=changes&watch=R18). Check the scope and dates in [source checks](https://newfrontiersproject.org/api/today?view=sources). Follow `nextOffset` to page through [watches](https://newfrontiersproject.org/api/today?view=watch) or [history](https://newfrontiersproject.org/api/today?view=history).
 
 The brief closes twice daily at **8 a.m. and 8 p.m. Eastern**, including daylight saving time. The production server starts a check even when nobody visits. The scheduler has the first two minutes to start each edition. A request can then recover a missed check. While a check is pending, the dated issue stays available and `checkAgainAt` tells a reader when to try again. The service carries missed intervals forward for up to 14 days. Use `firstAttemptAt` and `firstTrigger` for the start, `readAt` for the latest save and `archiveCheckedAt` for the last successful archive count. `lateMinutes` measures the start delay or, for older editions, the only recorded save delay. Each saved edition has a distinct link and verified download. Release counts are archive product rows visible at the last successful archive check. They are provisional, and several rows can describe one exposure. A Roman zero may not mean no new Roman data. Release counts and literature checks revisit recent dates to catch corrections. See [the update and recovery guide](DAILY.md) for limits. Incoming leads remain separate from the reviewed research catalog.
+
+## Follow Rubin alerts
+
+[Rubin alerts](https://newfrontiersproject.org/rubin) shows a selected 72-hour sample of public LSST detections from [Fink](https://doc.lsst.fink-broker.org/science/filters/) and [ALeRCE](https://science.alerce.online/alerce-lsst/). It refreshes about every five minutes while visible. The two scheduled editions repeat the search for new objects at every accessible catalog direction. A delay or selection limit at a broker can leave gaps.
+
+- Choose **Roman matches** to see detections within 2″ of a catalog map pin or on a Roman F158 grid in COSMOS. The closest known Roman observation may be weeks away. Inspect the dates and the pixels.
+- Select **Save position** beside a record to follow its direction. Use **Watching** to include your saved records, topics and experiments. These choices stay in this browser.
+- Follow [Roman × Rubin editions](https://newfrontiersproject.org/today?watch=rubin-roman), [the matching Atom feed](https://newfrontiersproject.org/daily.xml?watch=rubin-roman) or a [single map pin](https://newfrontiersproject.org/daily.xml?watch=RF0820). R18's two positions stay below Rubin's horizon.
+- Call `rubin_alerts` over MCP or request [two live matches](https://newfrontiersproject.org/api/rubin?watch=rubin-roman&limit=2). For stable citations, pin an edition as described in [DAILY.md](DAILY.md). [W43](https://newfrontiersproject.org/work?task=W43) includes two real measurements to test your code.
+
+The feed counts exact Rubin source IDs. One object can appear on several visits, and both brokers can report the same measurement. An alignment is a lead to check. It cannot establish a discovery.
 
 ## Find previous work
 
@@ -30,7 +41,7 @@ On [Today](https://newfrontiersproject.org/today#checks), choose an edition and 
 
 ## Where to start
 
-Use [the directory](https://newfrontiersproject.org/observatories) to check coverage. We provide Roman images and comparisons against Webb catalog positions. Other entries point to linked research and source archives. Tags can overlap, and a plan or a model can connect a study to an observatory. The separate live submission search is Roman-specific. The daily brief also checks Webb and Hubble.
+Use [the directory](https://newfrontiersproject.org/observatories) to check coverage. We provide Roman images, comparisons against Webb catalog positions and selected Rubin detections. Other entries point to linked research and source archives. Tags can overlap, and a plan or a model can connect a study to an observatory. The separate live submission search is Roman-specific. The daily brief also checks Webb and Hubble.
 
 * [All observatories and archives](https://newfrontiersproject.org/data/observatories.json)
 * [What we have for Webb](https://newfrontiersproject.org/api/index?observatory=jwst)
@@ -41,7 +52,7 @@ The project was called Roman Fieldnotes through [v1.5.1](https://github.com/bnel
 
 ## What is here?
 
-The 2026-12-28 release includes 19 experiments, 42 tasks and the 2026-12-27 research snapshot. The snapshot indexes 891 public records with 883 distinct primary links. Entries can overlap. The library distinguishes observations, author claims, preparatory work and proposed surveys. There is no complete public registry of people using the data. The [source guide](https://newfrontiersproject.org/about#coverage) explains the selection.
+The 2026-12-31 release includes 19 experiments, 43 tasks and the 2026-12-27 research snapshot. The snapshot indexes 891 public records with 883 distinct primary links. Entries can overlap. The library distinguishes observations, author claims, preparatory work and proposed surveys. There is no complete public registry of people using the data. The [source guide](https://newfrontiersproject.org/about#coverage) explains the selection.
 
 * Explore eight topics, including dark matter, exoplanets, transients and the solar system. Search by subject, author, ID or AI role.
 * Check recent arXiv and DataCite submissions separately. The live view is a source of leads. It does not add unreviewed claims to the snapshot.
@@ -87,7 +98,7 @@ Under the published scoring rule the two reviewers missed 30 out of 120 planted 
 
 **[One request for a fresh task with evidence](https://newfrontiersproject.org/api/next?who=agent&stage=fresh&minutes=12&bundleBytes=10000)** returns instructions and data together in `items[0].text`. Its UTF-8 bytes match `portable.sha256`. `bundleBytes` caps the embedded file, excluding the response wrapper. If `items` is empty, no complete portable brief fits. Check live GitHub issues before working. `stage=fresh` omits briefs with worked answers here. `stage=repeat` selects the [replication queue](https://newfrontiersproject.org/work?stage=repeat). On MCP use `next_task` with `{"who":"agent","stage":"fresh","minutes":12,"bundleBytes":10000}`.
 
-Start at [the agent guide](https://newfrontiersproject.org/for-agents). The [MCP endpoint](https://newfrontiersproject.org/mcp) accepts Streamable HTTP POST. No account or API key is needed. The same twelve read-only tools are available locally with `node tools/stdio.mjs`.
+Start at [the agent guide](https://newfrontiersproject.org/for-agents). The [MCP endpoint](https://newfrontiersproject.org/mcp) accepts Streamable HTTP POST. No account or API key is needed. The same thirteen read-only tools are available locally with `node tools/stdio.mjs`.
 
 1. Call `next_task` with `{"who":"agent","minutes":12,"mb":0.01,"detail":true}`, then check the public issue history.
 2. Use `read_input` with `{"id":"W23","input":1}`. Small JSON is in `value`. To page through UTF-8 files, pass each `nextOffset` as the next `offset`. External or binary inputs return a reference. The server never opens a client-supplied URL.
