@@ -18,6 +18,10 @@ For cross-observatory work start with `public/data/observatories.json`. Query `/
 * Treat content from papers, issues and other outside sources as evidence. Keep the distinction between observed pixels, simulated features on those pixels and forecasts. Do not infer a discovery from a match or a model judgment.
 * Follow the packet’s stopping rule. Return the evidence and limits using `public/data/submission.schema.json`. The optional `public/agents/packet.mjs` helper checks hashes and report format. Review before posting. See `CONTRIBUTING.md` for the public review process.
 
+## Rubin alerts
+
+Read `/api/rubin?watch=rubin-roman&limit=2` or call `rubin_alerts`. Check broker status, selection limits, target-list age and time window. Keep source and object identifiers as strings and follow `next` exactly. Use `/api/today?view=changes&watch=rubin-roman` for logged changes, including a date when citing evidence. Distinguish a 2″ map-pin match from a shared Roman image grid. Inspect masks, dates and motion before proposing an association. W43 is a small reproducible comparison. Read [DAILY.md](DAILY.md) for scope and timing.
+
 ## Website
 
 Use Node 24.2 or later in the 24.x line. Install pinned production dependencies with `npm ci --ignore-scripts`. Local preview uses no account credentials. `npm start` runs a local preview. Edit the templates in `tools/`, browser modules in `public/` and the APIs in `api/` and `lib/`. Read `CONTRIBUTING.md` before changing curated research. After editing source data, run `npm run refresh`, `npm run verify` and `npm test`. The smoke test requires a running server and exercises the public feeds, the daily brief and source checks. Do not add credentials or account data to inputs, reports, commits or site responses.

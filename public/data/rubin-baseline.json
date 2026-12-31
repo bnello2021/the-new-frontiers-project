@@ -1,0 +1,129 @@
+{
+  "checked": "2026-12-31T18:23:16.953Z",
+  "source": "https://tap.alerce.online/tap",
+  "scope": "Starting object list for live reads before the first scheduled target search. Radius 3 arcseconds around mapped Roman positions above the horizon. Every detection needs its own 2 arcsecond check. These IDs do not establish associations.",
+  "objectIds": [
+    "170028493046808620",
+    "170032928317767774",
+    "171303966822367259",
+    "171303966952914962",
+    "171303969238286480",
+    "171303970847326322",
+    "171312767072469088",
+    "171312768683081829",
+    "171312770161049644",
+    "171387479750344832",
+    "171387479764500559",
+    "171400688835232465",
+    "313994140982968352",
+    "314003013852201112"
+  ],
+  "queries": [
+    {
+      "at": "2026-12-31T18:22:55.361Z",
+      "sha256": "dd9205d242937abcd2df6e04c7b7347241cc44379e1525e3cdb96467b4e1d015",
+      "bytes": 740
+    },
+    {
+      "at": "2026-12-31T18:23:03.169Z",
+      "sha256": "0a949babd9538d0b8db8c7c2052e87062efaac7481be9ccc9615dc82cca0cb63",
+      "bytes": 243
+    },
+    {
+      "at": "2026-12-31T18:23:06.297Z",
+      "sha256": "50c077d5afbb1aec7104622115031e2e1ec3de05506dbdf7e3509f32c69e7866",
+      "bytes": 243
+    },
+    {
+      "at": "2026-12-31T18:23:10.290Z",
+      "sha256": "f70ea485bbbd51b134b42aab5a082b493bb2d3a50aaa6f02918b5b5c912aa6fc",
+      "bytes": 342
+    },
+    {
+      "at": "2026-12-31T18:23:16.953Z",
+      "sha256": "6d61fbbf51ef2fe00a39aada18976e522b80212b62b96ca9bd333114b5784b2a",
+      "bytes": 47
+    }
+  ],
+  "gridVisits": {
+    "checked": "2026-12-31T18:45:56.817Z",
+    "partial": false,
+    "products": [
+      {
+        "section": "C1",
+        "id": "r01049_p_v01001001002001_149p03x27y41_f158-PRODUCT",
+        "start": "2026-10-24T10:56:43.838Z",
+        "end": "2026-10-24T11:03:27.872Z"
+      },
+      {
+        "section": "C1",
+        "id": "r01049_p_v02002001002001_149p03x27y41_f158-PRODUCT",
+        "start": "2026-11-12T01:16:35.447Z",
+        "end": "2026-11-12T01:23:06.992Z"
+      },
+      {
+        "section": "C1",
+        "id": "r01049_p_v03003001002001_149p03x27y41_f158-PRODUCT",
+        "start": "2026-12-08T03:01:15.793Z",
+        "end": "2026-12-08T03:07:30.164Z"
+      },
+      {
+        "section": "C2",
+        "id": "r01049_p_v01001001002001_149p03x28y41_f158-PRODUCT",
+        "start": "2026-10-24T10:56:43.838Z",
+        "end": "2026-10-24T11:03:27.872Z"
+      },
+      {
+        "section": "C2",
+        "id": "r01049_p_v02002001002001_149p03x28y41_f158-PRODUCT",
+        "start": "2026-11-12T01:16:35.447Z",
+        "end": "2026-11-12T01:23:06.992Z"
+      },
+      {
+        "section": "C2",
+        "id": "r01049_p_v03003001002001_149p03x28y41_f158-PRODUCT",
+        "start": "2026-12-08T03:01:15.793Z",
+        "end": "2026-12-08T03:07:30.164Z"
+      },
+      {
+        "section": "C3",
+        "id": "r01049_p_v01001001002001_149p03x29y42_f158-PRODUCT",
+        "start": "2026-10-24T10:56:43.838Z",
+        "end": "2026-10-24T11:03:27.872Z"
+      },
+      {
+        "section": "C3",
+        "id": "r01049_p_v02002001002001_149p03x29y42_f158-PRODUCT",
+        "start": "2026-11-12T01:16:35.447Z",
+        "end": "2026-11-12T01:23:06.992Z"
+      },
+      {
+        "section": "C3",
+        "id": "r01049_p_v03003001002001_149p03x29y42_f158-PRODUCT",
+        "start": "2026-12-08T03:01:15.793Z",
+        "end": "2026-12-08T03:07:30.164Z"
+      }
+    ]
+  },
+  "gridQueries": [
+    {
+      "section": "C1",
+      "at": "2026-12-31T18:45:54.147Z",
+      "sha256": "9e869f2ff58bc9dcf053ec652fa259169be51ddc34d5462dd4a5cdd9df498df6",
+      "bytes": 1595
+    },
+    {
+      "section": "C2",
+      "at": "2026-12-31T18:45:55.607Z",
+      "sha256": "5588c6012b0e492f0c10fb9b7c6871eaa499a7768ef83a7ad9375d4dfe5fefb4",
+      "bytes": 1595
+    },
+    {
+      "section": "C3",
+      "at": "2026-12-31T18:45:56.817Z",
+      "sha256": "b5dd788ac9613030bf15d632d0568dc31bf1ff02e92d11305983b4db1233a1e7",
+      "bytes": 1595
+    }
+  ],
+  "sourceNote": "Starting data for the live feed. The five ALeRCE TAP calls follow objectQueries() in lib/rubin.mjs. For the MAST queries, use the corresponding grid.archive links in rubin-targets.json. Hashes use response bytes after HTTP decompression. Use scheduled checks for later data."
+}

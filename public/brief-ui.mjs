@@ -3,10 +3,10 @@ import {esc,icon} from './ui.mjs'
 import {lateness} from './brief-answer.mjs'
 
 export const pretty=(d,y=false)=>d?new Date(d).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',...(y?{year:'numeric'}:{})}):'Unknown'
-const obs={roman:'Roman',hst:'Hubble',jwst:'Webb'}
+const obs={roman:'Roman',hst:'Hubble',jwst:'Webb',rubin:'Rubin'}
 const when=t=>t?pretty(t)+' · '+t.slice(11,16)+' UTC':'No successful check'
 const ext=t=>String(t).startsWith('https://')?esc(t):'#'
-export const followButton=(key,active=false)=>`<button type="button" class="nf-follow" data-follow="${esc(key)}" aria-pressed="${active}">${icon('mark',16)}<span>${active?'Watching':'Watch'}</span></button>`
+export const followButton=(key,active=false)=>`<button type="button" class="nf-follow" data-follow="${esc(key)}" aria-label="Watch ${esc(key==='rubin'?'Rubin alerts':key==='rubin-roman'?'Roman and Rubin matches':key)}" aria-pressed="${active}">${icon('mark',16)}<span>${active?'Watching':'Watch'}</span></button>`
 export function localHref(t){
  const base=[site,projectSite,previousSite].find(origin=>t.startsWith(origin+'/'))
  return base&&!/^[/\\]/.test(t[base.length+1]||'')?t.slice(base.length):t
@@ -26,9 +26,11 @@ export function dailyLayout(fallback,ids){
  <noscript><p>This is the representative release snapshot. <a href="/api/today">Read the current brief in JSON</a>. Enable JavaScript to follow results on this device.</p></noscript>
  <p id="nf-window"></p>
  <div id="nf-numbers">${metrics(fallback)}</div>
+ <div class="nf-rubin-line"><div><a href="/rubin"><strong>Rubin alerts</strong> ${icon('arrow',15)}</a><span id="nf-alert-count">Live feed and Roman matches</span></div>
+ <div><button data-filter="rubin-roman">Roman × Rubin</button> ${followButton('rubin-roman')}</div></div>
  <div class="nf-columns"><div class="nf-feed">
  <div class="nf-between"><h2>What changed</h2><a id="feed-json" href="/api/today?view=changes">Changes JSON ${icon('diagonal',14)}</a></div>
- <div class="nf-tabs" role="group" aria-label="Show changes"><button data-show="all" aria-pressed="true">All</button><button data-show="images" aria-pressed="false">Images</button><button data-show="research" aria-pressed="false">Research</button><button data-show="saved" aria-pressed="false">Watching</button></div>
+ <div class="nf-tabs" role="group" aria-label="Show changes"><button data-show="all" aria-pressed="true">All</button><button data-show="images" aria-pressed="false">Images</button><button data-show="alerts" aria-pressed="false">Alerts</button><button data-show="research" aria-pressed="false">Research</button><button data-show="saved" aria-pressed="false">Watching</button></div>
  <div class="nf-filter"><label>Filter <select id="nf-watch-filter" disabled aria-label="Filter by watch"><option value="">All watches</option></select></label><span id="nf-total" aria-live="polite"></span></div>
  <div id="day-rows">${renderItems(fallback.items.slice(0,5))}</div>
  <div class="nf-between nf-pager" id="nf-pager" hidden><button id="nf-back" class="nf-control">${icon('left',16)} Previous</button><span id="nf-page-counter"></span><button id="nf-next" class="nf-control">More ${icon('arrow',16)}</button></div>
@@ -60,8 +62,8 @@ export function dailyLayout(fallback,ids){
  <a class="nf-control" id="nf-day-file" download>Download full edition</a>
  <div><p id="nf-file-info"></p><details><summary>Verify this copy</summary>
  <p>SHA-256 of the full JSON file</p><code id="nf-day-sha"></code><p>Save the file and this checksum together. A retry can change the current edition. <a class="link" href="/about#continuity">How to cite it</a></p></details></div></div>
- <section class="nf-about"><h3>How this brief stays current</h3><p>The server checks six sources at 8 a.m. and 8 p.m. Eastern, even when nobody visits. For the first two minutes, the site shows the last saved edition until the scheduled update is ready. After that a visit can recover a missed check. The server retries failed sources, so the current edition may change. We show the first check and the last save separately when both are known. A missed interval carries forward for up to 14 days. Totals count archive product rows at the last successful archive check. They are provisional, and several rows can describe one exposure. The two Roman products checked in review carried their observation date as release date, so a Roman zero may not mean no new Roman data. The list also includes late records and revisions. Field checks reflect what the archive returned at the time shown. New leads appear separately from the <a href="/library">reviewed library</a>.</p>
- <p>People and agents can use the same <a href="/api/today?view=history">edition history</a>, <a href="/api/today?view=watch">watch definitions</a> and <a href="/for-agents">research tools</a>. For recent Roman submissions between editions, use <a href="/updates">the live search</a>.</p></section></div>`
+ <section class="nf-about"><h3>How this brief stays current</h3><p>The server checks eight sources at 8 a.m. and 8 p.m. Eastern, even when nobody visits. For the first two minutes, the site shows the last saved edition until the scheduled update is ready. After that a visit can recover a missed check. The server retries failed sources, so the current edition may change. We show the first check and the last save separately when both are known. A missed interval carries forward for up to 14 days. Totals count archive product rows at the last successful archive check. They are provisional, and several rows can describe one exposure. The two Roman products checked in review carried their observation date as release date, so a Roman zero may not mean no new Roman data. The list also includes late records and revisions. Field checks reflect what the archive returned at the time shown. New leads appear separately from the <a href="/library">reviewed library</a>.</p>
+ <p>People and agents can use the same <a href="/api/today?view=history">edition history</a>, <a href="/api/today?view=watch">watch definitions</a> and <a href="/for-agents">research tools</a>. For selected alert detections and grid matches, use <a href="/rubin">Rubin alerts</a>. For recent Roman submissions between editions, use <a href="/updates">the live search</a>.</p></section></div>`
 }
 function mini(census){
  const list=census.slice(-7),max=Math.max(...list.map(t=>t.roman+t.hst+t.jwst),1)
@@ -81,12 +83,13 @@ export function metrics(m){
 export function health(m){
  return m.checks.map(c=>`<details><summary><span>${esc(c.label)}</span><span class="nf-timestamp">${c.status==='unavailable'?'Last good · ':''}${when(c.lastGood)}</span><b class="nf-health-${c.status}">${c.status==='ok'?c.gap?'Date gap':'Checked':c.status==='sample'?'Limited':'Unavailable'}</b></summary>
  <div><p>${esc(c.scope)} ${c.partialReason?'Limited by '+esc(c.partialReason)+'. ':''}${c.omitted?c.omitted+' records deferred. ':''}${c.gap?'A gap exceeds the lookback period. Earlier days may be missing.':''}</p>
- <p>${c.rows==null?'No saved response':`${c.scanned} source rows checked · ${c.rows} kept after grouping or filtering`}.</p>
+ <p>${c.rows==null?'No saved response':`${c.scanned} source rows checked · ${c.rows} kept after grouping or filtering`}.</p>${c.selection?`<p>${esc(c.selection.selection)}. ${c.selection.limited?.length?'Selection limits reached for '+esc(c.selection.limited.join(', '))+'. ':''}${c.selection.failed?.length?'Incomplete queries for '+esc(c.selection.failed.join(', '))+'. ':''}${c.selection.searched!=null?c.selection.searched+' distinct positions checked.':''}</p>`:''}
  <div class="nf-links">${c.queries.map((t,i)=>linkOut(t,c.queries.length>1?'Query '+(i+1):'Original query')).join('')}</div></div></details>`).join('')
 }
-const kinds={dataset:'DataCite',paper:'arXiv',footprint:'ESASky',image:'MAST',field:'Roman WFI',backfill:'MAST'}
+const kinds={alert:'Rubin',dataset:'DataCite',paper:'arXiv',footprint:'ESASky',image:'MAST',field:'Roman WFI',backfill:'MAST'}
 export function renderItems(rows){
  return rows.map(t=>{
+  if(t.kind==='alert')return alertItem(t)
   const selected=t.watches.filter(k=>/^R[0-9]/.test(k))
   const info=t.kind==='image'?[t.product,t.band,t.instrument,'Program '+t.program].filter(Boolean).join(' · '):t.reason
   const day=t.updated||t.released||t.firstSeen
@@ -103,4 +106,25 @@ export function renderItems(rows){
 }
 export function workItems(work){
  return work.slice(0,3).map(t=>`<article class="nf-task"><div class="nf-label">${t.id} · ${t.minutes} min${t.stage==='repeat'?' · Replication':''}</div><a href="${href(t.open)}">${esc(t.title)} ${icon('arrow',14)}</a><p>${esc(t.why)}</p><a class="nf-packet" href="${href(t.packet)}">Task packet</a></article>`).join('')||'<p>No task linked to this filter yet. Check the open work queue.</p>'
+}
+
+const brokerNames={alerce:'ALeRCE',fink:'Fink'}
+export function alertItem(t){
+ const points=t.records.map(r=>`<a href="/library?record=${esc(r.id)}">${esc(r.id)} · ${r.arcsec.toFixed(3)}″</a>`)
+ const fields=t.fields.map(f=>`<a href="/rubin?section=${esc(f.section)}#fields">${esc(f.section)} · (${Math.round(f.x)}, ${Math.round(f.y)})${f.nearest?' · '+esc(f.nearest.start.slice(0,10)):''}</a>`)
+ const stamp=t.observed.slice(0,16).replace('T',' ')+' UTC'
+ return `<article class="nf-item nf-rubin-item" data-kind="alert">
+  <div class="nf-context"><span>Rubin · ${t.brokers.map(id=>brokerNames[id]).join(' + ')}</span><b>${esc(t.action)}</b>${t.late&&!t.initialImport?'<b>Earlier observation</b>':''}</div>
+  <h3><a href="${ext(t.source)}" target="_blank" rel="noreferrer">${esc(t.title)} ${icon('diagonal',16)}</a></h3>
+  <p>${esc(t.reason)}</p>
+  <div class="nf-links">${points.join(' ')}${fields.join(' ')}
+  ${t.flags.length?`<span class="nf-alert-warn">${esc(t.flags.join(' · '))}</span>`:''}
+  ${t.watches.filter(k=>/^R\d\d$/.test(k)).slice(0,3).map(id=>`<button data-filter="${esc(id)}">${esc(id)} ↗</button>`).join('')}
+  <details><summary>Evidence</summary><div class="nf-proof">${linkOut(t.measurements||t.source,t.diaSourceId)}
+  <br>Object ${esc(t.objectId||'unassigned')} · ${esc(stamp)} · ${esc(t.band)} band
+  <br>RA ${t.ra.toFixed(6)}° · Dec ${t.dec.toFixed(6)}° · ICRS
+  <br>Difference flux ${t.psfFluxNjy??'unknown'} nJy · uncertainty ${t.psfFluxErrNjy??'unknown'} nJy
+  ${t.models?.length?'<br>Preliminary model labels · '+esc(t.models.map(z=>z.label).join(', ')):''}
+  ${t.fields.filter(f=>f.nearest).map(({nearest:n})=>`<br>Closest known Roman visit · ${esc(n.id)} · ${esc(n.start)} · Rubin minus Roman ${n.daysAfterRoman} days`).join('')}
+  <br>First logged ${when(t.firstSeen)}. Repeated detections can describe the same object.</div></details></div></article>`
 }

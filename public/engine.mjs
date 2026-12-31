@@ -136,7 +136,9 @@ export function makeIndex(rows,briefs=[],model=null){
    const preferred=[
      [/\b(?:watchlist|watch list|atom feed|subscribe|notifications?)\b|\b(?:follow|watch|monitor)\b.*\b(?:topics?|telescopes?|stud(?:y|ies)|experiments?|r\d\d|positions?|alerts?|updates?|observatories)\b/,'watches'],
      [/\b(?:w38|anonymous position review|blank review sheet)\b|\bblind\b.*\b(?:two positions|four visits|r18)\b/,'blank'],
+     [/\bw43\b/,'rubin-check'],
      [/\b(?:today|yesterday|daily brief|daily updates?|daily releases?|current edition|daily digest)\b|(?:how often|when).*(?:update|refresh)/,'daily'],
+     [/\b(?:rubin|lsst)\b.*\b(?:alerts?|detections?|match(?:es)?|feed|overlap|live|roman)\b|\b(?:alerts?|detections?|match(?:es)?|feed|overlap|live|roman)\b.*\b(?:rubin|lsst)\b/,'rubin-live'],
      [/\bw42\b|\blater\b.*\b(?:observation|image|streak)\b.*\bearlier\b/,'later-streak'],
      [/\b(?:w37|w41|streak test|stripe model)\b|\b(?:streak|stripe|diagonal|band)\b.*\b(?:november|october|position|r18|brightness|aperture|measurement|fit|remove|change|spoil|r|k)\b|\b(?:november|october|position|r18|brightness|aperture|fit|fitted)\b.*\b(?:streak|stripe|diagonal|band)\b/,'streak'],
      [/(?:claude|gemini).*(?:planted|simulated|artificial|synthetic).*(?:arc|lens|curve)|(?:planted|simulated|artificial|synthetic).*(?:claude|gemini)/,'models'],
@@ -200,7 +202,7 @@ export function makeIndex(rows,briefs=[],model=null){
    const b=supportsScope?intent:null
    const matches=search({q}).slice(0,5)
    if(!b)return {kind:matches.length&&keys.length?'matches':'unknown',answer:matches.length&&keys.length?'These records match your wording. No prepared answer covers that question.':'I could not find a supported answer in this collection. Try a source ID or a field name.',sources:keys.length?matches.map(compact):[]}
-   return {kind:'field-note',...briefCard(b),...b.id==='daily'?{watch:dailyFilter(normalized)}:{},sources:[...b.records.map(k=>compact(byId[k])),...b.links.map(k=>({title:({mast:'MAST release',faq:'Roman data access FAQ',quick:'MAST quick start',images:'NASA first images'})[k]||k,source:urls[k]})),...b.path?[{title:b.label||'The New Frontiers Project · supporting material',source:site+b.path}]:[]]}
+   return {kind:'field-note',...briefCard(b),...['daily','rubin-live'].includes(b.id)?{watch:dailyFilter(normalized)}:{},sources:[...b.records.map(k=>compact(byId[k])),...b.links.map(k=>({title:({mast:'MAST release',faq:'Roman data access FAQ',quick:'MAST quick start',images:'NASA first images'})[k]||k,source:urls[k]})),...b.path?[{title:b.label||'The New Frontiers Project · supporting material',source:site+b.path}]:[]]}
  }
  return {rows,byId,search,related,answer}
 }

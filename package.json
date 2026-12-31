@@ -1,6 +1,6 @@
 {
   "name": "the-new-frontiers-project",
-  "version": "1.11.1",
+  "version": "1.12.0",
   "private": true,
   "type": "module",
   "description": "Open astronomy on Roman images, with references to other observatories and reproducible experiments for people and AI agents.",
@@ -16,7 +16,7 @@
     "catalog": "node tools/catalog.mjs",
     "verify": "node tools/verify.mjs",
     "smoke": "node tools/smoke.mjs",
-    "refresh": "node tools/catalog.mjs && node tools/research.mjs && node tools/exact.mjs --write && node tools/packets.mjs && node tools/agent-example.mjs offline public/examples/W03 && node tools/audit-results.mjs && node tools/render.mjs",
+    "refresh": "node tools/catalog.mjs && node tools/rubin-targets.mjs && node tools/research.mjs && node tools/exact.mjs --write && node tools/packets.mjs && node tools/agent-example.mjs offline public/examples/W03 && node tools/audit-results.mjs && node tools/render.mjs",
     "mcp": "node tools/stdio.mjs"
   },
   "dependencies": {

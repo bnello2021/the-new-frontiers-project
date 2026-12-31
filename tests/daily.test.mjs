@@ -17,7 +17,7 @@ const totals=(when,hst)=>({id:editionAt(when).editionId,...editionAt(when).windo
 const paper=(when,revision='v1')=>({id:'arxiv:9901.99999',source:'https://arxiv.org/abs/9901.99999',title:'Transits of a Webb exoplanet',observatories:['jwst'],revision,created:iso(when-2*DAY),updated:iso(when-3*3600000)})
 
 test('all watches are addressable, paginated, and point to real studies or library topics',()=>{
- assert.equal(watches.length,30)
+ assert.equal(watches.length,32)
  assert.equal(new Set(watches.map(w=>w.id)).size,watches.length)
  assert(watches.every(w=>hasWatch(w.id)))
  assert(hasWatch('RF0001'))

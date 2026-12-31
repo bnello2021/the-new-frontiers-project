@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto'
 import {site,projectName,version,previousSite,projectSite} from '../public/settings.mjs'
 const base=process.argv[2]||'http://127.0.0.1:4173'
 const origin=new URL(base).origin
-const get=(path,opts={})=>fetch(origin+path,{signal:AbortSignal.timeout(/^\/api\/(?:today|latest)\b/.test(path)?74000:30000),...opts})
+const get=(path,opts={})=>fetch(origin+path,{signal:AbortSignal.timeout(/^\/api\/(?:today|latest|ask|rubin)\b/.test(path)?74000:30000),...opts})
 const checks=[]
 async function check(path,fn){
  try{await fn();checks.push(path);console.log('OK',path)}
@@ -23,7 +23,7 @@ const req=(method,params={})=>({jsonrpc:'2.0',id:61,method,params})
 async function post(message,headers={}){
  return json('/mcp',200,{method:'POST',body:JSON.stringify(message),headers:{accept:'application/json, text/event-stream','content-type':'application/json',...headers}})
 }
-const pages={'/':'Explore','/today':'Research brief · Closes 8 a.m. and 8 p.m. ET','/positions':'A peak or a streak','/review/revisit':'Blind review sheet','/observatories':'Research by telescope','/ideas':'Methods worth borrowing','/library':'Research library','/projects':'Projects in view','/experiments':'Look twice','/work':'Open work','/results':'What we’ve tried','/for-agents':'Start with one request','/review/':'Look for the same curve twice','/updates':'Recent submissions','/about':'What the index counts','/llms.txt':'/mcp','/robots.txt':'Allow: /','/feed.xml':'<feed','/sitemap.xml':'<urlset'}
+const pages={'/':'Explore','/rubin':'Rubin alerts','/today':'Research brief · Closes 8 a.m. and 8 p.m. ET','/positions':'A peak or a streak','/review/revisit':'Blind review sheet','/observatories':'Research by telescope','/ideas':'Methods worth borrowing','/library':'Research library','/projects':'Projects in view','/experiments':'Look twice','/work':'Open work','/results':'What we’ve tried','/for-agents':'Start with one request','/review/':'Look for the same curve twice','/updates':'Recent submissions','/about':'What the index counts','/llms.txt':'/mcp','/robots.txt':'Allow: /','/feed.xml':'<feed','/sitemap.xml':'<urlset'}
 for(const [path,label]of Object.entries(pages)){
  await check(path,async()=>{
    const r=await get(path)
@@ -33,7 +33,7 @@ for(const [path,label]of Object.entries(pages)){
    assert(t.includes(label),'Unexpected response for '+path)
  })
 }
-for(const path of ['/site.mjs','/move.mjs','/collection.mjs','/observatories.mjs','/compare.mjs','/review/panel.mjs','/assist.mjs','/inspector.mjs','/probe.mjs']){
+for(const path of ['/site.mjs','/rubin.mjs','/rubin-curve.mjs','/move.mjs','/collection.mjs','/observatories.mjs','/compare.mjs','/review/panel.mjs','/assist.mjs','/inspector.mjs','/probe.mjs']){
  await check(path,async()=>{
    const r=await get(path)
    assert.equal(r.status,200)
@@ -48,7 +48,7 @@ await check('Discovery',async()=>{
  assert.equal(index.version,version)
  assert.equal(index.researchRuns,19)
  const protocol=await json('/openapi.json')
- assert.equal(Object.keys(protocol.paths).length,12)
+ assert.equal(Object.keys(protocol.paths).length,13)
  const t=await json('/api/topic?topic=exoplanets')
  assert.equal(t.records,60)
  const subset=await get('/topics/exoplanets.ndjson')
@@ -181,7 +181,7 @@ await check('MCP negotiation and calls',async()=>{
  const hdr={'mcp-protocol-version':version,'mcp-method':'server/discover'}
  assert((await post(req('server/discover',{_meta}),hdr)).result.supportedVersions.includes(version))
  const list=await post(req('tools/list',{_meta}),{...hdr,'mcp-method':'tools/list'})
- assert.equal(list.result.tools.length,12)
+ assert.equal(list.result.tools.length,13)
  const detail=await post(req('tools/call',{_meta,name:'get_packet',arguments:{id:'W03'}}),{...hdr,'mcp-method':'tools/call','mcp-name':'get_packet'})
  assert.equal(detail.result.structuredContent.id,'W03')
  const getOnly=await get('/mcp')
@@ -229,13 +229,56 @@ await check('Signed signal probe, two visits, 12 angles and a verified image',as
  assert.equal(summary.primary.diff,.030134)
  await json('/api/case?study=response&id=COSJ100134%2B022039',404)
 })
+await check('Live Rubin selection, source status, Roman targets, watches and MCP',async()=>{
+ const r=await get('/api/rubin?limit=2')
+ assert.equal(r.status,200)
+ assert.equal(r.headers.get('access-control-allow-origin'),'*')
+ assert.match(r.headers.get('cache-control')||'',/max-age=0/)
+ const b=await r.json()
+ assert.equal(b.version,version)
+ assert.equal(Date.parse(b.window.endExclusive)-Date.parse(b.window.start),72*3600000)
+ assert.deepEqual(b.checks.map(t=>t.id).sort(),['alerce','fink'])
+ assert.equal(b.bounds.positions,200)
+ assert.equal(b.total,b.counts.alerts)
+ assert(['live','partial','unavailable'].includes(b.mode))
+ if(origin===site)assert.notEqual(b.mode,'unavailable')
+ const matches=await json('/api/rubin?watch=rubin-roman&view=brief')
+ assert.equal(matches.items.length,matches.total)
+ assert.equal(new Set(matches.items.map(t=>t.diaSourceId)).size,matches.total)
+ for(const row of matches.items){
+  assert.equal(typeof row.diaSourceId,'string')
+  assert(row.fields.length||row.records.length)
+  assert(row.watches.includes('rubin-roman'))
+  assert(!row.watches.includes('R18'))
+  assert(row.records.every(t=>t.arcsec<=2))
+  assert(row.fields.every(t=>/^C[123]$/.test(t.section)))
+ }
+ await json('/api/rubin?watch=RF9999',404)
+ await json('/api/rubin?view=sources&limit=2',400)
+ await json('/api/rubin?url=https%3A%2F%2Fexample.org',400)
+ const rpc=await post(req('tools/call',{name:'rubin_alerts',arguments:{limit:1,watch:'rubin-roman'}}))
+ assert.equal(rpc.result.structuredContent.watch,'rubin-roman')
+ assert.equal(rpc.result.structuredContent.version,version)
+ const q=await json('/api/ask?q=What+Rubin+alerts+match+Roman+today')
+ assert.equal(q.watch,'rubin-roman')
+ for(const key of ['rubin','rubin-roman','RF0820']){
+  const t=await json('/api/today?watch='+key)
+  assert.equal(t.watch,key)
+  assert(t.links.atom.endsWith('watch='+key))
+  const a=await get('/daily.xml?watch='+key)
+  assert.equal(a.status,200)
+  assert.match(await a.text(),/<feed\b/)
+ }
+ console.log('Rubin',b.mode,b.total,'detections,',matches.total,'matched in its live window.')
+})
 await check('Daily brief, watch routing, paginated history and MCP agreement',async()=>{
  const r=await get('/api/today')
  assert.equal(r.status,200)
  assert.equal(r.headers.get('access-control-allow-origin'),'*')
  assert.match(r.headers.get('cache-control')||'',/max-age=0/)
  const t=await r.json()
- assert.equal(t.checks.length,6)
+ assert([6,8].includes(t.checks.length)) // Editions issued before Rubin retain their six checks.
+ if(t.checks.length===8)for(const k of ['fink','alerce'])assert(t.checks.some(c=>c.id===k))
  assert.equal(t.version,version)
  const span=Date.parse(t.window.endExclusive)-Date.parse(t.window.start)
  assert(span>0&&span<=14*86400000)
@@ -250,7 +293,7 @@ await check('Daily brief, watch routing, paginated history and MCP agreement',as
  console.log('Daily',t.editionId,t.storage,t.health,t.counts.matched,t.notice||'')
  if(origin===site)assert.equal(t.storage,'durable')
  const watch=await json('/api/today?view=watch&limit=25')
- assert.equal(watch.total,30)
+ assert.equal(watch.total,32)
  assert.equal(watch.nextOffset,25)
  assert(watch.items.some(w=>w.id==='R18'))
  const work=await json('/api/today?view=work&watch=R18')
@@ -269,7 +312,7 @@ await check('Daily brief, watch routing, paginated history and MCP agreement',as
  assert(t.lateMinutes===null||Number.isInteger(t.lateMinutes)&&t.lateMinutes>=0)
  assert(history.items.every(i=>i.lateMinutes===null||Number.isInteger(i.lateMinutes)&&i.lateMinutes>=0))
  const archive=await json('/api/today?date='+t.editionId+'&view=sources')
- assert.equal(archive.total,6)
+ assert.equal(archive.total,t.checks.length)
  assert.equal(archive.editionId,t.editionId)
  await json('/api/today?view=changes&watch=R99',404)
  await json('/api/today?view=changes&limit=26',400)

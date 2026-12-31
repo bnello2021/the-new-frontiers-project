@@ -175,3 +175,17 @@
  .xt-grid .st-table td,.xt-grid .st-table th{padding-inline:2px}
 }
 .nf-coordinator{margin-top:24px}.nf-coordinator .nf-extra{display:block;margin-top:16px}.nf-coordinator select{display:block;margin-top:8px}.nf-blind #nf-results .nf-note{flex-wrap:wrap}
+
+/* Rubin detections in a saved edition */
+.nf-rubin-line,.nf-rubin-line>div,.nf-rubin-line a{display:flex;align-items:center;gap:10px 17px;flex-wrap:wrap}
+.nf-rubin-line{justify-content:space-between;margin-top:16px;padding:14px 20px;background:#131d27;border:1px solid #2b3a49;border-radius:11px;font-size:14px;color:var(--gray)}
+.nf-rubin-line a,.nf-rubin-line [data-filter]{color:var(--aqua);gap:7px}
+.nf-rubin-line a:hover,.nf-rubin-line [data-filter]:hover,.nf-item .nf-alert-warn{color:var(--peach)}
+.nf-rubin-item .nf-context span{color:#8fd0fa}
+.nf-rubin-item .nf-alert-warn{display:block;font-size:13px;margin-top:7px}
+.nf-feed>.nf-tabs:has([data-show="alerts"]) button{padding-inline:clamp(7px,1vw,16px)}
+@media(max-width:630px){
+ .nf-rubin-line{padding:14px}
+ .nf-rubin-line>div{width:100%;justify-content:space-between;gap:8px 13px}
+ .nf-feed>.nf-tabs:has([data-show="alerts"]) button{flex:auto;padding:8px 5px;font-size:12px}
+}

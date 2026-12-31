@@ -373,10 +373,10 @@ test('counts name their scoring rule and the four smaller statements are correct
  assert(by('R01').limits.includes('563 of 689 matched in reverse'))
  assert(text('research/README.md').includes('eight coadd pixels'))
  assert(lookup('case',{id:'019'}).frame.includes('Match within eight coadd pixels.'))
- assert.equal(tools.length,12)
+ assert.equal(tools.length,13)
  for(const path of ['public/llms.txt','public/agents/guide.md','README.md']){
-  assert(!/eleven read-only/i.test(text(path)),path)
-  assert(/twelve read-only tools/i.test(text(path)),path)
+  assert(!/(?:eleven|twelve) read-only/i.test(text(path)),path)
+  assert(/thirteen read-only tools/i.test(text(path)),path)
  }
  assert(text('CONTRIBUTING.md').includes('Results will go through public review; none has yet.'))
  const scope='Roman images, with references to other observatories'

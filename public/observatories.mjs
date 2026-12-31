@@ -22,8 +22,8 @@ export const observatories=[
   coverage:'references',archive:'https://archive.stsci.edu/missions-and-data/kepler',provider:'MAST',
   note:'Check whether a nearby star could change which star appears to host a planet in a Kepler transit.',example:'RF0488'},
  {id:'rubin',label:'Rubin',name:'Vera C. Rubin Observatory',aliases:['Rubin','Vera C Rubin','Vera C Rubin Observatory','LSST'],
-  coverage:'references',archive:'https://dp1.lsst.io/',provider:'Rubin DP1',
-  note:'Follow up compact objects selected in a wide ground-based search with a closer look at Roman images.',example:'RF0016'},
+  coverage:'alerts',archive:'https://rubinobservatory.org/for-scientists/data-products/alerts-and-brokers',provider:'Rubin alert',
+  note:'Follow public LSST alerts from Fink and ALeRCE. Check how closely a detection lines up with a Roman catalog position or an image grid. A match needs review.',example:'RF0820',action:'Open live alerts',path:'/rubin'},
  {id:'mayall',label:'Mayall / DESI',name:'Mayall Telescope · DESI',aliases:['DESI','Mayall','Mayall Telescope','Mayall DESI'],
   coverage:'references',archive:'https://data.desi.lbl.gov/doc/access/',provider:'DESI',
   note:'Compare quasar spectra from the DESI instrument on the Mayall Telescope with infrared spectra from Roman.',example:'RF0001'},
@@ -34,8 +34,18 @@ export const observatories=[
   coverage:'references',archive:'https://irsa.ipac.caltech.edu/spherex-archive-documentation/spherex-data-access/',provider:'IRSA',
   note:'Find a deposited study of spectral backgrounds in the Galactic plane and a comparison of possible planets.',example:'RF0273'}
 ]
-export const coverageLabels={images:'Image collection',catalog:'Catalog comparison',references:'Linked research'}
+export const coverageLabels={alerts:'Live alerts',images:'Image collection',catalog:'Catalog comparison',references:'Linked research'}
 export const byObservatory=Object.fromEntries(observatories.map(o=>[o.id,o]))
 export const observatoryOptions=[['multiple','2+ telescopes'],...observatories.map(o=>[o.id,o.label])]
 export const validObservatories=ids=>Array.isArray(ids)&&ids.length>0&&ids.length===new Set(ids).size&&ids.every(id=>typeof id==='string'&&Object.hasOwn(byObservatory,id))
 export const matchesObservatory=(r,id)=>!id||(id==='multiple'?r.observatories?.length>1:r.observatories?.includes(id))
+
+// One map-pin parser serves the directory, the record API and target generation.
+export const rubinLatitude=-30.244633333333333
+export const rubinAltitude=dec=>90-Math.abs(dec-rubinLatitude)
+export function romanMapPin(entry){
+ const m=entry.note?.match(/Map position ([\d.]+)°, ([+−-]?[\d.]+)°/)
+ if(!entry.observatories.includes('roman')||!m)return null
+ const ra=Number(m[1]),dec=Number(m[2].replace('−','-'))
+ return {id:entry.id,ra,dec,visible:rubinAltitude(dec)>0,topics:entry.topics,...entry.topics.includes('solar-system')?{moving:true}:{}}
+}

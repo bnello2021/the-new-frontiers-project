@@ -1,0 +1,84 @@
+{
+  "asOf": "2026-12-31T18:29:18.803Z",
+  "purpose": "Two selected public detections for a geometry check. The alerts and map positions were chosen after inspection. This cannot measure discovery or error rates.",
+  "frame": "ICRS degrees, native unflipped Roman pixel centers zero-based. The 5000 × 5000 grid has edges at -0.5 and 4999.5. Use a 2 arcsec matching radius.",
+  "coordinates": {
+    "id": "RF0820",
+    "ra": 150.26466,
+    "dec": 2.39415,
+    "visible": true,
+    "topics": [
+      "transients",
+      "galaxies",
+      "cosmology"
+    ]
+  },
+  "reference": "https://skydex.org/roman-j100103p022338-transient",
+  "grid": {
+    "id": "C3",
+    "cell": "149p03x29y42",
+    "program": 1049,
+    "wcs": {
+      "ra_ref": 148.84615384615384,
+      "dec_ref": 2.93953448643434,
+      "x_ref": 103299.5,
+      "y_ref": 40899.5,
+      "pixel_scale_ref": 1.5277777777777777e-05,
+      "orientation": 0.07901243805503859
+    },
+    "examples": [
+      "r01049_p_v01001001002001_149p03x29y42_f158_coadd.asdf",
+      "r01049_p_v02002001002001_149p03x29y42_f158_coadd.asdf"
+    ],
+    "archive": "https://mast.stsci.edu/vo-tap/api/v0.1/caom/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=json&QUERY=SELECT+TOP+1001+productid%2Cproducturi%2Ctimmin%2Ctimmax%2Cprvversion+FROM+dbo.CaomPlane+WHERE+collection%3D%27ROMAN%27+AND+datarights%3D%27PUBLIC%27+AND+calibrationlevel%3D3+AND+productid+LIKE+%27r01049_p_v%25_149p03x29y42_f158%25%27"
+  },
+  "alerts": [
+    {
+      "diaSourceId": "171413934896054414",
+      "objectId": "171303969238286480",
+      "ra": 150.26465091755142,
+      "dec": 2.3941441610381258,
+      "band": "i",
+      "mjdTai": 61405.335043563384,
+      "observed": "2026-12-31T08:01:50.764Z",
+      "visit": "2026123000537",
+      "psfFluxNjy": 1223.1052,
+      "psfFluxErrNjy": 184.49529,
+      "reliability": 0.64167696,
+      "brokers": [
+        "alerce"
+      ],
+      "models": [
+        {
+          "label": "bogus",
+          "name": "stamp_classifier_rubin_beta_20260421",
+          "score": 0.43905362,
+          "version": "2.0.2"
+        }
+      ]
+    },
+    {
+      "diaSourceId": "171413934916501755",
+      "objectId": "313972182584131629",
+      "ra": 150.4066708057,
+      "dec": 2.3654280296,
+      "band": "i",
+      "mjdTai": 61405.3350435634,
+      "observed": "2026-12-31T08:01:50.764Z",
+      "visit": "2026123000537",
+      "psfFluxNjy": -1437.0217,
+      "psfFluxErrNjy": 187.48564,
+      "reliability": 0.71537954,
+      "brokers": [
+        "fink"
+      ]
+    }
+  ],
+  "sources": [
+    "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=171303969238286480",
+    "https://api-lsst.alerce.online/object_api/list_objects?survey_id=lsst&oid=171303969238286480",
+    "https://lsst.fink-portal.org/313972182584131629",
+    "https://api.lsst.fink-portal.org/api/v1/conesearch?ra=150.38700092&dec=2.35203849&radius=196&n=61&startdate=2026-12-28+00%3A59%3A00&stopdate=2026-12-31+13%3A00%3A00&output-format=json&kind=across&columns=r%3AdiaSourceId%2Cr%3AdiaObjectId%2Cr%3Ara%2Cr%3Adec%2Cr%3AmidpointMjdTai%2Cr%3Aband%2Cr%3Avisit%2Cr%3ApsfFlux%2Cr%3ApsfFluxErr%2Cr%3Areliability%2Cr%3AisNegative%2Cr%3AisDipole%2Cr%3ApixelFlags_edge%2Cr%3ApixelFlags_streakCenter%2Cr%3ApsfFlux_flag%2Cr%3ApixelFlags_injected%2Cr%3ApixelFlags_injected_template%2Cf%3AfirstDiaSourceMjdTaiFink"
+  ],
+  "time": "Raw MJD in TAI. The UTC display subtracts 37 seconds. Rubin, Fink and ALeRCE supply public alert metadata. Broker data and model labels may change."
+}
