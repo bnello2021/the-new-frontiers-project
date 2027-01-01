@@ -106,7 +106,7 @@ The protected refresh checks the committed edition before preparing image eviden
 
 Read [the review queue](https://newfrontiersproject.org/leads) or [one row](https://newfrontiersproject.org/api/leads?limit=1). A public read never initiates an image job. In a preview or during a storage outage an explicitly labeled January 1 example may appear. The latest saved edition can be older than the current cutoff. Check `notice`, `readAt` and `brokers`. The list of recent editions shows at most 30 with new pairs or W45 candidate visits. Older saved IDs can still be queried directly.
 
-[Method, source limits and manual review protocol](research/lead-packets.md) cover the static Roman footprint index and the separate follow-up screen. Keep the exact files and hashes given to each reviewer. A later recovery slot can add images or replace an early, incomplete packet. The site never contacts a model or publishes a submitted reply. The browser comparison form stores replies only in memory.
+For new pairs, the worker checks current MAST products for the indexed sky cells. With no known cell it can query MAST by position. The [packet method](research/lead-packets.md) explains the dated fallback, time limits, screening and the separate follow-up check. Keep the exact files and hashes given to each reviewer. A later recovery slot can add images or replace an early, incomplete packet. The site never contacts a model or publishes a submitted reply. The browser comparison form stores replies only in memory.
 
 ## Storage and recovery
 

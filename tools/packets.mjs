@@ -155,6 +155,7 @@ const recordsets=[
  ['rubin-baseline.json','Initial ALeRCE object IDs and Roman COSMOS observation dates, superseded by scheduled searches'],
  ['lead-example.json','First appearance index and clipped alert list from the first two Rubin editions'],
  ['lead-samples.json','Two worked packet preparations from R19 archive data, with anonymous PNGs and source digests'],
+ ['lead-discovery.json','Compact public Roman grid queries and comparison to MAST position searches'],
  ['lead-coverage.json','Public Roman F158 candidate footprints at visible Rubin map positions'],
  ['background.json','R20. The three backgrounds for each alert, matched errors and checks'],
  ['background-reviews.json','R20. First Claude and Gemini responses, shared prompt and analyst notes'],

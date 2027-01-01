@@ -5,7 +5,7 @@
   "method": "Keep both direct positions fixed. In each original difference image fit an eight-pixel disk with a joint sky plane, then with a constant and plane from a disjoint annulus. Repeat with a PSF at the selected alert. Propagate ring and shared-pixel covariance.",
   "evidence": [
     "https://newfrontiersproject.org/data/background.json",
-    "1dabc121dd110d33107956f3eb33256588a54856481adf5a2e0dc52f6dbec4c7",
+    "414b55e303978fe5de03bcab680d09e8a1d6f9a5558e3c8928339c8ff11e8c84",
     "e6bef810de66179bb1766cb11d691b0a298dd99682a4dfcfaf789f90d0bab9c6",
     "16b4fd1163b124694484ec5a59b1ccb216efdec96db85ec02f34350f2fb54d7d",
     "6b3df322865f0098f921e09931c3c50bfd04c53e408ef486465ed1a7b9ff9104",
