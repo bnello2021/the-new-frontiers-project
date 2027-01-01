@@ -59,7 +59,9 @@ function evidence(g){
   <p>${esc(g.title)} · <a href="/library?record=${g.id}">${esc(g.id)}</a></p>
   ${g.followUpVisits?'<p><a href="#follow-up">Check '+count(g.followUpVisits,'later r-band visit')+' for W45</a></p>':''}
   <p>Rubin detection ${esc(g.source)} · ${esc(g.selected.observed)}<br>${count(g.detections,'detection')} in this edition · ${g.excluded} excluded · ${g.first?'First logged '+esc(shortDate(g.first)):'Earlier records unavailable'}</p>
-  <p>${g.selected.caution?'Inspect the alert flags before drawing conclusions. ':''}${g.footprints?count(g.footprints,'candidate Roman footprint')+'. Check the central pixels and masks.':'No F158 footprint in the local index.'}</p>
+  <p>${g.selected.caution?'Inspect the alert flags before drawing conclusions. ':''}${g.footprints?count(g.footprints,'Roman footprint')+' in the release index.':'No footprint in the release index.'}</p>
+  ${g.romanSearch?`<p>MAST check at preparation · ${esc(g.romanSearch.status)}. ${g.romanSearch.matched!=null?count(g.romanSearch.matched,'matching footprint')+'. ':''}${g.romanSearch.selectedFrom?'Image selected from the '+esc(g.romanSearch.selectedFrom)+'.':'No verified Roman cutout.'}</p>`:''}
+  <p>Check the masks and dates. For commissioning images, check the <a href="https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets">recommended visits and limitations</a>.</p>
   <p><a href="${esc(local(g.evidence))}">All measurements and archive links · JSON</a> · <a href="${esc(local(g.link))}">Permanent selection</a></p>
   ${g.studies.length?' <p>Separate completed studies used these data. Read them after your reviews. <a href="/motion#'+g.id+'">R19 · Motion</a> · <a href="/background#'+g.id+'">R20 · Background</a></p>':''}
  </details>`

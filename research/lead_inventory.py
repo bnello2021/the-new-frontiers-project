@@ -71,7 +71,11 @@ def build(sources, paths):
         selected = list(days.values())[:4]
         if len(selected) < 4:
             selected += [r for r in ordered if r not in selected][:4-len(selected)]
-        matches[key] = dict(footprints=len(items), days=len(days), candidates=selected)
+        # Product versions can use different patch addresses for the same pin.
+        cells = sorted({r["product"].split("_")[3] for r in items})
+        if not all(re.fullmatch(r"\d{3}[mp]\d{2}x\d{2}y\d{2}", cell) for cell in cells):
+            raise ValueError("Unexpected sky cell")
+        matches[key] = dict(footprints=len(items), days=len(days), cells=cells, candidates=selected)
     return dict(format="newfrontiers.roman-footprints/1", sources=sources,
                 scope="Public Roman level 3 F158 product polygons at visible Rubin search positions. "
                       "A footprint is a candidate. Check the native data and contributor mask. "

@@ -1,6 +1,6 @@
 {
   "name": "the-new-frontiers-project",
-  "version": "1.14.0",
+  "version": "1.14.1",
   "private": true,
   "type": "module",
   "description": "Open astronomy on Roman images, with references to other observatories and reproducible experiments for people and AI agents.",

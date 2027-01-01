@@ -393,5 +393,18 @@
     "summary": "R20 compares three sky estimates in RF0584 and RF0602 with paired errors and two independent critiques. Replay W44 or check for another visit in W45. The twice-daily queue separates new Rubin matches from repeats and prepares anonymous packets for manual review.",
     "path": "/background",
     "inventory": "https://newfrontiersproject.org/data/manifest.json"
+  },
+  {
+    "release": "2027-01-01",
+    "version": "1.14.1",
+    "published": "2027-01-01T18:39:01Z",
+    "action": "extend",
+    "records": 891,
+    "runs": [],
+    "tasks": [],
+    "title": "Check current Roman image coverage for a new Rubin match",
+    "summary": "For a newly logged pair, check public F158 products at MAST using all known grid addresses or a position search. Verify the image boundary and distinguish incomplete searches from missing pixels. Retain the January 1 index for fallback and the original two packets unchanged.",
+    "path": "/leads",
+    "inventory": "https://newfrontiersproject.org/data/manifest.json"
   }
 ]

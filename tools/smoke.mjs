@@ -250,6 +250,8 @@ await check('W44 fitted values, unedited reviews and independent follow-up',asyn
  assert((await json('/api/today?view=work&watch=R20')).items.some(t=>t.id==='W45'))
 })
 await check('Roman and Rubin queue, manual packets and MCP attachments',async()=>{
+ const proof=await json('/data/lead-discovery.json')
+ assert.deepEqual(proof.cases.map(x=>x.matched),[6,6,189,24])
  const current=await json('/api/leads?limit=1')
  assert.equal(current.reviewMode,'manual')
  assert.equal(current.followUp.fields.length,2)
