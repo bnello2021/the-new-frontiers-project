@@ -50,8 +50,8 @@ test('W38 result formats require exposure and both original hashes',()=>{
 test('search across published outcomes preserves the default experiment view and traceable evidence',()=>{
  const old=lookup('runs')
  const records=lookup('runs',{kind:'all',detail:true})
- assert.equal(old.items.length,19)
- assert.equal(records.total,26)
+ assert.equal(old.items.length,20)
+ assert.equal(records.total,27)
  assert.equal(records.version,version)
  assert.equal(records.release,release)
  assert.equal(lookup('runs',{kind:'report'}).total,7)

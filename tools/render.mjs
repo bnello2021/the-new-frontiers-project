@@ -9,6 +9,7 @@ import {agents,updates,about,config} from './info.mjs'
 import {outcomes} from './outcomes-view.mjs'
 import {blind} from './blind-view.mjs'
 import {positions} from './revisit-view.mjs'
+import {motionPage} from './motion-view.mjs'
 import {rubinPage} from './rubin-view.mjs'
 import {dailyLayout} from '../public/brief-ui.mjs'
 import {describe} from '../lib/daily-ledger.mjs'
@@ -17,6 +18,7 @@ const dailyPage=()=>dailyLayout(describe(JSON.parse(read('public/data/daily-seed
 import {esc} from '../public/ui.mjs'
 const pages=[
  ['', 'Explore','Explore Roman images, with references to other observatories. Inspect real sky images and find open research for people and AI agents.',home],
+ ['motion','Did two moving stars brighten?','Inspect both Roman and Rubin fields, 15 comparisons, two independent AI reviews and the measurements behind R19.',motionPage],
  ['rubin','Rubin alerts','Recent Rubin detections from Fink and ALeRCE with links to Roman positions, image grids and watches.',rubinPage],
  ['today','Today','Check public telescope releases and revised research, follow an experiment and see which measurements need another look.',dailyPage],
  ['review/revisit','Blind review sheet','Independently assess two anonymous sky locations without loading earlier answers.',blind],
@@ -46,6 +48,7 @@ Start small. One request returns one time- and data-bounded job. A packet contai
 ## Read
 - [Ask what changed today](${site}/api/ask?q=What+changed+today%3F) · add a supported topic, telescope or run ID to the question to request one filter.
 - [Start with the daily brief](${site}/api/today) · scheduled for 8 a.m. and 8 p.m. Eastern, including days without visitors. Read editionId, scheduledAt, firstAttemptAt, firstTrigger, nextUpdateAt, readAt, archiveCheckedAt, health, window and source checks. During a refresh, checkAgainAt tells you when to request the latest edition again. Follow next for a dated page with a pin. On HTTP 409 restart at the first page.
+- [R19 · Two moving sources](${site}/data/motion.json) · RF0584 and RF0602. One Rubin visit each. [Unedited AI reviews](${site}/data/motion-reviews.json) · [replay task W44](${site}/packets/W44.json) · [follow both](${site}/api/rubin?watch=R19). For the original 2027-01-01-am edition query by RF ID.
 - [Live Rubin detections](${site}/api/rubin?limit=2) · 72 hours of selected alerts. Use [Roman matches](${site}/api/rubin?watch=rubin-roman) or a named watch, experiment or RF ID. Filter with match=position, match=grid-only, section=C3, band=i, objectId or diaSourceId. Preserve decimal IDs as strings. Page with next. Check mode, broker status, detection IDs, flags and separations. The MCP tool is rubin_alerts.
 - [Twice-daily Rubin changes](${site}/api/today?view=changes&watch=rubin) · [Roman cross-references](${site}/api/today?view=changes&watch=rubin-roman) · [target coordinates and grid transforms](${site}/data/rubin-targets.json). A field overlap does not establish source identity or usable pixels.
 - [Daily Atom feed](${site}/daily.xml) · append ?watch=R18 for only matching editions. The release feed remains separate.

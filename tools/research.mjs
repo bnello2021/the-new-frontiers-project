@@ -2,6 +2,7 @@
 import {readFileSync as read,writeFileSync as write,copyFileSync,existsSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
+import {motionReport} from './motion-data.mjs'
 import {estimate} from './overlap.mjs'
 import {external} from './external.mjs'
 import {foreground} from './sector-results.mjs'
@@ -12,6 +13,7 @@ const here='research/results/', dir='public/data/', json=(p)=>JSON.parse(read(p,
 const sha=b=>createHash('sha256').update(b).digest('hex')
 import {raw} from '../public/settings.mjs'
 function save(name,doc){write(dir+name+'.json',JSON.stringify(doc)+'\n')}
+save('motion',motionReport())
 function csv(name){
   // csv.writer outputs one record per line here. One column may contain commas.
   const [keys,...lines]=read(here+name+'.csv','utf8').trim().split(/\r?\n/)

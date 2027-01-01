@@ -1,6 +1,10 @@
 # Reproduce the experiments
 
-The measured data are public F158 science arrays from Roman Wide Field Instrument Level 3 products. The added features are simple diagnostic shapes or idealized models. A successful match is a localization in a controlled test. We have no ground truth for unknown objects on the native sky.
+The original measured data are public F158 science arrays from Roman Wide Field Instrument Level 3 products. The added features are simple diagnostic shapes or idealized models. A successful match is a localization in a controlled test. We have no ground truth for unknown objects on the native sky.
+
+## Motion and brightness at two Rubin alerts
+
+[R19](motion.md) adds F062 and F158 Roman images, Rubin alert pixels, prior positions, template dates and 15 comparisons. Use its own small Python environment and [offline replay](motion.py). The independent Claude and Gemini readings are in [motion-reviews.json](../public/data/motion-reviews.json).
 
 ## Revisit the two Roman positions
 

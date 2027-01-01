@@ -108,7 +108,7 @@ out('data/continuity.json',{
  ],
  terms:repo+'/blob/'+tag+'/NOTICE.md',corrections:repo+'/issues',guide:site+'/about#continuity'
 })
-const directory={client,citation:citationFile,continuity,dailyFeed:site+'/daily.xml',rubin:site+'/api/rubin',romanRubin:site+'/api/today?view=changes&watch=rubin-roman',alertTargets:site+'/data/rubin-targets.json',daily:site+'/api/today',watch:site+'/api/today?view=watch',history:site+'/api/today?view=history',priorities:site+'/api/today?view=work',observatoryGuide:site+'/data/observatories.json',linkedRecords,
+const directory={client,motion:site+'/data/motion.json',motionReviews:site+'/data/motion-reviews.json',citation:citationFile,continuity,dailyFeed:site+'/daily.xml',rubin:site+'/api/rubin',romanRubin:site+'/api/today?view=changes&watch=rubin-roman',alertTargets:site+'/data/rubin-targets.json',daily:site+'/api/today',watch:site+'/api/today?view=watch',history:site+'/api/today?view=history',priorities:site+'/api/today?view=work',observatoryGuide:site+'/data/observatories.json',linkedRecords,
  observatories:directoryEntries.map(({id,label,coverage,records,openTasks,profile})=>({id,label,coverage,records,openTasks,profile})),bundle:site+'/api/next?who=agent&stage=fresh&minutes=12&bundleBytes=10000',ideas:site+'/data/related-methods.json',input:site+'/api/input?id=W23&input=1',name:projectName,release,version,scope:'Independent astronomy index of Roman images, with references to other observatories. The first collection covers Roman commissioning. Counts overlap across observatories and can include plans.',
 records:catalog.length,distinctSourceLinks:new Set(catalog.map(r=>r.url)).size,groups:counts,topics:byTopic(catalog,tasks,runs),
 replicationTasks:tasks.filter(t=>t.example).map(t=>t.id),fresh:site+'/api/next?who=agent&stage=fresh&delivery=inline&minutes=12&mb=0.01',researchRuns:runs.length,openTasks:tasks.filter(q=>q.status==='open').length,projects:site+'/projects',first:site+'/api/next?who=agent&minutes=15&mb=1&limit=1',
@@ -153,6 +153,8 @@ const recordsets=[
  ['response-comparisons.json','R17 matched comparison averages'],['response-comparisons.csv','R17 paired comparison measurements'],
  ['rubin-targets.json','Roman map positions, grid geometry and saved image locations for Rubin matching'],
  ['rubin-baseline.json','Initial ALeRCE object IDs and Roman COSMOS observation dates, superseded by scheduled searches'],
+ ['motion.json','R19. Two Roman and Rubin fields, PSF fits, alternative models, original pixels and replay links'],
+ ['motion-reviews.json','R19. Independent Claude and Gemini readings, prompt, image hashes and analyst notes'],
  ['rubin-example.json','W43. Two Rubin detections, one reference position and the C3 image grid'],
  ['submission.schema.json','Form for contributing a finding']
 ].map(([name,description])=>{let path='data/'+name,b=read('public/'+path);return {name,description,url:site+'/'+path,bytes:b.length,sha256:sha(b)}})

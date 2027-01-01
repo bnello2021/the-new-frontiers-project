@@ -77,7 +77,7 @@ function publishOutcomes(tasks,examples){
   const result=r.data.startsWith(raw)?r.data.slice(raw.length):'public'+new URL(r.data).pathname
   const bytes=read(result)
   return {id:r.id,title:r.title,kind:'experiment',status:r.status,observatories:r.observatories,
-   outcome:negative.has(r.id)?'negative':r.id==='R18'?'inconclusive':'measurement',
+   outcome:negative.has(r.id)?'negative':['R18','R19'].includes(r.id)?'inconclusive':'measurement',
    summary:r.summary,limits:r.limits,next:r.next,link:r.link,
    evidence:{url:r.data.replace(raw,raw.replace('/main/','/v'+version+'/')),bytes:bytes.length,sha256:digest(bytes)},
    ...r.correction?{correction:r.correction}:{},...r.supplement?{supplement:r.supplement}:{}}

@@ -1,6 +1,6 @@
 {
   "task": "W27",
-  "release": "2026-12-31",
+  "release": "2027-01-01",
   "status": "positive",
   "method": "CPython 3.12 random.Random MT19937 seed 27122026. Permute whole Gemini responses within the six target-count and streak strata in file order 10,000 times. Count common misses per planted target. Use inverse empirical CDF for the central range.",
   "evidence": [

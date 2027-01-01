@@ -1189,5 +1189,35 @@
       "roman",
       "rubin"
     ]
+  },
+  {
+    "id": "W44",
+    "title": "Does the local background change the two Rubin residuals?",
+    "topic": "transients",
+    "type": "experiment",
+    "who": "human+agent",
+    "minutes": 60,
+    "mb": 2.0,
+    "question": "At RF0584 and RF0602, does estimating the background away from the object change the fitted brightness or the residual at the selected alert peak?",
+    "inputs": [
+      "/review/motion/inputs.json",
+      "/review/motion/measurements.npz",
+      "/review/motion/checks.json",
+      "repo:research/motion.py"
+    ],
+    "records": [
+      "RF0584",
+      "RF0602"
+    ],
+    "method": "Check hashes and load the numeric arrays with allow_pickle=False. Reproduce R19 using Python 3.12, NumPy 2.3.5 and SciPy 1.16.3. Keep both fitted direct centers fixed. On each difference image compare the original joint sky plane with a constant and a plane fitted only in the 9 to 12 pixel annulus about the predicted star. Reject invalid variance and mask values outside 0 and 32. Fit displacement and net change on the original eight-pixel disk, then add the alert-position PSF. Keep the same pixels for all three backgrounds. Propagate sky uncertainty and state your covariance assumptions.",
+    "deliver": "Give the three backgrounds for each field, pixel counts, both change estimates with and without the extra component, the extra amplitude, errors, signed shifts from baseline and any excluded fit. Explain whether the follow-up priority changes.",
+    "stop": "Stop at six comparisons on the two archived detections. Do not count repeated fits or the two broker reports as new visits. A fitted component at an already selected position cannot establish a transient.",
+    "experiment": "motion",
+    "status": "open",
+    "priority": 44,
+    "observatories": [
+      "roman",
+      "rubin"
+    ]
   }
 ]

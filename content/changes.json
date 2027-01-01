@@ -359,5 +359,22 @@
     "summary": "The live feed shows selected Rubin detections from Fink and ALeRCE. Each scheduled edition checks the catalog and Roman F158 grids, filters repeated alerts by their exact source IDs, and links the evidence to watches. W43 tests the difference between a nearby position and a shared field.",
     "path": "/rubin",
     "inventory": "https://newfrontiersproject.org/data/manifest.json"
+  },
+  {
+    "release": "2027-01-01",
+    "version": "1.13.0",
+    "published": "2027-01-01T16:35:27Z",
+    "action": "add",
+    "records": 891,
+    "runs": [
+      "R19"
+    ],
+    "tasks": [
+      "W44"
+    ],
+    "title": "Two Rubin alerts near moving Roman sources",
+    "summary": "R19 tests motion and brightness changes at RF0584 and RF0602. Inspect the aligned images, independent Claude and Gemini reviews, 15 comparison alerts and reproducible pixel fits. W44 tests a different background estimate. The R19 watch follows both map positions.",
+    "path": "/motion",
+    "inventory": "https://newfrontiersproject.org/data/manifest.json"
   }
 ]

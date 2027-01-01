@@ -40,6 +40,8 @@ export function rubinPage(){
  <div class="nf-between"><strong>Roman × Rubin</strong>${followButton('rubin-roman')}</div>
  <p id="nf-saved-state" role="status">Follow matching alerts on this device.</p><p><a href="/daily.xml?watch=rubin-roman">Subscribe via Atom</a></p>
  <a href="/today#nf-watches" class="nf-secondary">Manage my watchlist ${icon('arrow',14)}</a></section>
+ <section class="nf-box nf-feature"><div class="nf-between"><span class="nf-label">Study · R19</span>${followButton('R19')}</div>
+ <a href="/motion" class="nf-lead"><h3>Did two moving stars brighten? ${icon('arrow',18)}</h3></a><p>Compare the pixels behind RF0584 and RF0602 with the readings from Claude and Gemini.</p></section>
  <section class="nf-box nf-feature"><span class="nf-label">Open task · W43</span>
  <a class="nf-lead" href="/work?task=W43"><h3>Is this the same object? ${icon('arrow',17)}</h3></a>
  <p>Try the position and field tests on two real detections. A close alignment can be a coincidence.</p>

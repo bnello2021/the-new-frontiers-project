@@ -1,6 +1,6 @@
 # Exoplanets · The New Frontiers Project
 
-2026-12-31 · 60 records
+2027-01-01 · 60 records
 
 Entries overlap. Separate plans and reports from measured results. Follow primary sources for updates.
 

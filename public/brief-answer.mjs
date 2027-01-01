@@ -32,7 +32,7 @@ export function dailyFilter(normalized){
  const record=normalized.match(/\brf\d{4}\b/g)
  if(record?.length===1)return record[0].toUpperCase()
  const rubin=/\b(rubin|lsst)\b/.test(normalized)
- const exp=normalized.match(/\br(?:0\d|1[0-8])\b/g)
+ const exp=normalized.match(/\br(?:0\d|1\d)\b/g)
  if(exp?.length===1)return exp[0].toUpperCase()
  if(rubin&&/\b(roman|wfirst)\b/.test(normalized))return 'rubin-roman'
  if(rubin)return 'rubin'
