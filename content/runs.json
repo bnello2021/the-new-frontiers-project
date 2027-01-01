@@ -382,5 +382,22 @@
       "euclid",
       "gaia"
     ]
+  },
+  {
+    "id": "R20",
+    "title": "How much does the sky estimate matter?",
+    "status": "background sensitive, both leads unresolved",
+    "summary": "We tested three sky estimates on the same two Rubin visits. With a sky plane measured in a ring, the RF0584 extra peak fell from 528 to 379 nJy and the RF0602 net change rose from 297 to 397 nJy. The paired differences amount to 1.19 and 0.97 formal errors. Allowing a second component lowers the RF0602 net estimate to 312 ± 204 nJy. Claude and Gemini separately reviewed the fits. Neither found a secure detection.",
+    "limits": "One selected visit per field. The same pixels enter multiple fits. Conditional errors include shared sky uncertainty but omit unknown pixel correlations, calibration, selection and position uncertainties. Both reviews used our rounded numbers.",
+    "link": "/background",
+    "data": "/data/background.json",
+    "next": [
+      "W45",
+      "W44"
+    ],
+    "observatories": [
+      "roman",
+      "rubin"
+    ]
   }
 ]

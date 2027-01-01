@@ -108,7 +108,7 @@ async function showRecord(id){
  modal(id+'   /   '+groups[r.source][0],`<div class="meta">${badge(r.subject)}${r.ai?`<span class="ai">${icon('spark',14)}${esc(r.ai)}</span>`:''}</div>
  <h2 id="dialog-title">${esc(r.title)}</h2><p class="small">${esc(r.by)}${r.date?' · '+date(r.date):''} · ${esc(r.ref)}</p>
  ${r.note?`<p>${esc(r.note)}</p>`:''}
-  ${['RF0584','RF0602'].includes(id)?`<p>${arrow('/motion#'+id,'R19 · Compare the Roman and Rubin images')}</p>`:''}
+  ${['RF0584','RF0602'].includes(id)?`<p>${arrow('/motion#'+id,'R19 · Compare the Roman and Rubin images')}</p><p>${arrow('/background#'+id,'R20 · Test a different sky estimate')}</p>`:''}
  ${pin?pin.visible?`<p>${arrow('/rubin?watch='+id,'Rubin alerts within 2″')} · ${arrow('/today?watch='+id,'Saved editions')}<br><small>Save this record to follow its map position. ${pin.moving?'Moving targets also require an ephemeris.':'A nearby detection may be unrelated.'}</small></p>`:'<p>This map position stays below Rubin’s horizon in Chile.</p>':''}
  ${r.revision?`<h3>Later version · ${date(r.revision.date)}</h3><p>${esc(r.revision.summary)} ${arrow(r.revision.url,'Read the update',true)}</p>`:''}
  <p class="evidence">${esc(groups[r.source][1])}</p>

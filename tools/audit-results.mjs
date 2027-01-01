@@ -4,6 +4,11 @@ import {site,release,raw,version} from '../public/settings.mjs'
 import {checkResult} from '../public/agents/packet.mjs'
 
 const items={
+ W44:['background','inconclusive',
+ 'Keep both direct positions fixed. In each original difference image fit an eight-pixel disk with a joint sky plane, then with a constant and plane from a disjoint annulus. Repeat with a PSF at the selected alert. Propagate ring and shared-pixel covariance.',
+ 'RF0584 extra flux changed from +528 ± 225 to +379 ± 212 nJy with the ring plane, a paired shift of −149 ± 125. RF0602 net change rose from +297 ± 161 to +397 ± 157 nJy, a paired shift of +101 ± 104. With the extra PSF the latter estimate is +312 ± 204. All six comparisons succeeded.',
+ 'One selected visit per field. Conditional errors omit pixel correlations, calibration, PSF error and peak selection. Both external reviewers used the same numbers.',
+ 'Use W45 to check for a separate r-band visit before looking for a fixed residual at RF0584 or a change along the RF0602 track.'],
  W41:['transfer','inconclusive',
  'Hold out one visit at a time for R and C3. Pick an axial medoid angle and median aligned offset and width on the other three dates. Estimate the held-out background and height outside nine pixels. Test each model on the same two halves outside the hidden five-pixel center. Require lower median absolute error on both halves than a constant before adjusting the aperture.',
  'The transferred shape passed 3 of 4 R visits and 4 of 4 C3 visits. On October 7 at R one side had a negative height. The unchanged estimate was retained. R’s November 6 minus October 29 difference was 1.384743 originally, 0.498742 with separate same-date fits, and 1.362585 with the transferred shape. C3 gave 0.016384, 0.044756 and −0.078163 respectively. Transfer had smaller mean error than the same-date candidate on 0 of 3 comparable R visits and 2 of 4 C3 visits.',
@@ -55,7 +60,7 @@ export function publishExamples(tasks){
      const inputs=p.inputs.map(t=>t.sha256)
      if(JSON.stringify(inputs)!==JSON.stringify(Object.values(original[p.id])))throw Error('Audit input changed. Review before publishing.')
      const report={task:p.id,release,status,method,evidence:[site+path,file(path).sha256,...inputs],result,limits,next,
-       sources:[...p.inputs.map(t=>t.url),site+path,...(['W37','W41'].includes(p.id)?[JSON.parse(read('public'+path)).plan,'https://github.com/bnello2021/the-new-frontiers-project/blob/main/research/'+(p.id==='W41'?'stripe_transfer':'streak')+'.py']:['https://github.com/bnello2021/the-new-frontiers-project/blob/main/research/audit-plan.md'])]}
+       sources:[...p.inputs.map(t=>t.url),site+path,...(p.id==='W44'?[JSON.parse(read('public'+path)).plan,site+'/review/background/checks.json',site+'/data/background-reviews.json']:['W37','W41'].includes(p.id)?[JSON.parse(read('public'+path)).plan,'https://github.com/bnello2021/the-new-frontiers-project/blob/main/research/'+(p.id==='W41'?'stripe_transfer':'streak')+'.py']:['https://github.com/bnello2021/the-new-frontiers-project/blob/main/research/audit-plan.md'])]}
      mkdirSync('public'+dir,{recursive:true})
      write('public'+dir+'/result.json',JSON.stringify(report,null,2)+'\n')
      paths.push(path)
@@ -77,7 +82,7 @@ function publishOutcomes(tasks,examples){
   const result=r.data.startsWith(raw)?r.data.slice(raw.length):'public'+new URL(r.data).pathname
   const bytes=read(result)
   return {id:r.id,title:r.title,kind:'experiment',status:r.status,observatories:r.observatories,
-   outcome:negative.has(r.id)?'negative':['R18','R19'].includes(r.id)?'inconclusive':'measurement',
+   outcome:negative.has(r.id)?'negative':['R18','R19','R20'].includes(r.id)?'inconclusive':'measurement',
    summary:r.summary,limits:r.limits,next:r.next,link:r.link,
    evidence:{url:r.data.replace(raw,raw.replace('/main/','/v'+version+'/')),bytes:bytes.length,sha256:digest(bytes)},
    ...r.correction?{correction:r.correction}:{},...r.supplement?{supplement:r.supplement}:{}}

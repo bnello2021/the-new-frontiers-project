@@ -52,3 +52,9 @@ The original candidate studies are [Skydex B48 in the Euclid Deep Field South](h
 - This work has made use of the Quick Release (Q1) data from the Euclid mission of the European Space Agency (ESA). See the [Euclid Q1 MER catalog at NASA/IPAC IRSA](https://doi.org/10.26131/IRSA602) and [release information](https://irsa.ipac.caltech.edu/data/Euclid/docs/overview_q1.html).
 - The [Hubble Source Catalog v3](https://archive.stsci.edu/hst/hsc/) from STScI and MAST provided a check on NASA/ESA Hubble observations in programs 9822 and 12328. We also queried [ESA Gaia DR3](https://www.cosmos.esa.int/web/gaia/dr3) as processed by the Gaia Data Processing and Analysis Consortium.
 - Claude (Anthropic) and Gemini (Google) provided separate visual and numerical assessments. Model names, disclosed uncertainty about the Gemini version, inputs, responses and analyst checks are in the [review record](public/data/motion-reviews.json). These are AI-generated opinions. Neither provider endorses the study.
+
+## R20 and the Roman and Rubin review queue
+
+R20 reuses the two R19 visits and the earlier tracks credited above. The [review record](public/data/background-reviews.json) preserves separate judgments by Claude and Gemini on the same numerical summary. Analyst corrections are listed separately. The project operator initiated those reviews manually.
+
+The [review packets](research/lead-packets.md) use the Rubin, ALeRCE, Fink, Roman, MAST and Gaia resources cited above. The [Roman index](public/data/lead-coverage.json) lists the three STScI MAST queries for the commissioning F158 products. Individual evidence records link to the originating images, object lookups and product dates when available. Packet displays are derived from those public data. The original providers retain their rights and acknowledgment requirements.

@@ -23,7 +23,7 @@ const req=(method,params={})=>({jsonrpc:'2.0',id:61,method,params})
 async function post(message,headers={}){
  return json('/mcp',200,{method:'POST',body:JSON.stringify(message),headers:{accept:'application/json, text/event-stream','content-type':'application/json',...headers}})
 }
-const pages={'/':'Explore','/motion':'Did two moving stars brighten','/rubin':'Rubin alerts','/today':'Research brief · Closes 8 a.m. and 8 p.m. ET','/positions':'A peak or a streak','/review/revisit':'Blind review sheet','/observatories':'Research by telescope','/ideas':'Methods worth borrowing','/library':'Research library','/projects':'Projects in view','/experiments':'Look twice','/work':'Open work','/results':'What we’ve tried','/for-agents':'Start with one request','/review/':'Look for the same curve twice','/updates':'Recent submissions','/about':'What the index counts','/llms.txt':'/mcp','/robots.txt':'Allow: /','/feed.xml':'<feed','/sitemap.xml':'<urlset'}
+const pages={'/':'Explore','/leads':'Review new leads','/background':'How much does the sky estimate matter','/motion':'Did two moving stars brighten','/rubin':'Rubin alerts','/today':'Research brief · Closes 8 a.m. and 8 p.m. ET','/positions':'A peak or a streak','/review/revisit':'Blind review sheet','/observatories':'Research by telescope','/ideas':'Methods worth borrowing','/library':'Research library','/projects':'Projects in view','/experiments':'Look twice','/work':'Open work','/results':'What we’ve tried','/for-agents':'Start with one request','/review/':'Look for the same curve twice','/updates':'Recent submissions','/about':'What the index counts','/llms.txt':'/mcp','/robots.txt':'Allow: /','/feed.xml':'<feed','/sitemap.xml':'<urlset'}
 for(const [path,label]of Object.entries(pages)){
  await check(path,async()=>{
    const r=await get(path)
@@ -33,7 +33,7 @@ for(const [path,label]of Object.entries(pages)){
    assert(t.includes(label),'Unexpected response for '+path)
  })
 }
-for(const path of ['/site.mjs','/motion.mjs','/rubin.mjs','/rubin-curve.mjs','/move.mjs','/collection.mjs','/observatories.mjs','/compare.mjs','/review/panel.mjs','/assist.mjs','/inspector.mjs','/probe.mjs']){
+for(const path of ['/site.mjs','/leads.mjs','/lead-replies.mjs','/background.mjs','/motion.mjs','/rubin.mjs','/rubin-curve.mjs','/move.mjs','/collection.mjs','/observatories.mjs','/compare.mjs','/review/panel.mjs','/assist.mjs','/inspector.mjs','/probe.mjs']){
  await check(path,async()=>{
    const r=await get(path)
    assert.equal(r.status,200)
@@ -46,9 +46,9 @@ await check('Discovery',async()=>{
  assert.equal(index.records,891)
  assert.equal(index.name,projectName)
  assert.equal(index.version,version)
- assert.equal(index.researchRuns,20)
+ assert.equal(index.researchRuns,21)
  const protocol=await json('/openapi.json')
- assert.equal(Object.keys(protocol.paths).length,13)
+ assert.equal(Object.keys(protocol.paths).length,14)
  const t=await json('/api/topic?topic=exoplanets')
  assert.equal(t.records,60)
  const subset=await get('/topics/exoplanets.ndjson')
@@ -122,7 +122,7 @@ await check('Bounded all-in-one jobs, previous reports and experiment checks',as
  assert.equal(hash(Buffer.from(w.text)),w.portable.sha256)
  assert.equal(w.stage,'fresh')
  assert.equal((await json('/api/next?bundleBytes=10')).items.length,0)
- assert.equal((await json('/api/next?stage=repeat&limit=25')).total,7)
+ assert.equal((await json('/api/next?stage=repeat&limit=25')).total,8)
  assert.equal((await json('/api/runs?id=R15&detail=1')).counts.verifiedScores,8910)
  assert.equal((await json('/api/runs?id=R16&detail=1')).counts.atLeastObserved,77)
  const examples=(await json('/data/manifest.json')).examples
@@ -181,7 +181,7 @@ await check('MCP negotiation and calls',async()=>{
  const hdr={'mcp-protocol-version':version,'mcp-method':'server/discover'}
  assert((await post(req('server/discover',{_meta}),hdr)).result.supportedVersions.includes(version))
  const list=await post(req('tools/list',{_meta}),{...hdr,'mcp-method':'tools/list'})
- assert.equal(list.result.tools.length,13)
+ assert.equal(list.result.tools.length,14)
  const detail=await post(req('tools/call',{_meta,name:'get_packet',arguments:{id:'W03'}}),{...hdr,'mcp-method':'tools/call','mcp-name':'get_packet'})
  assert.equal(detail.result.structuredContent.id,'W03')
  const getOnly=await get('/mcp')
@@ -228,6 +228,55 @@ await check('Signed signal probe, two visits, 12 angles and a verified image',as
  assert.equal(summary.higher,7)
  assert.equal(summary.primary.diff,.030134)
  await json('/api/case?study=response&id=COSJ100134%2B022039',404)
+})
+await check('W44 fitted values, unedited reviews and independent follow-up',async()=>{
+ const report=await json('/data/background.json')
+ const result=await json('/api/runs?id=R20&detail=1')
+ assert.deepEqual(report.cases,result.cases)
+ assert.deepEqual(result.counts,{fields:2,skyChoices:3})
+ for(const f of Object.values(report.evidence)){
+  const res=await get(f.path)
+  assert.equal(res.status,200)
+  const body=Buffer.from(await res.arrayBuffer())
+  assert.equal(hash(body),f.sha256)
+  assert.equal(body.length,f.bytes)
+ }
+ const reviews=await json('/data/background-reviews.json')
+ assert.deepEqual(reviews.reviews.map(x=>x.name),['Claude','Gemini'])
+ assert(reviews.reviews.every(x=>hash(x.response)===x.responseSha256&&x.promptSha256===reviews.prompt.sha256))
+ assert.equal((await json('/api/record?id=RF0584')).followUp.background.experiment,'R20')
+ assert.equal((await json('/examples/W44/result.json')).task,'W44')
+ assert.equal((await json('/packets/W45.json')).stage,'fresh')
+ assert((await json('/api/today?view=work&watch=R20')).items.some(t=>t.id==='W45'))
+})
+await check('Roman and Rubin queue, manual packets and MCP attachments',async()=>{
+ const current=await json('/api/leads?limit=1')
+ assert.equal(current.reviewMode,'manual')
+ assert.equal(current.followUp.fields.length,2)
+ const q=await json('/api/leads?date=2027-01-01-am&filter=new')
+ assert.equal(q.items.length,2)
+ assert.equal(q.counts.repeat,3)
+ assert.deepEqual(q.items.map(g=>g.id),['RF0584','RF0602'])
+ const local=address=>new URL(address).pathname+new URL(address).search
+ for(const g of q.items){
+  const p=await json(local(g.packet)),a=await json(local(g.audit)),e=await json(local(g.evidence))
+  assert.equal(p.stage,'blind')
+  assert.equal(a.stage,'audit')
+  assert(!a.image)
+  assert.equal(hash(a.text),e.item.review.auditSha256)
+  assert.equal(hash(p.text),e.item.review.blindSha256)
+  assert.equal(hash(Buffer.from(p.image.base64,'base64')),e.item.plate.sha256)
+  assert(!p.text.includes(g.id)&&!p.text.includes(g.source))
+ }
+ const args=Object.fromEntries(new URL(q.items[0].packet).searchParams)
+ const rpc=(await post(req('tools/call',{name:'review_leads',arguments:args}))).result
+ const [t,img]=rpc.content
+ assert.equal(hash(Buffer.from(img.data,'base64')),rpc.structuredContent.image.sha256)
+ assert.equal(img.mimeType,'image/png')
+ assert.equal(JSON.parse(t.text).sha256,rpc.structuredContent.sha256)
+ assert(!t.text.includes('base64'))
+ await json('/api/leads?view=packet',400)
+ await json('/api/leads?url=https%3A%2F%2Fexample.org',400)
 })
 await check('Motion study, pixel archive, agent evidence and W44',async()=>{
  const report=await json('/data/motion.json')
@@ -283,7 +332,7 @@ await check('Live Rubin selection, source status, Roman targets, watches and MCP
  assert.equal(rpc.result.structuredContent.version,version)
  const q=await json('/api/ask?q=What+Rubin+alerts+match+Roman+today')
  assert.equal(q.watch,'rubin-roman')
- for(const key of ['rubin','rubin-roman','RF0820','R19']){
+ for(const key of ['rubin','rubin-roman','RF0820','R19','R20']){
   const t=await json('/api/today?watch='+key)
   assert.equal(t.watch,key)
   assert(t.links.atom.endsWith('watch='+key))
@@ -315,7 +364,7 @@ await check('Daily brief, watch routing, paginated history and MCP agreement',as
  console.log('Daily',t.editionId,t.storage,t.health,t.counts.matched,t.notice||'')
  if(origin===site)assert.equal(t.storage,'durable')
  const watch=await json('/api/today?view=watch&limit=25')
- assert.equal(watch.total,33)
+ assert.equal(watch.total,34)
  assert.equal(watch.nextOffset,25)
  assert(watch.items.some(w=>w.id==='R18'))
  const work=await json('/api/today?view=work&watch=R18')
@@ -474,7 +523,7 @@ await check('Unreviewed metadata or labeled fallback',async()=>{
 })
 await check('Result search, negative work and empty task filters',async()=>{
  const entries=await json('/api/runs?kind=all')
- assert.equal(entries.total,27)
+ assert.equal(entries.total,29)
  const page=await json('/api/runs?kind=all&limit=1&offset=1')
  assert.equal(page.nextOffset,2)
  assert.equal(page.items[0].id,entries.items[1].id)

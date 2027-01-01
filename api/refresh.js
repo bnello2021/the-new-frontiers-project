@@ -1,10 +1,10 @@
 import {timingSafeEqual} from 'node:crypto'
 import {editionAt} from '../lib/edition-time.mjs'
-import {scheduledRead} from '../lib/today.mjs'
+import {scheduledRead,prepareLeads} from '../lib/today.mjs'
 
 // Vercel uses UTC. Only the Eastern cutoff and its recovery window may run.
 // The public routes and this function use the same lease and source retry rules.
-export function makeRefresh({clock=Date.now,read=scheduledRead,secret=process.env.CRON_SECRET}={}){
+export function makeRefresh({clock=Date.now,read=scheduledRead,prepare=prepareLeads,secret=process.env.CRON_SECRET}={}){
  return async function refresh(req,res){
   res.setHeader('Cache-Control','private, no-store')
   res.setHeader('Content-Type','application/json; charset=utf-8')
@@ -31,6 +31,10 @@ export function makeRefresh({clock=Date.now,read=scheduledRead,secret=process.en
     ...collecting?{pendingEditionId:issue.pendingEditionId,checkAgainAt:issue.checkAgainAt}:{},
     firstTrigger:issue.firstTrigger,firstAttemptAt:issue.firstAttemptAt,lastSavedAt:issue.readAt,
     health:issue.health,retryAt:issue.retryAt,sha256:issue.download?.sha256}
+   if(current){
+    try{receipt.leads=await prepare(issue,now+67500)}
+    catch{receipt.leads={status:'deferred'}}
+   }
    console.info('Edition check',JSON.stringify(receipt))
    return finish(current?200:collecting?202:503,receipt)
   }catch{

@@ -86,6 +86,7 @@ for(const t of runs){
  assert(t.next.every(k=>tasks.some(w=>w.id===k)))
  for(const path of [t.link,t.data])checkURL(path,t.id)
 }
+for(const item of Object.values(data('background').evidence))verify(local(item.url),item)
 for(const item of Object.values(data('motion').evidence)){
  if(item.sha256)verify(local(item.url),item)
 }

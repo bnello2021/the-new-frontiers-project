@@ -50,11 +50,11 @@ test('W38 result formats require exposure and both original hashes',()=>{
 test('search across published outcomes preserves the default experiment view and traceable evidence',()=>{
  const old=lookup('runs')
  const records=lookup('runs',{kind:'all',detail:true})
- assert.equal(old.items.length,20)
- assert.equal(records.total,27)
+ assert.equal(old.items.length,21)
+ assert.equal(records.total,29)
  assert.equal(records.version,version)
  assert.equal(records.release,release)
- assert.equal(lookup('runs',{kind:'report'}).total,7)
+ assert.equal(lookup('runs',{kind:'report'}).total,8)
  assert.equal(lookup('runs',{id:'W25'}).outcome,'negative')
  assert(lookup('runs',{outcome:'negative'}).items.some(x=>x.id==='R02'))
  assert(lookup('runs',{q:'band R18'}).items.some(x=>x.id==='R18'))
@@ -83,13 +83,13 @@ test('the bounded queue explains empty filters and its defaults match both contr
  assert(missing.suggestion&&missing.results.endsWith('/results'))
  assert.equal(lookup('next').items.length,1)
  const counts=load('data/tasks').reduce((c,r)=>{if(r.portable)c[r.portable.kind]++;return c},{'source notes':0,'task data':0})
- assert.deepEqual(counts,{'source notes':10,'task data':9})
+ assert.deepEqual(counts,{'source notes':10,'task data':10})
  for(const [action,n] of [['today',10],['next',1],['latest',10],['search',5]]){
   const desc=actions[action].inputSchema.properties.limit.description
   assert(desc.includes('Default '+n+','))
   assert.equal(load('openapi').paths['/api/'+action].get.parameters.find(p=>p.name==='limit').description,desc)
  }
- for(const t of tools)assert.equal(t.annotations.openWorldHint,['daily_brief','ask_research','latest_leads','rubin_alerts'].includes(t.name))
+ for(const t of tools)assert.equal(t.annotations.openWorldHint,['daily_brief','ask_research','latest_leads','rubin_alerts','review_leads'].includes(t.name))
 })
 test('Cycle 1 separates planned methods from previous sample selection',()=>{
  const audit=load('data/cycle1-ai')

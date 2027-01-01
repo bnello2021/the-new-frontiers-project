@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much does the sky estimate matter? · The New Frontiers Project</title><meta name="description" content="Compare six fits on two Rubin visits at moving Roman sources. See what changed and how Claude and Gemini interpreted it."><meta name="theme-color" content="#0b0f17">
+<link rel="canonical" href="https://newfrontiersproject.org/background"><link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="help" type="text/plain" href="/llms.txt"><link rel="service-desc" type="application/json" href="/openapi.json"><link rel="alternate" type="application/json" title="Research index" href="/data/index.json">
+<link rel="preload" as="font" href="/assets/dm-sans.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/inside.css"><link rel="stylesheet" href="/responsive.css"><link rel="alternate" href="/feed.xml" title="The New Frontiers Project releases" type="application/atom+xml"><link rel="alternate" href="/llms.txt" type="text/plain"><link rel="service-desc" href="/openapi.json" type="application/json"><link rel="alternate" type="application/json" href="/data/index.json">
+<meta property="og:title" content="How much does the sky estimate matter? · The New Frontiers Project"><meta property="og:description" content="Compare six fits on two Rubin visits at moving Roman sources. See what changed and how Claude and Gemini interpreted it."><meta property="og:image" content="https://newfrontiersproject.org/review/motion/two-fields.png"><meta property="og:url" content="https://newfrontiersproject.org/background"><meta property="og:type" content="website">
+<link rel="stylesheet" href="/daily.css"><link rel="alternate" type="application/atom+xml" title="Daily research editions" href="/daily.xml"><link rel="alternate" type="application/json" title="Daily brief" href="/api/today">
+<script type="module" src="/site.mjs"></script><script type="module" src="/daily.mjs"></script>
+
+<link rel="stylesheet" href="/motion.css"><link rel="stylesheet" href="/background.css"><link rel="alternate" type="application/json" title="R20 evidence" href="/data/background.json"><script type="module" src="/background.mjs"></script>
+
+
+</head><body data-page="background"><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap top-inner"><a class="brand" href="/"><img height="37" width="37" src="/assets/icon.svg" alt=""><span>The <strong>New Frontiers</strong> Project</span></a>
+ <nav aria-label="Main navigation" id="nav"><a href="/" >Explore</a><a href="/today" >Today</a><a href="/rubin" >Rubin</a><a href="/library" >Library</a><a href="/observatories" >Observatories</a><a href="/experiments" aria-current="page">Experiments</a><a href="/work" >Open work</a><a href="/for-agents" >For agents</a></nav>
+ <div class="utilities"><a href="/library?saved=1" class="btn-icon saved-link" aria-label="Saved records" title="Saved records"><svg class="icon i-mark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4a1.8 1.8 0 0 1 1.8-1.5h8.4A1.8 1.8 0 0 1 18 4v17l-6-4.3-6 4.3z"/></svg><span hidden data-count></span></a>
+ <a class="git" href="https://github.com/bnello2021/the-new-frontiers-project" target="_blank" rel="noreferrer" aria-label="GitHub repository"><svg class="icon i-github" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.56.1.77-.25.77-.54v-2.13c-3.1.68-3.81-1.34-3.81-1.34-.5-1.35-1.25-1.69-1.25-1.69-1.03-.72.08-.71.08-.71 1.13.08 1.73 1.18 1.73 1.18 1.01 1.76 2.65 1.25 3.31.95.1-.75.39-1.26.71-1.55-2.53-.29-5.18-1.28-5.18-5.65 0-1.25.44-2.27 1.16-3.08-.12-.28-.5-1.45.11-3.03 0 0 .95-.3 3.13 1.18a10.91 10.91 0 0 1 5.7 0c2.17-1.48 3.12-1.18 3.12-1.18.62 1.58.23 2.75.11 3.03a4.45 4.45 0 0 1 1.17 3.08c0 4.39-2.66 5.35-5.2 5.64.41.36.77 1.05.77 2.12v3.18c0 .3.2.65.78.54A11.4 11.4 0 0 0 12 .8Z"/></svg> <span>GitHub</span> <svg class="icon i-diagonal" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a>
+ <button id="menubtn" class="btn-icon" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false"><svg class="icon i-menu" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div></header><main id="main" tabindex="-1"><div class="wrap nf-page mt-page bg-page">
+ <header class="mt-intro">
+ <div class="mt-row"><div class="eyebrow"><span class="rule"></span>R20 · W44 · January 1, 2027</div><div class="nf-head-actions"><button type="button" class="nf-follow" data-follow="R20" aria-label="Watch R20" aria-pressed="false"><svg class="icon i-mark" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4a1.8 1.8 0 0 1 1.8-1.5h8.4A1.8 1.8 0 0 1 18 4v17l-6-4.3-6 4.3z"/></svg><span>Watch</span></button><a class="nf-control" href="/data/background.json">Agent JSON <svg class="icon i-diagonal" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></div></div>
+ <h1>What changes when we measure<br class="bg-wide"> the sky differently<span class="accent">?</span></h1>
+ <p><strong>One signal weakened. The other grew.</strong> We measured the same two Rubin alerts three ways. Neither gives enough evidence for a second source or a change in brightness.</p>
+ <nav class="mt-nav" aria-label="Study sections"><a href="/motion">Original images</a><a href="#test">Sky test</a><a href="#results">All six fits</a><a href="#reviews">Claude &amp; Gemini</a><a href="#next">Next observation</a><a href="#reproduce">Data &amp; code</a></nav>
+ </header>
+ <section id="test" class="mt-section"><div class="bg-pair"><article id="RF0584" class="bg-card">
+ <div class="mt-row"><div><div class="eyebrow">Field A · RF0584</div><h2>Does the peak remain?</h2></div>
+ <a class="bg-cut" href="/motion#RF0584"><img width="68" height="68" src="/review/motion/RF0584-difference.png" alt="Open the Rubin difference image for RF0584"></a></div>
+ <div class="bg-switch" role="group" aria-label="Measurement for RF0584" hidden><button type="button" data-series="net" aria-pressed="false">Net change</button><button type="button" data-series="netWithPeak" aria-pressed="false">Net with peak</button><button type="button" data-series="peak" aria-pressed="true">Extra peak</button></div>
+ <div aria-live="polite"><div class="bg-figure" data-figure="net" hidden>
+ <div class="bg-axis"><span>−400</span><span>0</span><span>+400</span><span>+800</span></div>
+ <div class="bg-row"><div><span>Joint plane</span><b>+191 ± 153</b></div>
+   <div class="bg-track" aria-hidden="true"><i style="left:36.6%;right:38%"><span></span></i></div></div><div class="bg-row"><div><span>Ring average</span><b>+109 ± 147</b></div>
+   <div class="bg-track" aria-hidden="true"><i style="left:30.1%;right:45.4%"><span></span></i></div></div><div class="bg-row"><div><span>Ring plane</span><b>+109 ± 147</b></div>
+   <div class="bg-track" aria-hidden="true"><i style="left:30.1%;right:45.3%"><span></span></i></div></div>
+ <div class="bg-delta"><span>Ring plane minus joint fit</span><strong>−82 ± 101 nJy</strong></div></div><div class="bg-figure" data-figure="netWithPeak" hidden>
+ <div class="bg-axis"><span>−400</span><span>0</span><span>+400</span><span>+800</span></div>
+ <div class="bg-row"><div><span>Joint plane</span><b>−59 ± 186</b></div>
+   <div class="bg-track" aria-hidden="true"><i style="left:12.9%;right:56.1%"><span></span></i></div></div><div class="bg-row"><div><span>Ring average</span><b>−129 ± 182</b></div>
+   <div class="bg-track" aria-hidden="true"><i style="left:7.4%;right:62.2%"><span></span></i></div></div><div class="bg-row"><div><span>Ring plane</span><b>−125 ± 183</b></div>
+   <div class="bg-track" aria-hidden="true"><i style="left:7.7%;right:61.8%"><span></span></i></div></div>
+ <div class="bg-delta"><span>Ring plane minus joint fit</span><strong>−66 ± 55 nJy</strong></div></div><div class="bg-figure" data-figure="peak" >
+ <div class="bg-axis"><span>−400</span><span>0</span><span>+400</span><span>+800</span></div>
+ <div class="bg-row"><div><span>Joint plane</span><b>+528 ± 225</b></div>
+   <div class="bg-track" aria-hidden="true"><i style="left:58.6%;right:3.9000000000000057%"><span></span></i></div></div><div class="bg-row"><div><span>Ring average</span><b>+384 ± 210</b></div>
+   <div class="bg-track" aria-hidden="true"><i style="left:47.8%;right:17.099999999999994%"><span></span></i></div></div><div class="bg-row"><div><span>Ring plane</span><b>+379 ± 212</b></div>
+   <div class="bg-track" aria-hidden="true"><i style="left:47.3%;right:17.400000000000006%"><span></span></i></div></div>
+ <div class="bg-delta"><span>Ring plane minus joint fit</span><strong>−149 ± 125 nJy</strong></div></div></div>
+ <p>The extra peak weakens by 28% when the sky comes from a ring around the star. The shift is only 1.19 times its paired error. A second source remains uncertain.</p>
+ <div class="mt-meta">200 disk pixels · 197 ring pixels · 0 rejected</div></article><article id="RF0602" class="bg-card">
+ <div class="mt-row"><div><div class="eyebrow">Field B · RF0602</div><h2>Did the star brighten?</h2></div>
+ <a class="bg-cut" href="/motion#RF0602"><img width="68" height="68" src="/review/motion/RF0602-difference.png" alt="Open the Rubin difference image for RF0602"></a></div>
+ <div class="bg-switch" role="group" aria-label="Measurement for RF0602" hidden><button type="button" data-series="net" aria-pressed="true">Net change</button><button type="button" data-series="netWithPeak" aria-pressed="false">Net with peak</button><button type="button" data-series="peak" aria-pressed="false">Extra peak</button></div>
+ <div aria-live="polite"><div class="bg-figure" data-figure="net" >
+ <div class="bg-axis"><span>−400</span><span>0</span><span>+400</span><span>+800</span></div>
+ <div class="bg-row"><div><span>Joint plane</span><b>+297 ± 161</b></div>
+   <div class="bg-track" aria-hidden="true"><i style="left:44.6%;right:28.5%"><span></span></i></div></div><div class="bg-row"><div><span>Ring average</span><b>+398 ± 156</b></div>
+   <div class="bg-track" aria-hidden="true"><i style="left:53.5%;right:20.5%"><span></span></i></div></div><div class="bg-row"><div><span>Ring plane</span><b>+397 ± 157</b></div>
+   <div class="bg-track" aria-hidden="true"><i style="left:53.4%;right:20.5%"><span></span></i></div></div>
+ <div class="bg-delta"><span>Ring plane minus joint fit</span><strong>+101 ± 104 nJy</strong></div></div><div class="bg-figure" data-figure="netWithPeak" hidden>
+ <div class="bg-axis"><span>−400</span><span>0</span><span>+400</span><span>+800</span></div>
+ <div class="bg-row"><div><span>Joint plane</span><b>+302 ± 207</b></div>
+   <div class="bg-track" aria-hidden="true"><i style="left:41.2%;right:24.200000000000003%"><span></span></i></div></div><div class="bg-row"><div><span>Ring average</span><b>+334 ± 203</b></div>
+   <div class="bg-track" aria-hidden="true"><i style="left:44.2%;right:21.900000000000006%"><span></span></i></div></div><div class="bg-row"><div><span>Ring plane</span><b>+312 ± 204</b></div>
+   <div class="bg-track" aria-hidden="true"><i style="left:42.3%;right:23.700000000000003%"><span></span></i></div></div>
+ <div class="bg-delta"><span>Ring plane minus joint fit</span><strong>+10 ± 58 nJy</strong></div></div><div class="bg-figure" data-figure="peak" hidden>
+ <div class="bg-axis"><span>−400</span><span>0</span><span>+400</span><span>+800</span></div>
+ <div class="bg-row"><div><span>Joint plane</span><b>−11 ± 255</b></div>
+   <div class="bg-track" aria-hidden="true"><i style="left:11.1%;right:46.3%"><span></span></i></div></div><div class="bg-row"><div><span>Ring average</span><b>+103 ± 242</b></div>
+   <div class="bg-track" aria-hidden="true"><i style="left:21.7%;right:37.9%"><span></span></i></div></div><div class="bg-row"><div><span>Ring plane</span><b>+137 ± 244</b></div>
+   <div class="bg-track" aria-hidden="true"><i style="left:24.4%;right:34.900000000000006%"><span></span></i></div></div>
+ <div class="bg-delta"><span>Ring plane minus joint fit</span><strong>+148 ± 132 nJy</strong></div></div></div>
+ <p>The estimated change rises 34% with a ring sky. Let a second source share the signal and the ring-plane estimate falls to +312 ± 204 nJy. A genuine change is still uncertain.</p>
+ <div class="mt-meta">199 disk pixels · 199 ring pixels · 0 rejected</div></article></div>
+ <p class="bg-fine">Dots show estimated flux in nanojanskys (nJy). Bars show one formal error on a shared scale. The vertical line marks zero. Each field contains one Rubin visit.</p>
+ <details class="mt-help"><summary>How to read the three measurements</summary>
+ <p>When we subtract the older image of a moving star, its shift can leave a bright spot beside a dark one. We fit this shift in every row. <strong>Net change</strong> measures how much brighter or fainter the star appears. <strong>Net with peak</strong> lets a possible second source share the light. <strong>Extra peak</strong> measures how much that second source would contribute.</p>
+ <p>The joint plane estimates the background and the star together. The other fits estimate either a constant or a tilted plane in a ring around the star. The same pixels appear in multiple estimates. We included this overlap when we calculated the uncertainty on their differences.</p></details></section>
+ <section class="mt-section" id="results"><div class="mt-section-head"><div class="eyebrow">One image per field · three sky models</div><h2>All six comparisons</h2>
+ <p>Each cell shows the estimate and its formal error, then the difference from the joint fit and its paired error. All six fits succeeded. The disk has an 8-pixel radius and the ring spans 9 to 12 pixels. Values round independently.</p></div>
+ <section class="bg-data"><h3>RF0584 <small>Visit 2026123100101</small></h3>
+ <table><caption>Estimates and changes from the joint fit in nJy</caption>
+ <thead><tr><th scope="col">Sky</th><th scope="col">Net change</th><th scope="col">Net with peak</th><th scope="col">Extra peak</th></tr></thead>
+ <tbody><tr><th scope="row">Joint plane</th><td data-label="Net change"><span>+191 ± 153</span><small>Baseline</small></td><td data-label="Net with peak"><span>−59 ± 186</span><small>Baseline</small></td><td data-label="Extra peak"><span>+528 ± 225</span><small>Baseline</small></td></tr><tr><th scope="row">Ring average</th><td data-label="Net change"><span>+109 ± 147</span><small>−83 ± 101</small></td><td data-label="Net with peak"><span>−129 ± 182</span><small>−69 ± 52</small></td><td data-label="Extra peak"><span>+384 ± 210</span><small>−144 ± 122</small></td></tr><tr><th scope="row">Ring plane</th><td data-label="Net change"><span>+109 ± 147</span><small>−82 ± 101</small></td><td data-label="Net with peak"><span>−125 ± 183</span><small>−66 ± 55</small></td><td data-label="Extra peak"><span>+379 ± 212</span><small>−149 ± 125</small></td></tr></tbody></table></section><section class="bg-data"><h3>RF0602 <small>Visit 2026123100465</small></h3>
+ <table><caption>Estimates and changes from the joint fit in nJy</caption>
+ <thead><tr><th scope="col">Sky</th><th scope="col">Net change</th><th scope="col">Net with peak</th><th scope="col">Extra peak</th></tr></thead>
+ <tbody><tr><th scope="row">Joint plane</th><td data-label="Net change"><span>+297 ± 161</span><small>Baseline</small></td><td data-label="Net with peak"><span>+302 ± 207</span><small>Baseline</small></td><td data-label="Extra peak"><span>−11 ± 255</span><small>Baseline</small></td></tr><tr><th scope="row">Ring average</th><td data-label="Net change"><span>+398 ± 156</span><small>+102 ± 104</small></td><td data-label="Net with peak"><span>+334 ± 203</span><small>+32 ± 54</small></td><td data-label="Extra peak"><span>+103 ± 242</span><small>+114 ± 129</small></td></tr><tr><th scope="row">Ring plane</th><td data-label="Net change"><span>+397 ± 157</span><small>+101 ± 104</small></td><td data-label="Net with peak"><span>+312 ± 204</span><small>+10 ± 58</small></td><td data-label="Extra peak"><span>+137 ± 244</span><small>+148 ± 132</small></td></tr></tbody></table></section>
+ <p class="mt-reading">These estimates use the measured centers in <a class="link" href="/motion#timing">R19</a>. The stars and alert peaks overlap. Assigning more light to one can leave less for the other. We picked the peaks from these same images, so their apparent strength can be exaggerated.</p></section>
+ <section id="reviews" class="mt-section"><div class="mt-section-head"><div class="eyebrow">Independent review · one supervised round</div><h2>What would convince the reviewers?</h2>
+ <p>Both received the same rounded measurements in fresh sessions. Neither saw the other response. They evaluated one shared analysis, with no new observations.</p></div>
+ <div class="mt-reviewers"><div><h3>Claude <small>Opus 5.6</small></h3>
+ <p>Would spend the next observation on RF0584. A measurement precise to about 100 nJy could test whether the extra peak persists at the same position.</p>
+ <details><summary>First response from Claude</summary><blockquote>Neither interpretation is established. Both remain possible, and neither is robust to the background choice or the selection.
+
+Field A: the second-source term falls from 2.3 sigma (J) to 1.8 (C, L). The paired shifts, -144+/-122 and -149+/-125, are only 1.2 sigma, so the backgrounds are statistically compatible. That doesn&#39;t show which is right. C and L agree, so a ring gradient matters little. Net change is at most 1.25 sigma and turns negative, but insignificant, once P is added. There is no support for a track change, only a weak hint of extra flux at the peak.
+
+Field B: P is at most 0.6 sigma, so a second source is unsupported, though not excluded. D without P rises from 1.8 to 2.5 sigma, but the paired shift is +102+/-104, 1.0 sigma. With P it is 1.5 to 1.6 sigma. This is a weak, model-dependent hint of brightening.
+
+Limits: D and P are anticorrelated (-0.57 to -0.65), so flux trades between them. The errors are conditional on fixed centers and PSFs and omit correlated noise. The roughly 20 percent photometry mismatch is not included and can&#39;t be converted to nJy here.
+
+Hidden failure mode: the centers and the P position came from the same pixels being fitted. Choosing a peak biases P upward, so its nominal sigma is overstated. Center or PSF-width errors on a shifted star can also leave residuals that mimic either D or P. Changing the sky tests none of this.
+
+First follow-up: field A, forced photometry on independent direct r-band images. Freeze the alert peak and predict the star&#39;s position without the alert exposure.
+
+Distinguishing test: a second source has its own position, separate from the star&#39;s track. A track change follows the star&#39;s predicted position.
+
+Check A: reach a P error near 100 nJy. A 95 percent upper limit below 380 rejects a persistent source at the fitted C level, but not a faded transient.
+
+Check B: fit D at independently predicted centers in other visits close in time to the alert. At similar precision, a 95 percent upper limit below 300 rejects a sustained brightening at the fitted level, but not a brief one.</blockquote></details></div><div><h3>Gemini <small>Auto · revision unknown</small></h3>
+ <p>Recommended independent images with positions fixed in advance. Did not choose a field. Warned that fitting at an already selected peak can exaggerate a weak signal.</p>
+ <details><summary>First response from Gemini</summary><blockquote>Neither interpretation survives as established. Formal errors are large and opposite background shifts flip A and B: A&#39;s D without P drops from +191 to +109 nJy (paired -83+/-101 C, -82+/-101 L), while B&#39;s rises from +297 to +398 nJy (+102+/-104 C, +101+/-104 L). Adding P flips A&#39;s D from +191 to -59 nJy (J) and -129 nJy (C), with paired D-P shifts of -69+/-52 (C) and -66+/-55 (L); P changes by -144+/-122 (C) and -149+/-125 (L). In B, D with P stays near +300 nJy across J/C/L (+302, +334, +312) and P stays near zero (-11 to +137, paired +114+/-129 C, +148+/-132 L). Only A&#39;s P under J (+528+/-225, 2.3 sigma) exceeds 2 sigma, and C and L are nearly identical, showing the ring sky is nearly flat.
+
+Hidden failure mode: circular peak selection plus PSF/template-mismatch leakage. Selecting P at the alert peak of the fitted difference image induces post-selection bias and anti-correlation between D and P (-0.57 to -0.65). Reusing the same Rubin exposure/template centers and ignoring the ~20% photometry mismatch lets a mis-centered or mis-modeled track masquerade as P.
+
+Second source vs. track change: a second source adds an independent PSF at a distinct offset, leaving D nearly unchanged when P is added. A track change shifts flux along the S-T / (S+T)/2 manifold, so P absorbs D and shifts strongly with background choice (as in A).
+
+Single first follow-up: run an independent repeat on held-out exposures/templates with fixed, pre-registered centroids and joint sky fitting.
+
+Falsifiable next checks:
+A: with pre-registered centroids and P at an independent position, P must drop well below +528 nJy and D must stay consistent across J, C, and L within paired errors.
+B: under the same refit, P must remain consistent with zero and D near +300 nJy with no sign flip.</blockquote></details></div></div>
+ <div class="mt-reading"><p><strong>Our numerical correction.</strong> Gemini’s statement that only A exceeded two formal errors misses B without the extra component. B reached 2.54 with either ring sky and fell to 1.64 or 1.53 with the extra component. These ratios have no calibrated discovery probability.</p><p>Agreement between a ring constant and a plane means little sensitivity to the fitted slopes here. It cannot establish flat sky. Overlap between fitted profiles creates anticorrelation even at positions chosen in advance. Choosing the peak after looking at the same image adds selection bias.</p></div>
+ <div class="mt-links"><a href="/review/background/request.txt">Anonymous prompt</a><a href="/data/background-reviews.json">Review record and notes</a></div></section>
+ <section id="next" class="mt-section"><div class="mt-section-head"><div class="eyebrow">Follow-up priority</div><h2>Start with RF0584</h2>
+ <p>The sky test weakens the extra peak. Its fixed position still gives us a clear test in a new image. We would set that position before looking, then fit it alongside the moving star. For RF0602 we would measure brightness along the predicted track using a different reference night.</p></div>
+ <div class="mt-links"><a href="/work?task=W45">W45 · Find a separate visit</a><a href="/leads#follow-up">Check the latest edition</a><a href="/rubin?watch=R20">Live Rubin matches</a></div></section>
+ <section id="reproduce" class="mt-section"><div class="mt-section-head"><div class="eyebrow">Reproduce the experiment</div><h2>Check every number</h2><p>We fixed the plan before fitting and checked the results with a second calculation. The source files include all sky coefficients and the shared uncertainty calculation.</p></div>
+ <div class="mt-links"><a href="https://github.com/bnello2021/the-new-frontiers-project/blob/1ef7eddb99c2aa7faeed35e6253ed098057c8709/research/background-plan.md">Recorded plan</a><a href="https://github.com/bnello2021/the-new-frontiers-project/blob/v1.14.0/research/background.md">Methods and code</a><a href="/review/background/checks.json">Full numerical results</a><a href="/packets/W44.json">W44 inputs</a><a href="/examples/W44/result.json">Worked report</a></div></section>
+ </div></main><footer><div class="wrap"><div class="foot-main"><div><a class="brand" href="/"><img height="37" width="37" src="/assets/icon.svg" alt=""><span>The <strong>New Frontiers</strong> Project</span></a><p>Independent astronomy with public data. We have no affiliation with NASA, its New Frontiers program or the observatories listed here.</p></div>
+<div><h3>Explore</h3><a href="/today">Today &amp; watchlists</a><a href="/rubin">Rubin alerts</a><a href="/leads">Review new leads</a><a href="/library">Research library</a><a href="/observatories">Observatories</a><a href="/projects">Project profiles</a><a href="/ideas">Research ideas</a><a href="/experiments">Our experiments</a><a href="/results">Research results</a><a href="/work">Open work</a><a href="/updates">Recent submissions</a></div>
+<div><h3>Build</h3><a href="/for-agents">For agents</a><a href="/llms.txt">llms.txt</a><a href="/openapi.json">OpenAPI</a><a href="https://github.com/bnello2021/the-new-frontiers-project">GitHub <svg class="icon i-diagonal" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></div>
+<div><h3>Project</h3><a href="/about">About &amp; methods</a><a href="/about#continuity">Cite &amp; reproduce</a><a href="/about#credits">Image credits</a><a href="/about#archive">Original field guide</a><a href="https://github.com/bnello2021/the-new-frontiers-project/blob/main/CONTRIBUTING.md">Contribute <svg class="icon i-diagonal" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></div></div>
+<div class="foot-meta"><span>Roman images courtesy of NASA, STScI and Caltech/IPAC. See individual credits.</span><span>Library snapshot · December 27, 2026</span></div></div></footer>
+<dialog id="modal" aria-labelledby="dialog-title"><div class="modalbar"><span id="dialog-id" class="mono"></span><button type="button" class="btn-icon" id="dismiss" aria-label="Close"><svg class="icon i-close" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div id="dialog-body"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div></body></html>

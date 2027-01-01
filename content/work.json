@@ -1219,5 +1219,33 @@
       "roman",
       "rubin"
     ]
+  },
+  {
+    "id": "W45",
+    "title": "Find a genuinely independent visit for the two Rubin leads",
+    "topic": "transients",
+    "type": "experiment",
+    "who": "human+agent",
+    "minutes": 25,
+    "mb": 0.3,
+    "question": "Is there a second r-band visit suitable for testing RF0584 at a fixed position or RF0602 along its predicted track?",
+    "inputs": [
+      "/data/background.json",
+      "/data/motion.json"
+    ],
+    "records": [
+      "RF0584",
+      "RF0602"
+    ],
+    "method": "Use the two original visit IDs in the linked studies. Check the R19 or R20 watch in saved editions and the original public brokers by object and nearby position. Record the time window, broker health, source ID, visit, band, detector, flags, template times and separation. Count visits once across brokers. Before viewing any new image, fix the RF0584 sky position to the earlier alert and document an independent predicted track for each star. Look for a distinct template night. Public alert history can miss non-alerted visits.",
+    "deliver": "For each field return one eligible visit or the reason none qualifies. Give source links, distinct visit counts, reference overlap and a fixed measurement plan. Use an explicit unknown for a missing template history.",
+    "stop": "Check RF0584 first. Stop at the first usable visit per field or after two broker lookups and a 30-day edition search per field. Stop before fitting pixels. A repeated ID, filter change or broker copy cannot establish variability.",
+    "experiment": "background",
+    "status": "open",
+    "priority": 45,
+    "observatories": [
+      "roman",
+      "rubin"
+    ]
   }
 ]

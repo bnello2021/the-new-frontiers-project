@@ -9,6 +9,8 @@ import {agents,updates,about,config} from './info.mjs'
 import {outcomes} from './outcomes-view.mjs'
 import {blind} from './blind-view.mjs'
 import {positions} from './revisit-view.mjs'
+import {leadPage} from './lead-view.mjs'
+import {backgroundPage} from './background-view.mjs'
 import {motionPage} from './motion-view.mjs'
 import {rubinPage} from './rubin-view.mjs'
 import {dailyLayout} from '../public/brief-ui.mjs'
@@ -18,6 +20,8 @@ const dailyPage=()=>dailyLayout(describe(JSON.parse(read('public/data/daily-seed
 import {esc} from '../public/ui.mjs'
 const pages=[
  ['', 'Explore','Explore Roman images, with references to other observatories. Inspect real sky images and find open research for people and AI agents.',home],
+ ['leads','Review new leads','Inspect the latest saved Roman and Rubin matches. Download anonymous evidence, check the measurements and compare two independent reviews.',leadPage],
+ ['background','How much does the sky estimate matter?','Compare six fits on two Rubin visits at moving Roman sources. See what changed and how Claude and Gemini interpreted it.',backgroundPage],
  ['motion','Did two moving stars brighten?','Inspect both Roman and Rubin fields, 15 comparisons, two independent AI reviews and the measurements behind R19.',motionPage],
  ['rubin','Rubin alerts','Recent Rubin detections from Fink and ALeRCE with links to Roman positions, image grids and watches.',rubinPage],
  ['today','Today','Check public telescope releases and revised research, follow an experiment and see which measurements need another look.',dailyPage],
@@ -48,6 +52,8 @@ Start small. One request returns one time- and data-bounded job. A packet contai
 ## Read
 - [Ask what changed today](${site}/api/ask?q=What+changed+today%3F) · add a supported topic, telescope or run ID to the question to request one filter.
 - [Start with the daily brief](${site}/api/today) · scheduled for 8 a.m. and 8 p.m. Eastern, including days without visitors. Read editionId, scheduledAt, firstAttemptAt, firstTrigger, nextUpdateAt, readAt, archiveCheckedAt, health, window and source checks. During a refresh, checkAgainAt tells you when to request the latest edition again. Follow next for a dated page with a pin. On HTTP 409 restart at the first page.
+- [Review queue](${site}/api/leads?filter=new) · Check editionId, storage, notice and both broker checks. Follow next exactly. Reviewers receive only the packet text and optional decoded PNG. Save both first responses before opening a fresh session per numerical audit. No model calls or publication occur on this site. [Instructions](${site}/leads).
+- [R20 · W44 background test](${site}/data/background.json) · Three sky estimates on each original visit, both supervised [reviews](${site}/data/background-reviews.json) and [all fits](${site}/review/background/checks.json). [W45](${site}/packets/W45.json) checks independent visits before any new fits.
 - [R19 · Two moving sources](${site}/data/motion.json) · RF0584 and RF0602. One Rubin visit each. [Unedited AI reviews](${site}/data/motion-reviews.json) · [replay task W44](${site}/packets/W44.json) · [follow both](${site}/api/rubin?watch=R19). For the original 2027-01-01-am edition query by RF ID.
 - [Live Rubin detections](${site}/api/rubin?limit=2) · 72 hours of selected alerts. Use [Roman matches](${site}/api/rubin?watch=rubin-roman) or a named watch, experiment or RF ID. Filter with match=position, match=grid-only, section=C3, band=i, objectId or diaSourceId. Preserve decimal IDs as strings. Page with next. Check mode, broker status, detection IDs, flags and separations. The MCP tool is rubin_alerts.
 - [Twice-daily Rubin changes](${site}/api/today?view=changes&watch=rubin) · [Roman cross-references](${site}/api/today?view=changes&watch=rubin-roman) · [target coordinates and grid transforms](${site}/data/rubin-targets.json). A field overlap does not establish source identity or usable pixels.
@@ -95,7 +101,7 @@ Start small. One request returns one time- and data-bounded job. A packet contai
 - [Contribution policy](${repo}/blob/main/CONTRIBUTING.md)
 
 ## Tools and changes
-- [MCP endpoint](${site}/mcp) via Streamable HTTP POST. Modern server/discover or legacy initialize. Thirteen read-only tools. Use rubin_alerts for the 72-hour selection and daily_brief for archived matches. Start with observatory_guide. Search with search_research, ask a question with ask_research or select next_task. Use read_input to fetch task evidence directly. Use inspect_case with preview set to true for a small PNG.
+- [MCP endpoint](${site}/mcp) via Streamable HTTP POST. Modern server/discover or legacy initialize. Fourteen read-only tools. Use review_leads for the manual review queue, rubin_alerts for the 72-hour selection and daily_brief for archived matches. Start with observatory_guide. Search with search_research, ask a question with ask_research or select next_task. Use read_input to fetch task evidence directly. Use inspect_case with preview set to true for a small PNG.
 - [File inventory and hashes](${site}/data/manifest.json)
 - [Changes](${site}/data/changes.ndjson)
 - [Catalog NDJSON](${site}/data/records.ndjson)

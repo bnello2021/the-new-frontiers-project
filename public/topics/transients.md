@@ -20,6 +20,8 @@ Check whether the signal appears in several exposures, compare nearby stars and 
 
 - [R19 · Did two moving stars brighten? (motion fits both alerts, variability unresolved)](https://newfrontiersproject.org/motion)
 
+- [R20 · How much does the sky estimate matter? (background sensitive, both leads unresolved)](https://newfrontiersproject.org/background)
+
 ## Related methods outside the catalog
 
 - [Treat the sky background as a measured variable](https://newfrontiersproject.org/ideas#M02) · SPHEREx observations · [source](https://arxiv.org/abs/2612.38508)
@@ -36,6 +38,8 @@ Check whether the signal appears in several exposures, compare nearby stars and 
 
 - [W43 · Does a Rubin alert match a Roman position or just its field?](https://newfrontiersproject.org/packets/W43.json) · 18 min · 0.01 MB
 
-- [W44 · Does the local background change the two Rubin residuals?](https://newfrontiersproject.org/packets/W44.json) · 60 min · 2 MB
+- [W44 · Does the local background change the two Rubin residuals?](https://newfrontiersproject.org/packets/W44.json) · 60 min · 2 MB · [prior result](https://newfrontiersproject.org/examples/W44/result.json)
+
+- [W45 · Find a genuinely independent visit for the two Rubin leads](https://newfrontiersproject.org/packets/W45.json) · 25 min · 0.3 MB
 
 [Full subset](https://newfrontiersproject.org/topics/transients.ndjson) · [Brief JSON](https://newfrontiersproject.org/topics/transients.json) · [Library](https://newfrontiersproject.org/library?topic=transients)

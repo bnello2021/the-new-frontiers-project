@@ -42,5 +42,11 @@
     "public/review/revisit/P1-0484-1874.npy": "c1b0e00ff0a381382f1ed5d77165cdf88cc1bf279a51f8a02b394717d2f6f734",
     "public/cutouts/P1-4580-1874.npy": "88b0fbb52f987d91b64d3556f4af51904057f1f529ffc4e3e8a7d883ad3da2e5",
     "public/review/revisit/P1-4580-1874.npy": "a0720673cbe96004142b44ad298e305e195c42c18eba044f1f871b56e59d73e3"
+  },
+  "W44": {
+    "public/review/motion/inputs.json": "e6bef810de66179bb1766cb11d691b0a298dd99682a4dfcfaf789f90d0bab9c6",
+    "public/review/motion/measurements.npz": "16b4fd1163b124694484ec5a59b1ccb216efdec96db85ec02f34350f2fb54d7d",
+    "public/review/motion/checks.json": "6b3df322865f0098f921e09931c3c50bfd04c53e408ef486465ed1a7b9ff9104",
+    "research/motion.py": "f5c38ec62c71bf4fc5b2390dc5719ceb59cb9a163c1fc4fd89c6bcfa06e02797"
   }
 }

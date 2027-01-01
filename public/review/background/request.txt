@@ -1,0 +1,17 @@
+Audit an exploratory background sensitivity test on two anonymous astronomical alerts. Use only the numbers here. No web, tools, other chats or previous conclusions. Give an independent critique in plain text under 330 words.
+
+Each field has one selected r-band Rubin difference detection. At each predicted star a shifted pair fits better than a brightness change alone. Earlier positions include Roman images. The same Rubin exposure and template supply the fixed fitted centers. The alert peak was picked from the difference image being fitted. No independent repeat. A previous comparison of other alerted sources found a roughly 20 percent mismatch between direct and difference photometry on both detectors.
+
+On a fixed 8-pixel disk the model is sky + m(S-T) + D(S+T)/2, optionally adding P times a third PSF at the selected alert peak. S and T are shifted unit PSFs. D is net change. Compare J, a plane fitted jointly with the source on the disk, with C and L, a constant and a plane fitted in a separate 9 to 12 pixel ring and then held fixed. Weighted least squares with positive variances and masks 0 or 32. Formal errors propagate ring sky covariance. Independent pixel noise, fixed geometry and PSFs assumed.
+
+Each row gives D without P, D with P, P, then correlation between D and P in the extended model. Units nJy. Parentheses give the paired change from J and its error using the same pixels.
+A, 200 disk and 197 ring pixels
+J +191+/-153, -59+/-186, +528+/-225, -0.57
+C +109+/-147 (-83+/-101), -129+/-182 (-69+/-52), +384+/-210 (-144+/-122), -0.60
+L +109+/-147 (-82+/-101), -125+/-183 (-66+/-55), +379+/-212 (-149+/-125), -0.60
+B, 199 disk and 199 ring pixels
+J +297+/-161, +302+/-207, -11+/-255, -0.63
+C +398+/-156 (+102+/-104), +334+/-203 (+32+/-54), +103+/-242 (+114+/-129), -0.65
+L +397+/-157 (+101+/-104), +312+/-204 (+10+/-58), +137+/-244 (+148+/-132), -0.65
+
+Assess whether either interpretation survives, quantify the most relevant paired shifts and their limits, identify a hidden failure mode, choose one first follow-up if only one is possible and state a falsifiable next check for each field. Distinguish a second source from a change along a track. Give no discovery probabilities.

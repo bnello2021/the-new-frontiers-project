@@ -1,0 +1,27 @@
+{
+  "task": "W44",
+  "release": "2027-01-01",
+  "status": "inconclusive",
+  "method": "Keep both direct positions fixed. In each original difference image fit an eight-pixel disk with a joint sky plane, then with a constant and plane from a disjoint annulus. Repeat with a PSF at the selected alert. Propagate ring and shared-pixel covariance.",
+  "evidence": [
+    "https://newfrontiersproject.org/data/background.json",
+    "1dabc121dd110d33107956f3eb33256588a54856481adf5a2e0dc52f6dbec4c7",
+    "e6bef810de66179bb1766cb11d691b0a298dd99682a4dfcfaf789f90d0bab9c6",
+    "16b4fd1163b124694484ec5a59b1ccb216efdec96db85ec02f34350f2fb54d7d",
+    "6b3df322865f0098f921e09931c3c50bfd04c53e408ef486465ed1a7b9ff9104",
+    "f5c38ec62c71bf4fc5b2390dc5719ceb59cb9a163c1fc4fd89c6bcfa06e02797"
+  ],
+  "result": "RF0584 extra flux changed from +528 ± 225 to +379 ± 212 nJy with the ring plane, a paired shift of −149 ± 125. RF0602 net change rose from +297 ± 161 to +397 ± 157 nJy, a paired shift of +101 ± 104. With the extra PSF the latter estimate is +312 ± 204. All six comparisons succeeded.",
+  "limits": "One selected visit per field. Conditional errors omit pixel correlations, calibration, PSF error and peak selection. Both external reviewers used the same numbers.",
+  "next": "Use W45 to check for a separate r-band visit before looking for a fixed residual at RF0584 or a change along the RF0602 track.",
+  "sources": [
+    "https://newfrontiersproject.org/review/motion/inputs.json",
+    "https://newfrontiersproject.org/review/motion/measurements.npz",
+    "https://newfrontiersproject.org/review/motion/checks.json",
+    "https://raw.githubusercontent.com/bnello2021/the-new-frontiers-project/main/research/motion.py",
+    "https://newfrontiersproject.org/data/background.json",
+    "https://github.com/bnello2021/the-new-frontiers-project/blob/1ef7eddb99c2aa7faeed35e6253ed098057c8709/research/background-plan.md",
+    "https://newfrontiersproject.org/review/background/checks.json",
+    "https://newfrontiersproject.org/data/background-reviews.json"
+  ]
+}

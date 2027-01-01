@@ -11,7 +11,7 @@ test('modern discovery, list and bounded tool call',async()=>{
  assert(discover.body.result.supportedVersions.includes(version))
  const list=(await modern('tools/list')).body.result
  assert.equal(list.resultType,'complete')
- assert.equal(list.tools.length,13)
+ assert.equal(list.tools.length,14)
  assert(list.tools.some(t=>t.name==='rubin_alerts'))
  assert(list.tools.some(t=>t.name==='daily_brief'))
  assert(list.tools.every(t=>t.annotations.readOnlyHint&&!t.annotations.destructiveHint))

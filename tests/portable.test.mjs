@@ -15,7 +15,7 @@ test('plain briefs have checked sizes and digests and omit blind tasks and stale
  assert(!files.includes('W02.txt'))
  assert(!files.includes('W38.txt'))
  assert.equal(published.filter(t=>t.portable.kind==='source notes').length,10)
- assert.equal(published.filter(t=>t.portable.kind==='task data').length,9)
+ assert.equal(published.filter(t=>t.portable.kind==='task data').length,10)
  for(const w of published){
    const p=lookup('task',{id:w.id}), {portable:f}=p
    assert.deepEqual(f,w.portable)

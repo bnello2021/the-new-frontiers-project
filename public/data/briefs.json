@@ -551,8 +551,8 @@
   {
     "id": "moving-sources",
     "question": "Did the two moving sources in the Rubin alerts brighten?",
-    "answer": "R19 follows RF0584 and RF0602. The two current Rubin sources lie within 0.03″ of their predicted positions, while the alert peaks are about half an arcsecond away. A shift predicted from earlier positions and template dates can explain much of each signal. Claude would test the offset peak at RF0584 first. Gemini would prioritize RF0602 for a possible brightness change. Both require a new visit. W44 tests the effect of estimating the background differently.",
-    "terms": "R19 W44 RF0584 RF0602 two moving sources alert peaks motion",
+    "answer": "R19 found that the stars lie within 0.03″ of their predicted positions. The selected Rubin peaks sit about half an arcsecond away. Motion can explain much of each signal. In the first study Claude prioritized RF0584 and Gemini prioritized RF0602. The W44 background test in R20 weakened the extra peak at RF0584 and changed the inferred brightness at RF0602. Both still need an independent visit.",
+    "terms": "R19 RF0584 RF0602 two moving sources alert peaks motion",
     "path": "/motion",
     "label": "Two Rubin alerts · images, fits and independent reviews",
     "records": [
@@ -566,6 +566,40 @@
       "hst",
       "euclid",
       "gaia"
+    ]
+  },
+  {
+    "id": "sky-background",
+    "question": "Did changing the sky estimate affect RF0584 and RF0602?",
+    "answer": "Yes. In W44 the fitted extra peak at RF0584 fell from 528 to 379 nJy with the ring plane. The RF0602 net estimate rose from 297 to 397 nJy, then fell to 312 ± 204 nJy when the fit allowed a second source. Those are the same two visits. Claude favored RF0584 for a repeat. Gemini requested separate data. Neither review establishes an association or a change in brightness.",
+    "terms": "R20 W44 moving star sky background residual ring plane second source sensitivity",
+    "path": "/background",
+    "label": "R20 · Fits, uncertainty and both reviews",
+    "records": [
+      "RF0584",
+      "RF0602"
+    ],
+    "links": [],
+    "observatories": [
+      "roman",
+      "rubin"
+    ]
+  },
+  {
+    "id": "review-queue",
+    "question": "How can I review new Roman and Rubin leads?",
+    "answer": "Open Review new leads. The 8 AM and 8 PM Eastern checks group alerts within 2″ of a visible catalog pin, label returning pairs and prepare review files. Check the edition, broker status and image coverage. Give two fresh reviewers the same verified prompt and any PNG separately. Record the first replies before sharing earlier work. W45 also checks returning pairs for later r-band visits at RF0584 and RF0602. All model calls are manual.",
+    "terms": "W45 review queue independent reviewers download lead packets new visits numerical audit",
+    "path": "/leads",
+    "label": "Review new leads · Manual packet queue",
+    "records": [
+      "RF0584",
+      "RF0602"
+    ],
+    "links": [],
+    "observatories": [
+      "roman",
+      "rubin"
     ]
   }
 ]
