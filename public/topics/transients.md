@@ -1,6 +1,6 @@
 # Transients · The New Frontiers Project
 
-2026-12-31 · 217 records
+2027-01-01 · 217 records
 
 Entries overlap. Separate plans and reports from measured results. Follow primary sources for updates.
 
@@ -15,6 +15,10 @@ Check whether the signal appears in several exposures, compare nearby stars and 
 - [RF0045 · Monitor the sky for appearing and fading sources](https://www.wis-tns.org/astronotes/astronote/2026-359)
 
 - [RF0054 · Reassess claims of bulge microlensing](https://skydex.org/roman-bulge-microlensing-claims-recheck)
+
+## Previous experiments
+
+- [R19 · Did two moving stars brighten? (motion fits both alerts, variability unresolved)](https://newfrontiersproject.org/motion)
 
 ## Related methods outside the catalog
 
@@ -31,5 +35,7 @@ Check whether the signal appears in several exposures, compare nearby stars and 
 - [W39 · Separate a new DOI from a new result](https://newfrontiersproject.org/packets/W39.json) · 20 min · 0.02 MB
 
 - [W43 · Does a Rubin alert match a Roman position or just its field?](https://newfrontiersproject.org/packets/W43.json) · 18 min · 0.01 MB
+
+- [W44 · Does the local background change the two Rubin residuals?](https://newfrontiersproject.org/packets/W44.json) · 60 min · 2 MB
 
 [Full subset](https://newfrontiersproject.org/topics/transients.ndjson) · [Brief JSON](https://newfrontiersproject.org/topics/transients.json) · [Library](https://newfrontiersproject.org/library?topic=transients)

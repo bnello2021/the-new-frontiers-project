@@ -22,6 +22,10 @@ For cross-observatory work start with `public/data/observatories.json`. Query `/
 
 Read `/api/rubin?watch=rubin-roman&limit=2` or call `rubin_alerts`. Check broker status, selection limits, target-list age and time window. Keep source and object identifiers as strings and follow `next` exactly. Use `/api/today?view=changes&watch=rubin-roman` for logged changes, including a date when citing evidence. Distinguish a 2″ map-pin match from a shared Roman image grid. Inspect masks, dates and motion before proposing an association. W43 is a small reproducible comparison. Read [DAILY.md](DAILY.md) for scope and timing.
 
+## Motion study
+
+Use [R19](research/motion.md) and `/data/motion.json` for the measured RF0584 and RF0602 results. The January 1 morning edition predates the experiment watch, so query that edition by record ID. New detections appear in `/api/rubin?watch=R19` and in subsequent scheduled changes. W44 tests the background estimate. The two anonymous image reviews and two timing audits are separate from the earlier blind W38 task.
+
 ## Website
 
 Use Node 24.2 or later in the 24.x line. Install pinned production dependencies with `npm ci --ignore-scripts`. Local preview uses no account credentials. `npm start` runs a local preview. Edit the templates in `tools/`, browser modules in `public/` and the APIs in `api/` and `lib/`. Read `CONTRIBUTING.md` before changing curated research. After editing source data, run `npm run refresh`, `npm run verify` and `npm test`. The smoke test requires a running server and exercises the public feeds, the daily brief and source checks. Do not add credentials or account data to inputs, reports, commits or site responses.

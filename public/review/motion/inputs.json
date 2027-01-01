@@ -1,0 +1,3537 @@
+{
+  "run": "R19",
+  "retrieved": "2027-01-01",
+  "editions": [
+    {
+      "id": "2026-12-31-pm",
+      "url": "https://newfrontiersproject.org/api/today?view=edition&date=2026-12-31-pm",
+      "bytes": 3748599,
+      "sha256": "c905c867690476064e0a0fabd650d4b0fab8dde97d8b53064560aa60cd197b86"
+    },
+    {
+      "id": "2027-01-01-am",
+      "url": "https://newfrontiersproject.org/api/today?view=edition&date=2027-01-01-am",
+      "bytes": 2922676,
+      "sha256": "0a4f2d818c67550164a0e8b0430a6cea3d7ce3f39cb5a761640cb04a197c2f6f"
+    }
+  ],
+  "units": {
+    "offsets": "[east,north] arcsec unless marked mas",
+    "coords": "ICRS [ra,dec] degrees",
+    "alert": "r band nJy, mjdTai, observed UTC, identifiers strings",
+    "roman": "137 x 137, native intensity units with context bits, original coadd pixels",
+    "rubin": "30 x 30 nJy, variance in nJy^2, mask, point spread function sampled on the native pixel grid",
+    "matrix": "cd maps [dx,dy] pixels from zero-based origin into east and north arcsec. Origin is the alert in Rubin and the rounded catalog pin in Roman."
+  },
+  "cases": {
+    "RF0584": {
+      "record": "RF0584",
+      "name": "Roman J035529.39-492212.9",
+      "alias": "A",
+      "pin": [
+        58.87246,
+        -49.37025
+      ],
+      "program": 1062,
+      "field": "Euclid Deep Field South",
+      "alert": {
+        "diaSourceId": "171418274422063216",
+        "objectId": "171418274422063216",
+        "band": "r",
+        "visit": "2026123100101",
+        "mjdTai": 61406.08275544005,
+        "observed": "2027-01-01T01:58:33.070Z",
+        "ra": 58.872297590215574,
+        "dec": -49.370350889772986,
+        "models": [
+          {
+            "label": "AGN",
+            "name": "stamp_classifier_rubin_beta_20260421",
+            "score": 0.46335185,
+            "version": "2.0.2"
+          }
+        ],
+        "flags": [],
+        "detector": 94,
+        "psfFlux": 793.82684,
+        "psfFluxErr": 121.39203,
+        "apFlux": 345.3314,
+        "apFluxErr": 318.5391,
+        "reliability": 0.52606976,
+        "snr": 6.808772,
+        "scienceFlux": 3300.9727,
+        "scienceFluxErr": 112.942116,
+        "templateFlux": 2485.4363,
+        "templateFluxErr": 61.101498,
+        "isDipole": false,
+        "dipoleFitAttempted": false,
+        "pinSeparation": 0.5262,
+        "detections": 1,
+        "forcedRows": 0,
+        "nonDetectionRows": 0
+      },
+      "broker": {
+        "obj": {
+          "at": "2027-01-01T15:56:09.401703+00:00",
+          "bytes": 546,
+          "sha256": "57e982d252d5ea95f03d5fc7bc372cf8df723efd1e075b8fa8dd171b442a8b70",
+          "url": "https://api-lsst.alerce.online/object_api/list_objects?survey_id=lsst&page_size=200&page=1&oid=171418274422063216"
+        },
+        "dia": {
+          "at": "2027-01-01T15:56:08.751516+00:00",
+          "bytes": 2434,
+          "sha256": "57c93c61998e87821154d0156476ed82945ff4588e647e0199609617b27c7583",
+          "url": "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=171418274422063216"
+        },
+        "non_detections": {
+          "at": "2027-01-01T15:56:49.416655+00:00",
+          "bytes": 2,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "url": "https://api-lsst.alerce.online/lightcurve_api/non_detections?survey_id=lsst&oid=171418274422063216"
+        },
+        "forced-photometry": {
+          "at": "2027-01-01T15:56:49.716947+00:00",
+          "bytes": 2,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "url": "https://api-lsst.alerce.online/lightcurve_api/forced-photometry?survey_id=lsst&oid=171418274422063216"
+        },
+        "fink": {
+          "at": "2027-01-01T16:26:20.232827+00:00",
+          "bytes": 2,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "url": "https://api.lsst.fink-portal.org/api/v1/conesearch?ra=58.87246&dec=-49.37025&radius=5&n=50&kind=across&columns=r%3AdiaSourceId%2Cr%3AdiaObjectId%2Cr%3Ara%2Cr%3Adec%2Cr%3AmidpointMjdTai%2Cr%3Aband%2Cr%3Avisit%2Cr%3ApsfFlux%2Cr%3ApsfFluxErr%2Cr%3AisDipole%2Cf%3AfirstDiaSourceMjdTaiFink&startdate=2026-01-01+00%3A00%3A00&stopdate=2027-01-01+16%3A25%3A00&output-format=json",
+          "rows": 0,
+          "includesTarget": false
+        },
+        "fink-sources": {
+          "at": "2027-01-01T16:26:41.617433+00:00",
+          "bytes": 256,
+          "sha256": "d8b7d10a8cac8a7fe70a79a1cdd635bdff88074d10440cabfefe3a74d919b6e6",
+          "url": "https://api.lsst.fink-portal.org/api/v1/sources?diaObjectId=171418274422063216&output-format=json&columns=r%3AdiaSourceId%2Cr%3AdiaObjectId%2Cr%3Ara%2Cr%3Adec%2Cr%3AmidpointMjdTai%2Cr%3Aband%2Cr%3Avisit%2Cr%3ApsfFlux%2Cr%3ApsfFluxErr%2Cr%3AisDipole",
+          "rows": 1,
+          "includesTarget": true,
+          "sameMeasurement": true
+        },
+        "fink-conesearch": {
+          "at": "2027-01-01T16:26:42.635188+00:00",
+          "bytes": 1156,
+          "sha256": "6109968dfcdca7a8af2ca63babf1c8eaee791a07d640d9c60a57eb80fb1c5fd7",
+          "url": "https://api.lsst.fink-portal.org/api/v1/conesearch?ra=58.87246&dec=-49.37025&radius=15&n=80&output-format=json&columns=r%3AdiaSourceId%2Cr%3AdiaObjectId%2Cr%3Ara%2Cr%3Adec%2Cr%3AmidpointMjdTai%2Cr%3Aband%2Cr%3Avisit%2Cr%3ApsfFlux%2Cr%3ApsfFluxErr%2Cr%3AisDipole",
+          "rows": 4,
+          "includesTarget": true
+        },
+        "templateTiming": {
+          "url": "https://api.lsst.fink-portal.org/api/v1/sources?diaObjectId=171418274422063216%2C171339190920806414%2C313761042238275618%2C171185216086868159%2C313963359359205455%2C313853497336397874%2C170028488501756001%2C313761042237751357%2C313871014454886452%2C170028485801148542%2C313831458338766883&output-format=json&columns=r%3AdiaObjectId%2Cr%3AdiaSourceId%2Cr%3AmidpointMjdTai%2Cr%3Avisit%2Cr%3Adetector%2Cr%3Aband%2Cr%3AtemplateMjdMin%2Cr%3AtemplateMjdMean%2Cr%3AtemplateMjdMax%2Cr%3AtemplateInstrument%2Cr%3AtemplateVersion",
+          "sha256": "5796880deec1696ef633a9d5c56ed5aa4fd9f415bb7d9f11c874e35553d09aeb",
+          "bytes": 463146,
+          "at": "2027-01-01T16:43:55.402523+00:00",
+          "schema": "https://sdm-schemas.lsst.io/ppdb.html#DiaSource",
+          "selection": "Exact visit, r band, matching detector and source IDs from Fink. Timing retrieved after the anonymous plate reviews."
+        }
+      },
+      "astrometry": {
+        "origin": "https://skydex.org/roman-euclid-edfs-faint-proper-motion-candidates",
+        "authors": "@pmcao, Anna Cao and Alex Cao",
+        "revision": "91bc0ed179f51551cef7f4df91f49932625755c8",
+        "tables": {
+          "edfs_candidates.csv": {
+            "at": "2027-01-01T15:56:49.171136+00:00",
+            "bytes": 18303,
+            "sha256": "cbe9a94eeb14f79fe2086aef58e8a8ec576a1fac8963f47ecd90d452400f3fb8",
+            "url": "https://raw.githubusercontent.com/dexes-org/skydex/91bc0ed179f51551cef7f4df91f49932625755c8/findings/code/roman-euclid-edfs-faint-proper-motion-candidates/edfs_candidates.csv"
+          },
+          "edfs_epochs.csv": {
+            "at": "2027-01-01T15:56:49.171136+00:00",
+            "bytes": 11236,
+            "sha256": "012e1e48a0010bf847429be3e806a9600217c3e2b5182883c1e1b2cfd32b4439",
+            "url": "https://raw.githubusercontent.com/dexes-org/skydex/91bc0ed179f51551cef7f4df91f49932625755c8/findings/code/roman-euclid-edfs-faint-proper-motion-candidates/edfs_epochs.csv"
+          }
+        },
+        "anchor": {
+          "ra_roman": 58.8724638,
+          "dec_roman": -49.370254,
+          "t_roman": 2026.76,
+          "ra_euclid": 58.8724977,
+          "dec_euclid": -49.3702194,
+          "pmx": -35.313,
+          "pmy": -62.098,
+          "comb_pmx": -36.472,
+          "comb_pmy": -62.947,
+          "comb_err": 5.011
+        },
+        "epochs": [
+          {
+            "source": "DECam DR10 coadd, pixel centroid",
+            "epoch": 2016.27,
+            "dx_mas": 386.97,
+            "dy_mas": 663.47,
+            "sigma_mas": 29.53
+          },
+          {
+            "source": "Roman",
+            "epoch": 2026.74,
+            "dx_mas": 0.89,
+            "dy_mas": 0.31,
+            "sigma_mas": 4.0
+          },
+          {
+            "source": "Roman",
+            "epoch": 2026.78,
+            "dx_mas": -0.89,
+            "dy_mas": -0.31,
+            "sigma_mas": 4.0
+          },
+          {
+            "source": "Euclid VIS",
+            "epoch": 2024.68,
+            "dx_mas": 73.43,
+            "dy_mas": 129.13,
+            "sigma_mas": 10.46
+          }
+        ]
+      },
+      "catalogs": {
+        "sources": {
+          "gaia": {
+            "at": "2027-01-01T16:01:50.252205+00:00",
+            "bytes": 193,
+            "sha256": "2fb2fe0b42d2980c6b6a81decd9ded5d8ea54210c995e17ea662283170f09128",
+            "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+source_id%2Cra%2Cdec%2Cpmra%2Cpmdec%2Cphot_g_mean_mag%2Cruwe%2Cparallax+FROM+gaiadr3.gaia_source+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C58.87246%2C-49.37025%2C0.004166666666666667%29%29"
+          },
+          "neighbors": {
+            "at": "2027-01-01T16:01:59.236007+00:00",
+            "bytes": 428,
+            "sha256": "e250cf04574fef754eb2afa5159f09213690c28356f34844585e707cab9f7f33",
+            "url": "https://tap.alerce.online/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+120+oid%2Cmeanra%2Cmeandec%2Cn_det%2Cfirstmjd%2Clastmjd+FROM+alerce_tap.object+WHERE+sid%3D1+AND+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cmeanra%2Cmeandec%29%2CCIRCLE%28%27ICRS%27%2C58.87246%2C-49.37025%2C0.004166666666666667%29%29"
+          },
+          "euclid": {
+            "at": "2027-01-01T16:08:24.868675+00:00",
+            "bytes": 610,
+            "sha256": "9103aa511fdb7594c1d5ca88c9d27c7ea574dc1d591d2271c5d76424961aaf4f",
+            "url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+40+object_id%2Cra%2Cdec%2Cright_ascension_psf_fitting%2Cdeclination_psf_fitting%2Cvis_det%2Cflux_vis_psf%2Cfluxerr_vis_psf+FROM+euclid_q1_mer_catalogue+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C58.8724638%2C-49.370254%2C0.001666667%29%29"
+          }
+        },
+        "results": {
+          "gaia": [
+            {
+              "id": "4829813319899382784",
+              "fromPinArcsec": 9.598103187172297,
+              "deg": [
+                58.87457510920347,
+                -49.367967158030716
+              ]
+            }
+          ],
+          "neighbors": [
+            {
+              "id": "313897383690764444",
+              "fromPinArcsec": 13.291778904159294,
+              "deg": [
+                58.86885396369109,
+                -49.367400736049824
+              ]
+            },
+            {
+              "id": "313862205657317377",
+              "fromPinArcsec": 9.55571012805825,
+              "deg": [
+                58.87457625341395,
+                -49.367981374627426
+              ]
+            },
+            {
+              "id": "313967752728018953",
+              "fromPinArcsec": 10.573957863266807,
+              "deg": [
+                58.876039627160466,
+                -49.36846284460185
+              ]
+            }
+          ],
+          "euclid": {
+            "id": "-588724976493702194",
+            "deg": [
+              58.8724977,
+              -49.37021944
+            ],
+            "vis": true
+          }
+        },
+        "unavailable": [
+          "SIMBAD query did not complete"
+        ]
+      },
+      "fits": {
+        "Science": {
+          "at": "2027-01-01T15:56:49.401149+00:00",
+          "bytes": 37440,
+          "sha256": "5295aa8003b0e1e43365f8a824752b02953e8f6ad66a5b31dc48a6684019315f",
+          "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=171418274422063216&measurement_id=171418274422063216&stamp_type=cutoutScience&file_format=fits&survey_id=lsst&is_compressed=false"
+        },
+        "Template": {
+          "at": "2027-01-01T15:56:49.401149+00:00",
+          "bytes": 31680,
+          "sha256": "5075f75b8d79531feb239ef3062701983ffb4befe67e453dcc51cd1f9377520e",
+          "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=171418274422063216&measurement_id=171418274422063216&stamp_type=cutoutTemplate&file_format=fits&survey_id=lsst&is_compressed=false"
+        },
+        "Difference": {
+          "at": "2027-01-01T15:56:49.171136+00:00",
+          "bytes": 37440,
+          "sha256": "0d04bc804667968123a52271245e5df03f0977e09880f259ce4607623494f37f",
+          "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=171418274422063216&measurement_id=171418274422063216&stamp_type=cutoutDifference&file_format=fits&survey_id=lsst&is_compressed=false"
+        }
+      },
+      "romanQueries": [
+        {
+          "at": "2027-01-01T16:02:01.590547+00:00",
+          "bytes": 3065,
+          "sha256": "40f0337bb57541126d79c2113079d8474b2c10a0c76dceed12c40e245b376d58",
+          "url": "https://mast.stsci.edu/vo-tap/api/v0.1/caom/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=json&QUERY=SELECT+TOP+120+productid%2Cproducturi%2Ctimmin%2Ctimmax%2Cprvversion%2Crecordmodified%2Cenrbandpassname%2Cposboundsstcs+FROM+dbo.CaomPlane+WHERE+collection%3D%27ROMAN%27+AND+calibrationlevel%3D3+AND+datarights%3D%27PUBLIC%27+AND+productid+LIKE+%27r01062_p_v%25_057m50x36y53_f062-PRODUCT%27+AND+enrbandpassname%3D%27F062%27"
+        },
+        {
+          "at": "2027-01-01T15:58:03.479156+00:00",
+          "bytes": 351618,
+          "sha256": "07e2e4dee956b13c583ff115a0d5b79a1a468e505016f5b6ea9ab233622bd4d5",
+          "url": "https://mast.stsci.edu/vo-tap/api/v0.1/caom/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=json&QUERY=SELECT+TOP+2600+productid%2Cproducturi%2Ctimmin%2Ctimmax%2Cprvversion%2Crecordmodified%2Cenrbandpassname%2Cposboundsstcs+FROM+dbo.CaomPlane+WHERE+collection%3D%27ROMAN%27+AND+calibrationlevel%3D3+AND+datarights%3D%27PUBLIC%27+AND+productid+LIKE+%27r01062%25%27+AND+enrbandpassname%3D%27F158%27"
+        }
+      ],
+      "roman": [
+        {
+          "product": "r01062_p_v01001001001002_057m50x36y53_f062_coadd.asdf",
+          "version": "1.2.0",
+          "url": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01062_p_v01001001001002_057m50x36y53_f062_coadd.asdf",
+          "mjd": 61312.11317075232,
+          "date": "2026-09-29",
+          "band": "F062",
+          "prefix": "RF0584-Roman-0",
+          "at": "2027-01-01T16:02:30.890756+00:00",
+          "size": 399652197,
+          "center": [
+            1512.9744902868115,
+            1275.0581190626617
+          ],
+          "span": [
+            1513,
+            1275,
+            5,
+            6
+          ],
+          "wcs": {
+            "ra_ref": 57.27272727272727,
+            "dec_ref": -49.58258022537069,
+            "x_ref": 69699.5,
+            "y_ref": -11900.5,
+            "pixel_scale_ref": 1.5277777777777777e-05,
+            "orientation_ref": 359.99999999965445
+          },
+          "ranges": {
+            "context": [
+              {
+                "i": 5,
+                "start": 159830000,
+                "bytes": 20915,
+                "sha256": "3791876bac32d5f102df02b6315f95d0b5f5fb797e332e05055dbfadda2959a6"
+              },
+              {
+                "i": 6,
+                "start": 159850919,
+                "bytes": 20921,
+                "sha256": "deb8e96ca9d1e69ebb02e81454597ff30456ff31dc0e472f692c2c587dd21367"
+              }
+            ],
+            "data": [
+              {
+                "i": 5,
+                "start": 19700139,
+                "bytes": 3961590,
+                "sha256": "89668fdb6a6009ac832cda7a9061d4692d08e8f4769139cc8190f6313274d30d"
+              },
+              {
+                "i": 6,
+                "start": 23661733,
+                "bytes": 3692891,
+                "sha256": "327c55e0aa96fd3a536bc908b12d14cacf2179841f132dfdb4f28f74a603bf83"
+              }
+            ]
+          }
+        },
+        {
+          "product": "r01062_p_v01001001005002_057m50x36y53_f158_coadd.asdf",
+          "version": "1.2.0",
+          "url": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01062_p_v01001001005002_057m50x36y53_f158_coadd.asdf",
+          "mjd": 61312.18371701389,
+          "date": "2026-09-29",
+          "band": "F158",
+          "prefix": "RF0584-Roman-1",
+          "at": "2027-01-01T15:58:51.308313+00:00",
+          "size": 399680780,
+          "center": [
+            1512.9744902868115,
+            1275.0581190626617
+          ],
+          "span": [
+            1513,
+            1275,
+            5,
+            6
+          ],
+          "wcs": {
+            "ra_ref": 57.27272727272727,
+            "dec_ref": -49.58258022537069,
+            "x_ref": 69699.5,
+            "y_ref": -11900.5,
+            "pixel_scale_ref": 1.5277777777777777e-05,
+            "orientation_ref": 359.99999999965445
+          },
+          "ranges": {
+            "context": [
+              {
+                "i": 5,
+                "start": 159831741,
+                "bytes": 21258,
+                "sha256": "74b0577ae08efa655f05ea3955ddf7683b136c2417e6da2ce68c57bbe22514ce"
+              },
+              {
+                "i": 6,
+                "start": 159853003,
+                "bytes": 21410,
+                "sha256": "ebf74ba1e2d26e66bf66d8b63017d57980e86c65ee8d9afbeea72ff6862b202b"
+              }
+            ],
+            "data": [
+              {
+                "i": 5,
+                "start": 19698190,
+                "bytes": 3962838,
+                "sha256": "0557b113217a87817eb241ffb9cf689ba90351d46d79e96a42fd69005c01eaab"
+              },
+              {
+                "i": 6,
+                "start": 23661032,
+                "bytes": 3694186,
+                "sha256": "be9ab9f736e0576f70f48f895cc78b8ee492e361bb4dfc0b9b9b7b9a78b840ef"
+              }
+            ]
+          }
+        },
+        {
+          "product": "r01062_p_v01002001001002_057m50x36y53_f062_coadd.asdf",
+          "version": "1.2.0",
+          "url": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01062_p_v01002001001002_057m50x36y53_f062_coadd.asdf",
+          "mjd": 61312.23700760417,
+          "date": "2026-09-29",
+          "band": "F062",
+          "prefix": "RF0584-Roman-2",
+          "at": "2027-01-01T16:02:30.890756+00:00",
+          "size": 405933929,
+          "center": [
+            1512.9744902868115,
+            1275.0581190626617
+          ],
+          "span": [
+            1513,
+            1275,
+            5,
+            6
+          ],
+          "wcs": {
+            "ra_ref": 57.27272727272727,
+            "dec_ref": -49.58258022537069,
+            "x_ref": 69699.5,
+            "y_ref": -11900.5,
+            "pixel_scale_ref": 1.5277777777777777e-05,
+            "orientation_ref": 359.99999999965445
+          },
+          "ranges": {
+            "context": [
+              {
+                "i": 5,
+                "start": 162345338,
+                "bytes": 20765,
+                "sha256": "e7abcdd6800b760d61354c29f21de1572d10b97badcf253a38191c027de8a1b8"
+              },
+              {
+                "i": 6,
+                "start": 162366107,
+                "bytes": 20483,
+                "sha256": "9a63eec4d945be8bb3b29bb757e6772149958599b5dab9f3a1cfa7468a71bc49"
+              }
+            ],
+            "data": [
+              {
+                "i": 5,
+                "start": 20141356,
+                "bytes": 4210588,
+                "sha256": "01a80acf703fcbd1eaf039f2a851f901678753da17bf3dfcfe5e0372aac3114e"
+              },
+              {
+                "i": 6,
+                "start": 24351948,
+                "bytes": 4210752,
+                "sha256": "2e6bc1922a869c6c0a3f3dae0a68542fa6db166b3538e1d044fda5ee1b8f743c"
+              }
+            ]
+          }
+        },
+        {
+          "product": "r01062_p_v01002001005002_057m50x36y53_f158_coadd.asdf",
+          "version": "1.2.0",
+          "url": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01062_p_v01002001005002_057m50x36y53_f158_coadd.asdf",
+          "mjd": 61312.30747640046,
+          "date": "2026-09-29",
+          "band": "F158",
+          "prefix": "RF0584-Roman-3",
+          "at": "2027-01-01T15:58:51.308313+00:00",
+          "size": 405929636,
+          "center": [
+            1512.9744902868115,
+            1275.0581190626617
+          ],
+          "span": [
+            1513,
+            1275,
+            5,
+            6
+          ],
+          "wcs": {
+            "ra_ref": 57.27272727272727,
+            "dec_ref": -49.58258022537069,
+            "x_ref": 69699.5,
+            "y_ref": -11900.5,
+            "pixel_scale_ref": 1.5277777777777777e-05,
+            "orientation_ref": 359.99999999965445
+          },
+          "ranges": {
+            "context": [
+              {
+                "i": 5,
+                "start": 162342243,
+                "bytes": 21240,
+                "sha256": "c4630348a61a1939c253ab0c542f8a144798f5080596e8516a94e0c9f835894c"
+              },
+              {
+                "i": 6,
+                "start": 162363487,
+                "bytes": 20928,
+                "sha256": "a5ec5475b2b4f360c9744fb2b05dd7fcee1d0cb27e143dbdefbf3f1772b47dbb"
+              }
+            ],
+            "data": [
+              {
+                "i": 5,
+                "start": 20137314,
+                "bytes": 4210666,
+                "sha256": "2091b32c375d509d7869c9dc168e3b525b51e7f4b764e2ef832131f1938dae84"
+              },
+              {
+                "i": 6,
+                "start": 24347984,
+                "bytes": 4210756,
+                "sha256": "51bae4a7eb62e8ec5cd160e3ae40f30202dc943f538446b37b5fcaae90a691dc"
+              }
+            ]
+          }
+        },
+        {
+          "product": "r01062_p_v02001001001002_057m50x36y53_f062_coadd.asdf",
+          "version": "1.2.0",
+          "url": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01062_p_v02001001001002_057m50x36y53_f062_coadd.asdf",
+          "mjd": 61324.72517711805,
+          "date": "2026-10-11",
+          "band": "F062",
+          "prefix": "RF0584-Roman-4",
+          "at": "2027-01-01T16:02:43.682151+00:00",
+          "size": 412345926,
+          "center": [
+            1512.9744902868115,
+            1275.0581190626617
+          ],
+          "span": [
+            1513,
+            1275,
+            5,
+            6
+          ],
+          "wcs": {
+            "ra_ref": 57.27272727272727,
+            "dec_ref": -49.58258022537069,
+            "x_ref": 69699.5,
+            "y_ref": -11900.5,
+            "pixel_scale_ref": 1.5277777777777777e-05,
+            "orientation_ref": 359.99999999965445
+          },
+          "ranges": {
+            "context": [
+              {
+                "i": 5,
+                "start": 164909726,
+                "bytes": 21592,
+                "sha256": "5b324eb8efed87ecd0db2dad643a2777ae3f97b7dfbe7f95abe0c8322966b86b"
+              },
+              {
+                "i": 6,
+                "start": 164931322,
+                "bytes": 21653,
+                "sha256": "c400f09b871a6a3d53c337f950d8419dbdc28f6f14282ab8831c5ad669672a77"
+              }
+            ],
+            "data": [
+              {
+                "i": 5,
+                "start": 20691913,
+                "bytes": 4210548,
+                "sha256": "832e7d80230e28a437f40d114824a07a8c0a81053c7e986995337a1f9a0f84c1"
+              },
+              {
+                "i": 6,
+                "start": 24902465,
+                "bytes": 4210758,
+                "sha256": "6fbe8659357e8e23e8d847eecf8dba02d0feec030c81ff868b0e0162510e2bbb"
+              }
+            ]
+          }
+        },
+        {
+          "product": "r01062_p_v02001001005002_057m50x36y53_f158_coadd.asdf",
+          "version": "1.2.0",
+          "url": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01062_p_v02001001005002_057m50x36y53_f158_coadd.asdf",
+          "mjd": 61324.79606763889,
+          "date": "2026-10-11",
+          "band": "F158",
+          "prefix": "RF0584-Roman-5",
+          "at": "2027-01-01T15:58:51.308313+00:00",
+          "size": 412332615,
+          "center": [
+            1512.9744902868115,
+            1275.0581190626617
+          ],
+          "span": [
+            1513,
+            1275,
+            5,
+            6
+          ],
+          "wcs": {
+            "ra_ref": 57.27272727272727,
+            "dec_ref": -49.58258022537069,
+            "x_ref": 69699.5,
+            "y_ref": -11900.5,
+            "pixel_scale_ref": 1.5277777777777777e-05,
+            "orientation_ref": 359.99999999965445
+          },
+          "ranges": {
+            "context": [
+              {
+                "i": 5,
+                "start": 164909140,
+                "bytes": 21028,
+                "sha256": "d0b3c159ea135e16a66f1868a9f109682dbfcead21d67bb9ab9c5f47fe5cd347"
+              },
+              {
+                "i": 6,
+                "start": 164930172,
+                "bytes": 21248,
+                "sha256": "86e0d665deaf0badc7292cfdc8cf9f2d756aef1a0b44ad1e5a635c974543d930"
+              }
+            ],
+            "data": [
+              {
+                "i": 5,
+                "start": 20690704,
+                "bytes": 4210460,
+                "sha256": "aba9b2e51f7135a249644a8ad9a7e466f62bd92a7c0d8d279f2aca1ecb1c85e1"
+              },
+              {
+                "i": 6,
+                "start": 24901168,
+                "bytes": 4210758,
+                "sha256": "2fa4e1174d7a2022d75c0d9d63915d674ab12aae01b9fc8cd698c9ab2d10dbe9"
+              }
+            ]
+          }
+        },
+        {
+          "product": "r01062_p_v02002001001002_057m50x36y53_f062_coadd.asdf",
+          "version": "1.2.0",
+          "url": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01062_p_v02002001001002_057m50x36y53_f062_coadd.asdf",
+          "mjd": 61324.8665796412,
+          "date": "2026-10-11",
+          "band": "F062",
+          "prefix": "RF0584-Roman-6",
+          "at": "2027-01-01T16:02:30.890756+00:00",
+          "size": 417368235,
+          "center": [
+            1512.9744902868115,
+            1275.0581190626617
+          ],
+          "span": [
+            1513,
+            1275,
+            5,
+            6
+          ],
+          "wcs": {
+            "ra_ref": 57.27272727272727,
+            "dec_ref": -49.58258022537069,
+            "x_ref": 69699.5,
+            "y_ref": -11900.5,
+            "pixel_scale_ref": 1.5277777777777777e-05,
+            "orientation_ref": 359.99999999965445
+          },
+          "ranges": {
+            "context": [
+              {
+                "i": 5,
+                "start": 166917343,
+                "bytes": 23349,
+                "sha256": "4b439fcf6edaf501ce64eb36fa9d006af078e011fc06d9b52aace10548984407"
+              },
+              {
+                "i": 6,
+                "start": 166940696,
+                "bytes": 22724,
+                "sha256": "ba4a83c2b6ec573dfc215eb53ce1963b0ff1d3045eb184001283856372fb02e5"
+              }
+            ],
+            "data": [
+              {
+                "i": 5,
+                "start": 21131607,
+                "bytes": 4210676,
+                "sha256": "aa1a7aee77d012961e238064726b15866e2f369bfcc574e74b42a754003ae5d4"
+              },
+              {
+                "i": 6,
+                "start": 25342287,
+                "bytes": 4210112,
+                "sha256": "553a76389f474b1f8411493444b49794365a2bf5cb0b89b29125381636af1516"
+              }
+            ]
+          }
+        },
+        {
+          "product": "r01062_p_v02002001005002_057m50x36y53_f158_coadd.asdf",
+          "version": "1.2.0",
+          "url": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01062_p_v02002001005002_057m50x36y53_f158_coadd.asdf",
+          "mjd": 61324.937509375,
+          "date": "2026-10-11",
+          "band": "F158",
+          "prefix": "RF0584-Roman-7",
+          "at": "2027-01-01T15:58:52.400276+00:00",
+          "size": 417418194,
+          "center": [
+            1512.9744902868115,
+            1275.0581190626617
+          ],
+          "span": [
+            1513,
+            1275,
+            5,
+            6
+          ],
+          "wcs": {
+            "ra_ref": 57.27272727272727,
+            "dec_ref": -49.58258022537069,
+            "x_ref": 69699.5,
+            "y_ref": -11900.5,
+            "pixel_scale_ref": 1.5277777777777777e-05,
+            "orientation_ref": 359.99999999965445
+          },
+          "ranges": {
+            "context": [
+              {
+                "i": 5,
+                "start": 166936473,
+                "bytes": 23728,
+                "sha256": "8057587c57c8e876b4c7b082bb15a103e3dc3bde3250f4e7d156565af7d841bf"
+              },
+              {
+                "i": 6,
+                "start": 166960205,
+                "bytes": 22781,
+                "sha256": "98c7a255d5e8d3238f36f05ae765588c3eed1c677193d150ed73c424006def68"
+              }
+            ],
+            "data": [
+              {
+                "i": 5,
+                "start": 21131932,
+                "bytes": 4210689,
+                "sha256": "855ab2abea40311d0358dedcb1f89c0fd320847f9415e147be8f38d62bc39f0e"
+              },
+              {
+                "i": 6,
+                "start": 25342625,
+                "bytes": 4210259,
+                "sha256": "c6b14827c0e9618b071a72d5249293dab95002bcc4a5a6a1cbac5ea7e02ce3fc"
+              }
+            ]
+          }
+        }
+      ],
+      "controls": {
+        "visitQuery": {
+          "at": "2027-01-01T16:13:03.566668+00:00",
+          "bytes": 4383,
+          "sha256": "9767880a448d8e3fa96e6075507cfc608bea6fd745c362e831d7f827ec576df1",
+          "url": "https://tap.alerce.online/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+400+oid%2Cmeasurement_id%2Cra%2Cdec%2Cband%2Cmjd+FROM+alerce_tap.detection+WHERE+sid%3D1+AND+mjd%3E%3D61406.08273229+AND+mjd%3C61406.08277859+AND+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C58.872297590215574%2C-49.370350889772986%2C0.24%29%29"
+        },
+        "detectionQueries": [
+          {
+            "at": "2027-01-01T16:14:30.338832+00:00",
+            "bytes": 3081003,
+            "sha256": "841db545806c86f0db29579ac3d7d1a747e8fe446259560b7f71e151f9fc4308",
+            "url": "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=170046086972964990&oid=170028486626902170&oid=313871013537906708&oid=313871014454886452&oid=170028486875414609&oid=171141218294038642&oid=170028490928160935&oid=170028485801148542&oid=171145616631529618&oid=170028488776482898"
+          },
+          {
+            "at": "2027-01-01T16:14:24.714630+00:00",
+            "bytes": 2774944,
+            "sha256": "ed8905f892c10443c22f4061463113cc8da126dccb1d9e98ad52e7ef972d36c6",
+            "url": "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=171339190920806414&oid=313761042238275618&oid=170028495733260429&oid=171145616635199539&oid=170028488501755932&oid=171194008677122154&oid=171185216086868159&oid=313963359359205455&oid=313963359360778338&oid=313985346618523883"
+          },
+          {
+            "at": "2027-01-01T16:14:35.724125+00:00",
+            "bytes": 801787,
+            "sha256": "0ad69dca18bd0da2da615c2c90719e008b7e155c2e6a54b0a68ecfdabf7283de",
+            "url": "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=313761042237751351&oid=313871013515886668&oid=313831458338766883&oid=171145616633626779&oid=171277653993586944"
+          },
+          {
+            "at": "2027-01-01T16:14:37.495862+00:00",
+            "bytes": 2918874,
+            "sha256": "3e19ddb56512ce5bc588f53138cea96ee8f3f2169e665984cf1087ca867eb1e7",
+            "url": "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=313893022962024559&oid=170028486085836922&oid=313871013537906739&oid=170028486333825104&oid=313664313831718916"
+          },
+          {
+            "at": "2027-01-01T16:14:40.051628+00:00",
+            "bytes": 1861495,
+            "sha256": "b03863aef90282bf10f2e5051a717e3dbcda1f618724b5f852acd43c06de7d57",
+            "url": "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=313897383691288759&oid=313761042243518571&oid=171141218833006694&oid=313761042241945750"
+          },
+          {
+            "at": "2027-01-01T16:14:27.515454+00:00",
+            "bytes": 2801505,
+            "sha256": "df3c3af9699e9bd743d929325bf85d4bcfb90766fb547a47a3a8f5810c3c76d1",
+            "url": "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=313963359359205456&oid=313893022827282540&oid=313853497336397874&oid=170028488501756001&oid=313897383851196533&oid=170046088878227595&oid=313761042241945745&oid=171194008677122150&oid=313761042237751357&oid=170032882929631355"
+          }
+        ],
+        "eligible": {
+          "test": 10,
+          "flag, moving ID or no stamp": 2,
+          "other detector": 32
+        },
+        "candidates": [
+          {
+            "oid": "171339190920806414",
+            "id": "171418274422063205",
+            "sep": 64.70551537972946,
+            "reason": "test",
+            "detector": 94,
+            "visit": "2026123100101",
+            "snr": 7.2237334,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 2869.8528,
+            "scienceFluxErr": 113.22728,
+            "templateFlux": 1928.1238,
+            "templateFluxErr": 60.533707,
+            "fits": {
+              "Science": {
+                "at": "2027-01-01T16:14:42.530831+00:00",
+                "bytes": 37440,
+                "sha256": "f58cd14c7fdae9f13c0e39a4a4590717552d88768175616f0e4135d195dedf1e",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=171339190920806414&measurement_id=171418274422063205&stamp_type=cutoutScience&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Template": {
+                "at": "2027-01-01T16:14:43.017847+00:00",
+                "bytes": 31680,
+                "sha256": "31c3844fb09151bbcf63c61a36094d4ea7d06b26634e8052e485b32c58eda253",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=171339190920806414&measurement_id=171418274422063205&stamp_type=cutoutTemplate&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Difference": {
+                "at": "2027-01-01T16:14:43.456217+00:00",
+                "bytes": 37440,
+                "sha256": "50d9c01f7cea7c3e52e7d2f15a6883a5e0b0ed4f50737a21314bf4699cf23005",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=171339190920806414&measurement_id=171418274422063205&stamp_type=cutoutDifference&file_format=fits&survey_id=lsst&is_compressed=false"
+              }
+            },
+            "template": {
+              "templateMjdMin": 60885.3356444444,
+              "templateMjdMean": 60939.1498802324,
+              "templateMjdMax": 61004.3017772641,
+              "templateInstrument": "LSSTCam",
+              "templateVersion": 0,
+              "minUtc": "2025-07-29T08:02:42.680Z",
+              "meanUtc": "2025-09-21T03:35:12.652Z",
+              "maxUtc": "2025-11-25T07:13:56.556Z"
+            }
+          },
+          {
+            "oid": "313761042238275618",
+            "id": "171418274422063327",
+            "sep": 189.36989732841243,
+            "reason": "test",
+            "detector": 94,
+            "visit": "2026123100101",
+            "snr": 8.032366,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 18042.695,
+            "scienceFluxErr": 157.94153,
+            "templateFlux": 19470.22,
+            "templateFluxErr": 82.38731,
+            "fits": {
+              "Science": {
+                "at": "2027-01-01T16:14:43.870270+00:00",
+                "bytes": 37440,
+                "sha256": "1aedf43f216fd9a17ae8d47f3ac96e608cd65eb695c16461b7e10f766dadd5fa",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=313761042238275618&measurement_id=171418274422063327&stamp_type=cutoutScience&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Template": {
+                "at": "2027-01-01T16:14:44.386087+00:00",
+                "bytes": 31680,
+                "sha256": "8e3e6e2758cd9511fd49a30ecd586a660258338bd96e5b1f40a057e2e837191f",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=313761042238275618&measurement_id=171418274422063327&stamp_type=cutoutTemplate&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Difference": {
+                "at": "2027-01-01T16:14:44.812367+00:00",
+                "bytes": 37440,
+                "sha256": "8a660400924b3f3037bd3c4a050f1fd461dd8ac9cffa1617c73d5031e674eb1c",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=313761042238275618&measurement_id=171418274422063327&stamp_type=cutoutDifference&file_format=fits&survey_id=lsst&is_compressed=false"
+              }
+            },
+            "template": {
+              "templateMjdMin": 60885.3356444444,
+              "templateMjdMean": 60932.8226264171,
+              "templateMjdMax": 61004.3017772641,
+              "templateInstrument": "LSSTCam",
+              "templateVersion": 0,
+              "minUtc": "2025-07-29T08:02:42.680Z",
+              "meanUtc": "2025-09-14T19:43:57.922Z",
+              "maxUtc": "2025-11-25T07:13:56.556Z"
+            }
+          },
+          {
+            "oid": "170028495733260429",
+            "id": "171418274422063265",
+            "sep": 201.77770452252497,
+            "reason": "flag, moving ID or no stamp",
+            "detector": 94,
+            "visit": "2026123100101",
+            "snr": 8.138607,
+            "tag": "same visit",
+            "flags": [
+              "isDipole"
+            ],
+            "has_stamp": true,
+            "scienceFlux": 15921.553,
+            "scienceFluxErr": 153.37502,
+            "templateFlux": 15642.545,
+            "templateFluxErr": 75.272484
+          },
+          {
+            "oid": "171145616635199539",
+            "id": "171418274421538901",
+            "sep": 264.1443744522521,
+            "reason": "other detector",
+            "detector": 93,
+            "visit": "2026123100101",
+            "snr": 6.1904,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 2734.0007,
+            "scienceFluxErr": 112.82939,
+            "templateFlux": 1920.7917,
+            "templateFluxErr": 61.488308
+          },
+          {
+            "oid": "170028488501755932",
+            "id": "171418274422063151",
+            "sep": 331.39245813847754,
+            "reason": "flag, moving ID or no stamp",
+            "detector": 94,
+            "visit": "2026123100101",
+            "snr": 84.44013,
+            "tag": "same visit",
+            "flags": [
+              "isDipole"
+            ],
+            "has_stamp": true,
+            "scienceFlux": 871426.4,
+            "scienceFluxErr": 894.15576,
+            "templateFlux": 936259.7,
+            "templateFluxErr": 415.71945
+          },
+          {
+            "oid": "171194008677122154",
+            "id": "171418274423635981",
+            "sep": 350.7566041907057,
+            "reason": "other detector",
+            "detector": 97,
+            "visit": "2026123100101",
+            "snr": 11.057083,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 9562.142,
+            "scienceFluxErr": 132.71156,
+            "templateFlux": 7938.431,
+            "templateFluxErr": 60.782898
+          },
+          {
+            "oid": "171185216086868159",
+            "id": "171418274422063241",
+            "sep": 357.102473448786,
+            "reason": "test",
+            "detector": 94,
+            "visit": "2026123100101",
+            "snr": 6.031112,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 3973.7874,
+            "scienceFluxErr": 116.12644,
+            "templateFlux": 3160.474,
+            "templateFluxErr": 60.37448,
+            "fits": {
+              "Science": {
+                "at": "2027-01-01T16:14:45.213156+00:00",
+                "bytes": 37440,
+                "sha256": "e5aeca70038097b6771205436bcda8eae052fad39e7801b8660e580265fb3687",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=171185216086868159&measurement_id=171418274422063241&stamp_type=cutoutScience&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Template": {
+                "at": "2027-01-01T16:14:45.673398+00:00",
+                "bytes": 31680,
+                "sha256": "ec7315d32b9658fd73ab76e0dc3d4a3a6b8c37fc5d8d0de15d92e8239e0a34a8",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=171185216086868159&measurement_id=171418274422063241&stamp_type=cutoutTemplate&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Difference": {
+                "at": "2027-01-01T16:14:46.091893+00:00",
+                "bytes": 37440,
+                "sha256": "113feb2db1819d2ca3278857e0aec1c10ec3ca6c0c7041136d83fac6192bac7b",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=171185216086868159&measurement_id=171418274422063241&stamp_type=cutoutDifference&file_format=fits&survey_id=lsst&is_compressed=false"
+              }
+            },
+            "template": {
+              "templateMjdMin": 60885.3356444444,
+              "templateMjdMean": 60939.1335297092,
+              "templateMjdMax": 61004.3017772641,
+              "templateInstrument": "LSSTCam",
+              "templateVersion": 0,
+              "minUtc": "2025-07-29T08:02:42.680Z",
+              "meanUtc": "2025-09-21T03:11:39.967Z",
+              "maxUtc": "2025-11-25T07:13:56.556Z"
+            }
+          },
+          {
+            "oid": "313963359359205455",
+            "id": "171418274422063328",
+            "sep": 363.8724814596286,
+            "reason": "test",
+            "detector": 94,
+            "visit": "2026123100101",
+            "snr": 7.72385,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 9558.163,
+            "scienceFluxErr": 134.86472,
+            "templateFlux": 10768.126,
+            "templateFluxErr": 66.58998,
+            "fits": {
+              "Science": {
+                "at": "2027-01-01T16:14:46.550769+00:00",
+                "bytes": 37440,
+                "sha256": "702e4824a20a8924ea158d7c4fec5f9f92e053b8c46c176f019148cd260b8912",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=313963359359205455&measurement_id=171418274422063328&stamp_type=cutoutScience&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Template": {
+                "at": "2027-01-01T16:14:47.014299+00:00",
+                "bytes": 31680,
+                "sha256": "4435ffc4f0e93df8e94be3bb6b5a61bc7d3b71004d15d1aa0aa6df06b7ca9847",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=313963359359205455&measurement_id=171418274422063328&stamp_type=cutoutTemplate&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Difference": {
+                "at": "2027-01-01T16:14:47.423553+00:00",
+                "bytes": 37440,
+                "sha256": "87ecab2a682977f186960eb1f4dc16af3b188d4032dc5b28e32d7a0f31376466",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=313963359359205455&measurement_id=171418274422063328&stamp_type=cutoutDifference&file_format=fits&survey_id=lsst&is_compressed=false"
+              }
+            },
+            "template": {
+              "templateMjdMin": 60885.3356444444,
+              "templateMjdMean": 60937.5631545606,
+              "templateMjdMax": 61004.3017772641,
+              "templateInstrument": "LSSTCam",
+              "templateVersion": 0,
+              "minUtc": "2025-07-29T08:02:42.680Z",
+              "meanUtc": "2025-09-19T13:30:19.554Z",
+              "maxUtc": "2025-11-25T07:13:56.556Z"
+            }
+          },
+          {
+            "oid": "313963359360778338",
+            "id": "171418274421539000",
+            "sep": 389.3355591399261,
+            "reason": "other detector",
+            "detector": 93,
+            "visit": "2026123100101",
+            "snr": 42.07044,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 42050.355,
+            "scienceFluxErr": 209.34166,
+            "templateFlux": 51754.234,
+            "templateFluxErr": 92.49912
+          },
+          {
+            "oid": "313985346618523883",
+            "id": "171418274423636189",
+            "sep": 422.26213636855556,
+            "reason": "other detector",
+            "detector": 97,
+            "visit": "2026123100101",
+            "snr": 5.270099,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 3164.6458,
+            "scienceFluxErr": 113.8395,
+            "templateFlux": 3874.6858,
+            "templateFluxErr": 55.827015
+          },
+          {
+            "oid": "313963359359205456",
+            "id": "171418274423636188",
+            "sep": 438.3271501615609,
+            "reason": "other detector",
+            "detector": 97,
+            "visit": "2026123100101",
+            "snr": 18.889929,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 35649.582,
+            "scienceFluxErr": 198.916,
+            "templateFlux": 39670.28,
+            "templateFluxErr": 82.09635
+          },
+          {
+            "oid": "313893022827282540",
+            "id": "171418274421539002",
+            "sep": 440.91295498208876,
+            "reason": "other detector",
+            "detector": 93,
+            "visit": "2026123100101",
+            "snr": 30.657589,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 26787.83,
+            "scienceFluxErr": 179.91449,
+            "templateFlux": 32953.09,
+            "templateFluxErr": 83.04294
+          },
+          {
+            "oid": "313853497336397874",
+            "id": "171418274422063125",
+            "sep": 480.4974416575633,
+            "reason": "test",
+            "detector": 94,
+            "visit": "2026123100101",
+            "snr": 24.108473,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 14671.779,
+            "scienceFluxErr": 150.99042,
+            "templateFlux": 10586.334,
+            "templateFluxErr": 66.163506,
+            "fits": {
+              "Science": {
+                "at": "2027-01-01T16:14:47.844596+00:00",
+                "bytes": 37440,
+                "sha256": "523d39740affee7e651e24e4089113d9f7cf9358b8f5199b739da23bc2c8ba0a",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=313853497336397874&measurement_id=171418274422063125&stamp_type=cutoutScience&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Template": {
+                "at": "2027-01-01T16:14:48.292348+00:00",
+                "bytes": 31680,
+                "sha256": "e7a77c1988857452d029cd7a46382fae395c08b3f78b74fd51379ab56ed1f3f2",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=313853497336397874&measurement_id=171418274422063125&stamp_type=cutoutTemplate&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Difference": {
+                "at": "2027-01-01T16:14:48.685636+00:00",
+                "bytes": 37440,
+                "sha256": "fbfe35d1b4a5d3ef8667b29cfed1362d9302e084b408e15b5ffdc9ba91460228",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=313853497336397874&measurement_id=171418274422063125&stamp_type=cutoutDifference&file_format=fits&survey_id=lsst&is_compressed=false"
+              }
+            },
+            "template": {
+              "templateMjdMin": 60885.3356444444,
+              "templateMjdMean": 60939.2029143626,
+              "templateMjdMax": 61004.3017772641,
+              "templateInstrument": "LSSTCam",
+              "templateVersion": 0,
+              "minUtc": "2025-07-29T08:02:42.680Z",
+              "meanUtc": "2025-09-21T04:51:34.801Z",
+              "maxUtc": "2025-11-25T07:13:56.556Z"
+            }
+          },
+          {
+            "oid": "170028488501756001",
+            "id": "171418274422063302",
+            "sep": 493.95015953060937,
+            "reason": "test",
+            "detector": 94,
+            "visit": "2026123100101",
+            "snr": 15.543376,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 6244.592,
+            "scienceFluxErr": 125.3149,
+            "templateFlux": 8412.648,
+            "templateFluxErr": 63.519676,
+            "fits": {
+              "Science": {
+                "at": "2027-01-01T16:14:49.091094+00:00",
+                "bytes": 37440,
+                "sha256": "fa8991faa3105ac9738ff8ade13ca9f293db3fc558bfaaa49277564b5458fe00",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=170028488501756001&measurement_id=171418274422063302&stamp_type=cutoutScience&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Template": {
+                "at": "2027-01-01T16:14:49.535967+00:00",
+                "bytes": 31680,
+                "sha256": "0d2a640907769eb68f57853999d5b2aff90e6aae4bffaabff4f9b53264b7fb24",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=170028488501756001&measurement_id=171418274422063302&stamp_type=cutoutTemplate&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Difference": {
+                "at": "2027-01-01T16:14:49.929774+00:00",
+                "bytes": 37440,
+                "sha256": "dd10d97fcacf06649f5fd30f1ff59317cb2e4973bf35d32ec118fd29bd6bee8e",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=170028488501756001&measurement_id=171418274422063302&stamp_type=cutoutDifference&file_format=fits&survey_id=lsst&is_compressed=false"
+              }
+            },
+            "template": {
+              "templateMjdMin": 60885.3356444444,
+              "templateMjdMean": 60935.9188829459,
+              "templateMjdMax": 61004.3017772641,
+              "templateInstrument": "LSSTCam",
+              "templateVersion": 0,
+              "minUtc": "2025-07-29T08:02:42.680Z",
+              "meanUtc": "2025-09-17T22:02:34.487Z",
+              "maxUtc": "2025-11-25T07:13:56.556Z"
+            }
+          },
+          {
+            "oid": "313897383851196533",
+            "id": "171418274423636020",
+            "sep": 520.5290998532975,
+            "reason": "other detector",
+            "detector": 97,
+            "visit": "2026123100101",
+            "snr": 6.8317857,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 15375.344,
+            "scienceFluxErr": 149.26105,
+            "templateFlux": 14212.003,
+            "templateFluxErr": 67.28773
+          },
+          {
+            "oid": "170046088878227595",
+            "id": "171418274421539017",
+            "sep": 547.1047251641281,
+            "reason": "other detector",
+            "detector": 93,
+            "visit": "2026123100101",
+            "snr": 10.070223,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 2276.1714,
+            "scienceFluxErr": 111.31155,
+            "templateFlux": 3545.8552,
+            "templateFluxErr": 68.79777
+          },
+          {
+            "oid": "313761042241945745",
+            "id": "171418274423111971",
+            "sep": 548.0719479734358,
+            "reason": "other detector",
+            "detector": 96,
+            "visit": "2026123100101",
+            "snr": 20.834356,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 27843.494,
+            "scienceFluxErr": 180.53995,
+            "templateFlux": 32024.441,
+            "templateFluxErr": 91.111
+          },
+          {
+            "oid": "171194008677122150",
+            "id": "171418274423636017",
+            "sep": 557.3091745787843,
+            "reason": "other detector",
+            "detector": 97,
+            "visit": "2026123100101",
+            "snr": 5.962723,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 5913.117,
+            "scienceFluxErr": 123.18292,
+            "templateFlux": 5073.574,
+            "templateFluxErr": 56.38011
+          },
+          {
+            "oid": "313761042237751357",
+            "id": "171418274422063288",
+            "sep": 560.8662323535915,
+            "reason": "test",
+            "detector": 94,
+            "visit": "2026123100101",
+            "snr": 18.240347,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 13431.7295,
+            "scienceFluxErr": 147.94191,
+            "templateFlux": 16459.701,
+            "templateFluxErr": 70.82696,
+            "fits": {
+              "Science": {
+                "at": "2027-01-01T16:14:50.344350+00:00",
+                "bytes": 37440,
+                "sha256": "66b3d472f94ab9ee1ff3c9fd95cec71c9e15644485bbf499a2b8fc482cd63723",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=313761042237751357&measurement_id=171418274422063288&stamp_type=cutoutScience&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Template": {
+                "at": "2027-01-01T16:14:50.782348+00:00",
+                "bytes": 31680,
+                "sha256": "d1175d422d399d0442236c6222a1a4259a904b289c47f29eadaec55adeb19769",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=313761042237751357&measurement_id=171418274422063288&stamp_type=cutoutTemplate&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Difference": {
+                "at": "2027-01-01T16:14:51.195195+00:00",
+                "bytes": 37440,
+                "sha256": "1d403f19d419eaa13b489e7b9c16e3628856e7fd78daf8d0ef7bb5261e8bb7f8",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=313761042237751357&measurement_id=171418274422063288&stamp_type=cutoutDifference&file_format=fits&survey_id=lsst&is_compressed=false"
+              }
+            },
+            "template": {
+              "templateMjdMin": 60885.3356444444,
+              "templateMjdMean": 60937.6328248526,
+              "templateMjdMax": 61004.3017772641,
+              "templateInstrument": "LSSTCam",
+              "templateVersion": 0,
+              "minUtc": "2025-07-29T08:02:42.680Z",
+              "meanUtc": "2025-09-19T15:10:39.067Z",
+              "maxUtc": "2025-11-25T07:13:56.556Z"
+            }
+          },
+          {
+            "oid": "170032882929631355",
+            "id": "171418274421538954",
+            "sep": 565.3127320208438,
+            "reason": "other detector",
+            "detector": 93,
+            "visit": "2026123100101",
+            "snr": 10.143981,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 5277.712,
+            "scienceFluxErr": 121.626366,
+            "templateFlux": 3926.2432,
+            "templateFluxErr": 71.75702
+          },
+          {
+            "oid": "170046086972964990",
+            "id": "171418274423636028",
+            "sep": 571.0190989814613,
+            "reason": "other detector",
+            "detector": 97,
+            "visit": "2026123100101",
+            "snr": 8.646929,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 7391.2754,
+            "scienceFluxErr": 127.35764,
+            "templateFlux": 6068.621,
+            "templateFluxErr": 74.16484
+          },
+          {
+            "oid": "170028486626902170",
+            "id": "171418274423636019",
+            "sep": 574.8118327911129,
+            "reason": "other detector",
+            "detector": 97,
+            "visit": "2026123100101",
+            "snr": 8.860071,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 17090.598,
+            "scienceFluxErr": 155.03824,
+            "templateFlux": 15533.331,
+            "templateFluxErr": 64.55248
+          },
+          {
+            "oid": "313871013537906708",
+            "id": "171418274421538891",
+            "sep": 622.3287431896827,
+            "reason": "other detector",
+            "detector": 93,
+            "visit": "2026123100101",
+            "snr": 12.123285,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 10837.432,
+            "scienceFluxErr": 138.54405,
+            "templateFlux": 8936.019,
+            "templateFluxErr": 63.816463
+          },
+          {
+            "oid": "313871014454886452",
+            "id": "171418274422063253",
+            "sep": 634.7631020269268,
+            "reason": "test",
+            "detector": 94,
+            "visit": "2026123100101",
+            "snr": 5.8772516,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 12067.88,
+            "scienceFluxErr": 142.8154,
+            "templateFlux": 11035.894,
+            "templateFluxErr": 77.586365,
+            "fits": {
+              "Science": {
+                "at": "2027-01-01T16:14:51.596200+00:00",
+                "bytes": 37440,
+                "sha256": "75b1385596f7d62d3aa5e162b43f1f73cf57bb5ebe3a0b517e649cb9b3c7d799",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=313871014454886452&measurement_id=171418274422063253&stamp_type=cutoutScience&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Template": {
+                "at": "2027-01-01T16:14:52.063370+00:00",
+                "bytes": 31680,
+                "sha256": "ca55af0abf979b3f056d13757ece388b707a4cb4e0590964a7e095c95e49b429",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=313871014454886452&measurement_id=171418274422063253&stamp_type=cutoutTemplate&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Difference": {
+                "at": "2027-01-01T16:14:52.474940+00:00",
+                "bytes": 37440,
+                "sha256": "eae2a7cb0d27837ec18fff9af879fae50657f546ea6ad72f2713397a64a464a2",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=313871014454886452&measurement_id=171418274422063253&stamp_type=cutoutDifference&file_format=fits&survey_id=lsst&is_compressed=false"
+              }
+            },
+            "template": {
+              "templateMjdMin": 60885.3356444444,
+              "templateMjdMean": 60923.8675663042,
+              "templateMjdMax": 61002.230777412,
+              "templateInstrument": "LSSTCam",
+              "templateVersion": 0,
+              "minUtc": "2025-07-29T08:02:42.680Z",
+              "meanUtc": "2025-09-05T20:48:40.729Z",
+              "maxUtc": "2025-11-23T05:31:42.168Z"
+            }
+          },
+          {
+            "oid": "170028486875414609",
+            "id": "171418274420490424",
+            "sep": 635.5750122764335,
+            "reason": "other detector",
+            "detector": 91,
+            "visit": "2026123100101",
+            "snr": 5.1805863,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 13790.874,
+            "scienceFluxErr": 147.84338,
+            "templateFlux": 14688.437,
+            "templateFluxErr": 76.85074
+          },
+          {
+            "oid": "171141218294038642",
+            "id": "171418274421538982",
+            "sep": 647.4021329995632,
+            "reason": "other detector",
+            "detector": 93,
+            "visit": "2026123100101",
+            "snr": 13.833956,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 2868.1528,
+            "scienceFluxErr": 114.03577,
+            "templateFlux": 4687.0815,
+            "templateFluxErr": 54.53356
+          },
+          {
+            "oid": "170028490928160935",
+            "id": "171418274423111980",
+            "sep": 657.056716844876,
+            "reason": "other detector",
+            "detector": 96,
+            "visit": "2026123100101",
+            "snr": 9.094277,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 22610.033,
+            "scienceFluxErr": 170.33662,
+            "templateFlux": 24470.129,
+            "templateFluxErr": 100.984245
+          },
+          {
+            "oid": "170028485801148542",
+            "id": "171418274422063316",
+            "sep": 659.2587946625126,
+            "reason": "test",
+            "detector": 94,
+            "visit": "2026123100101",
+            "snr": 62.765118,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 104929.44,
+            "scienceFluxErr": 312.25137,
+            "templateFlux": 126141.2,
+            "templateFluxErr": 143.50046,
+            "fits": {
+              "Science": {
+                "at": "2027-01-01T16:14:52.881484+00:00",
+                "bytes": 37440,
+                "sha256": "051fc42a29182d447000c55ecb17bddaf35969426e2f2c8b54c6608ccd7a256e",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=170028485801148542&measurement_id=171418274422063316&stamp_type=cutoutScience&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Template": {
+                "at": "2027-01-01T16:14:53.360052+00:00",
+                "bytes": 31680,
+                "sha256": "32c0d1b297934ab865068d005416f2ef8848b834f15886d531de5e7d16441444",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=170028485801148542&measurement_id=171418274422063316&stamp_type=cutoutTemplate&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Difference": {
+                "at": "2027-01-01T16:14:53.805720+00:00",
+                "bytes": 37440,
+                "sha256": "501ded0710fe500c7604cdba8fa6b3e2173f6fa6b2d4c0bec1833223734546f2",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=170028485801148542&measurement_id=171418274422063316&stamp_type=cutoutDifference&file_format=fits&survey_id=lsst&is_compressed=false"
+              }
+            },
+            "template": {
+              "templateMjdMin": 60885.3356444444,
+              "templateMjdMean": 60925.6306951799,
+              "templateMjdMax": 61004.3017772641,
+              "templateInstrument": "LSSTCam",
+              "templateVersion": 0,
+              "minUtc": "2025-07-29T08:02:42.680Z",
+              "meanUtc": "2025-09-07T15:07:35.064Z",
+              "maxUtc": "2025-11-25T07:13:56.556Z"
+            }
+          },
+          {
+            "oid": "171145616631529618",
+            "id": "171418274421539013",
+            "sep": 665.9401730598072,
+            "reason": "other detector",
+            "detector": 93,
+            "visit": "2026123100101",
+            "snr": 6.4429874,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 1990.2008,
+            "scienceFluxErr": 110.651184,
+            "templateFlux": 2803.7476,
+            "templateFluxErr": 70.70711
+          },
+          {
+            "oid": "170028488776482898",
+            "id": "171418274423111753",
+            "sep": 713.5391285161393,
+            "reason": "other detector",
+            "detector": 96,
+            "visit": "2026123100101",
+            "snr": 37.823364,
+            "tag": "same visit",
+            "flags": [
+              "isDipole"
+            ],
+            "has_stamp": true,
+            "scienceFlux": 280088.28,
+            "scienceFluxErr": 497.10468,
+            "templateFlux": 301112.66,
+            "templateFluxErr": 236.53151
+          },
+          {
+            "oid": "313761042237751351",
+            "id": "171418274420490418",
+            "sep": 728.1472377007364,
+            "reason": "other detector",
+            "detector": 91,
+            "visit": "2026123100101",
+            "snr": 14.510393,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 27825.209,
+            "scienceFluxErr": 182.78632,
+            "templateFlux": 30864.967,
+            "templateFluxErr": 85.36323
+          },
+          {
+            "oid": "313871013515886668",
+            "id": "171418274423635994",
+            "sep": 732.6544479797681,
+            "reason": "other detector",
+            "detector": 97,
+            "visit": "2026123100101",
+            "snr": 5.8753114,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 4673.1714,
+            "scienceFluxErr": 119.04826,
+            "templateFlux": 3826.0967,
+            "templateFluxErr": 57.232563
+          },
+          {
+            "oid": "313831458338766883",
+            "id": "171418274422063141",
+            "sep": 733.2176676596225,
+            "reason": "test",
+            "detector": 94,
+            "visit": "2026123100101",
+            "snr": 7.6794825,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 22840.693,
+            "scienceFluxErr": 168.66599,
+            "templateFlux": 21387.389,
+            "templateFluxErr": 73.6811,
+            "fits": {
+              "Science": {
+                "at": "2027-01-01T16:14:54.197512+00:00",
+                "bytes": 37440,
+                "sha256": "65e98b20f48fd0a9da3ed364864a94fb609c2eaeb800f4268c91f643998ec41b",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=313831458338766883&measurement_id=171418274422063141&stamp_type=cutoutScience&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Template": {
+                "at": "2027-01-01T16:14:54.643287+00:00",
+                "bytes": 31680,
+                "sha256": "7ce02adf3a8d7abd8a5c5e3e479087040d792813bf82ab89fe2c12ba49805e10",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=313831458338766883&measurement_id=171418274422063141&stamp_type=cutoutTemplate&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Difference": {
+                "at": "2027-01-01T16:14:55.070979+00:00",
+                "bytes": 37440,
+                "sha256": "c2609d612d690026921782f7b625754c024c09cf96085ed7ac35f983bf1b35e3",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=313831458338766883&measurement_id=171418274422063141&stamp_type=cutoutDifference&file_format=fits&survey_id=lsst&is_compressed=false"
+              }
+            },
+            "template": {
+              "templateMjdMin": 60885.3356444444,
+              "templateMjdMean": 60932.7387966151,
+              "templateMjdMax": 61004.3017772641,
+              "templateInstrument": "LSSTCam",
+              "templateVersion": 0,
+              "minUtc": "2025-07-29T08:02:42.680Z",
+              "meanUtc": "2025-09-14T17:43:15.028Z",
+              "maxUtc": "2025-11-25T07:13:56.556Z"
+            }
+          },
+          {
+            "oid": "171145616633626779",
+            "id": "171418274420490370",
+            "sep": 739.9852429683909,
+            "reason": "other detector",
+            "detector": 91,
+            "visit": "2026123100101",
+            "snr": 7.901214,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 2097.0774,
+            "scienceFluxErr": 111.79855,
+            "templateFlux": 1107.3208,
+            "templateFluxErr": 63.367752
+          },
+          {
+            "oid": "171277653993586944",
+            "id": "171418274423111990",
+            "sep": 748.8312101056032,
+            "reason": "other detector",
+            "detector": 96,
+            "visit": "2026123100101",
+            "snr": 5.3533096,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 4019.772,
+            "scienceFluxErr": 112.34768,
+            "templateFlux": 4253.9604,
+            "templateFluxErr": 70.74359
+          },
+          {
+            "oid": "313893022962024559",
+            "id": "171418274423111718",
+            "sep": 752.2198565786705,
+            "reason": "other detector",
+            "detector": 96,
+            "visit": "2026123100101",
+            "snr": 10.588369,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 44403.285,
+            "scienceFluxErr": 216.82121,
+            "templateFlux": 41787.82,
+            "templateFluxErr": 82.7357
+          },
+          {
+            "oid": "170028486085836922",
+            "id": "171418274422587543",
+            "sep": 757.5161047521518,
+            "reason": "other detector",
+            "detector": 95,
+            "visit": "2026123100101",
+            "snr": 20.693918,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 50102.297,
+            "scienceFluxErr": 227.68094,
+            "templateFlux": 44804.176,
+            "templateFluxErr": 108.08272
+          },
+          {
+            "oid": "313871013537906739",
+            "id": "171418274421538865",
+            "sep": 760.1061684129826,
+            "reason": "other detector",
+            "detector": 93,
+            "visit": "2026123100101",
+            "snr": 42.445095,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 19552.766,
+            "scienceFluxErr": 163.58452,
+            "templateFlux": 11860.72,
+            "templateFluxErr": 63.090443
+          },
+          {
+            "oid": "170028486333825104",
+            "id": "171418274423636029",
+            "sep": 765.3366509281609,
+            "reason": "other detector",
+            "detector": 97,
+            "visit": "2026123100101",
+            "snr": 11.31499,
+            "tag": "same visit",
+            "flags": [
+              "isDipole"
+            ],
+            "has_stamp": true,
+            "scienceFlux": 38640.023,
+            "scienceFluxErr": 204.34346,
+            "templateFlux": 40924.33,
+            "templateFluxErr": 104.60132
+          },
+          {
+            "oid": "313664313831718916",
+            "id": "171418274423636203",
+            "sep": 790.1135287366324,
+            "reason": "other detector",
+            "detector": 97,
+            "visit": "2026123100101",
+            "snr": 5.979843,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 577.53314,
+            "scienceFluxErr": 103.5152,
+            "templateFlux": 1330.3853,
+            "templateFluxErr": 52.770653
+          },
+          {
+            "oid": "313897383691288759",
+            "id": "171418274422587618",
+            "sep": 792.1981240420965,
+            "reason": "other detector",
+            "detector": 95,
+            "visit": "2026123100101",
+            "snr": 9.17461,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 2424.9268,
+            "scienceFluxErr": 112.42367,
+            "templateFlux": 3649.2686,
+            "templateFluxErr": 70.704865
+          },
+          {
+            "oid": "313761042243518571",
+            "id": "171418274423111984",
+            "sep": 821.9154876619973,
+            "reason": "other detector",
+            "detector": 96,
+            "visit": "2026123100101",
+            "snr": 21.802809,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 37819.984,
+            "scienceFluxErr": 203.72366,
+            "templateFlux": 42743.324,
+            "templateFluxErr": 85.25432
+          },
+          {
+            "oid": "171141218833006694",
+            "id": "171418274422587528",
+            "sep": 855.7623133851564,
+            "reason": "other detector",
+            "detector": 95,
+            "visit": "2026123100101",
+            "snr": 6.7041407,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 1870.7285,
+            "scienceFluxErr": 110.91878,
+            "templateFlux": 1003.49146,
+            "templateFluxErr": 60.714622
+          },
+          {
+            "oid": "313761042241945750",
+            "id": "171418274423112002",
+            "sep": 861.3927717715517,
+            "reason": "other detector",
+            "detector": 96,
+            "visit": "2026123100101",
+            "snr": 62.060097,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 17913.514,
+            "scienceFluxErr": 152.93669,
+            "templateFlux": 28939.59,
+            "templateFluxErr": 85.08849
+          }
+        ]
+      },
+      "template": {
+        "templateMjdMin": 60885.3356444444,
+        "templateMjdMean": 60937.5507137953,
+        "templateMjdMax": 61004.3017772641,
+        "templateInstrument": "LSSTCam",
+        "templateVersion": 0,
+        "minUtc": "2025-07-29T08:02:42.680Z",
+        "meanUtc": "2025-09-19T13:12:24.672Z",
+        "maxUtc": "2025-11-25T07:13:56.556Z"
+      }
+    },
+    "RF0602": {
+      "record": "RF0602",
+      "name": "Roman J100000.94+023101.1",
+      "alias": "B",
+      "pin": [
+        150.00392,
+        2.51696
+      ],
+      "program": 1049,
+      "field": "COSMOS",
+      "alert": {
+        "diaSourceId": "171418323276267615",
+        "objectId": "171418323276267615",
+        "band": "r",
+        "visit": "2026123100465",
+        "mjdTai": 61406.29944696584,
+        "observed": "2027-01-01T07:10:35.218Z",
+        "ra": 150.00396468965937,
+        "dec": 2.5168452487627064,
+        "models": [
+          {
+            "label": "AGN",
+            "name": "stamp_classifier_rubin_beta_20260421",
+            "score": 0.59607255,
+            "version": "2.0.2"
+          }
+        ],
+        "flags": [],
+        "detector": 92,
+        "psfFlux": 652.1371,
+        "psfFluxErr": 133.35564,
+        "apFlux": -45.186058,
+        "apFluxErr": 406.78552,
+        "reliability": 0.8205302,
+        "snr": 5.0240803,
+        "scienceFlux": 1483.2983,
+        "scienceFluxErr": 129.85121,
+        "templateFlux": 847.36395,
+        "templateFluxErr": 32.174328,
+        "isDipole": false,
+        "dipoleFitAttempted": false,
+        "pinSeparation": 0.4433,
+        "detections": 1,
+        "forcedRows": 0,
+        "nonDetectionRows": 0
+      },
+      "broker": {
+        "obj": {
+          "at": "2027-01-01T15:56:12.136000+00:00",
+          "bytes": 546,
+          "sha256": "3492ce03d113869ad291e317cb07bbc66b6bd3760852bfbc0ad6bf7df6c90f2c",
+          "url": "https://api-lsst.alerce.online/object_api/list_objects?survey_id=lsst&page_size=200&page=1&oid=171418323276267615"
+        },
+        "dia": {
+          "at": "2027-01-01T15:56:11.526748+00:00",
+          "bytes": 2431,
+          "sha256": "18013834308a60eefadbeefbb975201a574a9ef6e64877390e8c40083481a0a0",
+          "url": "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=171418323276267615"
+        },
+        "non_detections": {
+          "at": "2027-01-01T15:56:50.557289+00:00",
+          "bytes": 2,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "url": "https://api-lsst.alerce.online/lightcurve_api/non_detections?survey_id=lsst&oid=171418323276267615"
+        },
+        "forced-photometry": {
+          "at": "2027-01-01T15:56:50.619753+00:00",
+          "bytes": 2,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "url": "https://api-lsst.alerce.online/lightcurve_api/forced-photometry?survey_id=lsst&oid=171418323276267615"
+        },
+        "fink": {
+          "at": "2027-01-01T16:26:21.089109+00:00",
+          "bytes": 2,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "url": "https://api.lsst.fink-portal.org/api/v1/conesearch?ra=150.00392&dec=2.51696&radius=5&n=50&kind=across&columns=r%3AdiaSourceId%2Cr%3AdiaObjectId%2Cr%3Ara%2Cr%3Adec%2Cr%3AmidpointMjdTai%2Cr%3Aband%2Cr%3Avisit%2Cr%3ApsfFlux%2Cr%3ApsfFluxErr%2Cr%3AisDipole%2Cf%3AfirstDiaSourceMjdTaiFink&startdate=2026-01-01+00%3A00%3A00&stopdate=2027-01-01+16%3A25%3A00&output-format=json",
+          "rows": 0,
+          "includesTarget": false
+        },
+        "fink-sources": {
+          "at": "2027-01-01T16:26:43.228937+00:00",
+          "bytes": 254,
+          "sha256": "98ffe848d03aaeeea8940bac2c1184d7896b30a3ba445c715c4e955e0ab85f32",
+          "url": "https://api.lsst.fink-portal.org/api/v1/sources?diaObjectId=171418323276267615&output-format=json&columns=r%3AdiaSourceId%2Cr%3AdiaObjectId%2Cr%3Ara%2Cr%3Adec%2Cr%3AmidpointMjdTai%2Cr%3Aband%2Cr%3Avisit%2Cr%3ApsfFlux%2Cr%3ApsfFluxErr%2Cr%3AisDipole",
+          "rows": 1,
+          "includesTarget": true,
+          "sameMeasurement": true
+        },
+        "fink-conesearch": {
+          "at": "2027-01-01T16:26:43.799956+00:00",
+          "bytes": 289,
+          "sha256": "73ac78cab6a1d0a3179631c0fb5e65428d6af4bbe4e149134b195ed8b857e142",
+          "url": "https://api.lsst.fink-portal.org/api/v1/conesearch?ra=150.00392&dec=2.51696&radius=15&n=80&output-format=json&columns=r%3AdiaSourceId%2Cr%3AdiaObjectId%2Cr%3Ara%2Cr%3Adec%2Cr%3AmidpointMjdTai%2Cr%3Aband%2Cr%3Avisit%2Cr%3ApsfFlux%2Cr%3ApsfFluxErr%2Cr%3AisDipole",
+          "rows": 1,
+          "includesTarget": false
+        },
+        "templateTiming": {
+          "url": "https://api.lsst.fink-portal.org/api/v1/sources?diaObjectId=171418323276267615%2C170028510513987649%2C171312771371630610%2C313853517961887860%2C170050499135406261%2C170028512775241784&output-format=json&columns=r%3AdiaObjectId%2Cr%3AdiaSourceId%2Cr%3AmidpointMjdTai%2Cr%3Avisit%2Cr%3Adetector%2Cr%3Aband%2Cr%3AtemplateMjdMin%2Cr%3AtemplateMjdMean%2Cr%3AtemplateMjdMax%2Cr%3AtemplateInstrument%2Cr%3AtemplateVersion",
+          "sha256": "22b4bcd4967e7bc3d61daa57090df68923d7815b03ae6f21a727aa9b61c2b1bb",
+          "bytes": 573602,
+          "at": "2027-01-01T16:43:58.575094+00:00",
+          "schema": "https://sdm-schemas.lsst.io/ppdb.html#DiaSource",
+          "selection": "Exact visit, r band, matching detector and source IDs from Fink. Timing retrieved after the anonymous plate reviews."
+        }
+      },
+      "astrometry": {
+        "origin": "https://skydex.org/roman-j100000-023101-fast-white-dwarf-candidate",
+        "authors": "@pmcao, Anna Cao and Alex Cao",
+        "revision": "a99ead5dd3504ee83e70bcacec3a801b07157591",
+        "tables": {
+          "epoch_positions.csv": {
+            "at": "2027-01-01T15:56:49.841927+00:00",
+            "bytes": 1460,
+            "sha256": "fd2330961bec5d8714e75645ca78ea3ea564e8841cef48afbf9a1486dcdacf9d",
+            "url": "https://raw.githubusercontent.com/dexes-org/skydex/a99ead5dd3504ee83e70bcacec3a801b07157591/findings/code/roman-j100000-023101-fast-white-dwarf-candidate/epoch_positions.csv"
+          }
+        },
+        "anchor": {},
+        "epochs": [
+          {
+            "source": "HST ACS/WFC F814W (program 9822)",
+            "epoch": 2004.353,
+            "ra_deg": 150.0034242,
+            "dec_deg": 2.5174074,
+            "sigma_mas": 15.0
+          },
+          {
+            "source": "HST ACS/WFC F814W (program 12328)",
+            "epoch": 2011.436,
+            "ra_deg": 150.0035801,
+            "dec_deg": 2.5172685,
+            "sigma_mas": 15.0
+          },
+          {
+            "source": "Roman WFI F062+F158 (program 1049)",
+            "epoch": 2026.812,
+            "ra_deg": 150.0039224,
+            "dec_deg": 2.5169651,
+            "sigma_mas": 1.8
+          },
+          {
+            "source": "Roman WFI F062+F158 (program 1049)",
+            "epoch": 2026.863,
+            "ra_deg": 150.0039234,
+            "dec_deg": 2.5169632,
+            "sigma_mas": 1.5
+          },
+          {
+            "source": "Roman WFI F062+F158 (program 1049)",
+            "epoch": 2026.934,
+            "ra_deg": 150.0039252,
+            "dec_deg": 2.5169631,
+            "sigma_mas": 2.1
+          }
+        ]
+      },
+      "catalogs": {
+        "sources": {
+          "gaia": {
+            "at": "2027-01-01T16:02:44.567045+00:00",
+            "bytes": 58,
+            "sha256": "6e86e5643863e1b6a698a33e5475fcc09283fc5215c371512cc82ed76e98e2ab",
+            "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+source_id%2Cra%2Cdec%2Cpmra%2Cpmdec%2Cphot_g_mean_mag%2Cruwe%2Cparallax+FROM+gaiadr3.gaia_source+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C150.00392%2C2.51696%2C0.004166666666666667%29%29"
+          },
+          "neighbors": {
+            "at": "2027-01-01T16:01:51.251429+00:00",
+            "bytes": 331,
+            "sha256": "3658872168702f8eaaa77b4af17c9c8448c74d4c7c6e04d93b1d849657ea0a6d",
+            "url": "https://tap.alerce.online/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+120+oid%2Cmeanra%2Cmeandec%2Cn_det%2Cfirstmjd%2Clastmjd+FROM+alerce_tap.object+WHERE+sid%3D1+AND+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cmeanra%2Cmeandec%29%2CCIRCLE%28%27ICRS%27%2C150.00392%2C2.51696%2C0.004166666666666667%29%29"
+          },
+          "HST": {
+            "at": "2027-01-01T16:01:54.683697+00:00",
+            "bytes": 1837,
+            "sha256": "a1886797be8beb6150adf2881b27beb5dfcb90478ef7ea82e755e9c0047ec261",
+            "url": "https://catalogs.mast.stsci.edu/api/v0.1/hsc/v3/detailed.csv?ra=150.00392&dec=2.51696&radius=0.0016666666666666668&pagesize=40"
+          }
+        },
+        "results": {
+          "gaia": [],
+          "neighbors": [
+            {
+              "id": "313888627037306966",
+              "fromPinArcsec": 5.863468222427149,
+              "deg": [
+                150.00390188077066,
+                2.5153313594211837
+              ]
+            },
+            {
+              "id": "170050502605144216",
+              "fromPinArcsec": 14.351523032674926,
+              "deg": [
+                150.00790574324722,
+                2.516767795607496
+              ]
+            }
+          ],
+          "HST": [
+            {
+              "sourceID": "4000782461141",
+              "image": "hst_9822_5d_acs_wfc_f814w",
+              "deg": [
+                150.00342418531585,
+                2.517407413887805
+              ],
+              "filter": "F814W"
+            },
+            {
+              "sourceID": "4000822190094",
+              "image": "hst_12328_35_acs_wfc_f814w",
+              "deg": [
+                150.00358013024467,
+                2.517268494791986
+              ],
+              "filter": "F814W"
+            }
+          ]
+        },
+        "unavailable": [
+          "SIMBAD query did not complete"
+        ]
+      },
+      "fits": {
+        "Science": {
+          "at": "2027-01-01T15:56:50.241220+00:00",
+          "bytes": 37440,
+          "sha256": "80cd082496171cb2edddf09a5f1a3a13a418c61099ec8a908058840238e6ef87",
+          "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=171418323276267615&measurement_id=171418323276267615&stamp_type=cutoutScience&file_format=fits&survey_id=lsst&is_compressed=false"
+        },
+        "Template": {
+          "at": "2027-01-01T15:56:50.309139+00:00",
+          "bytes": 31680,
+          "sha256": "3f301dca444a8177e5aa756079206789204c1784410dcbcba585b724679380e6",
+          "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=171418323276267615&measurement_id=171418323276267615&stamp_type=cutoutTemplate&file_format=fits&survey_id=lsst&is_compressed=false"
+        },
+        "Difference": {
+          "at": "2027-01-01T15:56:50.178710+00:00",
+          "bytes": 37440,
+          "sha256": "eb6fe63ae0e5bd15a434cce7d60d8c3942efa2dde8bc97a4ec5651a4a972b6cf",
+          "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=171418323276267615&measurement_id=171418323276267615&stamp_type=cutoutDifference&file_format=fits&survey_id=lsst&is_compressed=false"
+        }
+      },
+      "romanQueries": [
+        {
+          "at": "2027-01-01T16:01:53.049577+00:00",
+          "bytes": 3715,
+          "sha256": "555ec065da2c64e72e23cdacccd8b2c66b20f1f2234ccb2d07b693f899344bcb",
+          "url": "https://mast.stsci.edu/vo-tap/api/v0.1/caom/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=json&QUERY=SELECT+TOP+120+productid%2Cproducturi%2Ctimmin%2Ctimmax%2Cprvversion%2Crecordmodified%2Cenrbandpassname%2Cposboundsstcs+FROM+dbo.CaomPlane+WHERE+collection%3D%27ROMAN%27+AND+calibrationlevel%3D3+AND+datarights%3D%27PUBLIC%27+AND+productid+LIKE+%27r01049_p_v%25_149p03x34y44_f062-PRODUCT%27+AND+enrbandpassname%3D%27F062%27"
+        },
+        {
+          "at": "2027-01-01T15:58:03.479156+00:00",
+          "bytes": 227341,
+          "sha256": "c081af5f95c41d53385729ae4cd94029d321eb74477d3ac6f9410629de74a6fb",
+          "url": "https://mast.stsci.edu/vo-tap/api/v0.1/caom/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=json&QUERY=SELECT+TOP+2600+productid%2Cproducturi%2Ctimmin%2Ctimmax%2Cprvversion%2Crecordmodified%2Cenrbandpassname%2Cposboundsstcs+FROM+dbo.CaomPlane+WHERE+collection%3D%27ROMAN%27+AND+calibrationlevel%3D3+AND+datarights%3D%27PUBLIC%27+AND+productid+LIKE+%27r01049%25%27+AND+enrbandpassname%3D%27F158%27"
+        }
+      ],
+      "roman": [
+        {
+          "product": "r01049_p_v01001001001001_149p03x34y44_f062_coadd.asdf",
+          "version": "1.2.0",
+          "url": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01049_p_v01001001001001_149p03x34y44_f062_coadd.asdf",
+          "mjd": 61337.44464148148,
+          "date": "2026-10-24",
+          "band": "F062",
+          "prefix": "RF0602-Roman-0",
+          "at": "2027-01-01T16:02:44.863010+00:00",
+          "size": 376446089,
+          "center": [
+            3579.220686566303,
+            3673.176131407552
+          ],
+          "span": [
+            3579,
+            3673,
+            17,
+            17
+          ],
+          "wcs": {
+            "ra_ref": 148.84615384615384,
+            "dec_ref": 2.93953448643434,
+            "x_ref": 79299.5,
+            "y_ref": 31299.5,
+            "pixel_scale_ref": 1.5277777777777777e-05,
+            "orientation_ref": 0.0
+          },
+          "ranges": {
+            "context": [
+              {
+                "i": 17,
+                "start": 151229064,
+                "bytes": 34280,
+                "sha256": "4be1f862860ba035d635dcd1234aad9d2937f1ec789169ee912af3873a248d9f"
+              }
+            ],
+            "data": [
+              {
+                "i": 17,
+                "start": 62517834,
+                "bytes": 2347306,
+                "sha256": "5a5fe412b9f2f6d80eb81bbf344fecafbbf19bef412b296509d0be7cc9c7d661"
+              }
+            ]
+          }
+        },
+        {
+          "product": "r01049_p_v01001001001002_149p03x34y44_f062_coadd.asdf",
+          "version": "1.2.0",
+          "url": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01049_p_v01001001001002_149p03x34y44_f062_coadd.asdf",
+          "mjd": 61337.45033414352,
+          "date": "2026-10-24",
+          "band": "F062",
+          "prefix": "RF0602-Roman-1",
+          "at": "2027-01-01T16:02:45.303351+00:00",
+          "size": 400159861,
+          "center": [
+            3579.220686566303,
+            3673.176131407552
+          ],
+          "span": [
+            3579,
+            3673,
+            17,
+            17
+          ],
+          "wcs": {
+            "ra_ref": 148.84615384615384,
+            "dec_ref": 2.93953448643434,
+            "x_ref": 79299.5,
+            "y_ref": 31299.5,
+            "pixel_scale_ref": 1.5277777777777777e-05,
+            "orientation_ref": 0.0
+          },
+          "ranges": {
+            "context": [
+              {
+                "i": 17,
+                "start": 160340332,
+                "bytes": 39073,
+                "sha256": "5418d46f0d712e8bc27d8f3a1ab5d5edfffb858633ffd4705f67c8776f87bbd2"
+              }
+            ],
+            "data": [
+              {
+                "i": 17,
+                "start": 51200713,
+                "bytes": 4210681,
+                "sha256": "1d4cf516be835096a1cf939d36cd36327e37224bbdf347d04cacf64181e7e389"
+              }
+            ]
+          }
+        },
+        {
+          "product": "r01049_p_v01001001002001_149p03x34y44_f158_coadd.asdf",
+          "version": "1.2.0",
+          "url": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01049_p_v01001001002001_149p03x34y44_f158_coadd.asdf",
+          "mjd": 61337.45606293982,
+          "date": "2026-10-24",
+          "band": "F158",
+          "prefix": "RF0602-Roman-2",
+          "at": "2027-01-01T15:58:52.415901+00:00",
+          "size": 400105852,
+          "center": [
+            3579.220686566303,
+            3673.176131407552
+          ],
+          "span": [
+            3579,
+            3673,
+            17,
+            17
+          ],
+          "wcs": {
+            "ra_ref": 148.84615384615384,
+            "dec_ref": 2.93953448643434,
+            "x_ref": 79299.5,
+            "y_ref": 31299.5,
+            "pixel_scale_ref": 1.5277777777777777e-05,
+            "orientation_ref": 0.0
+          },
+          "ranges": {
+            "context": [
+              {
+                "i": 17,
+                "start": 160316973,
+                "bytes": 39082,
+                "sha256": "dfe7b98e11d64df83a4bb0978c55908809b0c052821dde47207420a06363e96e"
+              }
+            ],
+            "data": [
+              {
+                "i": 17,
+                "start": 51187570,
+                "bytes": 4210738,
+                "sha256": "0909516fec032372fc93090be2cf378f17cfe80535d09083d49eb5ed2048cd96"
+              }
+            ]
+          }
+        },
+        {
+          "product": "r01049_p_v01001001002002_149p03x34y44_f158_coadd.asdf",
+          "version": "1.2.0",
+          "url": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01049_p_v01001001002002_149p03x34y44_f158_coadd.asdf",
+          "mjd": 61337.46157762731,
+          "date": "2026-10-24",
+          "band": "F158",
+          "prefix": "RF0602-Roman-3",
+          "at": "2027-01-01T15:58:52.509659+00:00",
+          "size": 376525372,
+          "center": [
+            3579.220686566303,
+            3673.176131407552
+          ],
+          "span": [
+            3579,
+            3673,
+            17,
+            17
+          ],
+          "wcs": {
+            "ra_ref": 148.84615384615384,
+            "dec_ref": 2.93953448643434,
+            "x_ref": 79299.5,
+            "y_ref": 31299.5,
+            "pixel_scale_ref": 1.5277777777777777e-05,
+            "orientation_ref": 0.0
+          },
+          "ranges": {
+            "context": [
+              {
+                "i": 17,
+                "start": 151285849,
+                "bytes": 34150,
+                "sha256": "91e3d3b0d22329ca3e2a0318f11687e4f662b2fdb437624ee859b75f91b7eed3"
+              }
+            ],
+            "data": [
+              {
+                "i": 17,
+                "start": 62534268,
+                "bytes": 2349195,
+                "sha256": "1254c59d88aae1cedbd1860648375ecf59fb7177835fe38dee229bd8bf2869bf"
+              }
+            ]
+          }
+        },
+        {
+          "product": "r01049_p_v02002001001001_149p03x34y44_f062_coadd.asdf",
+          "version": "1.2.0",
+          "url": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01049_p_v02002001001001_149p03x34y44_f062_coadd.asdf",
+          "mjd": 61356.03797222222,
+          "date": "2026-11-12",
+          "band": "F062",
+          "prefix": "RF0602-Roman-4",
+          "at": "2027-01-01T16:02:58.401869+00:00",
+          "size": 466376049,
+          "center": [
+            3579.220686566303,
+            3673.176131407552
+          ],
+          "span": [
+            3579,
+            3673,
+            17,
+            17
+          ],
+          "wcs": {
+            "ra_ref": 148.84615384615384,
+            "dec_ref": 2.93953448643434,
+            "x_ref": 79299.5,
+            "y_ref": 31299.5,
+            "pixel_scale_ref": 1.5277777777777777e-05,
+            "orientation_ref": 0.0
+          },
+          "ranges": {
+            "context": [
+              {
+                "i": 17,
+                "start": 187526131,
+                "bytes": 63998,
+                "sha256": "a24f7f0e2a71880eebf6008fe58c886c1e297fa72ea8553db3cae2a766d33284"
+              }
+            ],
+            "data": [
+              {
+                "i": 17,
+                "start": 70964157,
+                "bytes": 3666103,
+                "sha256": "0168658cd7df7fefd962a2933cf6dd32ff854b41089bd6eea7bcfc1e94792916"
+              }
+            ]
+          }
+        },
+        {
+          "product": "r01049_p_v02002001001002_149p03x34y44_f062_coadd.asdf",
+          "version": "1.2.0",
+          "url": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01049_p_v02002001001002_149p03x34y44_f062_coadd.asdf",
+          "mjd": 61356.04330351852,
+          "date": "2026-11-12",
+          "band": "F062",
+          "prefix": "RF0602-Roman-5",
+          "at": "2027-01-01T16:03:05.082678+00:00",
+          "size": 296045389,
+          "center": [
+            3579.220686566303,
+            3673.176131407552
+          ],
+          "span": [
+            3579,
+            3673,
+            17,
+            17
+          ],
+          "wcs": {
+            "ra_ref": 148.84615384615384,
+            "dec_ref": 2.93953448643434,
+            "x_ref": 79299.5,
+            "y_ref": 31299.5,
+            "pixel_scale_ref": 1.5277777777777777e-05,
+            "orientation_ref": 0.0
+          },
+          "ranges": {
+            "context": [
+              {
+                "i": 17,
+                "start": 118661254,
+                "bytes": 27420,
+                "sha256": "008cf9947ee073abc285e68228b66b631dad3fdd6141d41a231c918143ed7395"
+              }
+            ],
+            "data": [
+              {
+                "i": 17,
+                "start": 34994707,
+                "bytes": 3099888,
+                "sha256": "d05d0448c7187a93ec821325046a01ee30f82d14127253ac643af87e59861db5"
+              }
+            ]
+          }
+        },
+        {
+          "product": "r01049_p_v02002001002001_149p03x34y44_f158_coadd.asdf",
+          "version": "1.2.0",
+          "url": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01049_p_v02002001002001_149p03x34y44_f158_coadd.asdf",
+          "mjd": 61356.05318804398,
+          "date": "2026-11-12",
+          "band": "F158",
+          "prefix": "RF0602-Roman-6",
+          "at": "2027-01-01T15:58:53.364632+00:00",
+          "size": 295958715,
+          "center": [
+            3579.220686566303,
+            3673.176131407552
+          ],
+          "span": [
+            3579,
+            3673,
+            17,
+            17
+          ],
+          "wcs": {
+            "ra_ref": 148.84615384615384,
+            "dec_ref": 2.93953448643434,
+            "x_ref": 79299.5,
+            "y_ref": 31299.5,
+            "pixel_scale_ref": 1.5277777777777777e-05,
+            "orientation_ref": 0.0
+          },
+          "ranges": {
+            "context": [
+              {
+                "i": 17,
+                "start": 118625210,
+                "bytes": 27478,
+                "sha256": "84727a6513dd72085926c2039180903d917554f1437d69b8f5b97f52793f9597"
+              }
+            ],
+            "data": [
+              {
+                "i": 17,
+                "start": 34983276,
+                "bytes": 3099493,
+                "sha256": "52022ebb39d81577f62d8395d65d209fb435fe78f251d47958d3f45e15534de1"
+              }
+            ]
+          }
+        },
+        {
+          "product": "r01049_p_v02002001002002_149p03x34y44_f158_coadd.asdf",
+          "version": "1.2.0",
+          "url": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01049_p_v02002001002002_149p03x34y44_f158_coadd.asdf",
+          "mjd": 61356.05851934028,
+          "date": "2026-11-12",
+          "band": "F158",
+          "prefix": "RF0602-Roman-7",
+          "at": "2027-01-01T15:58:53.552131+00:00",
+          "size": 466453569,
+          "center": [
+            3579.220686566303,
+            3673.176131407552
+          ],
+          "span": [
+            3579,
+            3673,
+            17,
+            17
+          ],
+          "wcs": {
+            "ra_ref": 148.84615384615384,
+            "dec_ref": 2.93953448643434,
+            "x_ref": 79299.5,
+            "y_ref": 31299.5,
+            "pixel_scale_ref": 1.5277777777777777e-05,
+            "orientation_ref": 0.0
+          },
+          "ranges": {
+            "context": [
+              {
+                "i": 17,
+                "start": 187556773,
+                "bytes": 63878,
+                "sha256": "08fc9734a7e953d5d0b51bdab50ed86953a604cc166a709a9b397dd63ca8be12"
+              }
+            ],
+            "data": [
+              {
+                "i": 17,
+                "start": 70967078,
+                "bytes": 3667510,
+                "sha256": "ffae064b66809e93edfdfe492fef895405645c061912484fbb33d2d9fb12d0ba"
+              }
+            ]
+          }
+        },
+        {
+          "product": "r01049_p_v03003001001001_149p03x34y44_f062_coadd.asdf",
+          "version": "1.2.0",
+          "url": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01049_p_v03003001001001_149p03x34y44_f062_coadd.asdf",
+          "mjd": 61382.11542971065,
+          "date": "2026-12-08",
+          "band": "F062",
+          "excluded": "403 at retrieval. No pixels used."
+        },
+        {
+          "product": "r01049_p_v03003001001002_149p03x34y44_f062_coadd.asdf",
+          "version": "1.2.0",
+          "url": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01049_p_v03003001001002_149p03x34y44_f062_coadd.asdf",
+          "mjd": 61382.120489953704,
+          "date": "2026-12-08",
+          "band": "F062",
+          "excluded": "403 at retrieval. No pixels used."
+        },
+        {
+          "product": "r01049_p_v03003001002001_149p03x34y44_f158_coadd.asdf",
+          "version": "1.2.0",
+          "url": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01049_p_v03003001002001_149p03x34y44_f158_coadd.asdf",
+          "mjd": 61382.1258772338,
+          "date": "2026-12-08",
+          "band": "F158",
+          "excluded": "403 at retrieval. No pixels used."
+        },
+        {
+          "product": "r01049_p_v03003001002002_149p03x34y44_f158_coadd.asdf",
+          "version": "1.2.0",
+          "url": "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=r01049_p_v03003001002002_149p03x34y44_f158_coadd.asdf",
+          "mjd": 61382.13097362268,
+          "date": "2026-12-08",
+          "band": "F158",
+          "excluded": "403 at retrieval. No pixels used."
+        }
+      ],
+      "controls": {
+        "visitQuery": {
+          "at": "2027-01-01T16:13:03.568700+00:00",
+          "bytes": 4360,
+          "sha256": "01a7f20c141c2eb500df6b82198833b50182efeb30bdd61f786a451b9a3a20aa",
+          "url": "https://tap.alerce.online/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+400+oid%2Cmeasurement_id%2Cra%2Cdec%2Cband%2Cmjd+FROM+alerce_tap.detection+WHERE+sid%3D1+AND+mjd%3E%3D61406.29942382+AND+mjd%3C61406.29947011+AND+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C150.00396468965937%2C2.5168452487627064%2C0.24%29%29"
+        },
+        "detectionQueries": [
+          {
+            "at": "2027-01-01T16:16:19.313006+00:00",
+            "bytes": 3534521,
+            "sha256": "05359e7f235fac34218fae7e02ebf3c31d00ceaa6c10c6e959692f9a4a59664f",
+            "url": "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=170028500585545855"
+          },
+          {
+            "at": "2027-01-01T16:16:27.549075+00:00",
+            "bytes": 4269574,
+            "sha256": "5f60ec39bf68e888301f4d8ff32ea250e5a19952ca2658aecb8eb60e259b3121",
+            "url": "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=170028510513463439"
+          },
+          {
+            "at": "2027-01-01T16:14:39.286336+00:00",
+            "bytes": 2246489,
+            "sha256": "b663ea254c1c8600e0e39f8e85035ddc74da57948be685de5e4fc70b8a8814e2",
+            "url": "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=170028510513987598&oid=171418323279937630&oid=170028500585545830&oid=170028512400375823&oid=171418322744639605"
+          },
+          {
+            "at": "2027-01-01T16:14:28.052207+00:00",
+            "bytes": 763312,
+            "sha256": "a257dfc4c159e2f41884abad52861792252a5d2ac5676707ca9f6c7a8f64c33e",
+            "url": "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=170028510513987649&oid=171418323276267596&oid=171312771371630610&oid=313853517961887860&oid=171418323143622657"
+          },
+          {
+            "at": "2027-01-01T16:15:40.014791+00:00",
+            "bytes": 286857,
+            "sha256": "dd024ed4d199ae6ba02c04e27d902f43bec8c4e7705495416f3e3164dd225cbc",
+            "url": "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=170028510517657673&oid=171418322742542445&oid=171418323141525528"
+          },
+          {
+            "at": "2027-01-01T16:15:19.780403+00:00",
+            "bytes": 2133505,
+            "sha256": "9fd0ec798a1143dc3200e1676108e006e0fab791b1ece71ee8db98557bf5b50f",
+            "url": "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=170032902524371081&oid=313972183100555298"
+          },
+          {
+            "at": "2027-01-01T16:14:56.974889+00:00",
+            "bytes": 652786,
+            "sha256": "92a737cd15541d5ae7246bf665bc3e8881d0dc159cc0e3024c297541f120d793",
+            "url": "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=170032906414063800&oid=171413899459952700&oid=171418323143098389"
+          },
+          {
+            "at": "2027-01-01T16:15:35.770806+00:00",
+            "bytes": 1875130,
+            "sha256": "e9a1795b13daddcbfb05384c777962058d7733dab02443f12719153e01553a5f",
+            "url": "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=171194030151434262"
+          },
+          {
+            "at": "2027-01-01T16:15:45.914279+00:00",
+            "bytes": 14720,
+            "sha256": "3345d77f77de3864982a1550269d87f858069fa2d134651f61bebcd1d4f8ae08",
+            "url": "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=171312763050131599"
+          },
+          {
+            "at": "2027-01-01T16:15:07.396223+00:00",
+            "bytes": 21971,
+            "sha256": "816acb0e55da8fe7751d9a3ef83d321aa76ffd5ac3429e9478036261941adc4a",
+            "url": "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=171418322878857288"
+          },
+          {
+            "at": "2027-01-01T16:14:33.989553+00:00",
+            "bytes": 2120856,
+            "sha256": "e4adcc2c10c2e64dcd23c02cffbcd2466cb4faec4b5722a4bad16bbfc5d58511",
+            "url": "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=171418323141525619&oid=171418322740969556&oid=170028512775241784"
+          },
+          {
+            "at": "2027-01-01T16:14:31.422797+00:00",
+            "bytes": 2572695,
+            "sha256": "3aede3be94fc0bd553258d9a0655f70e15f08db451c7e22dadeda7dcc78485da",
+            "url": "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=171418323143622677&oid=170050499135406261"
+          },
+          {
+            "at": "2027-01-01T16:15:49.386114+00:00",
+            "bytes": 655609,
+            "sha256": "6e3a0788fab65ef3d05c670490723f456f2290dc2bbb21e4048b3771b32b6f23",
+            "url": "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=171418323145719853&oid=170046105383338287"
+          },
+          {
+            "at": "2027-01-01T16:15:08.251404+00:00",
+            "bytes": 484060,
+            "sha256": "896f04ca62abdd04d2cb85210039c5aa71ee07047691d25a212e7999a0d6a419",
+            "url": "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=171418323275743317&oid=170028512400375934&oid=171418322746212403"
+          },
+          {
+            "at": "2027-01-01T16:16:23.447919+00:00",
+            "bytes": 3837494,
+            "sha256": "1b2c11047cdca3263f631ae0fdab759e9a5110e204947d6b6d786ae81a9c9ef1",
+            "url": "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=313853517577060480"
+          },
+          {
+            "at": "2027-01-01T16:14:41.380294+00:00",
+            "bytes": 2649306,
+            "sha256": "941f24a4a8a13e918c16d950cdbf953df2b16e268d274fec9ee8d0f40d5dcb04",
+            "url": "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=313871013129486473&oid=171418322740969513&oid=313871013134729306&oid=313972182562111629&oid=170028511997198395"
+          },
+          {
+            "at": "2027-01-01T16:14:55.079152+00:00",
+            "bytes": 820938,
+            "sha256": "ecce577c41c4de650c5df63bafc52732c607cd0684080ca3434d5f631dfc47b3",
+            "url": "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=313875416796364920"
+          },
+          {
+            "at": "2027-01-01T16:15:25.497447+00:00",
+            "bytes": 1702270,
+            "sha256": "50fc5da11382491b6632955dc5754d0cfb18608acd5fe8f0608ec734f136279d",
+            "url": "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=313888627033636964"
+          },
+          {
+            "at": "2027-01-01T16:15:37.897289+00:00",
+            "bytes": 1316591,
+            "sha256": "522c77aafeb3443c97074ec95d4ec5a2443e94b00699028e1dc1774421cd71f0",
+            "url": "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=313888627033636977"
+          },
+          {
+            "at": "2027-01-01T16:15:27.848675+00:00",
+            "bytes": 2818450,
+            "sha256": "31a4f9169f1cc9597739df645ff156d7a4143d5657ae46d414233eb1aa2dfd97",
+            "url": "https://api-lsst.alerce.online/lightcurve_api/detections?survey_id=lsst&oid=313985345540587541&oid=171418322744639516"
+          }
+        ],
+        "eligible": {
+          "test": 5,
+          "faint": 6,
+          "flag, moving ID or no stamp": 2,
+          "other detector": 31
+        },
+        "candidates": [
+          {
+            "oid": "170028510513987649",
+            "id": "171418323276267650",
+            "sep": 105.29621887283406,
+            "reason": "test",
+            "detector": 92,
+            "visit": "2026123100465",
+            "snr": 5.0591974,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 13919.399,
+            "scienceFluxErr": 161.23691,
+            "templateFlux": 13089.334,
+            "templateFluxErr": 44.575645,
+            "fits": {
+              "Science": {
+                "at": "2027-01-01T16:15:50.923907+00:00",
+                "bytes": 37440,
+                "sha256": "01d6ba2d141dc8845f42bfe9efd95164f12361e12c61cd22c2d667f447756af0",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=170028510513987649&measurement_id=171418323276267650&stamp_type=cutoutScience&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Template": {
+                "at": "2027-01-01T16:15:51.419484+00:00",
+                "bytes": 31680,
+                "sha256": "3b2e903531c7dff91ea8ef20e91dcf48eb9eecc05aae9b700c628647abb9fd7c",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=170028510513987649&measurement_id=171418323276267650&stamp_type=cutoutTemplate&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Difference": {
+                "at": "2027-01-01T16:15:51.862701+00:00",
+                "bytes": 37440,
+                "sha256": "b678bf96fa8790feaeb0fd913733aa2a5899c9f6ba2a19c8ef4b300057c002b1",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=170028510513987649&measurement_id=171418323276267650&stamp_type=cutoutDifference&file_format=fits&survey_id=lsst&is_compressed=false"
+              }
+            },
+            "template": {
+              "templateMjdMin": 60819.0468628638,
+              "templateMjdMean": 60819.0515813485,
+              "templateMjdMax": 60819.0562990433,
+              "templateInstrument": "LSSTCam",
+              "templateVersion": 0,
+              "minUtc": "2025-05-24T01:06:51.951Z",
+              "meanUtc": "2025-05-24T01:13:39.629Z",
+              "maxUtc": "2025-05-24T01:20:27.237Z"
+            }
+          },
+          {
+            "oid": "171418323276267596",
+            "id": "171418323276267596",
+            "sep": 166.38317123152143,
+            "reason": "faint",
+            "detector": 92,
+            "visit": "2026123100465",
+            "snr": 7.870608,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 1077.8817,
+            "scienceFluxErr": 129.24397,
+            "templateFlux": 7.6853914,
+            "templateFluxErr": 44.50568
+          },
+          {
+            "oid": "171312771371630610",
+            "id": "171418323276267580",
+            "sep": 181.87367054428918,
+            "reason": "test",
+            "detector": 92,
+            "visit": "2026123100465",
+            "snr": 8.331428,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 3914.5662,
+            "scienceFluxErr": 137.69989,
+            "templateFlux": 2686.6294,
+            "templateFluxErr": 41.087303,
+            "fits": {
+              "Science": {
+                "at": "2027-01-01T16:15:52.295305+00:00",
+                "bytes": 37440,
+                "sha256": "93cf6085105487d24a32ead1da8e08bdf2d7606501d8ed5237f2696ea3b83903",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=171312771371630610&measurement_id=171418323276267580&stamp_type=cutoutScience&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Template": {
+                "at": "2027-01-01T16:15:52.730201+00:00",
+                "bytes": 31680,
+                "sha256": "1814b6c7666a4169470ae8655c667b709f1b94ca25a939b87ba533102acc2192",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=171312771371630610&measurement_id=171418323276267580&stamp_type=cutoutTemplate&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Difference": {
+                "at": "2027-01-01T16:15:53.124382+00:00",
+                "bytes": 37440,
+                "sha256": "211f2cdd69f3e437a85d21161f66c0f46034effd717190492028daa53eabf299",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=171312771371630610&measurement_id=171418323276267580&stamp_type=cutoutDifference&file_format=fits&survey_id=lsst&is_compressed=false"
+              }
+            },
+            "template": {
+              "templateMjdMin": 60819.0468628638,
+              "templateMjdMean": 60819.0524892077,
+              "templateMjdMax": 60819.0573453641,
+              "templateInstrument": "LSSTCam",
+              "templateVersion": 0,
+              "minUtc": "2025-05-24T01:06:51.951Z",
+              "meanUtc": "2025-05-24T01:14:58.068Z",
+              "maxUtc": "2025-05-24T01:21:57.639Z"
+            }
+          },
+          {
+            "oid": "313853517961887860",
+            "id": "171418323276267567",
+            "sep": 239.02507765003176,
+            "reason": "test",
+            "detector": 92,
+            "visit": "2026123100465",
+            "snr": 9.642907,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 4613.432,
+            "scienceFluxErr": 138.11531,
+            "templateFlux": 3155.8574,
+            "templateFluxErr": 41.049595,
+            "fits": {
+              "Science": {
+                "at": "2027-01-01T16:15:53.540289+00:00",
+                "bytes": 37440,
+                "sha256": "f85859239977b54e7f92ab8475270bd4ade8efea6a0a55a91f7f8f2794e24dd4",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=313853517961887860&measurement_id=171418323276267567&stamp_type=cutoutScience&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Template": {
+                "at": "2027-01-01T16:15:54.012115+00:00",
+                "bytes": 31680,
+                "sha256": "958ef5ddcceb5298c3c081a52d8450fdeb5cb9f296f68fd3f5e98627ee49de09",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=313853517961887860&measurement_id=171418323276267567&stamp_type=cutoutTemplate&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Difference": {
+                "at": "2027-01-01T16:15:54.435887+00:00",
+                "bytes": 37440,
+                "sha256": "643266903cb59f3d5f36b776c51c28591ab785be9142ae469059929fb2fdaae6",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=313853517961887860&measurement_id=171418323276267567&stamp_type=cutoutDifference&file_format=fits&survey_id=lsst&is_compressed=false"
+              }
+            },
+            "template": {
+              "templateMjdMin": 60819.0468628638,
+              "templateMjdMean": 60819.0523218613,
+              "templateMjdMax": 60819.0573453641,
+              "templateInstrument": "LSSTCam",
+              "templateVersion": 0,
+              "minUtc": "2025-05-24T01:06:51.951Z",
+              "meanUtc": "2025-05-24T01:14:43.609Z",
+              "maxUtc": "2025-05-24T01:21:57.639Z"
+            }
+          },
+          {
+            "oid": "171418323143622657",
+            "id": "171418323276267680",
+            "sep": 267.19881816740497,
+            "reason": "faint",
+            "detector": 92,
+            "visit": "2026123100465",
+            "snr": 12.179393,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 1618.2168,
+            "scienceFluxErr": 131.24431,
+            "templateFlux": -91.37094,
+            "templateFluxErr": 38.771687
+          },
+          {
+            "oid": "171418323143622677",
+            "id": "171418323276267714",
+            "sep": 272.8791386527816,
+            "reason": "faint",
+            "detector": 92,
+            "visit": "2026123100465",
+            "snr": 6.679069,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 920.6607,
+            "scienceFluxErr": 129.08363,
+            "templateFlux": 20.60702,
+            "templateFluxErr": 38.61702
+          },
+          {
+            "oid": "170050499135406261",
+            "id": "171418323276267697",
+            "sep": 305.40840321243707,
+            "reason": "test",
+            "detector": 92,
+            "visit": "2026123100465",
+            "snr": 33.21485,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 11048.854,
+            "scienceFluxErr": 154.12697,
+            "templateFlux": 5744.2827,
+            "templateFluxErr": 36.673836,
+            "fits": {
+              "Science": {
+                "at": "2027-01-01T16:15:54.854223+00:00",
+                "bytes": 37440,
+                "sha256": "476e74ad026d36b4d30e4be9736c56ed5abf25f3298c6418af743dfb3032bee7",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=170050499135406261&measurement_id=171418323276267697&stamp_type=cutoutScience&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Template": {
+                "at": "2027-01-01T16:15:55.273082+00:00",
+                "bytes": 31680,
+                "sha256": "91ae8a76bb681de7ea7900b2e23162d98a43c7a593da23a2c3d66b63e17e928e",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=170050499135406261&measurement_id=171418323276267697&stamp_type=cutoutTemplate&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Difference": {
+                "at": "2027-01-01T16:15:55.689253+00:00",
+                "bytes": 37440,
+                "sha256": "fddd6bf3e461c0660b429e650aaad59d7129e4689d5f96cb7e13853c1bebec2b",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=170050499135406261&measurement_id=171418323276267697&stamp_type=cutoutDifference&file_format=fits&survey_id=lsst&is_compressed=false"
+              }
+            },
+            "template": {
+              "templateMjdMin": 60819.047384987,
+              "templateMjdMean": 60819.0524496025,
+              "templateMjdMax": 60819.0573453641,
+              "templateInstrument": "LSSTCam",
+              "templateVersion": 0,
+              "minUtc": "2025-05-24T01:07:37.063Z",
+              "meanUtc": "2025-05-24T01:14:54.646Z",
+              "maxUtc": "2025-05-24T01:21:57.639Z"
+            }
+          },
+          {
+            "oid": "171418323141525619",
+            "id": "171418323276267589",
+            "sep": 330.2966106367443,
+            "reason": "faint",
+            "detector": 92,
+            "visit": "2026123100465",
+            "snr": 6.8227806,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 891.76556,
+            "scienceFluxErr": 129.43661,
+            "templateFlux": -43.582314,
+            "templateFluxErr": 37.6833
+          },
+          {
+            "oid": "171418322740969556",
+            "id": "171418323276267550",
+            "sep": 353.8625569078339,
+            "reason": "faint",
+            "detector": 92,
+            "visit": "2026123100465",
+            "snr": 17.624771,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 2471.6804,
+            "scienceFluxErr": 133.30794,
+            "templateFlux": -53.40713,
+            "templateFluxErr": 35.72918
+          },
+          {
+            "oid": "170028512775241784",
+            "id": "171418323276267551",
+            "sep": 362.187003387988,
+            "reason": "test",
+            "detector": 92,
+            "visit": "2026123100465",
+            "snr": 17.280224,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 26229.13,
+            "scienceFluxErr": 187.68375,
+            "templateFlux": 22831.615,
+            "templateFluxErr": 39.838898,
+            "fits": {
+              "Science": {
+                "at": "2027-01-01T16:15:56.095850+00:00",
+                "bytes": 37440,
+                "sha256": "77b270e45208786517c6863155d91eadadc5443d2eaa784000d8117a542f4068",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=170028512775241784&measurement_id=171418323276267551&stamp_type=cutoutScience&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Template": {
+                "at": "2027-01-01T16:15:56.564065+00:00",
+                "bytes": 31680,
+                "sha256": "5a436d904febab97297d5b40f1c99e83876d85da81e134dc2010dc48219ec7bc",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=170028512775241784&measurement_id=171418323276267551&stamp_type=cutoutTemplate&file_format=fits&survey_id=lsst&is_compressed=false"
+              },
+              "Difference": {
+                "at": "2027-01-01T16:15:56.993363+00:00",
+                "bytes": 37440,
+                "sha256": "0651b840709a4ca16df10dcfa8aae33790aad4a3fd9f6cea212ddc709acc9c70",
+                "url": "https://api-lsst.alerce.online/stamps_api/stamp?oid=170028512775241784&measurement_id=171418323276267551&stamp_type=cutoutDifference&file_format=fits&survey_id=lsst&is_compressed=false"
+              }
+            },
+            "template": {
+              "templateMjdMin": 60819.0468628638,
+              "templateMjdMean": 60819.0521644387,
+              "templateMjdMax": 60819.0573453641,
+              "templateInstrument": "LSSTCam",
+              "templateVersion": 0,
+              "minUtc": "2025-05-24T01:06:51.951Z",
+              "meanUtc": "2025-05-24T01:14:30.008Z",
+              "maxUtc": "2025-05-24T01:21:57.639Z"
+            }
+          },
+          {
+            "oid": "170028510513987598",
+            "id": "171418323276267561",
+            "sep": 380.084136843179,
+            "reason": "flag, moving ID or no stamp",
+            "detector": 92,
+            "visit": "2026123100465",
+            "snr": 8.76238,
+            "tag": "same visit",
+            "flags": [
+              "isDipole"
+            ],
+            "has_stamp": true,
+            "scienceFlux": 15292.164,
+            "scienceFluxErr": 165.1077,
+            "templateFlux": 14910.206,
+            "templateFluxErr": 43.72749
+          },
+          {
+            "oid": "171418323279937630",
+            "id": "171418323279937630",
+            "sep": 415.5649271139178,
+            "reason": "other detector",
+            "detector": 99,
+            "visit": "2026123100465",
+            "snr": 5.2504983,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 681.5444,
+            "scienceFluxErr": 127.809296,
+            "templateFlux": -53.412712,
+            "templateFluxErr": 37.24105
+          },
+          {
+            "oid": "170028500585545830",
+            "id": "171418323276267544",
+            "sep": 422.8051506441218,
+            "reason": "flag, moving ID or no stamp",
+            "detector": 92,
+            "visit": "2026123100465",
+            "snr": 7.835298,
+            "tag": "same visit",
+            "flags": [
+              "isDipole"
+            ],
+            "has_stamp": true,
+            "scienceFlux": 22379.518,
+            "scienceFluxErr": 180.52809,
+            "templateFlux": 22116.531,
+            "templateFluxErr": 45.95349
+          },
+          {
+            "oid": "170028512400375823",
+            "id": "171418323279937645",
+            "sep": 427.4079177864831,
+            "reason": "other detector",
+            "detector": 99,
+            "visit": "2026123100465",
+            "snr": 11.465745,
+            "tag": "same visit",
+            "flags": [
+              "isDipole"
+            ],
+            "has_stamp": true,
+            "scienceFlux": 20202.822,
+            "scienceFluxErr": 176.67722,
+            "templateFlux": 22371.217,
+            "templateFluxErr": 50.967907
+          },
+          {
+            "oid": "171418322744639605",
+            "id": "171418323276267535",
+            "sep": 475.1927568779069,
+            "reason": "faint",
+            "detector": 92,
+            "visit": "2026123100465",
+            "snr": 9.924352,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 1327.5288,
+            "scienceFluxErr": 129.9776,
+            "templateFlux": -39.222996,
+            "templateFluxErr": 37.457962
+          },
+          {
+            "oid": "313871013129486473",
+            "id": "171418323275743337",
+            "sep": 590.3722569799751,
+            "reason": "other detector",
+            "detector": 91,
+            "visit": "2026123100465",
+            "snr": 9.412896,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 6329.5933,
+            "scienceFluxErr": 144.87085,
+            "templateFlux": 4877.552,
+            "templateFluxErr": 34.29865
+          },
+          {
+            "oid": "171418322740969513",
+            "id": "171418323255820456",
+            "sep": 624.3433930712506,
+            "reason": "other detector",
+            "detector": 53,
+            "visit": "2026123100465",
+            "snr": 16.87198,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 2436.5776,
+            "scienceFluxErr": 134.2124,
+            "templateFlux": 68.21539,
+            "templateFluxErr": 37.998367
+          },
+          {
+            "oid": "313871013134729306",
+            "id": "171418323277840611",
+            "sep": 625.3294409998741,
+            "reason": "other detector",
+            "detector": 95,
+            "visit": "2026123100465",
+            "snr": 5.131567,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 5731.0034,
+            "scienceFluxErr": 142.5235,
+            "templateFlux": 6538.851,
+            "templateFluxErr": 38.869835
+          },
+          {
+            "oid": "313972182562111629",
+            "id": "171418323279937725",
+            "sep": 635.5029595829803,
+            "reason": "other detector",
+            "detector": 99,
+            "visit": "2026123100465",
+            "snr": 7.52918,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 6457.029,
+            "scienceFluxErr": 143.66054,
+            "templateFlux": 7608.111,
+            "templateFluxErr": 32.926117
+          },
+          {
+            "oid": "170028511997198395",
+            "id": "171418323277840612",
+            "sep": 636.0860551127539,
+            "reason": "other detector",
+            "detector": 95,
+            "visit": "2026123100465",
+            "snr": 5.567551,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 12497.5625,
+            "scienceFluxErr": 159.29135,
+            "templateFlux": 13421.719,
+            "templateFluxErr": 38.421417
+          },
+          {
+            "oid": "170028500585545855",
+            "id": "171418323279937696",
+            "sep": 665.4035500504368,
+            "reason": "other detector",
+            "detector": 99,
+            "visit": "2026123100465",
+            "snr": 15.028348,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 17736.695,
+            "scienceFluxErr": 168.76447,
+            "templateFlux": 20396.492,
+            "templateFluxErr": 45.168903
+          },
+          {
+            "oid": "313875416796364920",
+            "id": "171418323279937623",
+            "sep": 675.9907608266286,
+            "reason": "other detector",
+            "detector": 99,
+            "visit": "2026123100465",
+            "snr": 9.711745,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 8930.819,
+            "scienceFluxErr": 148.6374,
+            "templateFlux": 7412.6675,
+            "templateFluxErr": 37.16137
+          },
+          {
+            "oid": "170032906414063800",
+            "id": "171418323275743392",
+            "sep": 688.0573517092149,
+            "reason": "other detector",
+            "detector": 91,
+            "visit": "2026123100465",
+            "snr": 7.625613,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 8285.309,
+            "scienceFluxErr": 149.20294,
+            "templateFlux": 9481.121,
+            "templateFluxErr": 33.44092
+          },
+          {
+            "oid": "171413899459952700",
+            "id": "171418323279937660",
+            "sep": 693.3318567152961,
+            "reason": "other detector",
+            "detector": 99,
+            "visit": "2026123100465",
+            "snr": 15.800648,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 4424.7856,
+            "scienceFluxErr": 137.1314,
+            "templateFlux": 2148.8792,
+            "templateFluxErr": 38.971497
+          },
+          {
+            "oid": "171418323143098389",
+            "id": "171418323275743362",
+            "sep": 702.1980161898604,
+            "reason": "other detector",
+            "detector": 91,
+            "visit": "2026123100465",
+            "snr": 6.202535,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 824.92346,
+            "scienceFluxErr": 129.47017,
+            "templateFlux": -14.142414,
+            "templateFluxErr": 28.041338
+          },
+          {
+            "oid": "313853517577060480",
+            "id": "171418323277316258",
+            "sep": 715.0882919651114,
+            "reason": "other detector",
+            "detector": 94,
+            "visit": "2026123100465",
+            "snr": 28.224026,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 9268.109,
+            "scienceFluxErr": 148.77676,
+            "templateFlux": 13771.782,
+            "templateFluxErr": 41.749004
+          },
+          {
+            "oid": "171418322878857288",
+            "id": "171418323279937561",
+            "sep": 719.7135982984408,
+            "reason": "other detector",
+            "detector": 99,
+            "visit": "2026123100465",
+            "snr": 10.490097,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 1458.1947,
+            "scienceFluxErr": 130.32405,
+            "templateFlux": 7.7927694,
+            "templateFluxErr": 31.12977
+          },
+          {
+            "oid": "171418323275743317",
+            "id": "171418323275743317",
+            "sep": 728.7109924319395,
+            "reason": "other detector",
+            "detector": 91,
+            "visit": "2026123100465",
+            "snr": 6.04314,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 1431.1182,
+            "scienceFluxErr": 131.4091,
+            "templateFlux": 589.3267,
+            "templateFluxErr": 29.152855
+          },
+          {
+            "oid": "170028512400375934",
+            "id": "171418323277840452",
+            "sep": 732.8722497695014,
+            "reason": "other detector",
+            "detector": 95,
+            "visit": "2026123100465",
+            "snr": 10.452851,
+            "tag": "same visit",
+            "flags": [
+              "isDipole"
+            ],
+            "has_stamp": true,
+            "scienceFlux": 20942.525,
+            "scienceFluxErr": 178.35728,
+            "templateFlux": 21432.035,
+            "templateFluxErr": 40.349693
+          },
+          {
+            "oid": "171418322746212403",
+            "id": "171418323279937647",
+            "sep": 738.5567508074172,
+            "reason": "other detector",
+            "detector": 99,
+            "visit": "2026123100465",
+            "snr": 7.159234,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 1116.858,
+            "scienceFluxErr": 129.0655,
+            "templateFlux": 155.37953,
+            "templateFluxErr": 35.144978
+          },
+          {
+            "oid": "170032902524371081",
+            "id": "171418323279937737",
+            "sep": 744.7064631944427,
+            "reason": "other detector",
+            "detector": 99,
+            "visit": "2026123100465",
+            "snr": 19.706383,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 4209.05,
+            "scienceFluxErr": 137.82253,
+            "templateFlux": 7074.432,
+            "templateFluxErr": 38.199677
+          },
+          {
+            "oid": "313972183100555298",
+            "id": "171418323277840460",
+            "sep": 747.7511610415299,
+            "reason": "other detector",
+            "detector": 95,
+            "visit": "2026123100465",
+            "snr": 8.252134,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 24726.512,
+            "scienceFluxErr": 182.11284,
+            "templateFlux": 23069.734,
+            "templateFluxErr": 41.418053
+          },
+          {
+            "oid": "313888627033636964",
+            "id": "171418323255820527",
+            "sep": 766.3259786292754,
+            "reason": "other detector",
+            "detector": 53,
+            "visit": "2026123100465",
+            "snr": 10.890357,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 15319.255,
+            "scienceFluxErr": 164.85864,
+            "templateFlux": 17237.041,
+            "templateFluxErr": 41.423332
+          },
+          {
+            "oid": "313985345540587541",
+            "id": "171418323275743409",
+            "sep": 776.395727962433,
+            "reason": "other detector",
+            "detector": 91,
+            "visit": "2026123100465",
+            "snr": 35.356106,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 36537.363,
+            "scienceFluxErr": 209.14326,
+            "templateFlux": 44144.93,
+            "templateFluxErr": 44.331905
+          },
+          {
+            "oid": "171418322744639516",
+            "id": "171418323255820417",
+            "sep": 779.4777308270263,
+            "reason": "other detector",
+            "detector": 53,
+            "visit": "2026123100465",
+            "snr": 12.851482,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 1847.5096,
+            "scienceFluxErr": 131.82326,
+            "templateFlux": 35.2732,
+            "templateFluxErr": 35.691833
+          },
+          {
+            "oid": "171194030151434262",
+            "id": "171418323275743328",
+            "sep": 794.3242201344418,
+            "reason": "other detector",
+            "detector": 91,
+            "visit": "2026123100465",
+            "snr": 12.452683,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 3319.8064,
+            "scienceFluxErr": 136.18053,
+            "templateFlux": 1488.9415,
+            "templateFluxErr": 33.548035
+          },
+          {
+            "oid": "313888627033636977",
+            "id": "171418323255820525",
+            "sep": 804.7520783672977,
+            "reason": "other detector",
+            "detector": 53,
+            "visit": "2026123100465",
+            "snr": 19.398884,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 2101.4048,
+            "scienceFluxErr": 130.62923,
+            "templateFlux": 4793.248,
+            "templateFluxErr": 40.833797
+          },
+          {
+            "oid": "170028510517657673",
+            "id": "171418323281510489",
+            "sep": 805.5141022100445,
+            "reason": "other detector",
+            "detector": 102,
+            "visit": "2026123100465",
+            "snr": 5.6792703,
+            "tag": "same visit",
+            "flags": [
+              "isDipole"
+            ],
+            "has_stamp": true,
+            "scienceFlux": 25471.842,
+            "scienceFluxErr": 187.06613,
+            "templateFlux": 25137.764,
+            "templateFluxErr": 50.976757
+          },
+          {
+            "oid": "171418322742542445",
+            "id": "171418323277840455",
+            "sep": 816.4352029481818,
+            "reason": "other detector",
+            "detector": 95,
+            "visit": "2026123100465",
+            "snr": 10.448408,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 1720.181,
+            "scienceFluxErr": 132.61195,
+            "templateFlux": 288.00357,
+            "templateFluxErr": 36.858856
+          },
+          {
+            "oid": "171418323141525528",
+            "id": "171418323255296145",
+            "sep": 824.0526485164429,
+            "reason": "other detector",
+            "detector": 52,
+            "visit": "2026123100465",
+            "snr": 5.612661,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 798.42004,
+            "scienceFluxErr": 130.21075,
+            "templateFlux": -1.6276883,
+            "templateFluxErr": 45.92209
+          },
+          {
+            "oid": "171312763050131599",
+            "id": "171418323277840468",
+            "sep": 825.1093937844573,
+            "reason": "other detector",
+            "detector": 95,
+            "visit": "2026123100465",
+            "snr": 5.661729,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 8581.503,
+            "scienceFluxErr": 151.8158,
+            "templateFlux": 7727.358,
+            "templateFluxErr": 31.608683
+          },
+          {
+            "oid": "170028510513463439",
+            "id": "171418323275743236",
+            "sep": 829.4485930951515,
+            "reason": "other detector",
+            "detector": 91,
+            "visit": "2026123100465",
+            "snr": 14.188644,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 22176.61,
+            "scienceFluxErr": 180.56728,
+            "templateFlux": 19510.383,
+            "templateFluxErr": 39.236485
+          },
+          {
+            "oid": "171418323145719853",
+            "id": "171418323279937547",
+            "sep": 860.110983017588,
+            "reason": "other detector",
+            "detector": 99,
+            "visit": "2026123100465",
+            "snr": 9.126121,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": 1212.6505,
+            "scienceFluxErr": 129.9854,
+            "templateFlux": -29.228693,
+            "templateFluxErr": 35.536522
+          },
+          {
+            "oid": "170046105383338287",
+            "id": "171418323255296213",
+            "sep": 862.484885980863,
+            "reason": "other detector",
+            "detector": 52,
+            "visit": "2026123100465",
+            "snr": 14.858739,
+            "tag": "same visit",
+            "flags": [],
+            "has_stamp": true,
+            "scienceFlux": -140.6399,
+            "scienceFluxErr": 127.31541,
+            "templateFlux": 1892.341,
+            "templateFluxErr": 44.88491
+          }
+        ]
+      },
+      "template": {
+        "templateMjdMin": 60819.0468628638,
+        "templateMjdMean": 60819.052196113,
+        "templateMjdMax": 60819.0573453641,
+        "templateInstrument": "LSSTCam",
+        "templateVersion": 0,
+        "minUtc": "2025-05-24T01:06:51.951Z",
+        "meanUtc": "2025-05-24T01:14:32.744Z",
+        "maxUtc": "2025-05-24T01:21:57.639Z"
+      }
+    }
+  },
+  "archive": {
+    "path": "/review/motion/measurements.npz",
+    "bytes": 1640890,
+    "sha256": "16b4fd1163b124694484ec5a59b1ccb216efdec96db85ec02f34350f2fb54d7d"
+  }
+}

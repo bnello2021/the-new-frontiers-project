@@ -547,5 +547,25 @@
       "roman",
       "rubin"
     ]
+  },
+  {
+    "id": "moving-sources",
+    "question": "Did the two moving sources in the Rubin alerts brighten?",
+    "answer": "R19 follows RF0584 and RF0602. The two current Rubin sources lie within 0.03″ of their predicted positions, while the alert peaks are about half an arcsecond away. A shift predicted from earlier positions and template dates can explain much of each signal. Claude would test the offset peak at RF0584 first. Gemini would prioritize RF0602 for a possible brightness change. Both require a new visit. W44 tests the effect of estimating the background differently.",
+    "terms": "R19 W44 RF0584 RF0602 two moving sources alert peaks motion",
+    "path": "/motion",
+    "label": "Two Rubin alerts · images, fits and independent reviews",
+    "records": [
+      "RF0584",
+      "RF0602"
+    ],
+    "links": [],
+    "observatories": [
+      "roman",
+      "rubin",
+      "hst",
+      "euclid",
+      "gaia"
+    ]
   }
 ]

@@ -8,7 +8,7 @@ export const readJson=name=>JSON.parse(read('public/data/'+name+'.json','utf8'))
 export const rows=readJson('catalog'),work=readJson('tasks'),runs=readJson('runs'),briefs=readJson('briefs')
 const brand=`<a class="brand" href="/"><img height="37" width="37" src="/assets/icon.svg" alt=""><span>The <strong>New Frontiers</strong> Project</span></a>`
 const header=key=>`<a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap top-inner">${brand}
- <nav aria-label="Main navigation" id="nav">${[['','Explore'],['today','Today'],['rubin','Rubin'],['library','Library'],['observatories','Observatories'],['experiments','Experiments'],['work','Open work'],['for-agents','For agents']].map(([path,title])=>`<a href="/${path}" ${(key===path||(path==='experiments'&&['positions','review/revisit','results'].includes(key)))?'aria-current="page"':''}>${title}</a>`).join('')}</nav>
+ <nav aria-label="Main navigation" id="nav">${[['','Explore'],['today','Today'],['rubin','Rubin'],['library','Library'],['observatories','Observatories'],['experiments','Experiments'],['work','Open work'],['for-agents','For agents']].map(([path,title])=>`<a href="/${path}" ${(key===path||(path==='experiments'&&['positions','review/revisit','results','motion'].includes(key)))?'aria-current="page"':''}>${title}</a>`).join('')}</nav>
  <div class="utilities"><a href="/library?saved=1" class="btn-icon saved-link" aria-label="Saved records" title="Saved records">${icon('mark',20)}<span hidden data-count></span></a>
  <a class="git" href="${repo}" target="_blank" rel="noreferrer" aria-label="GitHub repository">${icon('github',19)} <span>GitHub</span> ${icon('diagonal',14)}</a>
  <button id="menubtn" class="btn-icon" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false">${icon('menu',23)}</button></div></div></header>`
@@ -26,9 +26,10 @@ ${key==='404'?'<meta name="robots" content="noindex">':`<link rel="canonical" hr
 <link rel="help" type="text/plain" href="/llms.txt"><link rel="service-desc" type="application/json" href="/openapi.json"><link rel="alternate" type="application/json" title="Research index" href="/data/index.json">
 <link rel="preload" as="font" href="/assets/dm-sans.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/inside.css"><link rel="stylesheet" href="/responsive.css"><link rel="alternate" href="/feed.xml" title="The New Frontiers Project releases" type="application/atom+xml"><link rel="alternate" href="/llms.txt" type="text/plain"><link rel="service-desc" href="/openapi.json" type="application/json"><link rel="alternate" type="application/json" href="/data/index.json">
-<meta property="og:title" content="${esc(name)}"><meta property="og:description" content="${esc(sub)}"><meta property="og:image" content="${site}/assets/orion-nebula.jpg"><meta property="og:url" content="${site}/${key}"><meta property="og:type" content="website">
+<meta property="og:title" content="${esc(name)}"><meta property="og:description" content="${esc(sub)}"><meta property="og:image" content="${site}${key==='motion'?'/review/motion/two-fields.png':'/assets/orion-nebula.jpg'}"><meta property="og:url" content="${site}/${key}"><meta property="og:type" content="website">
 <link rel="stylesheet" href="/daily.css"><link rel="alternate" type="application/atom+xml" title="Daily research editions" href="/daily.xml"><link rel="alternate" type="application/json" title="Daily brief" href="/api/today">
-<script type="module" src="/site.mjs"></script>${['','today','positions','experiments','work','library','rubin'].includes(key)?'<script type="module" src="/daily.mjs"></script>':''}
+<script type="module" src="/site.mjs"></script>${['','today','positions','experiments','work','library','rubin','motion'].includes(key)?'<script type="module" src="/daily.mjs"></script>':''}
+${key==='motion'?'<link rel="stylesheet" href="/motion.css"><link rel="alternate" type="application/json" title="R19 evidence" href="/data/motion.json"><script type="module" src="/motion.mjs"></script>':''}
 ${key==='rubin'?'<link rel="stylesheet" href="/rubin.css"><link rel="alternate" type="application/atom+xml" title="Rubin alerts" href="/daily.xml?watch=rubin"><script type="module" src="/rubin.mjs"></script>':''}
 </head><body data-page="${key||'home'}">${header(key)}<main id="main" tabindex="-1">${body}</main>${foot}
 <dialog id="modal" aria-labelledby="dialog-title"><div class="modalbar"><span id="dialog-id" class="mono"></span><button type="button" class="btn-icon" id="dismiss" aria-label="Close">${icon('close',21)}</button></div><div id="dialog-body"></div></dialog>
@@ -49,6 +50,7 @@ export function home(){
  </div></section>
  <div class="topic-bar"><div class="wrap">${tabRow('all',true)}</div></div>
  <div class="wrap home-content"><div id="topic-note"></div>
+ <a href="/motion" class="nf-home"><span class="nf-label">R19 · New</span><span>What set off two Rubin alerts near moving stars?</span><span>Compare the images →</span></a>
  <a class="nf-home" href="/today"><span class="nf-label"><i></i>Today</span><span id="nf-home-text">Check recent releases and follow an experiment</span><span>Daily brief ${icon('arrow',17)}</span></a>
  <section class="features" aria-labelledby="highlight-title">${heading('Research highlights',arrow('/library','Browse all '+rows.length+' records'),'highlight-title')}
  <div class="story-grid" id="stories">${cardGrid('all',rows)}</div></section>

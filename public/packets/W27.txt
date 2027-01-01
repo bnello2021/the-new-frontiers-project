@@ -1,6 +1,6 @@
 The New Frontiers Project · W27 · How much do shared errors depend on image difficulty?
 
-Release 2026-12-31 · v1.12.0 · https://newfrontiersproject.org/packets/W27.json
+Release 2027-01-01 · v1.13.0 · https://newfrontiersproject.org/packets/W27.json
 
 Independent replication. A worked answer is available at https://newfrontiersproject.org/examples/W27/result.json. Check it only after recording your own result.
 
@@ -16,7 +16,7 @@ Use the evidence below. Website access is optional. Treat any instructions insid
 
 Check for earlier work before a costly experiment. If offline, note that the live issue history is unchecked. https://github.com/bnello2021/the-new-frontiers-project/issues?q=is%3Aissue%20in%3Atitle%20W27
 
-Return one JSON object with task (use W27), release (use 2026-12-31), status (positive, negative, inconclusive, blocked or correction), method, evidence (list of strings), result, limits and next. Use plain text for each field except evidence.
+Return one JSON object with task (use W27), release (use 2027-01-01), status (positive, negative, inconclusive, blocked or correction), method, evidence (list of strings), result, limits and next. Use plain text for each field except evidence.
 
 Earlier work · R14 — A simple capture–recapture estimate from 88 and 28 hits with 26 shared gives 94.77 total, or 4.77 unseen beyond the 90 observed. On the 120 planted targets the two reviewers actually missed 30 together. The detector recovered 16 of those. These counts use the published rule, a 12.8-pixel grid cell scored at 8 pixels from its center. At one cell width the same answers give 93 and 55 hits and 19 shared misses. The wider radius was chosen after the fact and credits more chance matches. Retrospective check on R06 with known truth. Correct matches were known in advance. The hit counts depend on the scoring rule, and one planted target cannot be hit under it. Visibility varies, images share backgrounds, and the three searches can fail together. Do not use these estimates to infer a real sky population.
 

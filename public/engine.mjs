@@ -137,6 +137,8 @@ export function makeIndex(rows,briefs=[],model=null){
      [/\b(?:watchlist|watch list|atom feed|subscribe|notifications?)\b|\b(?:follow|watch|monitor)\b.*\b(?:topics?|telescopes?|stud(?:y|ies)|experiments?|r\d\d|positions?|alerts?|updates?|observatories)\b/,'watches'],
      [/\b(?:w38|anonymous position review|blank review sheet)\b|\bblind\b.*\b(?:two positions|four visits|r18)\b/,'blank'],
      [/\bw43\b/,'rubin-check'],
+     [/\b(?:w44|r19|rf0584|rf0602)\b.*\b(?:current|live|latest|recent|today|newest)\b|\b(?:current|live|latest|recent|today|newest)\b.*\b(?:r19|rf0584|rf0602)\b/,'rubin-live'],
+     [/\b(?:r19|w44|rf0584|rf0602)\b|\b(?:rubin|lsst)\b.*\b(?:brighten\w*|motion|moving stars|gemini|claude)\b|\b(?:brighten\w*|motion|moving stars|gemini|claude)\b.*\b(?:rubin|lsst)\b/,'moving-sources'],
      [/\b(?:today|yesterday|daily brief|daily updates?|daily releases?|current edition|daily digest)\b|(?:how often|when).*(?:update|refresh)/,'daily'],
      [/\b(?:rubin|lsst)\b.*\b(?:alerts?|detections?|match(?:es)?|feed|overlap|live|roman)\b|\b(?:alerts?|detections?|match(?:es)?|feed|overlap|live|roman)\b.*\b(?:rubin|lsst)\b/,'rubin-live'],
      [/\bw42\b|\blater\b.*\b(?:observation|image|streak)\b.*\bearlier\b/,'later-streak'],

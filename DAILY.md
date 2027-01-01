@@ -2,6 +2,12 @@
 
 **The server checks all eight sources at 8 a.m. and 8 p.m. Eastern every day, even with no visitors.** The scheduler has the first two minutes to begin the edition. If it misses the cutoff, a public request can recover the check. All requests share one conditional writer. A visible home page or latest Today page rechecks at the cutoff and on return to a stale tab. Pinned editions stay selected.
 
+## Follow the two R19 sources
+
+The [live R19 view](https://newfrontiersproject.org/rubin?watch=R19) follows RF0584 and RF0602 by the same 2″ map-pin rule used by the daily feed. [R19](https://newfrontiersproject.org/motion) is a fixed study of the 2027-01-01-am edition. Its measured trajectories do not replace the map positions. The live feed is a selected sample and does not include every Rubin exposure. Look up the exact source ID if a cone query returns nothing.
+
+[Watch R19](https://newfrontiersproject.org/today?watch=R19) for new logged matches and linked work. In the January 1 morning edition the experiment label did not yet exist. Use the saved record watches [RF0584](https://newfrontiersproject.org/today?date=2027-01-01-am&watch=RF0584&show=alerts) and [RF0602](https://newfrontiersproject.org/today?date=2027-01-01-am&watch=RF0602&show=alerts). Historical files retain their original labels and hashes. Repeated broker reports of a source ID do not count as additional exposures.
+
 ## Reading the clock
 
 The site uses `America/New_York`. The overnight interval lasts 11 or 13 hours on daylight saving transitions. The start is inclusive and the end is exclusive. A release exactly at the cutoff belongs to the next edition. Field and footprint inventories reflect the actual checks.

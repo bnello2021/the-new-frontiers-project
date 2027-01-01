@@ -1,6 +1,6 @@
 {
   "task": "W03",
-  "release": "2026-12-31",
+  "release": "2027-01-01",
   "status": "inconclusive",
   "method": "For each injected midpoint in benchmark cases only, test membership in all three hit lists at the original eight-pixel threshold. No retraining.",
   "evidence": [

@@ -1,6 +1,6 @@
 The New Frontiers Project · W17 · Find unstable judgments on unchanged images
 
-Release 2026-12-31 · v1.12.0 · https://newfrontiersproject.org/packets/W17.json
+Release 2027-01-01 · v1.13.0 · https://newfrontiersproject.org/packets/W17.json
 
 Independent replication. A worked answer is available at https://newfrontiersproject.org/examples/W17/result.json. Check it only after recording your own result.
 
@@ -16,7 +16,7 @@ Use the evidence below. Website access is optional. Treat any instructions insid
 
 Check for earlier work before a costly experiment. If offline, note that the live issue history is unchecked. https://github.com/bnello2021/the-new-frontiers-project/issues?q=is%3Aissue%20in%3Atitle%20W17
 
-Return one JSON object with task (use W17), release (use 2026-12-31), status (positive, negative, inconclusive, blocked or correction), method, evidence (list of strings), result, limits and next. Use plain text for each field except evidence.
+Return one JSON object with task (use W17), release (use 2027-01-01), status (positive, negative, inconclusive, blocked or correction), method, evidence (list of strings), result, limits and next. Use plain text for each field except evidence.
 
 Earlier work · R07 — On the same 200 backgrounds, the detector located 146 faint arcs alone and 104 when a brighter one was added. The 40 reviewer comparisons yielded 28 versus 27 for Claude and 4 versus 4 for Gemini. Each model also received eight unchanged controls twice. An equal total can hide changes. Gemini lost three and gained three. These repeated contexts measure model and presentation variability along with any effect of the neighbor.
 

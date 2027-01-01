@@ -1,6 +1,6 @@
 # Solar system · The New Frontiers Project
 
-2026-12-31 · 92 records
+2027-01-01 · 92 records
 
 Entries overlap. Separate plans and reports from measured results. Follow primary sources for updates.
 

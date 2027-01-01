@@ -1,6 +1,6 @@
 # Galaxies · The New Frontiers Project
 
-2026-12-31 · 241 records
+2027-01-01 · 241 records
 
 Entries overlap. Separate plans and reports from measured results. Follow primary sources for updates.
 

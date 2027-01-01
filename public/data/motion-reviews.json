@@ -1,0 +1,89 @@
+{
+  "run": "R19",
+  "date": "2027-01-01",
+  "prompt": {
+    "path": "/review/motion/review-request.txt",
+    "bytes": 2370,
+    "sha256": "70435bbd2d9866d6658579667e2d0dae6d6e76703fd1bae1f1048c13f4e58598"
+  },
+  "image": {
+    "path": "/review/motion/two-fields.png",
+    "bytes": 222962,
+    "sha256": "9fefcd49336754517096f98cb8a97a2b6db53b33f99487ed173cf6c480238070"
+  },
+  "key": {
+    "A": "RF0584",
+    "B": "RF0602"
+  },
+  "protocol": [
+    "Fresh sessions received the same anonymous field plate and task text. The task specified a linear prior, selection radius, rounded offsets, signed fluxes and limitations. Neither reviewer received object IDs, source posts, classifier output, fitted centroids, comparison results or the other response.",
+    "The first complete replies appear below. These are separate readings of shared inputs. Both could infer a preferred explanation from the motion information. Neither received extra epochs or raw files. The first round preceded our retrieval of the template timing from Fink.",
+    "Claude also received the recorded system instruction. Gemini used its web interface in Auto mode. A direct attachment attempt failed before review. The unchanged plate was attached from Drive. The rendered text was captured with paragraph breaks. The underlying Gemini revision was not shown."
+  ],
+  "reviews": [
+    {
+      "name": "Claude",
+      "system": "Review the public astronomical observations supplied by the user. Keep this judgment independent. Use only the supplied image and user text. No tools, prior conversations or other project context.",
+      "interface": "Claude Code CLI, new session, empty working directory, tools and MCP disabled, high effort",
+      "started": "2027-01-01T16:09:10.795925+00:00",
+      "promptSha256": "70435bbd2d9866d6658579667e2d0dae6d6e76703fd1bae1f1048c13f4e58598",
+      "imageSha256": "9fefcd49336754517096f98cb8a97a2b6db53b33f99487ed173cf6c480238070",
+      "model": "claude-opus-5-6",
+      "tools": 0,
+      "response": "FIELD A\nDirect: a compact source lies near the ticks in both Roman bands and Rubin science. F158 looks slightly asymmetric. The template peak appears slightly northeast of the ticks.\nDifference: noisy, with positive pixels southwest and a negative patch east-northeast.\nOffset from prediction: (-0.381, -0.333), or 0.51 arcsec. PSF flux/error: 6.5; aperture: 1.1.\nIdentity: the direct source is probably the tracked object. The difference peak is probably its residual lobe, not its position or a second object.\nRanking:\n1. Motion between template and science epochs. The lobes roughly follow the earlier southwestward motion.\n2. Registration, PSF-matching or chromatic residual.\n3. Brightness change, perhaps mixed with 1 or 2.\n4. Separate faint transient or blend.\nStrongest doubt: the template epoch is unknown and no dipole flag was reported, so the lobe alignment could be partly noise.\nCould overturn it: a motion-aware joint fit to the science and template pixels, showing significant flux at the offset position after the moving source is modeled.\nPublic sentence: \"Field A shows a compact source near its predicted position, and the nearby Rubin difference signal may be a residual of its motion; a brightness change is not established.\"\n\nFIELD B\nDirect: a compact Roman source lies at the ticks. Rubin science is noisier but peaks nearby. The template peak appears displaced northwest.\nDifference: patchy, with negative pixels northwest and positive pixels south-southeast, amid comparable noise.\nOffset from prediction: (+0.137, -0.417), or 0.44 arcsec. PSF flux/error: 4.9; aperture: -0.1.\nIdentity: the direct source is probably the tracked object. The difference peak is plausibly its residual lobe, not a separate source.\nRanking:\n1. Motion residual. The template displacement and lobe order match the earlier southeastward motion.\n2. Registration, PSF-matching or chromatic residual, possibly boosted by noise.\n3. Brightness change.\n4. Separate transient or blend.\nStrongest doubt: the difference is weak and patchy, so I may be seeing a dipole in noise because I know the motion.\nCould overturn it: a difference against a template matched in epoch to the science image. A persistent positive point source there would disfavor motion.\nPublic sentence: \"Field B shows a compact source near its predicted position, with a weak Rubin difference pattern compatible with motion between epochs; neither a new source nor variability is established.\"\n\nBOTH FIELDS\nAssociation asks whether the signal belongs to the tracked object; brightness change asks whether its total flux varied. The first can hold without the second. A positive PSF flux at one lobe does not measure net brightening. The aperture values are consistent with zero, but too uncertain to exclude a change. The offsets should not be read as extra motion, since a lobe peak need not mark the source centroid. These are visual judgments from one preselected detection per field.",
+      "models": [
+        "claude-opus-5-6"
+      ],
+      "received": "2027-01-01T16:09:33.874430+00:00"
+    },
+    {
+      "name": "Gemini",
+      "model": "Auto, underlying revision not displayed",
+      "interface": "Gemini web, fresh temporary chat, image selected from private Drive after direct local file attachment failed, no other review supplied",
+      "date": "2027-01-01",
+      "response": "A Direct and difference images: Roman F062 and F158 show a compact source near the ticks (F158 slightly extended). Rubin science and template are bright near the center; the difference shows a positive (orange) core near/slightly shifted from the ticks with negative (blue) flanks and masked corner coverage. Offset and PSF S/N: Detection minus prediction is (-0.381, -0.333) arcsec, magnitude 0.506 arcsec. PSF/error is 793.8 / 121.4 = 6.5 (aperture 345.3 +/- 318.5 is consistent with zero). Identity: Unconfirmed. The PSF detection is significant and near the Roman source, but the 0.506 arcsec offset, noisy aperture flux, and mixed difference structure prevent equating all three. Ranked explanations: (1) astrometric/motion-model error or nonlinear trajectory on the tracked object, (2) PSF/template subtraction residual or centroid shift on a blended/extended source, (3) unrelated transient or background feature. Association vs. brightness change: Positional proximity tests association; PSF/aperture differences test brightness change, which aperture photometry does not confirm here. Strongest doubt: The large PSF-to-aperture discrepancy suggests strong sensitivity to background, blending, or PSF mismatch. Overturning measurement: Forced PSF and aperture photometry across additional epochs with verified astrometric residuals. Public note: Field A shows a compact Roman source and a Rubin difference signal offset from the linear motion prediction, requiring further astrometric and photometric checks before claiming a physical match.\n\nB Direct and difference images: Roman F062 and F158 show a fainter, noisier source near the ticks. Rubin science is compact and slightly shifted relative to the softer template; the difference is patchy with weak positive and negative pixels. Offset and PSF S/N: Detection minus prediction is (+0.137, -0.417) arcsec, magnitude 0.439 arcsec. PSF/error is 652.1 / 133.4 = 4.9 (aperture -45.2 +/- 406.8 is consistent with zero). Identity: Unconfirmed. A 4.9-sigma PSF peak sits 0.439 arcsec from prediction, but near-zero aperture flux and patchy difference pixels weaken identity with the tracked source. Ranked explanations: (1) template mismatch, noise, or background bias in low-SNR Rubin data, (2) astrometric/motion extrapolation error or unmodeled acceleration, (3) chance alignment with a distinct variable/transient. Association vs. brightness change: Spatial coincidence tests association; only a robust, consistent signed flux demonstrates brightness change, which is unsupported here. Strongest doubt: The near-zero, slightly negative aperture flux conflicts with the positive PSF detection. Overturning measurement: Higher-SNR Rubin difference imaging with constrained forced photometry and updated multi-epoch astrometry. Public note: Field B exhibits a modest Rubin PSF excess near a faint Roman source but lacks corroborating aperture flux, so no association or variability is established."
+    }
+  ],
+  "analystNotes": [
+    "Claude preferred an offset residual from motion in each field and noted the risk of seeing a pattern after learning the direction. The direct fits favor a displaced source but cannot establish the age of the template or rule out registration and blending.",
+    "Gemini left the associations open, preferring extrapolation error for A and a template or noise effect for B. The large offsets apply to the residual peaks. The fitted direct centers are much closer to prediction. Aperture and PSF fluxes share pixels and weight different parts of the signal. Their values alone do not establish a contradiction.",
+    "Visual impressions of extension or corner structure are not measurements of source shape or quality flags. The plate uses separate stretches and nearest-neighbor sampling. Neither reviewer established variability."
+  ],
+  "timing": {
+    "date": "2027-01-01",
+    "prompt": {
+      "path": "/review/motion/timing-request.txt",
+      "sha256": "59af944eb3cc9019a5c62217763308721cd31d2ab3229599b61ccebd45027837",
+      "bytes": 2978
+    },
+    "protocol": "After obtaining the Rubin template dates, we used fresh, separate sessions. Both services received only the same anonymized numerical audit, including the model scores and comparison summaries. No image, first-round response, source names or other second-round reply accompanied it. Claude also received the recorded system instruction. These are the first complete answers, with Gemini captured as rendered text. This round tests reasoning about shared results, without independent reductions of the pixels.",
+    "reviews": [
+      {
+        "name": "Claude",
+        "system": "Review the public astronomical observations supplied by the user. Keep this judgment independent. Use only the supplied user text. No tools, prior conversations or other project context.",
+        "interface": "Claude Code CLI, new session, empty working directory, tools and MCP disabled, high effort",
+        "started": "2027-01-01T16:45:34.321217+00:00",
+        "promptSha256": "59af944eb3cc9019a5c62217763308721cd31d2ab3229599b61ccebd45027837",
+        "model": "claude-opus-5-6",
+        "tools": 0,
+        "response": "Vectors are (east, north) in mas; discrepancy is observed minus predicted.\n\nA. Baseline 1.28277 yr; predicted (-46.79,-80.75).\nRaw discrepancy (-30.04,+14.89), norm 33.5. Median-subtracted (-29.19,+4.21), norm 29.5.\nDirection disagrees more: 19.3° raw, 14.7° corrected (33 and 27 mas transverse). Length excess is 8 and 15 mas.\n\nB. Baseline 1.60780 yr; predicted (+128.41,-114.10).\nRaw (+4.02,-40.92), norm 41.1. Corrected (+6.31,-22.32), norm 23.2.\nLength disagrees more: 32 and 20 mas long. Direction differs by 7.9° and 3.7° (28 and 13 mas transverse).\n\nEvidence\nAssociation: strong positional consistency in both; science centers lie 18 and 27 mas from prediction. Chance alignment is unquantified. Two brokers give one detection, not two.\nProper motion: both shifts broadly support the earlier tracks. The pair beats the alert PSF by 14.4 (A) and 17.5 (B), but correlated pixels prevent converting these to significance. No sky-only fit is supplied.\nNet brightening: unproven, at 1.2 and 1.8 formal sigma. The 20% direct excess matches the comparison alerts, suggesting a shared scale or selection effect.\nSecond source: unproven. A's extra PSF is 2.6 formal sigma at a position chosen from the same data; B's is 0.3.\n\nCritique: The comparison medians come from 10 and 5 selected, all-positive alerts, without scatter or their own motions. Subtraction is a sensitivity check, not a calibration. Alert offsets (507 and 439 mas) may be displaced dipole lobes, not stellar displacements.\n\nMissable failures\nA: templates span 119 days, about 24 mas of motion. One weighted time may misrepresent the local coadd, and unmodeled parallax could rotate the shift.\nB: templates span only 15 minutes, so one night's astrometric or color-dependent refraction error never averages out.\n\nPriority\n1. A: directional mismatch plus a tentative extra residual.\n2. B: its discrepancy nearly halves after subtraction; a new template night matters most.\n\nTests\nA: take a new r-band visit and fit individual template visits with parallax. Before looking, fix the extra PSF's sky position. The persistent-extra-flux hypothesis fails if its flux is inconsistent with +564 nJy at 3 empirical sigma.\nB: repeat using a template from another night, calibrated on unselected stars of similar color. The earlier track fails if the displacement differs from its epoch-scaled prediction by over 3 empirical sigma.",
+        "models": [
+          "claude-opus-5-6"
+        ],
+        "received": "2027-01-01T16:46:12.879664+00:00"
+      },
+      {
+        "name": "Gemini",
+        "model": "Auto, underlying revision not displayed",
+        "interface": "Gemini web, new temporary chat, text only, no prior answers supplied",
+        "date": "2027-01-01",
+        "response": "Audit of Cases A and B (using supplied numbers only; no classification or probability inferred):\n\nDisplacements (dt = (science - weighted template) / 365.25 yr):\nA: dt = 1.283 yr. Predicted = (-46.8, -80.8) mas. Raw discrepancy (sci-tpl minus pred) = (-30.0, +14.9) mas, norm 33.5 mas. Subtracting median (-0.85, +10.68) gives discrepancy (-29.2, +4.2) mas, norm 29.5 mas.\nB: dt = 1.608 yr. Predicted = (+128.4, -114.1) mas. Raw discrepancy = (+4.0, -40.9) mas, norm 41.1 mas. Subtracting median (-2.29, -18.60) gives discrepancy (+6.3, -22.3) mas, norm 23.2 mas.\n\nDirection vs. length:\nIn A, direction shifts more (~19 deg raw, ~15 deg corrected) than length (~93 to ~101/108 mas). In B, length grows more (~172 to ~204/192 mas) than direction (~8 deg raw, ~3 deg corrected).\n\nCritique of data and models:\nSingle-visit alerts duplicated across brokers risk selection bias; comparison alerts are all selected and positive (~20% and 19% median flux-discrepancy ratios). Formal position errors omit correlated pixels, astrometry/calibration, and track errors. Weighted-residual sums (A: 268.49, 229.44, 215.07 on 200 px; B: 225.15, 213.24, 195.76 on 199 px) drop modestly from single-PSF to shifted-pair fits.\n\nEvidence separation:\n\nAssociation: Proximity to rounded Roman positions and prior tracks is consistent with spatial match, not proven uniqueness.\n\nProper motion: Only A's corrected discrepancy is small; B's 23.2 mas residual remains large relative to its track.\n\nNet brightening: Weak/marginal (+182 +/- 153 nJy in A, +295 +/- 160 nJy in B).\n\nSecond source: Extra alert-PSF term is modest in A (+564 +/- 216 nJy) and null-consistent in B (+73 +/- 240 nJy).\n\nMissed failure mode:\nTemplate-subtraction/astrometric bias shared across the detector (about 20% template-flux discrepancy; median shifts).\n\nFollow-up priority:\n\nB (larger residual norm and brightening). 2. A (marginal extra-PSF term).\n\nFalsifiable tests:\nA: Independent r-band epoch should reduce the extra-PSF amplitude below 2 sigma while matching the corrected track.\nB: Independent r-band epoch should shrink the 23.2 mas residual toward zero instead of growing along the alert offset."
+      }
+    ],
+    "analystNotes": [
+      "Both reviewers recovered the displacements and the two pairs of gaps to rounding precision. The 33.5 and 41.1 mas raw gaps become 29.5 and 23.2 mas when the small comparison medians are subtracted. The comparison set was selected on alerts. This subtraction is only a sensitivity test.",
+      "Claude ranked A first for the direction mismatch and the fitted component at an already selected peak. Gemini ranked B first for its larger raw gap and possible net brightening. Gemini called B’s adjusted discrepancy large relative to its track. The adjusted fraction is about 14% in B and 32% in A. The numbers favor A for an astrometric check and B for a photometric one.",
+      "The supplied 20% refers to the positive discrepancy between two ways to estimate change. This does not mean every comparison brightened or every alert was positive. A short new exposure or a changed formal signal-to-noise ratio alone would not settle either hypothesis. Use unselected comparison stars and empirical uncertainties in independent data."
+    ]
+  }
+}

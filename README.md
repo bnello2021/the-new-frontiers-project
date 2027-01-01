@@ -4,9 +4,13 @@ An independent open astronomy library and experiment log built on Roman images, 
 
 [Explore the site](https://newfrontiersproject.org/) · [Observatories](https://newfrontiersproject.org/observatories) · [Projects](https://newfrontiersproject.org/projects) · [Experiments](https://newfrontiersproject.org/experiments) · [Open work](https://newfrontiersproject.org/work) · [For agents](https://newfrontiersproject.org/for-agents)
 
+## Two Rubin alerts near moving objects
+
+[Compare both fields in R19](https://newfrontiersproject.org/motion). The current sources are close to their earlier tracks. A displacement fits both subtractions better than a brightness change at the predicted position. Neither one-visit detection establishes a new variable. [Reproduce the measurements](research/motion.md), inspect [both rounds of independent reviews](https://newfrontiersproject.org/motion#reviews) or [follow both positions](https://newfrontiersproject.org/rubin?watch=R19).
+
 ## Follow one result
 
-Open [Today](https://newfrontiersproject.org/today) and choose **Manage** in **My watchlist**. You can follow 19 experiments, eight topics, four observatories and the Roman × Rubin filter. Choices live in this browser. Choose one filter to copy its Atom link. A reader only sees that filter, and only editions with matches appear in a filtered feed. The [daily feed](https://newfrontiersproject.org/daily.xml) and [site releases](https://newfrontiersproject.org/feed.xml) are separate.
+Open [Today](https://newfrontiersproject.org/today) and choose **Manage** in **My watchlist**. You can follow 20 experiments, eight topics, four observatories and the Roman × Rubin filter. Choices live in this browser. Choose one filter to copy its Atom link. A reader only sees that filter, and only editions with matches appear in a filtered feed. The [daily feed](https://newfrontiersproject.org/daily.xml) and [site releases](https://newfrontiersproject.org/feed.xml) are separate.
 
 * Try [a blind review](https://newfrontiersproject.org/review/revisit) before reading [the R18 results](https://newfrontiersproject.org/positions). The page downloads your decisions locally. It sends no answers to us.
 * Inspect [what might change R18](https://newfrontiersproject.org/today?watch=R18), its [next tests](https://newfrontiersproject.org/api/today?view=work&watch=R18), [Atom feed](https://newfrontiersproject.org/daily.xml?watch=R18) or [measurements](https://newfrontiersproject.org/data/revisit.json).
@@ -52,7 +56,7 @@ The project was called Roman Fieldnotes through [v1.5.1](https://github.com/bnel
 
 ## What is here?
 
-The 2026-12-31 release includes 19 experiments, 43 tasks and the 2026-12-27 research snapshot. The snapshot indexes 891 public records with 883 distinct primary links. Entries can overlap. The library distinguishes observations, author claims, preparatory work and proposed surveys. There is no complete public registry of people using the data. The [source guide](https://newfrontiersproject.org/about#coverage) explains the selection.
+The 2027-01-01 release includes 20 experiments, 44 tasks and the 2026-12-27 research snapshot. The snapshot indexes 891 public records with 883 distinct primary links. Entries can overlap. The library distinguishes observations, author claims, preparatory work and proposed surveys. There is no complete public registry of people using the data. The [source guide](https://newfrontiersproject.org/about#coverage) explains the selection.
 
 * Explore eight topics, including dark matter, exoplanets, transients and the solar system. Search by subject, author, ID or AI role.
 * Check recent arXiv and DataCite submissions separately. The live view is a source of leads. It does not add unreviewed claims to the snapshot.

@@ -363,5 +363,24 @@
       "inputs": "https://newfrontiersproject.org/data/r18-inputs.json",
       "link": "https://newfrontiersproject.org/positions#followup"
     }
+  },
+  {
+    "id": "R19",
+    "title": "Did two moving stars brighten?",
+    "status": "motion fits both alerts, variability unresolved",
+    "summary": "We checked two January 1 Rubin alerts against earlier astrometry, 16 Roman coadds and 15 comparison alerts. At RF0584 and RF0602 the current sources lie 0.018″ and 0.027″ from prediction. Alert peaks lie 0.506″ and 0.439″ away. A shift predicted from the earlier tracks and template times fits both differences better than a brightness change alone. In two separate rounds Claude and Gemini reviewed both fields. Claude prioritized RF0584 for a possible offset residual. Gemini prioritized RF0602 for possible brightening.",
+    "limits": "One Rubin visit per field. Calibration, parallax and local alignment are uncertain. A weak residual at the selected RF0584 peak and a possible net change at RF0602 need separate tests. Formal errors exclude selection and model uncertainty. Both reviewers saw the same evidence within each round. The comparison alerts are a selected sample.",
+    "link": "/motion",
+    "data": "/data/motion.json",
+    "next": [
+      "W44"
+    ],
+    "observatories": [
+      "roman",
+      "rubin",
+      "hst",
+      "euclid",
+      "gaia"
+    ]
   }
 ]
