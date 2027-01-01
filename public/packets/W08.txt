@@ -1,6 +1,6 @@
 The New Frontiers Project · W08 · Which Kepler host stars need another look?
 
-Release 2027-01-01 · v1.13.0 · https://newfrontiersproject.org/packets/W08.json
+Release 2027-01-01 · v1.14.0 · https://newfrontiersproject.org/packets/W08.json
 
 Does a companion reported in Roman images change the inferred host star?
 

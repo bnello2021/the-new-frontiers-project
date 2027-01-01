@@ -1,0 +1,50 @@
+{
+  "run": "R20",
+  "task": "W44",
+  "date": "2027-01-01",
+  "key": {
+    "A": "RF0584",
+    "B": "RF0602"
+  },
+  "prompt": {
+    "path": "/review/background/request.txt",
+    "sha256": "02da811982ff306234313e3b08798ff3632b73d6f994160f365ee52c64d207ad",
+    "bytes": 2211
+  },
+  "protocol": [
+    "Each reviewer got the same anonymous, rounded numerical brief in a separate fresh session. No account details, target names, raw images, links, earlier conclusions or other reviewer responses were supplied. The brief disclosed the favored shape of the earlier fit and the calibration concern.",
+    "The project operator initiated this round manually. We saved the first complete response from each. Claude received the additional isolation instruction shown below. Gemini used Auto, which did not show an exact revision. These reviews share the same fits and cannot provide independent observations."
+  ],
+  "reviews": [
+    {
+      "name": "Claude",
+      "system": "Review the public astronomical observations supplied by the user. Keep this judgment independent. Use only the supplied user text. No tools, prior conversations or other project context.",
+      "interface": "Claude Code CLI, new session, empty working directory, tools and MCP disabled, high effort",
+      "started": "2027-01-01T17:40:44.302859+00:00",
+      "promptSha256": "02da811982ff306234313e3b08798ff3632b73d6f994160f365ee52c64d207ad",
+      "model": "claude-opus-5-6",
+      "tools": 0,
+      "response": "Neither interpretation is established. Both remain possible, and neither is robust to the background choice or the selection.\n\nField A: the second-source term falls from 2.3 sigma (J) to 1.8 (C, L). The paired shifts, -144+/-122 and -149+/-125, are only 1.2 sigma, so the backgrounds are statistically compatible. That doesn't show which is right. C and L agree, so a ring gradient matters little. Net change is at most 1.25 sigma and turns negative, but insignificant, once P is added. There is no support for a track change, only a weak hint of extra flux at the peak.\n\nField B: P is at most 0.6 sigma, so a second source is unsupported, though not excluded. D without P rises from 1.8 to 2.5 sigma, but the paired shift is +102+/-104, 1.0 sigma. With P it is 1.5 to 1.6 sigma. This is a weak, model-dependent hint of brightening.\n\nLimits: D and P are anticorrelated (-0.57 to -0.65), so flux trades between them. The errors are conditional on fixed centers and PSFs and omit correlated noise. The roughly 20 percent photometry mismatch is not included and can't be converted to nJy here.\n\nHidden failure mode: the centers and the P position came from the same pixels being fitted. Choosing a peak biases P upward, so its nominal sigma is overstated. Center or PSF-width errors on a shifted star can also leave residuals that mimic either D or P. Changing the sky tests none of this.\n\nFirst follow-up: field A, forced photometry on independent direct r-band images. Freeze the alert peak and predict the star's position without the alert exposure.\n\nDistinguishing test: a second source has its own position, separate from the star's track. A track change follows the star's predicted position.\n\nCheck A: reach a P error near 100 nJy. A 95 percent upper limit below 380 rejects a persistent source at the fitted C level, but not a faded transient.\n\nCheck B: fit D at independently predicted centers in other visits close in time to the alert. At similar precision, a 95 percent upper limit below 300 rejects a sustained brightening at the fitted level, but not a brief one.",
+      "models": [
+        "claude-opus-5-6"
+      ],
+      "received": "2027-01-01T17:41:09.295260+00:00",
+      "responseSha256": "8f0c6691e7fab55f53bdb9700818307a9cc7750bdb08026ac622440e61e07620"
+    },
+    {
+      "name": "Gemini",
+      "model": "Auto (revision not displayed)",
+      "interface": "Google Gemini web, fresh temporary chat, no attachments, no requested tools. Rendered plain text with paragraph breaks.",
+      "received": "2027-01-01T17:41:51Z",
+      "promptSha256": "02da811982ff306234313e3b08798ff3632b73d6f994160f365ee52c64d207ad",
+      "response": "Neither interpretation survives as established. Formal errors are large and opposite background shifts flip A and B: A's D without P drops from +191 to +109 nJy (paired -83+/-101 C, -82+/-101 L), while B's rises from +297 to +398 nJy (+102+/-104 C, +101+/-104 L). Adding P flips A's D from +191 to -59 nJy (J) and -129 nJy (C), with paired D-P shifts of -69+/-52 (C) and -66+/-55 (L); P changes by -144+/-122 (C) and -149+/-125 (L). In B, D with P stays near +300 nJy across J/C/L (+302, +334, +312) and P stays near zero (-11 to +137, paired +114+/-129 C, +148+/-132 L). Only A's P under J (+528+/-225, 2.3 sigma) exceeds 2 sigma, and C and L are nearly identical, showing the ring sky is nearly flat.\n\nHidden failure mode: circular peak selection plus PSF/template-mismatch leakage. Selecting P at the alert peak of the fitted difference image induces post-selection bias and anti-correlation between D and P (-0.57 to -0.65). Reusing the same Rubin exposure/template centers and ignoring the ~20% photometry mismatch lets a mis-centered or mis-modeled track masquerade as P.\n\nSecond source vs. track change: a second source adds an independent PSF at a distinct offset, leaving D nearly unchanged when P is added. A track change shifts flux along the S-T / (S+T)/2 manifold, so P absorbs D and shifts strongly with background choice (as in A).\n\nSingle first follow-up: run an independent repeat on held-out exposures/templates with fixed, pre-registered centroids and joint sky fitting.\n\nFalsifiable next checks:\nA: with pre-registered centroids and P at an independent position, P must drop well below +528 nJy and D must stay consistent across J, C, and L within paired errors.\nB: under the same refit, P must remain consistent with zero and D near +300 nJy with no sign flip.",
+      "responseSha256": "e573f690ecb01bf6fbbd9b8e57699331155c03b9c7c2d2acf9d29742e50250c3"
+    }
+  ],
+  "analystNotes": [
+    "Claude chose A for fixed-position follow-up. Gemini asked for an independent repeat with positions set in advance and did not choose a field. Neither found a confirmed change or a second source.",
+    "Gemini’s statement that only A exceeded two formal errors misses B without the extra component. B reached 2.54 with either ring sky and fell to 1.64 or 1.53 with the extra component. These ratios have no calibrated discovery probability.",
+    "Agreement between a ring constant and a plane means little sensitivity to the fitted slopes here. It cannot establish flat sky. Overlap between fitted profiles creates anticorrelation even at positions chosen in advance. Choosing the peak after looking at the same image adds selection bias.",
+    "Claude’s concern about shared data is valid. The centers came from the science and template images. The extra position came from the difference image, which depends on those images. A mismatch observed on comparison alerts is a diagnostic, not an independent calibration."
+  ]
+}

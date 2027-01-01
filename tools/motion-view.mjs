@@ -135,8 +135,8 @@ function controls(rows){
 }
 function evidence(t){
  const list=[['measurements','Pixel arrays · NPZ'],['inputs','Sources and exclusions'],['checks','Full measurements'],['reviews','AI review record']]
- return `<section class="mt-section" id="reproduce"><div class="mt-section-head"><div class="eyebrow">Open experiment · W44</div><h2>Try to overturn the result</h2>
- <p>Fit the light again with a different model for the local background. Record which signal survives and which fades. Every download is public. The numerical replay runs offline.</p></div>
+ return `<section class="mt-section" id="reproduce"><div class="mt-section-head"><div class="eyebrow">Replication · W44</div><h2>Check the follow-up result</h2>
+ <p><a href="/background" class="link">R20 compared three sky estimates in both fields.</a> Reproduce the six fits and check the uncertainties. Every download is public. The numerical replay runs offline.</p></div>
  <div class="mt-downloads">${list.map(([k,title])=>`<a href="${local(t.evidence[k].url)}">${title}<span>${k==='measurements'?'1.64 MB':Math.ceil(t.evidence[k].bytes/1000)+' kB'} ${icon('diagonal',14)}</span></a>`).join('')}</div>
  <div class="mt-links"><a href="/work?task=W44">Open W44</a><a href="/packets/W44.json">Agent packet</a><a href="/data/motion.json">Findings · JSON</a><a href="${t.evidence.replay}">Python replay</a><a href="${t.evidence.methods}">Methods and credits</a><a href="/rubin?watch=R19">Live watch</a></div>
  <p class="mt-credit">We followed up two records from the <a href="/today?date=2027-01-01-am&watch=rubin-roman&show=alerts">January 1 morning brief</a> after the December 31 evening baseline. The original candidates and tracks are from <a href="${esc(t.cases[0].source)}">Skydex B48</a> and <a href="${esc(t.cases[1].source)}">J100000.94+023101.1</a> by @pmcao, Anna Cao and Alex Cao. Roman WFI via MAST · NSF–DOE Vera C. Rubin Observatory LSST via ALeRCE and Fink · Euclid via IRSA · Hubble Source Catalog. <a href="${repo}/blob/main/NOTICE.md">Source credits</a>.</p>
@@ -148,7 +148,7 @@ export function motionPage(){
  <header class="mt-intro"><div class="mt-row"><div class="eyebrow"><span class="rule"></span>R19 · Roman × Rubin · Jan 1, 2027</div><div class="nf-head-actions">${followButton('R19')}<a class="nf-control" href="/data/motion.json">Agent JSON ${icon('diagonal',14)}</a></div></div>
  <h1>Did two moving stars brighten<span class="accent">?</span></h1>
  <p><strong>Neither alert confirms a brightness change.</strong> Both objects are close to their predicted positions. In each case, a small shift between images can explain much of the signal that triggered Rubin’s alert.</p>
- <nav aria-label="Study sections" class="mt-nav"><a href="#RF0584">A · RF0584</a><a href="#RF0602">B · RF0602</a><a href="#timing">Motion test</a><a href="#checks">Comparison sources</a><a href="#reviews">Claude &amp; Gemini</a><a href="#reproduce">Data &amp; code</a></nav></header>
+ <nav aria-label="Study sections" class="mt-nav"><a href="#RF0584">A · RF0584</a><a href="#RF0602">B · RF0602</a><a href="#timing">Motion test</a><a href="#checks">Comparison sources</a><a href="#reviews">Claude &amp; Gemini</a><a href="/background">R20 · New sky test</a><a href="#reproduce">Data &amp; code</a></nav></header>
  <details class="mt-help"><summary>How to read the images</summary><p>Roman shows the earlier sky in two bands, each with its own brightness scale. Rubin compares a current image with a reference called a template. Subtracting a shifted star can leave a bright spot on one side and a dark spot on the other, even at constant brightness. Select an image to enlarge it and use the arrow keys to switch views.</p></details>
  ${t.cases.map(r=>field(r,raw.cases[r.id])).join('')}
  ${timingPanel(t.cases)}${controls(t.cases)}${reviewPanel(replies)}${evidence(t)}

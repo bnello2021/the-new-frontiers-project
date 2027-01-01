@@ -31,7 +31,7 @@ test('a fresh task comes with all its evidence under one byte cap via JSON or MC
 test('only records with worked reports are marked repeat',()=>{
  const examples=get('manifest').examples
  const jobs=lookup('next',{stage:'repeat',limit:25}).items
- assert.deepEqual(jobs.map(j=>j.id).sort(),['W03','W17','W23','W25','W27','W37','W41'])
+ assert.deepEqual(jobs.map(j=>j.id).sort(),['W03','W17','W23','W25','W27','W37','W41','W44'])
  for(const job of jobs){
    const file=examples.find(r=>r.task===job.id).result
    assert.equal(job.example,file.url)
@@ -45,7 +45,7 @@ test('only records with worked reports are marked repeat',()=>{
    assert(lookup('task',{id:t.id}).inputs.every(f=>f.bytes>0&&f.sha256))
  }
  assert.equal(lookup('next',{delivery:'notes'}).total,10)
- assert.deepEqual(lookup('next',{delivery:'inline',stage:'fresh',limit:25}).items.map(w=>w.id),['W28','W30','W31','W39','W43'])
+ assert.deepEqual(lookup('next',{delivery:'inline',stage:'fresh',limit:25}).items.map(w=>w.id),['W28','W30','W31','W39','W43','W45'])
  assert.equal(lookup('next',{delivery:'notes',stage:'repeat'}).total,0)
 })
 test('spacing audit checks 891 geometries and agrees with the original raw and fitted counts',()=>{

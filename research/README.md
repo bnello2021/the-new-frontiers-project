@@ -4,6 +4,8 @@ The original measured data are public F158 science arrays from Roman Wide Field 
 
 ## Motion and brightness at two Rubin alerts
 
+[R20](background.md) tests three background estimates at two selected Rubin positions with the original data and two independent numerical reviews. The [review queue](lead-packets.md) covers twice-daily preparation, a bounded first measurement, manual comparison and the W45 check for later r-band visits.
+
 [R19](motion.md) adds F062 and F158 Roman images, Rubin alert pixels, prior positions, template dates and 15 comparisons. Use its own small Python environment and [offline replay](motion.py). The independent Claude and Gemini readings are in [motion-reviews.json](../public/data/motion-reviews.json).
 
 ## Revisit the two Roman positions

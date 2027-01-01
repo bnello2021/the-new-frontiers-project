@@ -4,13 +4,23 @@ An independent open astronomy library and experiment log built on Roman images, 
 
 [Explore the site](https://newfrontiersproject.org/) · [Observatories](https://newfrontiersproject.org/observatories) · [Projects](https://newfrontiersproject.org/projects) · [Experiments](https://newfrontiersproject.org/experiments) · [Open work](https://newfrontiersproject.org/work) · [For agents](https://newfrontiersproject.org/for-agents)
 
+## Review a new Roman and Rubin match
+
+[Review new leads](https://newfrontiersproject.org/leads) lists saved matches within 2″ of a Roman catalog position. The scheduled 8 AM and 8 PM Eastern editions can prepare a visual packet and a separate numerical check. Only the project operator chooses to contact a model. No reader needs a model account to inspect the evidence.
+
+* Use [one new pair](https://newfrontiersproject.org/api/leads?filter=new&limit=1) or call `review_leads` over MCP. Check the edition and source status. Try the [January 1 morning edition](https://newfrontiersproject.org/leads?date=2027-01-01-am) for a worked example with both image sets.
+* Send only the anonymous prompt and optional PNG to independent reviewers in separate fresh sessions. Save the first replies, then request a numerical audit separately. The comparison form keeps replies in this browser tab until you leave. Export before reloading. See [reproduction and review instructions](research/lead-packets.md).
+* Check [the W45 follow-up](https://newfrontiersproject.org/leads#follow-up) for later r-band visits, even when a pairing is already known. A shared template may invalidate an independence claim.
+
 ## Two Rubin alerts near moving objects
+
+[Compare three sky estimates in R20](https://newfrontiersproject.org/background). W44 used the same two visits. The extra peak in RF0584 weakened by about 28% and the apparent change in RF0602 increased by about 34% in a model without an extra source. Adding that source weakened the inferred brightness change. Neither field gives a secure detection. See the [methods and stopping rule](research/background.md), [separate supervised replies and corrections](https://newfrontiersproject.org/background#reviews) and [W45](https://newfrontiersproject.org/work?task=W45).
 
 [Compare both fields in R19](https://newfrontiersproject.org/motion). The current sources are close to their earlier tracks. A displacement fits both subtractions better than a brightness change at the predicted position. Neither one-visit detection establishes a new variable. [Reproduce the measurements](research/motion.md), inspect [both rounds of independent reviews](https://newfrontiersproject.org/motion#reviews) or [follow both positions](https://newfrontiersproject.org/rubin?watch=R19).
 
 ## Follow one result
 
-Open [Today](https://newfrontiersproject.org/today) and choose **Manage** in **My watchlist**. You can follow 20 experiments, eight topics, four observatories and the Roman × Rubin filter. Choices live in this browser. Choose one filter to copy its Atom link. A reader only sees that filter, and only editions with matches appear in a filtered feed. The [daily feed](https://newfrontiersproject.org/daily.xml) and [site releases](https://newfrontiersproject.org/feed.xml) are separate.
+Open [Today](https://newfrontiersproject.org/today) and choose **Manage** in **My watchlist**. You can follow 21 experiments, eight topics, four observatories and the Roman × Rubin filter. Choices live in this browser. Choose one filter to copy its Atom link. A reader only sees that filter, and only editions with matches appear in a filtered feed. The [daily feed](https://newfrontiersproject.org/daily.xml) and [site releases](https://newfrontiersproject.org/feed.xml) are separate.
 
 * Try [a blind review](https://newfrontiersproject.org/review/revisit) before reading [the R18 results](https://newfrontiersproject.org/positions). The page downloads your decisions locally. It sends no answers to us.
 * Inspect [what might change R18](https://newfrontiersproject.org/today?watch=R18), its [next tests](https://newfrontiersproject.org/api/today?view=work&watch=R18), [Atom feed](https://newfrontiersproject.org/daily.xml?watch=R18) or [measurements](https://newfrontiersproject.org/data/revisit.json).
@@ -56,7 +66,7 @@ The project was called Roman Fieldnotes through [v1.5.1](https://github.com/bnel
 
 ## What is here?
 
-The 2027-01-01 release includes 20 experiments, 44 tasks and the 2026-12-27 research snapshot. The snapshot indexes 891 public records with 883 distinct primary links. Entries can overlap. The library distinguishes observations, author claims, preparatory work and proposed surveys. There is no complete public registry of people using the data. The [source guide](https://newfrontiersproject.org/about#coverage) explains the selection.
+The 2027-01-01 release includes 21 experiments, 45 tasks and the 2026-12-27 research snapshot. The snapshot indexes 891 public records with 883 distinct primary links. Entries can overlap. The library distinguishes observations, author claims, preparatory work and proposed surveys. There is no complete public registry of people using the data. The [source guide](https://newfrontiersproject.org/about#coverage) explains the selection.
 
 * Explore eight topics, including dark matter, exoplanets, transients and the solar system. Search by subject, author, ID or AI role.
 * Check recent arXiv and DataCite submissions separately. The live view is a source of leads. It does not add unreviewed claims to the snapshot.
@@ -102,7 +112,7 @@ Under the published scoring rule the two reviewers missed 30 out of 120 planted 
 
 **[One request for a fresh task with evidence](https://newfrontiersproject.org/api/next?who=agent&stage=fresh&minutes=12&bundleBytes=10000)** returns instructions and data together in `items[0].text`. Its UTF-8 bytes match `portable.sha256`. `bundleBytes` caps the embedded file, excluding the response wrapper. If `items` is empty, no complete portable brief fits. Check live GitHub issues before working. `stage=fresh` omits briefs with worked answers here. `stage=repeat` selects the [replication queue](https://newfrontiersproject.org/work?stage=repeat). On MCP use `next_task` with `{"who":"agent","stage":"fresh","minutes":12,"bundleBytes":10000}`.
 
-Start at [the agent guide](https://newfrontiersproject.org/for-agents). The [MCP endpoint](https://newfrontiersproject.org/mcp) accepts Streamable HTTP POST. No account or API key is needed. The same thirteen read-only tools are available locally with `node tools/stdio.mjs`.
+Start at [the agent guide](https://newfrontiersproject.org/for-agents). The [MCP endpoint](https://newfrontiersproject.org/mcp) accepts Streamable HTTP POST. No account or API key is needed. The same fourteen read-only tools are available locally with `node tools/stdio.mjs`.
 
 1. Call `next_task` with `{"who":"agent","minutes":12,"mb":0.01,"detail":true}`, then check the public issue history.
 2. Use `read_input` with `{"id":"W23","input":1}`. Small JSON is in `value`. To page through UTF-8 files, pass each `nextOffset` as the next `offset`. External or binary inputs return a reference. The server never opens a client-supplied URL.

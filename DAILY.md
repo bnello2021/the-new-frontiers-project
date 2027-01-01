@@ -98,6 +98,16 @@ The filters and query sizes are a deliberate selection from the [Rubin broker ec
 
 The positions K and R in experiment R18 reach maximum altitudes below −13° at Rubin. Their Hubble and Webb coverage checks continue. A lack of Rubin alerts at those coordinates is a geometric constraint.
 
+## Review packets at each cutoff
+
+The edition writer records a small first-seen index keyed by the Roman record and exact Rubin object ID. This index and per-edition origins live outside the downloaded edition body. A match needs an alert within 2″ of a visible map pin. The initial catch-up sample is labeled separately. Repeated detections, grid matches and filter changes alone do not create a new pair. A second r-band visit for an existing pair can still trigger the W45 follow-up screen.
+
+The protected refresh checks the committed edition before preparing image evidence. A conditional write to the existing private Blob store under `frontiers/lead-packets-v1/` prevents overlapping workers from collecting the same batch. It never changes the public edition checksum. During a normal cutoff and its four recovery slots the server can attempt two pairs per pass. Each attempt consumes at most 16 MB of requested astronomy inputs and has a shared time limit. Fresh pairs come before one possible retry for missing images. A slow source, an unsupported image, oversubscription or a failed worker can leave metadata only. The daily brief remains usable. The queue and metadata-only prompts come from saved rows, so they do not need an image job.
+
+Read [the review queue](https://newfrontiersproject.org/leads) or [one row](https://newfrontiersproject.org/api/leads?limit=1). A public read never initiates an image job. In a preview or during a storage outage an explicitly labeled January 1 example may appear. The latest saved edition can be older than the current cutoff. Check `notice`, `readAt` and `brokers`. The list of recent editions shows at most 30 with new pairs or W45 candidate visits. Older saved IDs can still be queried directly.
+
+[Method, source limits and manual review protocol](research/lead-packets.md) cover the static Roman footprint index and the separate follow-up screen. Keep the exact files and hashes given to each reviewer. A later recovery slot can add images or replace an early, incomplete packet. The site never contacts a model or publishes a submitted reply. The browser comparison form stores replies only in memory.
+
 ## Storage and recovery
 
 Run `npm ci --ignore-scripts` on Node 24. A local or preview server uses memory. Set `FRONTIERS_OFFLINE=1` locally to read the dated release copy without daily queries. The separate recent-submission search still uses the network.

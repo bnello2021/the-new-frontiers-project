@@ -24,7 +24,13 @@ Read `/api/rubin?watch=rubin-roman&limit=2` or call `rubin_alerts`. Check broker
 
 ## Motion study
 
-Use [R19](research/motion.md) and `/data/motion.json` for the measured RF0584 and RF0602 results. The January 1 morning edition predates the experiment watch, so query that edition by record ID. New detections appear in `/api/rubin?watch=R19` and in subsequent scheduled changes. W44 tests the background estimate. The two anonymous image reviews and two timing audits are separate from the earlier blind W38 task.
+Use [R19](research/motion.md) and `/data/motion.json` for the measured RF0584 and RF0602 results. The January 1 morning edition predates the experiment watch, so query that edition by record ID. New detections appear in `/api/rubin?watch=R19` and in subsequent scheduled changes. [R20](research/background.md) reports the W44 background test. Use [W45](public/packets/W45.md) to check independent visits. The two anonymous image reviews and two timing audits are separate from the earlier blind W38 task.
+
+## Manual review queue
+
+Use `GET /api/leads?filter=new&limit=1` or MCP `review_leads`. Inspect the edition, storage label, broker limitations, counts and `followUp`. The latter also includes returning pairs at RF0584 and RF0602. For one group copy the exact edition, representative source string and record ID into `view=evidence`, `view=packet` or `view=audit`. A missing image is a coverage or access limitation. Use the supplied hashes to check the UTF-8 prompt and decoded PNG bytes. MCP sends the PNG as a separate image block.
+
+The coordinator keeps all URLs, labels, prior results and source evidence. Give independent reviewers just the anonymous first prompt and its PNG if present. Record first answers separately before consulting them. Start fresh sessions for the second numerical prompt. No model requests run on the server. See [research/lead-packets.md](research/lead-packets.md).
 
 ## Website
 

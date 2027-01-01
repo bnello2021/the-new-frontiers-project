@@ -15,7 +15,7 @@ for(const item of [...catalog,...queue,...runs]){
 }
 const sections=get('public/data/sections.json')
 const pieces=Object.values(sections).map(t=>t.test)
-const examples=['W03','W17','W23','W25','W27','W37','W41']
+const examples=['W03','W17','W23','W25','W27','W37','W41','W44']
 const tasks=queue.map(w=>{
  const repeat=examples.includes(w.id)
  const inputs=w.inputs.map(path=>{
@@ -108,7 +108,7 @@ out('data/continuity.json',{
  ],
  terms:repo+'/blob/'+tag+'/NOTICE.md',corrections:repo+'/issues',guide:site+'/about#continuity'
 })
-const directory={client,motion:site+'/data/motion.json',motionReviews:site+'/data/motion-reviews.json',citation:citationFile,continuity,dailyFeed:site+'/daily.xml',rubin:site+'/api/rubin',romanRubin:site+'/api/today?view=changes&watch=rubin-roman',alertTargets:site+'/data/rubin-targets.json',daily:site+'/api/today',watch:site+'/api/today?view=watch',history:site+'/api/today?view=history',priorities:site+'/api/today?view=work',observatoryGuide:site+'/data/observatories.json',linkedRecords,
+const directory={client,leads:site+'/api/leads',background:site+'/data/background.json',backgroundReviews:site+'/data/background-reviews.json',motion:site+'/data/motion.json',motionReviews:site+'/data/motion-reviews.json',citation:citationFile,continuity,dailyFeed:site+'/daily.xml',rubin:site+'/api/rubin',romanRubin:site+'/api/today?view=changes&watch=rubin-roman',alertTargets:site+'/data/rubin-targets.json',daily:site+'/api/today',watch:site+'/api/today?view=watch',history:site+'/api/today?view=history',priorities:site+'/api/today?view=work',observatoryGuide:site+'/data/observatories.json',linkedRecords,
  observatories:directoryEntries.map(({id,label,coverage,records,openTasks,profile})=>({id,label,coverage,records,openTasks,profile})),bundle:site+'/api/next?who=agent&stage=fresh&minutes=12&bundleBytes=10000',ideas:site+'/data/related-methods.json',input:site+'/api/input?id=W23&input=1',name:projectName,release,version,scope:'Independent astronomy index of Roman images, with references to other observatories. The first collection covers Roman commissioning. Counts overlap across observatories and can include plans.',
 records:catalog.length,distinctSourceLinks:new Set(catalog.map(r=>r.url)).size,groups:counts,topics:byTopic(catalog,tasks,runs),
 replicationTasks:tasks.filter(t=>t.example).map(t=>t.id),fresh:site+'/api/next?who=agent&stage=fresh&delivery=inline&minutes=12&mb=0.01',researchRuns:runs.length,openTasks:tasks.filter(q=>q.status==='open').length,projects:site+'/projects',first:site+'/api/next?who=agent&minutes=15&mb=1&limit=1',
@@ -153,6 +153,11 @@ const recordsets=[
  ['response-comparisons.json','R17 matched comparison averages'],['response-comparisons.csv','R17 paired comparison measurements'],
  ['rubin-targets.json','Roman map positions, grid geometry and saved image locations for Rubin matching'],
  ['rubin-baseline.json','Initial ALeRCE object IDs and Roman COSMOS observation dates, superseded by scheduled searches'],
+ ['lead-example.json','First appearance index and clipped alert list from the first two Rubin editions'],
+ ['lead-samples.json','Two worked packet preparations from R19 archive data, with anonymous PNGs and source digests'],
+ ['lead-coverage.json','Public Roman F158 candidate footprints at visible Rubin map positions'],
+ ['background.json','R20. The three backgrounds for each alert, matched errors and checks'],
+ ['background-reviews.json','R20. First Claude and Gemini responses, shared prompt and analyst notes'],
  ['motion.json','R19. Two Roman and Rubin fields, PSF fits, alternative models, original pixels and replay links'],
  ['motion-reviews.json','R19. Independent Claude and Gemini readings, prompt, image hashes and analyst notes'],
  ['rubin-example.json','W43. Two Rubin detections, one reference position and the C3 image grid'],

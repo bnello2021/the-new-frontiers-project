@@ -13,7 +13,7 @@ export function rubinPage(){
  <div class="eyebrow"><span class="rule"></span>Vera C. Rubin Observatory · LSST</div>
  <h1>Rubin alerts<span class="accent">.</span></h1>
  <p>Explore changes in the sky and see where Roman has looked.</p></div>
- <div class="nf-head-actions">${followButton('rubin')}<a class="nf-control" href="/api/rubin" id="rb-json">Agent JSON ${icon('diagonal',15)}</a></div></div>
+ <div class="nf-head-actions">${followButton('rubin')}<a class="nf-control" href="/leads">Review leads ${icon('arrow',16)}</a><a class="nf-control" href="/api/rubin" id="rb-json">Agent JSON ${icon('diagonal',15)}</a></div></div>
  <div class="nf-status" id="rb-status" role="status"><span>Checking Fink and ALeRCE for recent detections…</span><a href="#scope">What’s included? ${icon('down',14)}</a></div>
  <noscript><p>Use the <a href="/api/rubin">live JSON</a> or the <a href="/daily.xml?watch=rubin">Rubin feed</a> without scripts.</p></noscript>
  <div class="rb-kpis" aria-label="Filter the full 72-hour sample">

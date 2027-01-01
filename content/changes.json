@@ -376,5 +376,22 @@
     "summary": "R19 tests motion and brightness changes at RF0584 and RF0602. Inspect the aligned images, independent Claude and Gemini reviews, 15 comparison alerts and reproducible pixel fits. W44 tests a different background estimate. The R19 watch follows both map positions.",
     "path": "/motion",
     "inventory": "https://newfrontiersproject.org/data/manifest.json"
+  },
+  {
+    "release": "2027-01-01",
+    "version": "1.14.0",
+    "published": "2027-01-01T18:23:39Z",
+    "action": "add",
+    "records": 891,
+    "runs": [
+      "R20"
+    ],
+    "tasks": [
+      "W45"
+    ],
+    "title": "A sky test for two leads and a queue for the next ones",
+    "summary": "R20 compares three sky estimates in RF0584 and RF0602 with paired errors and two independent critiques. Replay W44 or check for another visit in W45. The twice-daily queue separates new Rubin matches from repeats and prepares anonymous packets for manual review.",
+    "path": "/background",
+    "inventory": "https://newfrontiersproject.org/data/manifest.json"
   }
 ]

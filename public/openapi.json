@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "The New Frontiers Project",
-    "version": "1.13.0",
+    "version": "1.14.0",
     "description": "Public astronomy research on Roman images, with references to other observatories. Read-only, no API keys. No submissions via API."
   },
   "servers": [
@@ -750,10 +750,10 @@
             "name": "id",
             "in": "query",
             "required": false,
-            "description": "Run R00 through R18 or a published W report",
+            "description": "Run R00 through R20 or a published W report",
             "schema": {
               "type": "string",
-              "description": "Run R00 through R18 or a published W report",
+              "description": "Run R00 through R20 or a published W report",
               "maxLength": 24,
               "minLength": 2
             }
@@ -1005,6 +1005,138 @@
             "schema": {
               "type": "string",
               "description": "Copy pageKey from the first page and specify its date. If a retry changes the list, start again on HTTP 409.",
+              "pattern": "^[a-f0-9]{24}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "JSON object with a versioned result. Search and next include total, offset, nextOffset and items.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "ETag unchanged"
+          },
+          "400": {
+            "description": "Bad parameter"
+          },
+          "404": {
+            "description": "ID not found"
+          }
+        }
+      }
+    },
+    "/api/leads": {
+      "get": {
+        "operationId": "leads",
+        "summary": "List the saved Roman and Rubin review queue. A packet returns only anonymized text and an optional PNG for a fresh manual review. Never give the coordinator evidence to a blind reviewer. No external model calls.",
+        "parameters": [
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "description": "Default queue. Packet is the first anonymous review, audit the second. Evidence is for the coordinator.",
+            "schema": {
+              "type": "string",
+              "description": "Default queue. Packet is the first anonymous review, audit the second. Evidence is for the coordinator.",
+              "enum": [
+                "queue",
+                "packet",
+                "audit",
+                "evidence"
+              ]
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "description": "Edition ID such as 2027-01-01-am. Pin it with record and source for a specific item.",
+            "schema": {
+              "type": "string",
+              "description": "Edition ID such as 2027-01-01-am. Pin it with record and source for a specific item.",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}-(am|pm)$"
+            }
+          },
+          {
+            "name": "record",
+            "in": "query",
+            "required": false,
+            "description": "Visible Roman map record ID.",
+            "schema": {
+              "type": "string",
+              "description": "Visible Roman map record ID.",
+              "pattern": "^RF[0-9]{4}$"
+            }
+          },
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "description": "Representative Rubin detection ID. Keep the exact string.",
+            "schema": {
+              "type": "string",
+              "description": "Representative Rubin detection ID. Keep the exact string.",
+              "pattern": "^[1-9][0-9]{0,18}$"
+            }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "required": false,
+            "description": "Only first pairs, return visits, held items, initial sample or incomplete history.",
+            "schema": {
+              "type": "string",
+              "description": "Only first pairs, return visits, held items, initial sample or incomplete history.",
+              "enum": [
+                "all",
+                "new",
+                "repeat",
+                "held",
+                "baseline",
+                "unknown"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Groups per page. Default 10, maximum 25.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25,
+              "description": "Groups per page. Default 10, maximum 25."
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "Start at this zero-based result.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9999,
+              "description": "Start at this zero-based result."
+            }
+          },
+          {
+            "name": "pin",
+            "in": "query",
+            "required": false,
+            "description": "Use next exactly. Start again on a stale page.",
+            "schema": {
+              "type": "string",
+              "description": "Use next exactly. Start again on a stale page.",
               "pattern": "^[a-f0-9]{24}$"
             }
           }

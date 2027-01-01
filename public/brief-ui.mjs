@@ -52,8 +52,8 @@ export function dailyLayout(fallback,ids){
  <div class="nf-transfer"><button type="button" id="nf-export" class="nf-control">Download lists</button><button type="button" id="nf-import" class="nf-control">Import lists</button>
  <input id="nf-file" type="file" hidden accept=".json,application/json" aria-label="Choose a lists file"></div>
  <p id="nf-transfer-state" role="status"></p></details></div>
- <div class="nf-box nf-feature"><div class="nf-between"><span class="nf-label">Experiment R19</span>${followButton('R19')}</div>
- <a href="/motion" class="nf-lead"><h3>Two Rubin alerts revisited ${icon('arrow',18)}</h3></a><p>Inspect two Rubin alerts, earlier Roman images and both independent reviews. Watch R19 for new matches.</p></div>
+ <div class="nf-box nf-feature"><div class="nf-between"><span class="nf-label">Roman × Rubin</span>${followButton('R20')}</div>
+ <a href="/leads" class="nf-lead"><h3>Review new leads ${icon('arrow',18)}</h3></a><p>Get review packets from the latest saved edition or see the <a href="/background">R20 background experiment</a> and both reviews.</p></div>
  <div class="nf-box"><div class="nf-between"><h3>Next tests</h3><a href="/api/today?view=work" id="work-json">JSON ${icon('diagonal',13)}</a></div><div id="nf-work">${workItems(fallback.work)}</div>
  <a class="nf-secondary" href="/work">All open work ${icon('arrow',15)}</a></div>
  </aside></div>
