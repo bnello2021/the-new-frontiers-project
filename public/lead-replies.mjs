@@ -21,8 +21,8 @@ export async function verifyPacket(packet){
  if(img.mime!=='image/png'||bytes.length!==img.bytes||bytes.length>240000||await digest(bytes)!==img.sha256)throw Error('Invalid image')
  return bytes
 }
-export function replies(el,packet,id,ref){
- const key=[id,packet.stage,packet.sha256,packet.image?.sha256].join('-')
+export function replies(el,packet,id,ref,visit){
+ const key=[id,visit?.diaSourceId,packet.stage,packet.sha256,packet.image?.sha256].join('-')
  const state=drafts.get(key)||{open:0,slots:slots.map(model=>({model,text:'',revision:'',locked:false}))}
  drafts.set(key,state)
  function paint(){
@@ -43,6 +43,7 @@ export function replies(el,packet,id,ref){
    find('notes').oninput=e=>{state.notes=e.target.value}
    find('export').onclick=async()=>{
     const report={format:'newfrontiers.manual-review/1',selection:id,evidence:ref,stage:packet.stage,
+     ...visit?{reviewVisit:{source:visit.diaSourceId,visit:visit.visit,band:visit.band,observed:visit.observed}}:{},
      promptSha256:packet.sha256,imageSha256:packet.image?.sha256||null,source:'Operator-entered, unverified replies',
      replies:await Promise.all(state.slots.map(async s=>({model:s.model,revision:s.revision||null,text:s.text,
       sha256:await digest(encode(s.text)),recordedAt:s.time}))),notes:state.notes||''}

@@ -46,8 +46,8 @@ function list(){
  const scroll=$('list').scrollLeft
  $('list').innerHTML=queue.items.map((g,i)=>`<button type="button" class="ld-row" data-match="${i}" aria-pressed="${i===selected}">
   <span class="ld-line"><b>${esc(g.id)}</b><span class="ld-tag ${label(g)==='new'?'ld-new':''}">${labels[label(g)]}</span></span>
-  <span>${esc(g.selected.band)} band · ${g.selected.separation.toFixed(2)}″ · ${count(g.visits,'visit')}</span>
-  <span class="ld-small">${esc(availability[g.availability])} · …${esc(g.source.slice(-6))}</span></button>`).join('')||'<p class="ld-sub">No matches in this view.</p>'
+  <span>${g.reviewVisit?'First match · ':''}${esc(g.selected.band)} band · ${g.selected.separation.toFixed(2)}″ · ${count(g.visits,'visit')}</span>
+  <span class="ld-small">${g.reviewVisit?'Review · '+esc(g.reviewVisit.band)+' band · '+g.reviewVisit.separation.toFixed(2)+'″':esc(availability[g.availability])} · …${esc((g.reviewVisit?.diaSourceId||g.source).slice(-6))}</span></button>`).join('')||'<p class="ld-sub">No matches in this view.</p>'
  $('list').scrollLeft=scroll
  for(const b of $('list').querySelectorAll('button'))b.onclick=()=>choose(Number(b.dataset.match),true)
  document.querySelector('.ld-pager').hidden=queue.offset===0&&queue.nextOffset==null
@@ -58,9 +58,10 @@ function evidence(g){
  return `<details class="ld-details"><summary>Source, caveats and prior work</summary>
   <p>${esc(g.title)} · <a href="/library?record=${g.id}">${esc(g.id)}</a></p>
   ${g.followUpVisits?'<p><a href="#follow-up">Check '+count(g.followUpVisits,'later r-band visit')+' for W45</a></p>':''}
-  <p>Rubin detection ${esc(g.source)} · ${esc(g.selected.observed)}<br>${count(g.detections,'detection')} in this edition · ${g.excluded} excluded · ${g.first?'First logged '+esc(shortDate(g.first)):'Earlier records unavailable'}</p>
-  <p>${g.selected.caution?'Inspect the alert flags before drawing conclusions. ':''}${g.footprints?count(g.footprints,'Roman footprint')+' in the release index.':'No footprint in the release index.'}</p>
-  ${g.romanSearch?`<p>MAST check at preparation · ${esc(g.romanSearch.status)}. ${g.romanSearch.matched!=null?count(g.romanSearch.matched,'matching footprint')+'. ':''}${g.romanSearch.selectedFrom?'Image selected from the '+esc(g.romanSearch.selectedFrom)+'.':'No verified Roman cutout.'}</p>`:''}
+  <p>First Rubin detection ${esc(g.source)} · ${esc(g.selected.observed)}<br>${count(g.detections,'detection')} in this edition · ${g.excluded} excluded · ${g.first?'First logged '+esc(shortDate(g.first)):'Earlier records unavailable'}</p>
+  ${g.reviewVisit?`<p>Later Rubin detection ${esc(g.reviewVisit.diaSourceId)} · ${esc(g.reviewVisit.observed)}<br>Visit ${esc(g.reviewVisit.visit)} · ${g.reviewVisit.separation.toFixed(2)}″ from pin. The image and screening measurements use only this visit.</p>`:''}
+  <p>${g.selected.caution||g.reviewVisit?.caution?'Inspect the alert flags before drawing conclusions. ':''}${g.footprints?count(g.footprints,'Roman footprint')+' in the release index.':'No footprint in the release index.'}</p>
+  ${g.romanSearch?`<p>MAST check at the original position · ${esc(g.romanSearch.status)}. ${g.romanSearch.matched!=null?count(g.romanSearch.matched,'matching footprint')+'. ':''}${g.romanSearch.selectedFrom?'Image selected from the '+esc(g.romanSearch.selectedFrom)+'.':'No verified Roman cutout.'}</p>`:''}
   <p>Check the masks and dates. For commissioning images, check the <a href="https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets">recommended visits and limitations</a>.</p>
   <p><a href="${esc(local(g.evidence))}">All measurements and archive links · JSON</a> · <a href="${esc(local(g.link))}">Permanent selection</a></p>
   ${g.studies.length?' <p>Separate completed studies used these data. Read them after your reviews. <a href="/motion#'+g.id+'">R19 · Motion</a> · <a href="/background#'+g.id+'">R20 · Background</a></p>':''}
@@ -68,8 +69,9 @@ function evidence(g){
 }
 function header(g){
  return `<div class="ld-line"><span class="nf-label">${esc(labels[label(g)])} · ${esc(availability[g.availability])}</span>
- <span class="ld-small">${count(g.visits,'visit')} · ${esc(g.selected.band)} band</span></div>
- <div class="ld-line ld-id"><h2>${esc(g.id)}</h2><span>${g.selected.separation.toFixed(2)}″ from pin</span></div>`
+ <span class="ld-small">${count(g.visits,'visit')} · ${esc((g.reviewVisit||g.selected).band)} band</span></div>
+ <div class="ld-line ld-id"><h2>${esc(g.id)}</h2><span>${(g.reviewVisit||g.selected).separation.toFixed(2)}″ from pin</span></div>
+ ${g.reviewVisit?`<p class="ld-note ld-later"><strong>Later visit</strong> · Cutouts were missing for the first ${esc(g.selected.band)}-band match. This packet uses the next eligible visit in ${esc(g.reviewVisit.band)} band. Keep the two visits separate.</p>`:''}`
 }
 function showFollowUp(screen){
  const el=document.getElementById('follow-up')
@@ -103,6 +105,8 @@ async function show(g){
  try{
   const packet=await json(local(audit?g.audit:g.packet))
   if(packet.stage!==mode||packet.mode!=='manual')throw Error('Incorrect packet')
+  if(!!g.reviewVisit!==(packet.epoch==='later-visit')||g.reviewVisit&&
+    (packet.sha256!==g.reviewHashes?.[mode]||!audit&&packet.image?.sha256!==g.reviewHashes?.png))throw Error('Visit changed')
   const png=await verifyPacket(packet)
   if(!audit&&!!png!==(g.availability!=='metadata'))throw Error('Inconsistent image')
   const bitmap=png?await createImageBitmap(new Blob([png],{type:'image/png'})):null
@@ -143,7 +147,7 @@ async function show(g){
    await show(g)
    pane.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true})
   }
-  replies($('replies'),packet,queue.editionId+'-'+g.id+'-'+g.source,g.evidence)
+  replies($('replies'),packet,queue.editionId+'-'+g.id+'-'+g.source,g.evidence,g.reviewVisit)
  }catch{
   if(ticket!==active)return
   message(header(g)+'<p class="ld-note" role="alert">This packet could not be verified. Reload the queue before sharing it.</p><a class="ld-more" href="/leads">Latest saved edition</a>'+evidence(g))

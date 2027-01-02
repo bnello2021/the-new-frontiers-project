@@ -184,6 +184,21 @@ test('reject unverified IDs, grid crossings and out-of-radius rows, hold withdra
  assert.equal(listGroups(good)[0].item.category,'new')
 })
 
+test('a local in-memory edition keeps the dated example accessible without hiding archive failures',async()=>{
+ const s=store(),load=makeLeadReader(s)
+ const current=edition([],epoch+day)
+ await s.put('frontiers/editions-v1/current.json.gz',current)
+ const local=makeLeads({load,offline:true})
+ const example=await local({date,filter:'new'})
+ assert.equal(example.storage,'example')
+ assert.equal(example.total,2)
+ assert.equal((await local(params(example.items[0].packet))).mode,'manual')
+ await assert.rejects(()=>local({date:'2026-12-30-am'}),{status:404})
+ await assert.rejects(()=>makeLeads({load})({date}),{status:404})
+ current.history.push({editionId:date,frozenSha256:'0'.repeat(64)})
+ await assert.rejects(()=>local({date}),{status:503})
+})
+
 test('only known archived paths are readable and a failed seal cannot reach a reviewer',async()=>{
  const s=store(),read=makeLeadReader(s)
  const state=edition([row()])
