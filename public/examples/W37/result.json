@@ -1,6 +1,6 @@
 {
   "task": "W37",
-  "release": "2027-01-01",
+  "release": "2027-01-02",
   "status": "inconclusive",
   "method": "Use the W37 plan. Hide the central five-pixel radius. Choose a Gaussian stripe using the outer annulus and accept only when it predicts smaller median errors on both unused inner flanks. Compare unchanged and adjusted radius-three sums, centroids, fixed-template coefficients and local scatter on every date and position.",
   "evidence": [

@@ -406,5 +406,18 @@
     "summary": "For a newly logged pair, check public F158 products at MAST using all known grid addresses or a position search. Verify the image boundary and distinguish incomplete searches from missing pixels. Retain the January 1 index for fallback and the original two packets unchanged.",
     "path": "/leads",
     "inventory": "https://newfrontiersproject.org/data/manifest.json"
+  },
+  {
+    "release": "2027-01-02",
+    "version": "1.14.2",
+    "published": "2027-01-02T13:13:40Z",
+    "action": "extend",
+    "records": 891,
+    "runs": [],
+    "tasks": [],
+    "title": "Keep later Rubin images separate from the first match",
+    "summary": "When all three original cutouts are missing, check one later visit against both brokers. Keep the first match and identify the visit used for the image and numbers. One object can have different filters and shared template data.",
+    "path": "/leads",
+    "inventory": "https://newfrontiersproject.org/data/manifest.json"
   }
 ]

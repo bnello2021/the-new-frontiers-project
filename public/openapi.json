@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "The New Frontiers Project",
-    "version": "1.14.1",
+    "version": "1.14.2",
     "description": "Public astronomy research on Roman images, with references to other observatories. Read-only, no API keys. No submissions via API."
   },
   "servers": [
@@ -1036,7 +1036,7 @@
     "/api/leads": {
       "get": {
         "operationId": "leads",
-        "summary": "List the saved Roman and Rubin review queue. A packet returns only anonymized text and an optional PNG for a fresh manual review. Never give the coordinator evidence to a blind reviewer. No external model calls.",
+        "summary": "List the saved Roman and Rubin review queue. If reviewVisit is present it identifies a later visit used for the packet. Keep source and selected for the original match. A packet returns only anonymized text and an optional PNG for a fresh manual review. Never give the coordinator evidence to a blind reviewer. No external model calls.",
         "parameters": [
           {
             "name": "view",

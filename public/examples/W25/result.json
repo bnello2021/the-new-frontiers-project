@@ -1,6 +1,6 @@
 {
   "task": "W25",
-  "release": "2027-01-01",
+  "release": "2027-01-02",
   "status": "negative",
   "method": "Reconstruct centers from the stored symmetric lens geometry. Enumerate integer marks inside radius four of each center, clipped to 10 through 117. Compare the distance of each pair with 11. Reproduce both original strict scores for all 4,455 rows.",
   "evidence": [

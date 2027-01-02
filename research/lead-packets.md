@@ -24,6 +24,17 @@ A candidate needs a saved Rubin position within 2 arcseconds of a visible Roman 
 
 Before opening follow-up pixels, adopt the original RF0584 alert coordinate in [R19](../public/data/motion.json) as the fixed extra position. For each star take the pre-alert trajectory prediction at the original visit, then add the published east and north proper motions times the change in fractional calendar year. Divide east motion by the cosine of declination to get a change in right ascension. No parallax or new fitted position enters that check. Verify a common astrometric frame, a different night, template contributors, flags and photometric calibration before drawing an inference. For RF0602 the primary measurement is flux along the predicted star track. This first screen performs no such fit.
 
+## When the first visit has no cutouts
+
+The saved match, `source`, `selected`, first appearance and permanent selection link always use the original representative. An older detection in a broker history can have no cutouts. Beginning with v1.14.2, the following procedure can add one later observation to the evidence.
+
+1. Require HTTP 404 from ALeRCE for all three original panels. A missing panel, time limit, failed validation, rate limit or other server error cannot trigger a switch. The original Fink check must have returned agreement or no entry for this source. A disagreement blocks review.
+2. Take the first unblocked, non-imported detection with a later time, different visit and different detection ID in the same edition, Roman record and Rubin object. Break timestamp ties by exact ID. Never choose by brightness or keep searching if this check fails.
+3. Require an exact check of this later detection against the same Fink object response using the criteria below. Request only this visit’s three Rubin cutouts within the existing byte and time limits. Validate all three against the later position and each other.
+4. A successful supplemental packet uses the later visit for all fluxes, separations and images. It has no Roman panel. The original position retains its own Roman coverage check. Compare neither bands nor signal strengths as a time series without calibration, color information and template history.
+
+A coordinator can check `reviewVisit` and `reviewHashes` on the queue row, `plate.source`, `plate.visit` and `checks.later` on the evidence page, and `epoch: "later-visit"` in the two anonymous responses. The public evidence retains the original failures, both entries and their source links. A reviewer receives only the TXT and optional PNG. Keep the original representative ID when requesting the packet. Saved comparison files record the separate review visit. A new edition, changed measurement or withdrawn visit cannot silently reuse the old image.
+
 ## What the scheduled job can check
 
 After the daily log is saved, an authenticated check may read a bounded sample of the original public evidence. Nothing in an incoming public query controls these archive requests. [The scheduler](../api/refresh.js) runs at the two existing Eastern cutoffs and uses the existing recovery opportunities. It cannot guarantee that all cutouts arrive. A later attempt may add a file. Keep the file hashes from each review.

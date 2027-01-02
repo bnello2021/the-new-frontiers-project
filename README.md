@@ -10,6 +10,7 @@ An independent open astronomy library and experiment log built on Roman images, 
 
 * Use [one new pair](https://newfrontiersproject.org/api/leads?filter=new&limit=1) or call `review_leads` over MCP. Check the edition and source status. Try the [January 1 morning edition](https://newfrontiersproject.org/leads?date=2027-01-01-am) for a worked example with both image sets.
 * Send only the anonymous prompt and optional PNG to independent reviewers in separate fresh sessions. Save the first replies, then request a numerical audit separately. The comparison form keeps replies in this browser tab until you leave. Export before reloading. See [reproduction and review instructions](research/lead-packets.md).
+* Look for `reviewVisit` in each row. If present, the image and review numbers come from a later detection. The first match stays in `selected`. [Visit selection](research/lead-packets.md#when-the-first-visit-has-no-cutouts) explains the checks.
 * Check [the W45 follow-up](https://newfrontiersproject.org/leads#follow-up) for later r-band visits, even when a pairing is already known. A shared template may invalidate an independence claim.
 
 ## Two Rubin alerts near moving objects
