@@ -432,5 +432,18 @@
     "summary": "The review queue can follow a temporary MAST download link for the exact public Roman file. A scheduled recovery can add the verified Roman panel while preserving the original three Rubin panels. Compare the queue hashes with the review files before sharing.",
     "path": "/leads",
     "inventory": "https://newfrontiersproject.org/data/manifest.json"
+  },
+  {
+    "release": "2027-01-02",
+    "version": "1.14.4",
+    "published": "2027-01-02T14:52:45Z",
+    "action": "extend",
+    "records": 891,
+    "runs": [],
+    "tasks": [],
+    "title": "Open a shared link directly on the review packet",
+    "summary": "Review links now select the exact Rubin detection without opening the library dialog over the packet. On small screens a direct link brings the selected packet into view. The separate library and work links still open their records and tasks.",
+    "path": "/leads",
+    "inventory": "https://newfrontiersproject.org/data/manifest.json"
   }
 ]

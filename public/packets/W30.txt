@@ -1,6 +1,6 @@
 The New Frontiers Project · W30 · Check how much one contact sheet matters
 
-Release 2027-01-02 · v1.14.3 · https://newfrontiersproject.org/packets/W30.json
+Release 2027-01-02 · v1.14.4 · https://newfrontiersproject.org/packets/W30.json
 
 Could one sheet of images account for the excess of shared misses?
 

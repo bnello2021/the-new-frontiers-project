@@ -1,6 +1,6 @@
 The New Frontiers Project · W31 · Do skipped fits make the result look better?
 
-Release 2027-01-02 · v1.14.3 · https://newfrontiersproject.org/packets/W31.json
+Release 2027-01-02 · v1.14.4 · https://newfrontiersproject.org/packets/W31.json
 
 If a galaxy center is too faint to fit, the code leaves the image unchanged. How much does that affect the apparent preservation of a shape?
 
