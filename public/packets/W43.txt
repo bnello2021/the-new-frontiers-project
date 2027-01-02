@@ -1,6 +1,6 @@
 The New Frontiers Project · W43 · Does a Rubin alert match a Roman position or just its field?
 
-Release 2027-01-02 · v1.14.2 · https://newfrontiersproject.org/packets/W43.json
+Release 2027-01-02 · v1.14.3 · https://newfrontiersproject.org/packets/W43.json
 
 For two Rubin detections, what does a nearby catalog position tell us that a shared image grid cannot?
 

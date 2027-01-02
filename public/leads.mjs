@@ -68,9 +68,12 @@ function evidence(g){
  </details>`
 }
 function header(g){
+ const cautions=[...new Set([g.selected,g.reviewVisit].filter(t=>t?.caution)
+  .flatMap(t=>t.flags?.length?t.flags:['check for motion']))]
  return `<div class="ld-line"><span class="nf-label">${esc(labels[label(g)])} · ${esc(availability[g.availability])}</span>
  <span class="ld-small">${count(g.visits,'visit')} · ${esc((g.reviewVisit||g.selected).band)} band</span></div>
  <div class="ld-line ld-id"><h2>${esc(g.id)}</h2><span>${(g.reviewVisit||g.selected).separation.toFixed(2)}″ from pin</span></div>
+ ${cautions.length?`<p class="ld-note ld-warning"><strong>Check before interpreting</strong> · ${esc(cautions.join(', '))}. Inspect the source flags and image quality.</p>`:''}
  ${g.reviewVisit?`<p class="ld-note ld-later"><strong>Later visit</strong> · Cutouts were missing for the first ${esc(g.selected.band)}-band match. This packet uses the next eligible visit in ${esc(g.reviewVisit.band)} band. Keep the two visits separate.</p>`:''}`
 }
 function showFollowUp(screen){
@@ -105,8 +108,8 @@ async function show(g){
  try{
   const packet=await json(local(audit?g.audit:g.packet))
   if(packet.stage!==mode||packet.mode!=='manual')throw Error('Incorrect packet')
-  if(!!g.reviewVisit!==(packet.epoch==='later-visit')||g.reviewVisit&&
-    (packet.sha256!==g.reviewHashes?.[mode]||!audit&&packet.image?.sha256!==g.reviewHashes?.png))throw Error('Visit changed')
+  if(!!g.reviewVisit!==(packet.epoch==='later-visit')||packet.sha256!==g.reviewHashes?.[mode]||
+    !audit&&(packet.image?.sha256||null)!==g.reviewHashes?.png)throw Error('Visit changed')
   const png=await verifyPacket(packet)
   if(!audit&&!!png!==(g.availability!=='metadata'))throw Error('Inconsistent image')
   const bitmap=png?await createImageBitmap(new Blob([png],{type:'image/png'})):null

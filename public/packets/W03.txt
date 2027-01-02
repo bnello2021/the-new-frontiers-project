@@ -1,6 +1,6 @@
 The New Frontiers Project · W03 · Reproduce the shared-miss audit
 
-Release 2027-01-02 · v1.14.2 · https://newfrontiersproject.org/packets/W03.json
+Release 2027-01-02 · v1.14.3 · https://newfrontiersproject.org/packets/W03.json
 
 Independent replication. A worked answer is available at https://newfrontiersproject.org/examples/W03/result.json. Check it only after recording your own result.
 

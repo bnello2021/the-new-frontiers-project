@@ -4,7 +4,7 @@ message: "Cite this software version along with the original observations and pu
 title: "The New Frontiers Project"
 authors:
   - name: "The New Frontiers Project contributors"
-version: "1.14.2"
+version: "1.14.3"
 date-released: "2027-01-02"
 repository-code: "https://github.com/bnello2021/the-new-frontiers-project"
 url: "https://newfrontiersproject.org/"

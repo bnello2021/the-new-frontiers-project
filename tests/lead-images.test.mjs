@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {inflateSync} from 'node:zlib'
-import {decodeStamp,plate,stampTriplet} from '../lib/lead-stamps.mjs'
-import {expand} from '../lib/lead-roman.mjs'
+import {addRomanPanel,decodeStamp,plate,stampTriplet} from '../lib/lead-stamps.mjs'
+import {expand,productUrl} from '../lib/lead-roman.mjs'
 import {identity,laterVisit,listGroups,pins,rememberMatches,sha} from '../lib/lead-core.mjs'
-import {inspect} from '../lib/lead-evidence.mjs'
+import {inspect,limitedRead,pendingRoman} from '../lib/lead-evidence.mjs'
 import {makePreparer,packetPath,readyStudy} from '../lib/lead-prep.mjs'
 import {makeLeads} from '../lib/leads.mjs'
 import {memoryStore} from '../lib/today.mjs'
@@ -247,4 +247,110 @@ test('a later Rubin triplet stays separate from the first visit for storage, evi
  }
  entry.later.field.base64='wrong'
  assert.equal(readyStudy(group,db,state.editionId),null)
+})
+
+const product='r01091_p_v01008001001001_149p03x35y43_f158_coadd.asdf'
+const mast=productUrl(product)
+const delivery='https://roman-hlpp-arch-stor-l3-ops.s3.us-east-1.amazonaws.com/science_wfi_level_3/'+product+
+ '?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-SignedHeaders=host&X-Amz-Signature=simulated'
+const moved=location=>new Response(null,{status:307,headers:{location}})
+test('a public Roman file can use the same temporary delivery address for bounded ranges only',async()=>{
+ let hits=0,redirects=0
+ const io=limitedRead(AbortSignal.timeout(5000),async (url,init)=>{
+  assert(!init.headers.Authorization&&!init.headers.Cookie)
+  if(url===mast){
+   assert.equal(init.redirect,'manual')
+   redirects++
+   return moved(delivery)
+  }
+  assert.equal(url,delivery)
+  assert.equal(init.redirect,'error')
+  hits++
+  return new Response('abc',{status:206,headers:{'Content-Range':init.headers.Range.replace('=',' ')+'/1000'}})
+ },6)
+ const a=await io.read(mast,3,0)
+ assert.deepEqual(Object.keys(a),['bytes','size'])
+ assert.equal(a.size,1000)
+ assert.equal((await io.read(mast,3,10)).bytes.toString(),'abc')
+ assert.equal(io.spent(),6)
+ await assert.rejects(()=>io.read(mast,3,20))
+ assert.equal(hits,2)
+ assert.equal(redirects,1)
+})
+
+test('other origins, products, paths, additional redirects and unproven byte ranges cannot enter the reader',async()=>{
+ const signal=AbortSignal.timeout(5000)
+ for(const dest of [delivery.replace('https:','http:'),delivery.replace('roman-hlpp','different'),
+  delivery.replace('149p03','148p03'),delivery.replace('science_wfi_level_3','other'),
+  delivery.replace('https://','https://example@'),delivery.split('?')[0],delivery+'#piece']){
+  let n=0
+  const io=limitedRead(signal,async()=>{n++;return moved(dest)})
+  await assert.rejects(()=>io.read(mast,3,0))
+  assert.equal(n,1)
+  assert.equal(io.spent(),0)
+ }
+ let count=0
+ const reader=limitedRead(signal,async()=>{count++;return moved(delivery)})
+ await assert.rejects(()=>reader.read(delivery,3,0))
+ await assert.rejects(()=>reader.read(mast+'&extra=1',3,0))
+ assert.equal(count,0)
+ await assert.rejects(()=>reader.read(mast,3,0))
+ assert.equal(count,2)
+ for(const r of [new Response('abc'),new Response('abc',{status:206,headers:{'Content-Range':'bytes 5-7/1000'}})]){
+  const io=limitedRead(signal,async url=>url===mast?moved(delivery):r)
+  await assert.rejects(()=>io.read(mast,3,0))
+  assert.equal(io.spent(),0)
+ }
+})
+
+test('adding the Roman panel preserves all Rubin colors and matches a single pass byte for byte',()=>{
+ const frames=[decodeStamp(frame(),point),decodeStamp(frame({signal:(x,y)=>6+x+y}),point),
+  decodeStamp(frame({signal:(x,y)=>x+y>2?14:-5}),point)]
+ const roman={sample:(x,y)=>Math.hypot(x,y)<1.7?Math.exp(-x*x-y*y):null}
+ const original=plate(frames)
+ const upgraded=addRomanPanel(original,roman)
+ assert.deepEqual(upgraded,plate(frames,roman))
+ assert.deepEqual(upgraded.ranges.slice(1),original.ranges)
+ assert.throws(()=>addRomanPanel(upgraded,roman))
+ assert.throws(()=>addRomanPanel({...original,sha256:'0'.repeat(64)},roman))
+ const broken=Buffer.from(original.base64,'base64')
+ broken[51]^=1
+ assert.throws(()=>addRomanPanel({...original,base64:broken.toString('base64'),sha256:sha(broken)},roman))
+})
+
+test('one incomplete Roman search can resume without downloading Rubin again or losing valid measurements',async()=>{
+ const {group,state}=setup([observation(0)])
+ const data=(await runLater(group,{first:0})).result
+ data.roman={status:'footprint-only',search:{status:'ok',options:[{product,end:61035}]},
+  tries:[{product,status:'unavailable'}]}
+ data.attempts=1
+ assert(pendingRoman(data))
+ for(const [k,v]of [['field',null],['later',{}],['roman',{status:'no-earlier-footprint'}]]){
+  assert(!pendingRoman({...data,[k]:v}))
+ }
+ const key=identity(group),store={...memoryStore(),mode:'durable'}
+ await store.put(packetPath(state.editionId),{entries:{[key]:data}})
+ let calls=0
+ const io={spent:()=>0,read:async (url,n,offset)=>{
+  assert.equal(url,mast)
+  assert.equal(n,65536)
+  assert.equal(offset,0)
+  calls++
+  throw Error('unavailable')
+ }}
+ const prepare=makePreparer({store,clock:()=>now+1000,readEdition:async()=>({state}),
+  acquire:(g,options)=>inspect(g,{...options,io})})
+ for(let i=0;i<2;i++){
+  const result=await prepare({editionId:state.editionId,readAt:state.at},now+50000)
+  assert.equal(result.images,1)
+ }
+ assert.equal(calls,1)
+ const entry=(await store.read(packetPath(state.editionId))).value.entries[key]
+ assert.equal(entry.attempts,2)
+ assert.equal(entry.rubinCheckedAt,data.checkedAt)
+ assert.equal(entry.previous.imageSha256,data.field.sha256)
+ assert.deepEqual(entry.photometry,data.photometry)
+ assert.deepEqual(entry.field,data.field)
+ assert.deepEqual(entry.stamps,data.stamps)
+ assert.equal(entry.roman.status,'footprint-only')
 })
