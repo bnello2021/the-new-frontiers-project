@@ -419,5 +419,18 @@
     "summary": "When all three original cutouts are missing, check one later visit against both brokers. Keep the first match and identify the visit used for the image and numbers. One object can have different filters and shared template data.",
     "path": "/leads",
     "inventory": "https://newfrontiersproject.org/data/manifest.json"
+  },
+  {
+    "release": "2027-01-02",
+    "version": "1.14.3",
+    "published": "2027-01-02T13:56:57Z",
+    "action": "extend",
+    "records": 891,
+    "runs": [],
+    "tasks": [],
+    "title": "Verify Roman pixels when the archive redirects a file request",
+    "summary": "The review queue can follow a temporary MAST download link for the exact public Roman file. A scheduled recovery can add the verified Roman panel while preserving the original three Rubin panels. Compare the queue hashes with the review files before sharing.",
+    "path": "/leads",
+    "inventory": "https://newfrontiersproject.org/data/manifest.json"
   }
 ]

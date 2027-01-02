@@ -1,6 +1,6 @@
 The New Frontiers Project · W10 · Separate a color break from an image defect
 
-Release 2027-01-02 · v1.14.2 · https://newfrontiersproject.org/packets/W10.json
+Release 2027-01-02 · v1.14.3 · https://newfrontiersproject.org/packets/W10.json
 
 Which filter would best separate an early galaxy from a cool foreground object?
 

@@ -50,6 +50,14 @@ In our January 1 check, a query using the archive center coordinates alone misse
 
 The PNG spans 4.4″ per panel, centered on the selected alert with north up and east left. Sampling is nearest-neighbor. Science and template share a display scale. Roman has a separate stretch and bandpass. The difference scale is symmetric about zero. Gray-purple marks invalid or missing pixels. Inspect native data before quantitative work. See [source acknowledgments](../NOTICE.md).
 
+## Verify a Roman delivery
+
+[MAST](https://roman-docs.stsci.edu/data-handbook/accessing-wfi-data/the-roman-archive-in-mast) can redirect a product request to temporary storage. We observed this on January 2 for two public F158 files at RF0677. The [reader](../lib/lead-evidence.mjs) accepts a single HTTP 307 only for a byte range on the canonical public product URL. It requires HTTPS, the designated Roman level 3 host and the exact product path. It rejects other hosts and checks both the returned range and file size. A temporary address can be reused within one attempt. The permanent record uses the original MAST address and range digests.
+
+When the worker already has a verified Rubin triplet but only a footprint for the same visit, one scheduled recovery may check the saved product shortlist. This runs after new pairs and missing Rubin images. The worker preserves the Rubin measurements, timing, color scales and native display rows. It verifies the stored strip and adds a fourth panel on the left only after the Roman mask and image pass. Failure leaves the three original panels available. A later-visit supplement never takes a Roman panel from the first detection.
+
+Use `checks.rubinCheckedAt` and `checks.previous` to inspect an earlier pass. Each `bytes` count is for the named attempt. Compare `reviewHashes.blind`, `reviewHashes.audit` and `reviewHashes.png` with the particular files given to reviewers. If they change, keep the original review inputs together and restart the queue read before preparing a different set.
+
 ## Reproduce or update the footprint table
 
 Each entry in `sources` of [lead-coverage.json](../public/data/lead-coverage.json) includes a public MAST query, response digest, byte count, retrieval time and row count. The three disjoint queries cover all other programs, 1062 and 1049, in that order. The combined archived JSON was about 16 MB uncompressed. Reuse any matching replies. From the repository root run the command below. A .gz file is also accepted.

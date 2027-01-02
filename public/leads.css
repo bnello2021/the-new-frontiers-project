@@ -6,7 +6,7 @@
 .ld-banner label,.ld-banner .nf-label{color:var(--mint)}
 .ld-banner label{font-size:14px}.ld-banner select{margin-left:9px}.ld-banner p{color:var(--ink);font-size:clamp(15px,1.6vw,18px);font-weight:540;margin-top:3px}
 .ld-page .ld-note{margin:14px 0 0;padding:12px 17px;border-radius:9px;font-size:14px;line-height:1.5;background:#241f20;border:1px solid #493736;color:#f9cbb9}
-.ld-page .ld-later{margin-bottom:16px}
+.ld-page .ld-later,.ld-page .ld-warning{margin-bottom:16px}
 .ld-desk{display:grid;grid-template-columns:minmax(280px,31%) minmax(0,1fr);align-items:start;gap:clamp(24px,3.2vw,50px);margin:29px 0 36px}
 .ld-desk aside{padding:3px 0;min-width:0}
 .ld-sort h2,.ld-page .ld-empty h2{font-size:23px;line-height:1.2;letter-spacing:-.025em}
