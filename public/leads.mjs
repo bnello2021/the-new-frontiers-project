@@ -1,4 +1,4 @@
-import {esc,icon} from './ui.mjs'
+import {esc,icon,pageSelection} from './ui.mjs'
 import {download,verifyPacket,replies} from './lead-replies.mjs'
 
 const $=name=>document.getElementById('ld-'+name)
@@ -8,7 +8,8 @@ const availability={'paired-images':'Roman + Rubin','rubin-images':'Rubin only',
 const here=new URL(location.href)
 const datePattern=/^\d{4}-\d{2}-\d{2}-(am|pm)$/
 const selectedDate=here.searchParams.get('date')||''
-let target=here.searchParams.has('record')&&here.searchParams.has('source')?here.searchParams.get('record')+':'+here.searchParams.get('source'):null
+const fromLink=pageSelection('leads',here.searchParams)
+let target=fromLink?.kind==='review'?fromLink:null
 let queue,request=0,active=0,selected=-1,mode='blind'
 let filter=here.searchParams.get('filter')||'all'
 const count=(n,what)=>n+' '+what+(n===1?'':'s')
@@ -161,11 +162,15 @@ function choose(index,manual=false){
  mode='blind'
  const g=queue.items[index]
  list()
- if(manual||target)updateLocation(g)
+ const linked=!!target
+ if(manual||linked||pageSelection('leads',new URLSearchParams(location.search))?.kind==='review')updateLocation(g)
  target=null
  if(!g){empty();return}
  show(g)
  if(manual)pane.focus()
+ if(linked&&!location.hash&&matchMedia('(max-width:900px)').matches){
+  requestAnimationFrame(()=>pane.scrollIntoView({block:'start'}))
+ }
 }
 async function load(date,offset=0,pin){
  const ticket=++request
@@ -196,9 +201,9 @@ async function load(date,offset=0,pin){
   $('api').href=url
   const issues=(queue.brokers||[]).filter(b=>b.status!=='ok'||b.partial)
   const notes=[queue.notice,issues.length?'Broker limits apply. '+issues.map(b=>b.id+' · '+b.status+(b.partial?' (partial)':'')).join(' · ')+'. See Today for source details.':'']
-  const i=queue.items.findIndex(t=>t.id+':'+t.source===target)
+  const i=queue.items.findIndex(t=>target&&t.id===target.record&&t.source===target.source)
   if(target&&i===-1){
-   const [record,source]=target.split(':')
+   const {record,source}=target
    const exact=await json('/api/leads?'+new URLSearchParams({date:saved,record,source}))
    if(ticket!==request)return
    if(!exact.items.length)throw Error('Missing position')

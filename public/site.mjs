@@ -2,7 +2,7 @@ import {recordKey as saveKey} from './collection.mjs'
 import {dailyQuery,withBrief,rubinQuery,withRubin} from './brief-answer.mjs'
 import {groups,site,repo,labels} from './settings.mjs'
 import {byObservatory,coverageLabels,matchesObservatory,romanMapPin} from './observatories.mjs'
-import {icon,arrow,esc,bookmark,recordLine,workLine,date,badge} from './ui.mjs'
+import {icon,arrow,esc,bookmark,recordLine,workLine,date,badge,pageSelection} from './ui.mjs'
 import {contextFor,attach} from './assist.mjs'
 import {makeIndex,nextJobs} from './engine.mjs'
 import {photos,photoCredit,cardGrid,featuredIds} from './highlights.mjs'
@@ -84,7 +84,8 @@ function modal(id,html){
 function closeModal(){
  if(!dlg.open)return
  dlg.close()
- if(query().has('record')||query().has('task'))change({record:null,task:null},true)
+ const selection=pageSelection(page,query())
+ if(selection&&selection.kind!=='review')change({record:null,task:null},true)
 }
 $('#dismiss').onclick=closeModal
 dlg.oncancel=e=>{e.preventDefault();closeModal()}
@@ -360,8 +361,9 @@ async function loadPage(){
  if(page==='home')await updateHome()
  if(page==='library')await updateLibrary()
  if(page==='work')await updateBoard()
- if(query().has('record'))await showRecord(query().get('record'))
- else if(query().has('task'))await showTask(query().get('task'))
+ const selection=pageSelection(page,query())
+ if(selection?.kind==='record')await showRecord(selection.record)
+ else if(selection?.kind==='task')await showTask(selection.task)
  else if(dlg.open)dlg.close()
  syncSaves()
 }

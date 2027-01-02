@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "The New Frontiers Project",
-    "version": "1.14.3",
+    "version": "1.14.4",
     "description": "Public astronomy research on Roman images, with references to other observatories. Read-only, no API keys. No submissions via API."
   },
   "servers": [

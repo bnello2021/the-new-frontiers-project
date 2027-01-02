@@ -1,6 +1,6 @@
 The New Frontiers Project · W39 · Separate a new DOI from a new result
 
-Release 2027-01-02 · v1.14.3 · https://newfrontiersproject.org/packets/W39.json
+Release 2027-01-02 · v1.14.4 · https://newfrontiersproject.org/packets/W39.json
 
 Do seven deposits with familiar parent identifiers change what the library should say?
 

@@ -1,5 +1,15 @@
 import {labels,topics,repo,groups} from './settings.mjs'
 import {byObservatory} from './observatories.mjs'
+// A queue link contains a record and an exact Rubin detection. It must
+// reach the packet without opening the library's identifying record dialog.
+export function pageSelection(page,params){
+ if(params.has('record')){
+  const record=params.get('record')
+  if(page==='leads'&&params.has('source'))return {kind:'review',record,source:params.get('source')}
+  return {kind:'record',record}
+ }
+ return params.has('task')?{kind:'task',task:params.get('task')}:null
+}
 const lines={
  search:'<circle cx="10" cy="10" r="6.7"/><path d="m15 15 5.3 5.3"/>',
  arrow:'<path d="M4 12h16m-6-6 6 6-6 6"/>',diagonal:'<path d="M5 19 19 5M7 5h12v12"/>',

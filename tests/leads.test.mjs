@@ -13,6 +13,7 @@ import {downloadInfo,describe,initial,watchDefinition} from '../lib/daily-ledger
 import {editionAt} from '../lib/edition-time.mjs'
 import {productUrl} from '../lib/lead-roman.mjs'
 import {lookup} from '../lib/library.mjs'
+import {pageSelection} from '../public/ui.mjs'
 
 const offline=makeLeads({load:async()=>null,offline:true})
 const epoch=Date.parse('2027-01-02T01:00:00Z')
@@ -33,6 +34,17 @@ function edition(changes,now=epoch,prior=initial()){
 }
 const issue=state=>({editionId:state.editionId,storage:'durable',readAt:state.at})
 const canned=(g,overrides={})=>({...studies[identity(sample[0])],capture:undefined,identity:identity(g),...overrides})
+
+test('a review permalink selects its exact detection while library and work links retain their dialogs',()=>{
+ for(const g of sample){
+  const params=new URL(g.item.link).searchParams
+  assert.deepEqual(pageSelection('leads',params),{kind:'review',record:g.item.id,source:g.item.source})
+  assert.deepEqual(pageSelection('library',params),{kind:'record',record:g.item.id})
+ }
+ assert.deepEqual(pageSelection('leads',new URLSearchParams('record=RF0584')),{kind:'record',record:'RF0584'})
+ assert.deepEqual(pageSelection('work',new URLSearchParams('task=W45')),{kind:'task',task:'W45'})
+ assert.equal(pageSelection('leads',new URLSearchParams('date=2027-01-01-am&filter=new')),null)
+})
 
 test('the first two public Rubin editions produce exactly two new pairs from 52 position detections',async()=>{
  const q=await offline()
